@@ -15,7 +15,6 @@ const COVER_ANIM_IDS = new Set([
   "cover-3-10-many-agents-handoffs-conflicts",
   "cover-3-11-design-system-read-by-agents",
   "cover-4-state-vocabulary",
-  "cover-hero",
 ]);
 
 /** Vector ids per cover (Figma export naming). */
@@ -60,7 +59,6 @@ const LAYERS = {
     paths: ["Vector_34", "Vector_35"],
     accents: ["Vector_11", "Vector_24", "Vector_32"],
   },
-  "cover-hero": { actors: ["Vector_63", "Vector_64"], paths: [], accents: [] },
 };
 
 function themeSuffix() {
@@ -148,6 +146,10 @@ async function mountHost(host) {
 
   applyLayers(svg, base, animate);
   host.appendChild(svg);
+
+  if (base === "cover-hero" && host.closest("[data-hero-visual]")) {
+    window.dispatchEvent(new CustomEvent("hero-cover-ready", { detail: { host } }));
+  }
 
   const prevImgs = host.parentElement?.querySelectorAll(`img.ax-cover[src*="${base}"]`);
   prevImgs?.forEach((img) => img.remove());

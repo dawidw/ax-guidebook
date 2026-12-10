@@ -299,10 +299,6 @@
   animation: ax-cover-vocab-4 5s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-hero"] .ax-cover-actor {
-  animation: ax-cover-hero-breathe 8s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ax-cover-host .ax-cover-anim {
     animation: none !important;

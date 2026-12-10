@@ -3,6 +3,7 @@ import { HERO_ACTIVE, HERO_VARIANTS } from "./hero.js";
 import { mountAllDemos, mountDemo } from "./demos/registry.js";
 import { initInspector } from "./components/inspector.js";
 import { mountIllustrations } from "./illustrations.js";
+import { startHeroScene } from "./components/hero-workbench.js";
 
 const TOC = [
   { id: "hero", label: "Start" },
@@ -248,57 +249,16 @@ function initMultipageTheme() {
   initTheme();
 }
 
-function initLandingTicker() {
-  const el = document.querySelector("[data-hero-ticker]");
-  if (!el) return;
-  const states = [
-    { t: "Queued", tail: "Prep Q1 renewals · Research agent", person: false },
-    { t: "Planning", tail: "Prep Q1 renewals · Research agent", person: false },
-    { t: "Working", tail: "Prep Q1 renewals · Research agent · 1/3", person: false },
-    { t: "Needs input", tail: "Prep Q1 renewals · Research agent · 2/3", person: true },
-    { t: "Ready for review", tail: "Prep Q1 renewals · Research agent", person: true },
-    { t: "Completed", tail: "Prep Q1 renewals · Research agent", person: false, done: true },
-  ];
-  const visual = document.querySelector("[data-hero-visual]");
-  const illusSync = document.querySelector("[data-hero-illus-sync]");
-
-  const syncKey = (label) =>
-    label
-      .toLowerCase()
-      .replace(/\s+/g, "-")
-      .replace(/[^a-z0-9-]/g, "");
-
-  const render = (s) => {
-    const cls = ["hero-status-pill", s.person && "kw-person", s.done && "is-done"].filter(Boolean).join(" ");
-    el.className = cls;
-    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span><span class="${s.person ? "kw-person" : ""}">${s.t}</span> · ${s.tail}</span>`;
-    const key = syncKey(s.t);
-    visual?.setAttribute("data-hero-sync", key);
-    if (illusSync) {
-      illusSync.textContent = s.t;
-      illusSync.className = [
-        "hero-illus-status",
-        s.person && "kw-person",
-        s.done && "is-done",
-      ]
-        .filter(Boolean)
-        .join(" ");
-    }
-  };
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) {
-    render(states[3]);
-    return;
-  }
-  let i = 0;
-  let loops = 0;
-  const tick = () => {
-    render(states[i % states.length]);
-    i += 1;
-    if (i % states.length === 0) loops += 1;
-    if (loops < 2) setTimeout(tick, 2800);
-  };
-  tick();
+function initLandingHero() {
+  const pill = document.querySelector("[data-hero-ticker]");
+  const visualWrap = document.querySelector("[data-hero-visual]");
+  if (!pill || !visualWrap) return;
+  startHeroScene({
+    pill,
+    visualWrap,
+    visualOuter: document.querySelector(".landing-hero-visual"),
+    illusChip: document.querySelector("[data-hero-illus-sync]"),
+  });
 }
 
 function initMobileMenu() {
@@ -354,7 +314,7 @@ async function bootMultipage() {
   if (!document.getElementById("demo-meta")) {
     initInspector();
   }
-  initLandingTicker();
+  initLandingHero();
   initExpandAll();
   await mountIllustrations();
 }
