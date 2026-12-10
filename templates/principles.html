@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "_ax_cover.html" import ax_cover %}
 {% block content %}
 <article class="principles-page v2-page">
   <header class="content-page-header">
@@ -13,7 +12,6 @@
       <span class="card-top">
         <span class="pattern-num">{{ card.number }}</span>
       </span>
-      <span class="pattern-cover-frame">{{ ax_cover(card.coverBase, 'card', 'hover') }}</span>
       <h2>{{ card.title }}</h2>
       <p>{{ card.oneLine }}</p>
     </a>

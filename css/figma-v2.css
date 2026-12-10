@@ -3682,41 +3682,6 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   padding-top: 0;
 }
 
-.site-multipage .pattern-principle-break {
-  margin: 52px 0 60px;
-  max-width: min(280px, 100%);
-}
-
-.site-multipage .pattern-principle-break-link.landing-pattern-card {
-  display: block;
-  padding: 0;
-  border: none;
-  background: transparent;
-  box-shadow: none;
-  text-decoration: none;
-  color: inherit;
-}
-
-.site-multipage .pattern-principle-break-link.landing-pattern-card:hover {
-  background: transparent;
-  box-shadow: none;
-}
-
-.site-multipage .pattern-principle-break-label {
-  display: block;
-  margin: 0 0 14px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-}
-
-.site-multipage .pattern-principle-break-illus {
-  display: block;
-}
-
 .site-multipage .principles-shell {
   display: grid;
   gap: 32px;
