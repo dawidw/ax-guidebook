@@ -20,7 +20,6 @@ export function renderPartList(panel, parts) {
       <span class="inspector-item-text">
         <span class="inspector-term">${p.label}</span>
         <span class="inspector-sentence">${firstSentence(p.hint)}</span>
-        ${p.hint && p.hint.length > firstSentence(p.hint).length ? '<span class="inspector-more">Read more</span>' : ""}
       </span>
     </button>`
     )
@@ -33,14 +32,36 @@ export function initCallouts({ stage, overlay, listPanel, parts }) {
   let activeId = null;
   let ro = null;
   let mo = null;
+  let measureRaf = 0;
+  let mutating = false;
 
   const clearDims = () => {
     stage.querySelectorAll("[data-part]").forEach((el) => el.classList.remove("is-dimmed", "is-pin-active"));
   };
 
+  const applyHighlight = (id) => {
+    activeId = id;
+    mutating = true;
+    clearDims();
+    listPanel.querySelectorAll(".inspector-item").forEach((btn) => {
+      const on = btn.dataset.partId === id;
+      btn.classList.toggle("is-active", on);
+    });
+    overlay.querySelectorAll(".stage-pin").forEach((pin) => {
+      pin.classList.toggle("is-active", pin.dataset.partId === id);
+    });
+    stage.querySelectorAll("[data-part]").forEach((el) => {
+      const on = el.dataset.part === id;
+      el.classList.toggle("is-pin-active", on);
+      el.classList.toggle("is-dimmed", Boolean(id && !on));
+    });
+    mutating = false;
+  };
+
   const placePins = () => {
     overlay.innerHTML = "";
     const stageRect = stage.getBoundingClientRect();
+    const pinSize = 20;
     parts.forEach((p, i) => {
       const target = stage.querySelector(`[data-part="${p.id}"]`);
       if (!target) return;
@@ -51,28 +72,33 @@ export function initCallouts({ stage, overlay, listPanel, parts }) {
       pin.dataset.partId = p.id;
       pin.setAttribute("aria-label", `Part ${i + 1} of ${parts.length}: ${p.label}`);
       pin.textContent = String(i + 1);
-      pin.style.left = `${r.left - stageRect.left + r.width / 2 - 11}px`;
-      pin.style.top = `${r.top - stageRect.top + 8}px`;
+      const left = Math.min(
+        stageRect.width - pinSize - 4,
+        Math.max(4, r.right - stageRect.left + 6)
+      );
+      const top = Math.min(
+        stageRect.height - pinSize - 4,
+        Math.max(4, r.top - stageRect.top + Math.max(0, (r.height - pinSize) / 2))
+      );
+      pin.style.left = `${left}px`;
+      pin.style.top = `${top}px`;
       overlay.appendChild(pin);
     });
   };
 
+  const scheduleMeasure = () => {
+    if (measureRaf) return;
+    measureRaf = requestAnimationFrame(() => {
+      measureRaf = 0;
+      if (mutating) return;
+      placePins();
+      if (activeId) applyHighlight(activeId);
+    });
+  };
+
   const highlight = (id) => {
-    activeId = id;
-    clearDims();
-    listPanel.querySelectorAll(".inspector-item").forEach((btn) => {
-      const on = btn.dataset.partId === id;
-      btn.classList.toggle("is-active", on);
-      if (on) btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    });
-    overlay.querySelectorAll(".stage-pin").forEach((pin) => {
-      pin.classList.toggle("is-active", pin.dataset.partId === id);
-    });
-    stage.querySelectorAll("[data-part]").forEach((el) => {
-      const on = el.dataset.part === id;
-      el.classList.toggle("is-pin-active", on);
-      el.classList.toggle("is-dimmed", id && !on);
-    });
+    applyHighlight(id);
+    scheduleMeasure();
   };
 
   const onListClick = (e) => {
@@ -87,30 +113,40 @@ export function initCallouts({ stage, overlay, listPanel, parts }) {
     highlight(pin.dataset.partId);
   };
 
-  const onKey = (e) => {
-    if (!["ArrowUp", "ArrowDown", "Escape"].includes(e.key)) return;
+  const onListEnter = (e) => {
+    const btn = e.target.closest(".inspector-item");
+    if (btn) highlight(btn.dataset.partId);
+  };
+
+  const onPinEnter = (e) => {
+    const pin = e.target.closest(".stage-pin");
+    if (pin) highlight(pin.dataset.partId);
   };
 
   listPanel.addEventListener("click", onListClick);
+  listPanel.addEventListener("mouseover", onListEnter);
   overlay.addEventListener("click", onPinClick);
+  overlay.addEventListener("mouseover", onPinEnter);
 
-  const remeasure = () => {
-    placePins();
-    if (activeId) highlight(activeId);
-  };
-
-  ro = new ResizeObserver(remeasure);
+  ro = new ResizeObserver(scheduleMeasure);
   ro.observe(stage);
-  mo = new MutationObserver(remeasure);
-  mo.observe(stage, { childList: true, subtree: true, attributes: true });
+  mo = new MutationObserver(() => {
+    if (mutating) return;
+    scheduleMeasure();
+  });
+  mo.observe(stage, { childList: true, subtree: true });
 
-  remeasure();
+  scheduleMeasure();
+  if (parts[0]) highlight(parts[0].id);
 
   return () => {
     listPanel.removeEventListener("click", onListClick);
+    listPanel.removeEventListener("mouseover", onListEnter);
     overlay.removeEventListener("click", onPinClick);
+    overlay.removeEventListener("mouseover", onPinEnter);
     ro?.disconnect();
     mo?.disconnect();
+    if (measureRaf) cancelAnimationFrame(measureRaf);
     overlay.innerHTML = "";
     clearDims();
   };

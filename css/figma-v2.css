@@ -219,50 +219,113 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
 
 .site-multipage .workflow-rail {
   border-bottom: 1px solid var(--line);
+  padding: 24px 0;
 }
 
 .site-multipage .workflow-rail-inner {
+  box-sizing: border-box;
   max-width: none;
+  margin: 0;
   padding: 0 max(20px, calc((100% - var(--container)) / 2));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px 16px;
 }
 
 .site-multipage .workflow-ticks {
-  gap: 0;
+  display: flex;
+  flex: 1 1 auto;
   align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0 0 2px;
+  list-style: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
 }
 
 .site-multipage .workflow-ticks li {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
 }
 
 .site-multipage .workflow-ticks li:not(:last-child)::after {
   content: "";
-  width: 28px;
+  width: 20px;
   height: 1px;
   background: var(--line);
   flex-shrink: 0;
+  margin: 0 4px;
 }
 
-.site-multipage .workflow-ticks a {
+.site-multipage .workflow-ticks .workflow-step-link {
   box-sizing: border-box;
-  width: 20px;
-  height: 20px;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.5;
-  border-radius: 50%;
-  border: 1px solid var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  min-width: 2rem;
+  max-width: 11.5rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
   color: var(--text-secondary);
   background: transparent;
   text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.site-multipage .workflow-ticks .workflow-step-link:not([aria-current="step"]) {
+  max-width: 3.25rem;
+  padding: 6px 10px;
+  justify-content: center;
+}
+
+.site-multipage .workflow-ticks .workflow-step-link:not([aria-current="step"]) .workflow-step-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-multipage .workflow-ticks a[aria-current="step"].workflow-step-link {
+  max-width: 14rem;
+  padding: 6px 14px;
+}
+
+.site-multipage .workflow-step-num {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.site-multipage .workflow-step-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  font-weight: 500;
 }
 
 .site-multipage .workflow-ticks a[aria-current="step"] {
   background: var(--active);
   color: var(--on-active);
   border-color: var(--active);
+}
+
+.site-multipage .workflow-ticks a[aria-current="step"] .workflow-step-name {
+  font-weight: 600;
 }
 
 .site-multipage .workflow-label {
@@ -1119,12 +1182,151 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
 .site-multipage .pattern-page .inspector-item .pin-num {
   margin: 0;
   flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--active);
+  color: var(--on-active);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .site-multipage .pattern-page .inspector-item.is-active .pin-num {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.site-multipage .pattern-page .inspector-item:hover,
+.site-multipage .pattern-page .inspector-item.is-active {
+  background: var(--surface);
+}
+
+.site-multipage .pattern-page .pin-overlay .stage-pin {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
   background: var(--active);
   color: var(--on-active);
-  border-color: var(--active);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.site-multipage .pattern-page .pin-overlay .stage-pin.is-active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.site-multipage .pattern-page .inspector-contrast-stack {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 520px) {
+  .site-multipage .pattern-page .inspector-contrast-stack {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.site-multipage .pattern-page .inspector-contrast-heading {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-page .inspector-contrast-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-multipage .pattern-page .inspector-contrast-list li {
+  position: relative;
+  margin: 0 0 10px;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.site-multipage .pattern-page .inspector-contrast-list li::before {
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-multipage .pattern-page .inspector-contrast-list.is-do li::before {
+  content: "✓";
+  color: var(--text);
+}
+
+.site-multipage .pattern-page .inspector-contrast-list.is-dont li::before {
+  content: "✕";
+  color: var(--person);
+}
+
+.site-multipage .pattern-page .state-switcher-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 12px;
+  margin: 0 0 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.site-multipage .pattern-page .state-switcher-btn.is-active {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.site-multipage .pattern-page .state-switcher-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.site-multipage .pattern-page .state-switcher-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.site-multipage .pattern-page .state-switcher-dot.is-person {
+  background: var(--person);
+}
+
+.site-multipage .pattern-page .state-switcher-hint {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-page .state-switcher-controls {
+  display: none;
 }
 
 .site-multipage .pattern-page .inspector-item-text {
