@@ -1,0 +1,177 @@
+{% from "_editorial.html" import editorial_scene_rule, editorial_statement, editorial_quote, editorial_prose_main, editorial_prose_gutter, editorial_note, editorial_cite %}
+
+{% macro narrative_beat(sec) -%}
+{% set layout = sec.layout or 'prose' %}
+<section class="pattern-narrative-beat pattern-narrative-beat--{{ layout }}{% if sec.tight %} pattern-narrative-beat--tight{% endif %}"{% if sec.id %} id="beat-{{ sec.id }}" data-beat-id="{{ sec.id }}"{% endif %}{% if sec.time %} data-beat-time="{{ sec.time }}"{% endif %}>
+  {% if sec.scene_rule and sec.time %}
+  <div class="pattern-narrative-scene">
+    {{ editorial_scene_rule(sec.time) }}
+  </div>
+  {% elif sec.time and not sec.scene_rule %}
+  <p class="editorial-time-on-rule editorial-time-standalone">{{ sec.time }}</p>
+  {% endif %}
+
+  {% if layout == 'statement' %}
+    {{ editorial_statement(sec.statement, 'solo') }}
+    {% if sec.title %}<h2 class="editorial-heading">{{ sec.title }}</h2>{% endif %}
+    <div class="editorial-prose-grid">
+      {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
+      {{ editorial_prose_gutter(sec.note, sec.cite) }}
+    </div>
+
+  {% elif layout == 'quote' %}
+    {% if sec.title %}<h2 class="editorial-heading">{{ sec.title }}</h2>{% endif %}
+    {{ editorial_quote(sec.quote) }}
+    <div class="editorial-prose-grid editorial-prose-grid--wide-main">
+      {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
+      {{ editorial_prose_gutter(sec.note, sec.cite) }}
+    </div>
+
+  {% elif layout == 'stat' %}
+    <div class="editorial-split">
+      <div>
+        {% if sec.stat_label %}<p class="editorial-stat">{{ sec.stat_label }}</p>{% endif %}
+        {% if sec.stat_value %}<p class="editorial-stat-value">{{ sec.stat_value }}</p>{% endif %}
+        {% if sec.stat_caption %}<p class="editorial-stat-caption">{{ sec.stat_caption }}</p>{% endif %}
+      </div>
+      <div>
+        {% if sec.title %}<h2 class="editorial-heading">{{ sec.title }}</h2>{% endif %}
+        {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
+        {{ editorial_note(sec.note) }}
+        {{ editorial_cite(sec.cite) }}
+      </div>
+    </div>
+
+  {% elif layout == 'scene' %}
+    {% if sec.title %}<h2 class="editorial-heading">{{ sec.title }}</h2>{% endif %}
+    {{ editorial_statement(sec.statement, 'after-title') }}
+    <div class="editorial-prose-grid">
+      {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
+      {{ editorial_prose_gutter(sec.note, sec.cite) }}
+    </div>
+
+  {% else %}
+    {% if sec.title %}<h2 class="editorial-heading">{{ sec.title }}</h2>{% endif %}
+    {% if sec.statement %}{{ editorial_statement(sec.statement, 'after-title') }}{% endif %}
+    {% if sec.quote %}{{ editorial_quote(sec.quote) }}{% endif %}
+    <div class="editorial-prose-grid">
+      {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
+      {{ editorial_prose_gutter(sec.note, sec.cite) }}
+    </div>
+  {% endif %}
+</section>
+{%- endmacro %}
+
+{% macro narrative_demo(sec, demo_labels) -%}
+{% set split = sec.layout == 'split' %}
+{% if split and (sec.intro_paragraphs_html or sec.intro_statement) %}
+<div class="editorial-split editorial-split--demo-right pattern-narrative-demo-split">
+  <div class="editorial-split-copy">
+    {% if sec.intro_statement %}{{ editorial_statement(sec.intro_statement, 'solo') }}{% endif %}
+    {% if sec.intro_paragraphs_html %}<div class="editorial-prose-main">{{ sec.intro_paragraphs_html | safe }}</div>{% endif %}
+    {{ editorial_note(sec.note) }}
+  </div>
+  <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--split">
+    <p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>
+    <div class="pattern-narrative-demo" data-narrative-demo="{{ sec.id }}" data-narrative-slot="{{ sec.slot }}">
+      <div class="stage-stage-shell pattern-narrative-stage-shell">
+        <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
+        <div class="kw-stage-wrap is-stage-scaled">
+          <div class="demo-stage kw-stage" id="demo-{{ sec.id }}" data-demo="{{ sec.id }}"></div>
+        </div>
+        <div class="kw-demo-sr" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="pattern-narrative-demo-wrap">
+  <p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>
+  <div class="pattern-narrative-demo" data-narrative-demo="{{ sec.id }}" data-narrative-slot="{{ sec.slot }}">
+    <div class="stage-stage-shell pattern-narrative-stage-shell">
+      <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
+      <div class="kw-stage-wrap is-stage-scaled">
+        <div class="demo-stage kw-stage" id="demo-{{ sec.id }}" data-demo="{{ sec.id }}"></div>
+      </div>
+      <div class="kw-demo-sr" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro narrative_inspector(sec) -%}
+<div class="pattern-narrative-inspector" data-narrative-inspector data-inspector-demo="{{ sec.demo }}" data-inspector-panel="{{ sec.panel }}">
+  {% if sec.heading %}<h3 class="pattern-narrative-subhead">{{ sec.heading }}</h3>{% endif %}
+  <div class="inspector-panel pattern-narrative-inspector-panel" data-inspector>
+    <div
+      class="inspector-panel-body"
+      id="panel-{{ sec.demo }}-{{ sec.panel }}"
+      data-part-list
+      {% if sec.panel == 'states' %}data-state-panel{% endif %}
+      {% if sec.panel == 'copy' %}data-copy-panel{% endif %}
+    ></div>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro narrative_cheat_sheet(sec) -%}
+<section class="pattern-narrative-cheat">
+  <h2 class="editorial-heading">{{ sec.title or "Cheat sheet" }}</h2>
+  {% if sec.use_when %}
+  <p class="pattern-narrative-use-when"><span class="use-when-label">Use when</span> <span class="use-when-body">{{ sec.use_when }}</span></p>
+  {% endif %}
+  {% if sec.anatomy %}
+  <h3 class="pattern-narrative-subhead">Anatomy</h3>
+  <table class="pattern-narrative-table">
+    <thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead>
+    <tbody>
+      {% for row in sec.anatomy %}
+      <tr><td>{{ row.part }}</td><td>{{ row.desc }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  {% if sec.states %}
+  <p class="pattern-narrative-meta"><strong>States:</strong> {{ sec.states }}</p>
+  {% endif %}
+  {% if sec.copy_examples %}
+  <h3 class="pattern-narrative-subhead">Example copy</h3>
+  <ul class="pattern-narrative-copy-list">
+    {% for line in sec.copy_examples %}
+    <li>{{ line }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{%- endmacro %}
+
+{% macro narrative_contrast(contrast) -%}
+<section class="pattern-narrative-contrast">
+  <div class="pattern-narrative-contrast-grid">
+    <div class="pattern-narrative-contrast-card pattern-narrative-do">
+      <h3 class="pattern-narrative-contrast-title">Do</h3>
+      <ul>
+        {% for line in contrast.do %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="pattern-narrative-contrast-card pattern-narrative-dont">
+      <h3 class="pattern-narrative-contrast-title">Don't</h3>
+      <ul>
+        {% for line in contrast.dont %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro narrative_transition(trans) -%}
+<div class="pattern-narrative-bridge-wrap">
+  <p class="landing-section-bridge pattern-narrative-bridge">{{ trans.text }}</p>
+  <p class="pattern-narrative-next"><a class="link-arrow" href="{{ base_path }}{{ trans.next_href }}">{{ trans.next_label }}</a></p>
+</div>
+{%- endmacro %}

@@ -1,0 +1,103 @@
+{
+  "slug": "delegating-a-task",
+  "demos": [
+    "d1"
+  ],
+  "form": {
+    "sticky": "cover",
+    "sticky_demo": null,
+    "term_callout": null
+  },
+  "contrast": {
+    "do": [
+      "Confirm receipt immediately, even if the work starts later. Primer's Delegate pattern starts with confirming the handoff ([Primer, Delegate](https://primer.style/product/scenario-patterns/delegate/)).",
+      "Show where the task lives after delegation, so the person can leave and come back.",
+      "Let people attach context explicitly instead of hoping the agent finds it."
+    ],
+    "dont": [
+      "Move people into another surface without saying so. SAP's AI handoff guidance says the move from embedded AI to the Joule panel should share context and not pull people into Joule without warning ([SAP Fiori, AI handoff](https://www.sap.com/design-system/fiori-design-ios/v26-1/in-app-ai-design/ai-handoff)).",
+      "Allow switching agents mid conversation without a clear break. GitLab Duo Chat sets the agent at the start of a conversation ([GitLab Pajamas, Duo Chat](https://design.gitlab.com/patterns/duo-chat))."
+    ]
+  },
+  "transition": {
+    "text": "Next in Ana's week: Plan and scope.",
+    "next_href": "patterns/plan-and-scope/",
+    "next_label": "3.2 Plan and scope"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 10:40",
+      "title": "Where we are",
+      "statement": "The moment a person hands work to an agent. Most products treat this as \"type a prompt\". It is closer to briefing a colleague: what to do, with what, by when, and how far they may go. **When to use:** Any time a person starts work the agent will do over more than one step, or out of sight. Not needed for a single answer the person reads right away. **Anatomy**",
+      "paragraphs": []
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "What this pattern covers",
+      "paragraphs": [
+        "**Task field.** Where the goal is written. Plain language, with room for examples."
+      ],
+      "bullets": [
+        "**Task field.** Where the goal is written. Plain language, with room for examples.",
+        "**Context chips.** The files, records, pages or people the agent should use. Visible and removable, never implied.",
+        "**Agent picker.** Which agent takes the task, shown with its identity mark. Only needed when there is more than one.",
+        "**Scope summary.** One line on what the agent will be allowed to touch. \"Can edit: docs folder. Can't: merge, publish.\"",
+        "**Receipt.** Immediate confirmation that the task was received, with a link to where it now lives."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d1",
+      "slot": "delegate",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Any time a person starts work the agent will do over more than one step, or out of sight. Not needed for a single answer the person reads right away.",
+      "anatomy": [
+        {
+          "part": "Task field",
+          "desc": "Where the goal is written. Plain language, with room for examples."
+        },
+        {
+          "part": "Context chips",
+          "desc": "The files, records, pages or people the agent should use. Visible and removable, never implied."
+        },
+        {
+          "part": "Agent picker",
+          "desc": "Which agent takes the task, shown with its identity mark. Only needed when there is more than one."
+        },
+        {
+          "part": "Scope summary",
+          "desc": "One line on what the agent will be allowed to touch. \"Can edit: docs folder. Can't: merge, publish.\""
+        },
+        {
+          "part": "Receipt",
+          "desc": "Immediate confirmation that the task was received, with a link to where it now lives."
+        }
+      ],
+      "states": "- Draft: task written, not yet sent. - Received: the agent has the task and is building a plan or starting. - Rejected: the agent cannot take this task, with the reason and what to change.",
+      "copy_examples": [
+        "Placeholder: \"Describe the task. Add files or links the agent should use.\"",
+        "Scope line: \"This agent can edit files in /docs. It can't merge or publish.\"",
+        "Receipt: \"Task received. Docs agent is reading 6 files. Follow along in Tasks.\"",
+        "Rejected: \"This agent can't send email. Pick an agent with email access, or remove that step.\""
+      ]
+    },
+    {
+      "type": "inspector",
+      "demo": "d1",
+      "slot": "delegate",
+      "panel": "anatomy",
+      "heading": "Anatomy in the demo"
+    }
+  ]
+}

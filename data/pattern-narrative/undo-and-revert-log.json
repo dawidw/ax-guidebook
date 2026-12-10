@@ -1,0 +1,107 @@
+{
+  "slug": "undo-and-revert-log",
+  "demos": [
+    "d6"
+  ],
+  "form": {
+    "sticky": "cover",
+    "sticky_demo": null,
+    "term_callout": "Revert"
+  },
+  "contrast": {
+    "do": [
+      "Say what cannot be undone before the action (see the approval ladder) and again in the log.",
+      "Treat reverting as its own logged action, with who did it.",
+      "Check for newer edits before reverting."
+    ],
+    "dont": [
+      "Show a revert button that cannot actually restore the previous state.",
+      "Hide side effects outside the product, like emails or webhooks, from the log."
+    ]
+  },
+  "transition": {
+    "text": "Next in Ana's week: Errors and recovery.",
+    "next_href": "patterns/errors-and-recovery/",
+    "next_label": "3.7 Errors and recovery"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Fri 09:00",
+      "title": "Where we are",
+      "statement": "Delegation feels safe when you can take it back. The revert log is the receipt: what the agent changed, run by run, with a way to undo each change or the whole run. **When to use:** Any agent that edits, creates or deletes things a person cares about. **Anatomy**",
+      "paragraphs": []
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "What this pattern covers",
+      "paragraphs": [
+        "**Run header.** Which agent, which task, who started it, when."
+      ],
+      "bullets": [
+        "**Run header.** Which agent, which task, who started it, when.",
+        "**Change list.** Every change as a line: object, what changed, before and after on demand.",
+        "**Revert per change.** For changes that can be reverted.",
+        "**Revert run.** Undo everything in this run that can be undone.",
+        "**Irreversible marker.** Changes that cannot be reverted, said plainly, with what the person can do instead."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d6",
+      "slot": "log",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Any agent that edits, creates or deletes things a person cares about.",
+      "anatomy": [
+        {
+          "part": "Run header",
+          "desc": "Which agent, which task, who started it, when."
+        },
+        {
+          "part": "Change list",
+          "desc": "Every change as a line: object, what changed, before and after on demand."
+        },
+        {
+          "part": "Revert per change",
+          "desc": "For changes that can be reverted."
+        },
+        {
+          "part": "Revert run",
+          "desc": "Undo everything in this run that can be undone."
+        },
+        {
+          "part": "Irreversible marker",
+          "desc": "Changes that cannot be reverted, said plainly, with what the person can do instead."
+        },
+        {
+          "part": "Conflict note",
+          "desc": "When something changed after the agent, so reverting would overwrite a person's work."
+        }
+      ],
+      "states": "Applied, Reverted, Can't revert, Conflict.",
+      "copy_examples": [
+        "Run header: \"Pricing agent · Update 12 pages · started by Ana Kim · Today 14:02\"",
+        "Irreversible: \"Notification email sent. Can't be unsent. Send a correction?\"",
+        "Conflict: \"Page 7 was edited by Tom after this run. Reverting would remove his changes. Revert anyway, or skip page 7?\"",
+        "After revert: \"Reverted 11 of 12 changes. 1 skipped because of a newer edit.\""
+      ]
+    },
+    {
+      "type": "inspector",
+      "demo": "d6",
+      "slot": "log",
+      "panel": "anatomy",
+      "heading": "Anatomy in the demo"
+    }
+  ]
+}

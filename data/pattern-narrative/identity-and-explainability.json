@@ -1,0 +1,105 @@
+{
+  "slug": "identity-and-explainability",
+  "demos": [
+    "d8",
+    "d8b"
+  ],
+  "form": {
+    "sticky": "cover",
+    "sticky_demo": null,
+    "term_callout": "Presence"
+  },
+  "contrast": {
+    "do": [
+      "Keep the attribution order the same on every surface. GitLab specifies author first, then \"on behalf of\" or \"triggered by\", then the Session link, with attribution coming from the session rather than a service account ([GitLab Pajamas, Agent presence](https://design.gitlab.com/patterns/agent-presence)).",
+      "Use one agent shape across the product, including agents running through CLI or MCP ([Atlassian, AMP](https://atlassian.design/amp)).",
+      "When a person and an agent are both on one object, show the hierarchy. Primer nests the agent under the person who delegated ([Primer, Delegate](https://primer.style/product/scenario-patterns/delegate/))."
+    ],
+    "dont": [
+      "Give agents human names and faces that read as colleagues.",
+      "Hide who started the agent."
+    ]
+  },
+  "transition": {
+    "text": "Next in Ana's week: Memory and context.",
+    "next_href": "patterns/memory-and-context/",
+    "next_label": "3.9 Memory and context"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 14:20",
+      "title": "Where we are",
+      "statement": "These patterns run through every step of the flow: who is this agent, where is it working right now, and why did it do that.",
+      "paragraphs": []
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "What this pattern covers",
+      "paragraphs": [
+        "**Agent mark.** A shape or icon used only for agents, never for people."
+      ],
+      "bullets": [
+        "**Agent mark.** A shape or icon used only for agents, never for people.",
+        "**Attribution line.** Agent name, the person it acted for, and a session link, always in that order.",
+        "**Live presence.** While the agent works in a shared space, show where: a cursor, an insertion point, a highlight on the row it is editing.",
+        "**Assignee slot.** An agent working on a task can be its assignee, with its state visible."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d8",
+      "slot": "identity",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "demo",
+      "id": "d8b",
+      "slot": "marker",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Anywhere an agent's work shows up next to people's work: avatars, comments, commits, edits, assignees, activity feeds.",
+      "anatomy": [
+        {
+          "part": "Agent mark",
+          "desc": "A shape or icon used only for agents, never for people."
+        },
+        {
+          "part": "Attribution line",
+          "desc": "Agent name, the person it acted for, and a session link, always in that order."
+        },
+        {
+          "part": "Live presence",
+          "desc": "While the agent works in a shared space, show where: a cursor, an insertion point, a highlight on the row it is editing."
+        },
+        {
+          "part": "Assignee slot",
+          "desc": "An agent working on a task can be its assignee, with its state visible."
+        }
+      ],
+      "states": "Working here, Idle, Waiting for someone, Finished.",
+      "copy_examples": [
+        "Attribution: \"Edited by Docs agent, on behalf of Ana Kim · View session\"",
+        "Presence tooltip: \"Docs agent is editing this section\"",
+        "Assignee: \"Docs agent · Needs input\""
+      ]
+    },
+    {
+      "type": "inspector",
+      "demo": "d8",
+      "slot": "identity",
+      "panel": "anatomy",
+      "heading": "Anatomy in the demo"
+    }
+  ]
+}

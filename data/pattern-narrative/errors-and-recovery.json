@@ -1,0 +1,67 @@
+{
+  "slug": "errors-and-recovery",
+  "demos": [
+    "d7"
+  ],
+  "form": {
+    "sticky": "cover",
+    "sticky_demo": null,
+    "term_callout": "Recovery"
+  },
+  "contrast": {
+    "do": [
+      "Keep completed work unless the person chooses to revert it.",
+      "Always offer a manual way to finish. Twilio Paste calls this an escape hatch for when AI fails ([Twilio Paste, AI experiences](https://paste-dsys.com/experiences/artificial-intelligence/)).",
+      "Use the same Failed state name everywhere, with the reason one click away."
+    ],
+    "dont": [
+      "Say \"Something went wrong\" with no step and no next move.",
+      "Retry silently forever.",
+      "Blame the person for an ambiguous request. Ask the question instead."
+    ]
+  },
+  "transition": {
+    "text": "Next in Ana's week: Identity, presence and explainability.",
+    "next_href": "patterns/identity-and-explainability/",
+    "next_label": "3.8 Identity, presence and explainability"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 12:40",
+      "title": "Where we are",
+      "statement": "Agents fail in more interesting ways than buttons. They fail halfway, they succeed at the wrong thing, a tool times out, a permission is missing, the input was ambiguous. Good recovery design keeps the work done so far and gives the person a clear next move. **When to use:** Always. Design the failure states of every pattern above, not only the happy path. **Types of failure, and what to show**",
+      "paragraphs": []
+    },
+    {
+      "type": "demo",
+      "id": "d7",
+      "slot": "recovery",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Always. Design the failure states of every pattern above, not only the happy path.",
+      "anatomy": [],
+      "states": "",
+      "copy_examples": [
+        "Tool failure: \"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\"",
+        "Missing access: \"I can't edit the Billing page. You or an admin can give the Docs agent edit access.\"",
+        "Partial: \"Updated 9 of 12 pages. 3 failed because they're locked. Unlock them and continue?\"",
+        "Wrong result: \"Tell me what's off and I'll redo it. Or revert all 12 changes.\""
+      ]
+    },
+    {
+      "type": "inspector",
+      "demo": "d7",
+      "slot": "recovery",
+      "panel": "anatomy",
+      "heading": "Anatomy in the demo"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { mountDemo } from "../demos/registry.js";
+import { initPatternNarrativePage } from "./pattern-narrative.js";
 import { initCallouts, renderPartList } from "../components/callouts.js";
 import { renderPatternContrastLists } from "../components/contrast.js";
 import { initStateSwitcher, renderStateList } from "../components/state-switcher.js";
@@ -223,6 +224,7 @@ export function initFullGuide() {
   const disposers = [];
 
   document.querySelectorAll("article.pattern").forEach((article) => {
+    if (article.querySelector(".pattern-narrative-full")) return;
     const cfg = ARTICLE_DEMOS[article.id];
     if (!cfg?.primary) return;
     const meta = demosMeta[cfg.primary] || {};
@@ -234,6 +236,7 @@ export function initFullGuide() {
   });
 
   buildFullToc();
+  initPatternNarrativePage(document);
 
   return () => disposers.forEach((fn) => fn?.());
 }

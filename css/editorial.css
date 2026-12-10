@@ -1,0 +1,480 @@
+/* Editorial rhythm: narrative patterns + landing accents */
+
+.site-multipage .editorial-scene-rule-wrap {
+  position: relative;
+  margin: 96px 0 40px;
+  max-width: var(--container);
+}
+
+.site-multipage .editorial-scene-rule-wrap--compact {
+  margin: 56px 0 28px;
+}
+
+.site-multipage .editorial-scene-rule {
+  position: relative;
+  box-sizing: border-box;
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+  height: 0;
+  width: 100%;
+}
+
+.site-multipage .editorial-scene-rule-wrap .editorial-time-on-rule {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-50%);
+  margin: 0;
+}
+
+.site-multipage .editorial-scene-rule--compact {
+  margin: 56px 0 28px;
+}
+
+.site-multipage .editorial-scene-rule--landing {
+  margin: 32px 0 20px;
+  grid-column: 1 / -1;
+}
+
+.site-multipage .editorial-time-on-rule {
+  position: relative;
+  display: inline-block;
+  margin-top: -0.55em;
+  padding-right: 14px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-narrative-scene {
+  position: relative;
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.site-multipage .pattern-narrative-scene .editorial-scene-rule {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.site-multipage .editorial-statement {
+  margin: 0 0 20px;
+  max-width: var(--container);
+  font-family: var(--font);
+  font-size: clamp(32px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.site-multipage .editorial-statement--after-title {
+  margin-top: 8px;
+  margin-bottom: 28px;
+}
+
+.site-multipage .editorial-statement--solo {
+  margin-bottom: 32px;
+}
+
+.site-multipage .editorial-statement--landing {
+  margin: 24px 0 20px;
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+
+.site-multipage .editorial-heading {
+  margin: 0 0 16px;
+  max-width: 640px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.site-multipage .editorial-prose-grid {
+  display: grid;
+  gap: 16px 32px;
+  align-items: start;
+  max-width: var(--container);
+}
+
+@media (min-width: 900px) {
+  .site-multipage .editorial-prose-grid {
+    grid-template-columns: minmax(0, 640px) minmax(140px, 220px);
+  }
+
+  .site-multipage .editorial-prose-grid--wide-main {
+    grid-template-columns: minmax(0, 720px) minmax(120px, 200px);
+  }
+}
+
+.site-multipage .editorial-prose-main {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.site-multipage .editorial-prose-main p {
+  margin: 0 0 16px;
+}
+
+.site-multipage .editorial-prose-main p:last-child {
+  margin-bottom: 0;
+}
+
+.site-multipage .editorial-prose-main ul {
+  margin: 0 0 16px;
+  padding-left: 1.25rem;
+}
+
+.site-multipage .editorial-prose-main li {
+  margin-bottom: 8px;
+}
+
+.site-multipage .editorial-prose-gutter {
+  margin: 0;
+  padding-top: 4px;
+}
+
+@media (max-width: 899px) {
+  .site-multipage .editorial-prose-gutter {
+    padding-top: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+}
+
+.site-multipage .editorial-note,
+.site-multipage .editorial-cite {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.site-multipage .editorial-note {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.site-multipage .editorial-cite:last-child,
+.site-multipage .editorial-note:last-child {
+  margin-bottom: 0;
+}
+
+.site-multipage .editorial-quote {
+  margin: 8px 0 24px;
+  max-width: 560px;
+  padding: 0 0 0 20px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.site-multipage .editorial-split {
+  display: grid;
+  gap: 32px 40px;
+  align-items: start;
+  max-width: var(--container);
+  margin: 40px auto 0;
+}
+
+@media (min-width: 900px) {
+  .site-multipage .editorial-split {
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  }
+
+  .site-multipage .editorial-split--demo-right {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 640px);
+  }
+}
+
+.site-multipage .editorial-stat {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-multipage .editorial-stat-value {
+  margin: 6px 0 0;
+  font-family: var(--font);
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.site-multipage .editorial-stat-caption {
+  margin: 12px 0 0;
+  max-width: 28ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Pattern narrative shell */
+
+.site-multipage .pattern-narrative-shell {
+  box-sizing: border-box;
+  max-width: var(--container);
+  margin: 48px auto 0;
+  padding: 0;
+}
+
+.site-multipage .pattern-narrative-page .pattern-narrative-beat {
+  margin-bottom: 48px;
+}
+
+.site-multipage .pattern-narrative-page .pattern-narrative-beat--tight {
+  margin-bottom: 24px;
+}
+
+.site-multipage .pattern-narrative-demo-wrap {
+  margin: 48px 0;
+}
+
+.site-multipage .pattern-narrative-demo-wrap--split {
+  margin: 0;
+}
+
+.site-multipage .pattern-narrative-demo-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-narrative-cheat,
+.site-multipage .pattern-narrative-contrast {
+  margin-top: 96px;
+  max-width: var(--container);
+}
+
+.site-multipage .pattern-narrative-subhead {
+  margin: 32px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-narrative-table {
+  width: 100%;
+  max-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.site-multipage .pattern-narrative-table th,
+.site-multipage .pattern-narrative-table td {
+  border-top: 1px solid var(--line);
+  padding: 12px 8px 12px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.site-multipage .pattern-narrative-contrast-grid {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .site-multipage .pattern-narrative-contrast-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.site-multipage .pattern-narrative-contrast-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  background: transparent;
+}
+
+.site-multipage .pattern-narrative-contrast-card ul {
+  margin: 12px 0 0;
+  padding-left: 1.2rem;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.site-multipage .pattern-narrative-contrast-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-narrative-bridge-wrap {
+  margin-top: 96px;
+  max-width: var(--container);
+}
+
+.site-multipage .pattern-narrative-inspector {
+  margin: 32px 0;
+  max-width: 640px;
+}
+
+.site-multipage .ax-cover-host.pattern-cover-illus-hero {
+  width: 100%;
+  max-width: 400px;
+  height: 320px;
+}
+
+.site-multipage .ax-cover-host.ax-cover--pattern-hero svg {
+  width: 400px;
+  height: 320px;
+}
+
+.site-multipage .landing-timeline-row--editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.site-multipage .landing-timeline-row--editorial .landing-timeline-card {
+  margin-top: 12px;
+}
+
+.site-multipage .pattern-narrative-layout {
+  display: grid;
+  gap: 32px 40px;
+  max-width: var(--container);
+  margin: 0 auto;
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .site-multipage .pattern-narrative-layout {
+    grid-template-columns: 88px minmax(0, 1fr) minmax(260px, 320px);
+  }
+}
+
+.site-multipage .pattern-narrative-number {
+  margin: 0 0 4px;
+  font-size: clamp(72px, 12vw, 120px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--line);
+}
+
+.site-multipage .pattern-narrative-header-row .pattern-title-row h1 {
+  font-size: clamp(28px, 3.5vw, 36px);
+}
+
+.site-multipage .pattern-day-rail {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .site-multipage .pattern-day-rail {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    align-self: start;
+  }
+}
+
+.site-multipage .pattern-day-rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 8px;
+  border-left: 1px solid var(--line);
+}
+
+.site-multipage .pattern-day-rail-link {
+  display: block;
+  padding: 12px 0 12px 12px;
+  margin-left: -9px;
+  text-decoration: none;
+  color: inherit;
+  border-left: 2px solid transparent;
+}
+
+.site-multipage .pattern-day-rail-link.is-active,
+.site-multipage .pattern-day-rail-link:hover {
+  border-left-color: var(--text);
+}
+
+.site-multipage .pattern-day-rail-time {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-day-rail-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-narrative-sticky {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .site-multipage .pattern-narrative-sticky {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    align-self: start;
+  }
+}
+
+.site-multipage .editorial-term-callout {
+  margin: 0 0 16px;
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.site-multipage .pattern-narrative-sticky-cover {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.site-multipage .pattern-narrative-demo--sticky .pattern-narrative-stage-shell {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.site-multipage .editorial-time-standalone {
+  margin-bottom: 24px;
+}
+
+.site-multipage .pattern-narrative-main {
+  min-width: 0;
+}
+
+.site-multipage .pattern-narrative-shell {
+  margin-top: 0;
+}

@@ -1,0 +1,20 @@
+{% from "_pattern_narrative_sections.html" import narrative_beat, narrative_demo, narrative_inspector, narrative_cheat_sheet, narrative_contrast, narrative_transition %}
+<div class="pattern-narrative-prose">
+  {% for sec in pattern_narrative.sections %}
+    {% if sec.type == "beat" %}
+      {{ narrative_beat(sec) }}
+    {% elif sec.type == "demo" %}
+      {{ narrative_demo(sec, demo_labels) }}
+    {% elif sec.type == "inspector" %}
+      {{ narrative_inspector(sec) }}
+    {% elif sec.type == "cheat_sheet" %}
+      {{ narrative_cheat_sheet(sec) }}
+    {% endif %}
+  {% endfor %}
+  {% if pattern_narrative.contrast %}
+    {{ narrative_contrast(pattern_narrative.contrast) }}
+  {% endif %}
+  {% if pattern_narrative.transition %}
+    {{ narrative_transition(pattern_narrative.transition) }}
+  {% endif %}
+</div>

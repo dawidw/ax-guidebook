@@ -1,0 +1,117 @@
+{
+  "slug": "plan-and-scope",
+  "demos": [
+    "d2",
+    "d2b"
+  ],
+  "form": {
+    "sticky": "demo",
+    "sticky_demo": "d2",
+    "term_callout": "Scope"
+  },
+  "contrast": {
+    "do": [
+      "Write steps as verbs plus objects. \"Update 12 product pages\", not \"Processing\".",
+      "Surface assumptions as editable lines, not buried in a paragraph.",
+      "Keep the approved plan as the frame for progress, so people see where the agent is."
+    ],
+    "dont": [
+      "Show a plan the agent will not follow. If the run diverges, say so on the plan.",
+      "Ask for approval of a plan that only lists harmless reads."
+    ]
+  },
+  "transition": {
+    "text": "Next in Ana's week: Background work and progress.",
+    "next_href": "patterns/background-work-and-progress/",
+    "next_label": "3.3 Background work and progress"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 10:41",
+      "title": "Where we are",
+      "statement": "Before an agent acts, it says what it intends to do. A plan turns a vague request into something a person can correct in five seconds instead of five minutes later. **When to use:** Multi step tasks, tasks that touch shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work. **Anatomy**",
+      "paragraphs": [
+        "Agents spend money, tokens, API quota or someone's attention. People should see the likely cost before it happens, and be able to cap it."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "What this pattern covers",
+      "paragraphs": [
+        "**Goal restatement.** One sentence: what the agent understood."
+      ],
+      "bullets": [
+        "**Goal restatement.** One sentence: what the agent understood.",
+        "**Steps.** A short numbered list. Each step names its action and its target.",
+        "**Touches list.** What will be read, what will be changed, what will be sent outside.",
+        "**Assumptions.** The guesses the agent made, phrased so they can be corrected.",
+        "**Plan actions.** \"Start\", \"Edit plan\", \"Cancel\"."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d2",
+      "slot": "plan",
+      "layout": "split",
+      "intro_statement": "Before an agent acts, it says what it intends to do. A plan turns a vague request into something a person can correct in"
+    },
+    {
+      "type": "demo",
+      "id": "d2b",
+      "slot": "budget",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Multi step tasks, tasks that touch shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work.",
+      "anatomy": [
+        {
+          "part": "Goal restatement",
+          "desc": "One sentence: what the agent understood."
+        },
+        {
+          "part": "Steps",
+          "desc": "A short numbered list. Each step names its action and its target."
+        },
+        {
+          "part": "Touches list",
+          "desc": "What will be read, what will be changed, what will be sent outside."
+        },
+        {
+          "part": "Assumptions",
+          "desc": "The guesses the agent made, phrased so they can be corrected."
+        },
+        {
+          "part": "Plan actions",
+          "desc": "\"Start\", \"Edit plan\", \"Cancel\"."
+        },
+        {
+          "part": "Estimate (optional)",
+          "desc": "Time, cost or usage, only when the agent can actually estimate it."
+        }
+      ],
+      "states": "- Proposed: waiting for the person. - Edited: the person changed steps; the agent confirms the new version. - Approved: work starts; the plan becomes the backbone of the progress view. - Superseded: the agent changed course during the run; the old plan stays visible, struck through, with the reason.",
+      "copy_examples": [
+        "Goal: \"I'll update pricing on 12 product pages to match the new sheet.\"",
+        "Assumption: \"I'm assuming prices in the sheet include VAT. Change this if they don't.\"",
+        "Touches: \"Will change: 12 pages. Will not publish. Nothing leaves your workspace.\"",
+        "Superseded step: \"Skipped step 4. Two pages were archived, so I left them unchanged.\""
+      ]
+    },
+    {
+      "type": "inspector",
+      "demo": "d2",
+      "slot": "plan",
+      "panel": "anatomy",
+      "heading": "Anatomy in the demo"
+    }
+  ]
+}

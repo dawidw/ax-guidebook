@@ -687,37 +687,52 @@ export function mountD3b(stage, { live } = {}) {
 }
 
 export function mountD3c(stage, { live } = {}) {
-  let needs = true;
+  let mode = "one";
+  const researchCard = `<div class="kw-card">${stateBadge("needs")} Research agent needs you: 1 question<p class="kw-muted" style="margin:8px 0">Which price applies to legacy plan accounts?</p><button type="button" class="kw-btn kw-btn-person">Answer in Kettlewick</button></div>`;
+  const cleanupCard = `<div class="kw-card">${stateBadge("needs")} Cleanup agent needs you: 1 question<p class="kw-muted" style="margin:8px 0">Allow merge of 31 duplicate contacts on Alder & Finch?</p><button type="button" class="kw-btn kw-btn-person">Answer in Kettlewick</button></div>`;
   const render = () => {
+    const agentsBtn =
+      mode === "several"
+        ? '<button type="button" class="kw-btn kw-btn-ghost">Agents <span class="kw-badge-count">2</span></button>'
+        : '<button type="button" class="kw-btn kw-btn-ghost">Agents</button>';
+    let appBody = '<p class="kw-muted" style="padding:12px">3 agents working. None need you.</p>';
+    if (mode === "one") {
+      appBody = `<div style="margin:12px">${researchCard}</div>`;
+    } else if (mode === "several") {
+      appBody = `<div style="margin:12px;display:grid;gap:12px">${researchCard}${cleanupCard}</div>`;
+    }
+    let lockBody = '<p class="kw-muted" style="padding:12px;font-size:11px">3 agents working. None need you.</p>';
+    if (mode === "one") {
+      lockBody = `<div class="kw-card">${stateBadge("needs")} Research agent needs you<p class="kw-muted">1 question about legacy pricing</p></div>`;
+    } else if (mode === "several") {
+      lockBody = `<div class="kw-card">${stateBadge("needs")} 2 agents need you<p class="kw-muted">Research agent: legacy pricing · Cleanup agent: merge duplicates</p></div>`;
+    }
     paint(
       stage,
       `<div class="kw-window">
         <div class="kw-device-pair">
           <div>
             <div class="kw-menubar">${agentHex()}<span class="kw-muted">Kettlewick</span>
-              <button type="button" class="kw-btn kw-btn-ghost" data-pop>Agents</button>
+              ${agentsBtn}
             </div>
-            ${needs ? `<div class="kw-card" style="margin:12px">${stateBadge("needs")} Research agent needs you: 1 question<p class="kw-muted" style="margin:8px 0">Which price applies to legacy plan accounts?</p><button type="button" class="kw-btn kw-btn-person">Answer in Kettlewick</button></div>` : '<p class="kw-muted" style="padding:12px">3 agents working. None need you.</p>'}
+            ${appBody}
           </div>
-          <div class="kw-phone"><p style="font-size:11px;margin:0 0 8px" class="kw-muted">Lock screen · Fri 11:20</p><div class="kw-card">${stateBadge("needs")} Research agent needs you<p class="kw-muted">1 question about legacy pricing</p></div></div>
+          <div class="kw-phone"><p style="font-size:11px;margin:0 0 8px" class="kw-muted">Lock screen · Thu 11:20</p>${lockBody}</div>
         </div>
       </div>
       ${doDont(`<p class="kw-muted" style="padding:12px">Three status pings for routine updates.</p>`, `<p class="kw-muted" style="padding:12px">One attention state, same summary on Mac and phone.</p>`)}`
     );
-    stage.querySelector("[data-pop]")?.addEventListener("click", () => {
-      needs = !needs;
-      render();
-    });
   };
   render();
   return {
     describe: "Menu bar and lock screen surface one attention state.",
-    getState: () => (needs ? "one" : "quiet"),
+    getState: () => mode,
     setState: (id) => {
-      if (id === "one") needs = true;
-      if (id === "quiet") needs = false;
-      if (id === "several") needs = true;
-      render();
+      if (["quiet", "one", "several"].includes(id)) {
+        mode = id;
+        live.textContent = `Outside window: ${id}.`;
+        render();
+      }
     },
     variants: contrastVariants(stage, render),
   };
