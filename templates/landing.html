@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_ax_cover.html" import ax_cover %}
 {% block content %}
 <div class="landing-page">
 <section class="landing-hero landing-block" id="hero">
@@ -6,15 +7,17 @@
     <p class="chapter-label">The AX Guidebook</p>
     <h1>Your agent can act. Can your interface keep up?</h1>
     <p class="hero-sub">A practical guide to designing agentic experience: delegating, planning, waiting, approving, reviewing, undoing. Patterns, states, copy and a pre-ship checklist, written by a designer for designers.</p>
-    <p class="hero-byline">By Dawid Woźniak, Product Designer, AI design. <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a> and <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a></p>
+    <p class="hero-byline">By Dawid Woźniak, Product Designer, AI design. <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a> · <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a></p>
     <p class="hero-ctas">
       <a class="btn primary" href="{{ base_path }}patterns/delegating-a-task/">Start with the workflow</a>
       <a class="btn" href="{{ base_path }}checklist/">Jump to the checklist</a>
     </p>
   </div>
   <div class="landing-hero-visual">
-    <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-dark.svg" alt="" width="400" height="320" class="page-cover-illus ax-cover ax-cover--dark" />
-    <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-light.svg" alt="" width="400" height="320" class="page-cover-illus ax-cover ax-cover--light" hidden />
+    <div class="landing-hero-illus-wrap" data-hero-visual>
+      {{ ax_cover('cover-hero', 'hero', true) }}
+      <p class="hero-illus-status" data-hero-illus-sync aria-hidden="true"></p>
+    </div>
     <div class="hero-status-pill" data-ui-stage data-hero-ticker aria-live="polite"></div>
   </div>
 </section>
@@ -61,10 +64,7 @@
         <span class="pattern-num">{{ card.number }}</span>
         {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
       </div>
-      <div class="pattern-cover-frame">
-        <img src="{{ asset_prefix }}assets/covers-v2/{{ card.coverBase }}-dark.svg" alt="" width="200" height="160" loading="lazy" class="ax-cover ax-cover--dark" />
-        <img src="{{ asset_prefix }}assets/covers-v2/{{ card.coverBase }}-light.svg" alt="" width="200" height="160" loading="lazy" class="ax-cover ax-cover--light" hidden />
-      </div>
+      <div class="pattern-cover-frame">{{ ax_cover(card.coverBase, 'card', true) }}</div>
       <h3>{{ card.title }}</h3>
       <p>{{ card.oneLine }}</p>
     </a>

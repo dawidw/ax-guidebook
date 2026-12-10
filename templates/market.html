@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<article class="market-page">
+<article class="market-page v2-page">
   <header class="reading-column content-page-header">
     <h1>State of the market</h1>
     <p class="page-lead">Most design systems made their docs readable for agents. Fewer designed the agent's own experience.</p>
@@ -15,5 +15,5 @@
 </article>
 {% endblock %}
 {% block page_scripts %}
-<script type="module" src="{{ asset_prefix }}js/pages/market.js"></script>
+<script type="module" src="{{ asset_prefix }}js/pages/market.js?v={{ asset_v }}"></script>
 {% endblock %}

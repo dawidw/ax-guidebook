@@ -202,6 +202,45 @@ def html_for_markdown(md: str) -> str:
     return convert(wrapped)
 
 
+def extract_principle_prose(chunk: str) -> dict[str, str]:
+    chunk = (chunk or "").strip()
+    if not chunk:
+        return {"rule_html": "", "why_html": ""}
+    rule_m = re.search(r"\*\*Rule:\*\*\s*(.+?)(?=\n\n\*\*Why)", chunk, re.DOTALL)
+    why_m = re.search(
+        r"\*\*Why it matters:\*\*\s*(.+?)(?=\n\n\*\*Example|\Z)",
+        chunk,
+        re.DOTALL,
+    )
+    rule_html = ""
+    why_html = ""
+    if rule_m:
+        rule_html = f"<p><strong>Rule:</strong> {md_inline(rule_m.group(1).strip())}</p>"
+    if why_m:
+        why_html = (
+            f"<p><strong>Why it matters:</strong> {md_inline(why_m.group(1).strip())}</p>"
+        )
+    return {"rule_html": rule_html, "why_html": why_html}
+
+
+def principle_chunks_by_number(principles_md: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for m in re.finditer(
+        r"^### (2\.\d+) [^\n]+\n(.*?)(?=^### 2\.\d+|\Z)",
+        principles_md,
+        re.DOTALL | re.M,
+    ):
+        out[m.group(1)] = m.group(2).strip()
+    return out
+
+
+def intro_paragraph_html(text: str) -> str:
+    text = (text or "").strip()
+    if not text:
+        return ""
+    return f"<p>{md_inline(text)}</p>"
+
+
 def md_prose_to_html(md: str) -> str:
     md = (md or "").strip()
     if not md:
@@ -582,7 +621,9 @@ def main() -> None:
             body = html_for_markdown(md_chunk) if md_chunk else ""
             fields = extract_pattern_fields(body)
             ctx.update(fields)
-            ctx["why_when_html"] = extract_pattern_why_when(md_chunk)
+            explainer = extract_pattern_why_when(md_chunk)
+            ctx["why_when_html"] = explainer
+            ctx["pattern_explainer_html"] = explainer
             ctx["demo_previews"] = {
                 d: demo_preview_path(d) for d in pinfo.get("demos", []) if demo_preview_path(d)
             }
@@ -626,7 +667,21 @@ def main() -> None:
                 if "## 1. What AX is" in wia_md:
                     how_md = wia_md.split("## 1. What AX is", 1)[0].strip()
                     ax_md = ("## 1. What AX is" + wia_md.split("## 1. What AX is", 1)[1]).strip()
-                ctx["how_to_read_intro"] = ""
+                intro_bits: list[str] = []
+                if how_md:
+                    intro_bits = [
+                        p.strip()
+                        for p in re.split(
+                            r"\n\n+",
+                            how_md.replace("## How to read this guide", "").strip(),
+                        )
+                        if p.strip() and not p.startswith("---")
+                    ]
+                    ctx["how_to_read_intro"] = (
+                        intro_paragraph_html(intro_bits[0]) if intro_bits else ""
+                    )
+                else:
+                    ctx["how_to_read_intro"] = ""
                 ctx["body_html"] = convert(ax_md) if ax_md else ""
                 lead_m = re.search(
                     r"## 1\. What AX is\s*\n+(.+?)(?:\n\n|\Z)",
@@ -667,16 +722,67 @@ def main() -> None:
                     href = f"patterns/{pats[0]}/" if pats else "patterns/"
                     opinion_chips.append({"q": qm["q"], "nums": nums, "href": href})
                 ctx["opinion_chips"] = opinion_chips
+                ctx["wia_task"] = wia.get("task", "Prep Q1 renewals")
                 ctx["what_is_ax_json"] = json.dumps(
-                    {"fourChanges": wia.get("fourChanges", [])},
+                    {**wia, "patternMeta": pattern_meta},
                     separators=(",", ":"),
+                )
+                ctx["how_to_read_tabs"] = [
+                    {
+                        "id": "anatomy",
+                        "label": "Anatomy",
+                        "body": "Which parts belong in the UI, labelled on the Kettlewick demo.",
+                    },
+                    {
+                        "id": "states",
+                        "label": "States",
+                        "body": "How the pattern behaves while the agent works, waits, or needs someone.",
+                    },
+                    {
+                        "id": "copy",
+                        "label": "Copy",
+                        "body": "Example strings you can adapt for your product voice.",
+                    },
+                    {
+                        "id": "contrast",
+                        "label": "Do and Don't",
+                        "body": "Short contrast lists so teams agree what good looks like.",
+                    },
+                ]
+                if intro_bits:
+                    parts_m = re.search(
+                        r"its anatomy, its states, example copy you can adapt, do and don't",
+                        intro_bits[0],
+                        re.I,
+                    )
+                    if parts_m:
+                        ctx["how_to_read_tabs"][0]["body"] = (
+                            "Which parts belong in the UI, labelled on the Kettlewick demo."
+                        )
+                        ctx["how_to_read_tabs"][1]["body"] = (
+                            "Its states while the agent works, waits, or needs someone."
+                        )
+                        ctx["how_to_read_tabs"][2]["body"] = (
+                            "Example copy you can adapt for your product voice."
+                        )
+                        ctx["how_to_read_tabs"][3]["body"] = (
+                            "Do and don't lists so teams agree what good looks like."
+                        )
+                ctx["how_to_read_proposal_note"] = (
+                    re.sub(r"\*\*([^*]+)\*\*", r"\1", intro_bits[1]).strip()
+                    if len(intro_bits) >= 2
+                    else "A few patterns are my own proposals for gaps I could not find covered. They are marked Proposal and should be read as starting points to test, not settled rules."
                 )
             if page_id == "principles":
                 pr = load_json(ROOT / "data" / "interactions" / "principles.json")
                 by_id = {x["id"]: x for x in pr.get("items", [])}
+                pr_chunks = principle_chunks_by_number(sections.get("principles", ""))
                 principles_items = []
                 for p in pinfo.get("principles", []):
                     mini = by_id.get(p["id"], {})
+                    prose = extract_principle_prose(pr_chunks.get(p["number"], ""))
+                    rel_slug = p.get("relatedPattern", "")
+                    rel_card = cards["patterns"].get(rel_slug, {})
                     principles_items.append(
                         {
                             "id": p["id"],
@@ -684,6 +790,11 @@ def main() -> None:
                             "title": p["title"],
                             "without": mini.get("without", ""),
                             "with": mini.get("with", ""),
+                            "rule_html": prose["rule_html"],
+                            "why_html": prose["why_html"],
+                            "pattern_slug": rel_slug,
+                            "pattern_label": f"{rel_card.get('number', '')} {rel_card.get('title', '')}".strip(),
+                            "pattern_href": f"patterns/{rel_slug}/" if rel_slug else "patterns/",
                         }
                     )
                 ctx["principles_items"] = principles_items
@@ -704,14 +815,14 @@ def main() -> None:
                 )
                 if names_m:
                     intro = names_m.group(1).strip().split("\n\n")[0].strip()
-                    ctx["names_intro"] = re.sub(r"\*\*([^*]+)\*\*", r"\1", intro)
+                    ctx["names_intro_html"] = intro_paragraph_html(intro)
                 else:
-                    ctx["names_intro"] = ""
+                    ctx["names_intro_html"] = ""
                 if copy_m:
                     intro = copy_m.group(1).strip().split("\n\n")[0].strip()
-                    ctx["copy_intro"] = re.sub(r"\*\*([^*]+)\*\*", r"\1", intro)
+                    ctx["copy_intro_html"] = intro_paragraph_html(intro)
                 else:
-                    ctx["copy_intro"] = ""
+                    ctx["copy_intro_html"] = ""
 
         page_tpl = "patterns.html" if page_id == "patterns" else f"{tpl}.html"
         out_file = f"{rel}index.html" if not rel.endswith(".html") else rel

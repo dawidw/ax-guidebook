@@ -19,6 +19,12 @@
       {% for p in principles_items %}
       <article class="principle-detail" id="principle-{{ p.id }}" {% if not loop.first %}hidden{% endif %}>
         <h2 class="principle-detail-title">{{ p.number }} {{ p.title }}</h2>
+        {% if p.rule_html or p.why_html %}
+        <div class="principle-body prose-compact">
+          {{ p.rule_html | safe }}
+          {{ p.why_html | safe }}
+        </div>
+        {% endif %}
         <div class="principle-compare-grid">
           <div class="principle-compare-block">
             <h3 class="principle-compare-label">Without the rule</h3>
@@ -41,6 +47,15 @@
             </div>
           </div>
         </div>
+        {% if p.pattern_label %}
+        <div class="principle-used-in">
+          <p class="principle-used-label">Used in</p>
+          <ul class="related-chips">
+            <li><a href="{{ base_path }}{{ p.pattern_href }}">{{ p.pattern_label }}</a></li>
+          </ul>
+        </div>
+        {% endif %}
+        <p class="principle-pattern-link"><a class="link-arrow" href="{{ base_path }}{{ p.pattern_href }}">See the full pattern</a></p>
       </article>
       {% endfor %}
     </div>

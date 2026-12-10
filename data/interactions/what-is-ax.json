@@ -17,27 +17,60 @@
   "fourChanges": [
     {
       "id": "time",
-      "title": "Time stretches.",
+      "tabLabel": "Time stretches",
       "body": "A click used to produce a result in a moment.",
-      "readMore": "A delegated task can take minutes or hours, and the person leaves. The interface has to work when nobody is looking, and catch the person up when they return."
+      "readMore": "A delegated task can take minutes or hours, and the person leaves. The interface has to work when nobody is looking, and catch the person up when they return.",
+      "bars": {
+        "reg": [{ "k": "you", "w": 1 }],
+        "ax": [
+          { "k": "you", "w": 40 },
+          { "k": "agent", "w": 380 },
+          { "k": "you", "w": 40 }
+        ]
+      },
+      "markers": { "left": "you left", "right": "you are back" }
     },
     {
       "id": "authorship",
-      "title": "Authorship splits.",
+      "tabLabel": "Authorship splits",
       "body": "Something changed in your document, your repo or your calendar.",
-      "readMore": "Who did it, on whose behalf, and why? In regular UX the answer is \"you\". In AX it can be an agent you started yesterday, or one somebody else started."
+      "readMore": "Who did it, on whose behalf, and why? In regular UX the answer is \"you\". In AX it can be an agent you started yesterday, or one somebody else started.",
+      "bars": {
+        "reg": [{ "k": "you", "w": 1 }],
+        "ax": [
+          { "k": "you", "w": 20 },
+          { "k": "agent", "w": 80 }
+        ]
+      }
     },
     {
       "id": "supervise",
-      "title": "You supervise instead of steer.",
+      "tabLabel": "Control moves",
       "body": "People do not operate an agent click by click.",
-      "readMore": "They set the goal, check the plan, approve the risky parts and review the result. Your interface needs places for those four moments, not a better form."
+      "readMore": "They set the goal, check the plan, approve the risky parts and review the result. Your interface needs places for those four moments, not a better form.",
+      "bars": {
+        "reg": [{ "k": "you", "w": 1 }],
+        "ax": [
+          { "k": "you", "w": 70 },
+          { "k": "agent", "w": 260 },
+          { "k": "person", "w": 14 },
+          { "k": "agent", "w": 116 }
+        ]
+      }
     },
     {
       "id": "errors",
-      "title": "Errors get ambiguous.",
+      "tabLabel": "Errors become ambiguous",
       "body": "A button either works or it does not.",
-      "readMore": "An agent can succeed at the wrong thing, fail halfway, or finish with side effects nobody asked for. Designing recovery is part of the job, not an edge case."
+      "readMore": "An agent can succeed at the wrong thing, fail halfway, or finish with side effects nobody asked for. Designing recovery is part of the job, not an edge case.",
+      "bars": {
+        "reg": [{ "k": "you", "w": 1 }],
+        "ax": [
+          { "k": "agent", "w": 6 },
+          { "k": "person", "w": 1 },
+          { "k": "agent", "w": 4 }
+        ]
+      }
     }
   ],
   "questionMap": [

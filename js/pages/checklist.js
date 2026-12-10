@@ -15,6 +15,17 @@ try {
 const flat = [];
 (data.groups || []).forEach((g) => g.items.forEach((item) => flat.push({ ...item, group: g.title })));
 
+function setAnswer(item, value, row) {
+  answers[item.text] = value;
+  try {
+    localStorage.setItem(STORAGE, JSON.stringify(answers));
+  } catch {}
+  row?.querySelectorAll("[data-answer]").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.answer === value ? "true" : "false");
+  });
+  updateSummary();
+}
+
 function updateSummary() {
   const yes = flat.filter((it) => answers[it.text] === "yes").length;
   summary.textContent = `${yes} of ${flat.length} answered yes`;
@@ -35,36 +46,31 @@ root.innerHTML = (data.groups || [])
     const items = g.items
       .map((item) => {
         const i = idx++;
-        return `<motion.div class="checklist-item">
-          <p>${item.text}</p>
-          <div class="checklist-actions">
-            <button type="button" class="kw-btn" data-yes="${i}">Yes</button>
-            <button type="button" class="kw-btn" data-no="${i}">No</button>
-            <button type="button" class="kw-btn kw-btn-ghost" data-show="${i}">Show me</button>
-          </div>
+        const cur = answers[item.text];
+        return `<motion.div class="checklist-row">
+          <p class="checklist-q">${item.text}</p>
+          <motion.div class="checklist-row-actions">
+            <div class="checklist-yesno v2-segmented" role="group" aria-label="Answer">
+              <button type="button" data-answer="yes" data-i="${i}" aria-pressed="${cur === "yes" ? "true" : "false"}">Yes</button>
+              <button type="button" data-answer="no" data-i="${i}" aria-pressed="${cur === "no" ? "true" : "false"}">No</button>
+            </motion.div>
+            <button type="button" class="checklist-show link-arrow" data-show="${i}">Show me</button>
+          </motion.div>
         </motion.div>`;
       })
       .join("");
-    return `<details class="ax-expander checklist-group" open><summary>${g.title}</summary>${items}</details>`;
+    return `<details class="checklist-group" open>
+      <summary class="checklist-group-summary">${g.title}</summary>
+      <motion.div class="checklist-group-body">${items}</motion.div>
+    </details>`;
   })
   .join("")
-  .replace(/motion\./g, "");
+  .replace(/motion\.div/g, "div");
 
 flat.forEach((item, i) => {
-  root.querySelector(`[data-yes="${i}"]`)?.addEventListener("click", () => {
-    answers[item.text] = "yes";
-    try {
-      localStorage.setItem(STORAGE, JSON.stringify(answers));
-    } catch {}
-    updateSummary();
-  });
-  root.querySelector(`[data-no="${i}"]`)?.addEventListener("click", () => {
-    answers[item.text] = "no";
-    try {
-      localStorage.setItem(STORAGE, JSON.stringify(answers));
-    } catch {}
-    updateSummary();
-  });
+  const row = root.querySelector(`[data-i="${i}"]`)?.closest(".checklist-row");
+  root.querySelector(`[data-answer="yes"][data-i="${i}"]`)?.addEventListener("click", () => setAnswer(item, "yes", row));
+  root.querySelector(`[data-answer="no"][data-i="${i}"]`)?.addEventListener("click", () => setAnswer(item, "no", row));
   root.querySelector(`[data-show="${i}"]`)?.addEventListener("click", () => openCheckDrawer(drawer, item, base));
 });
 

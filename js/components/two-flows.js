@@ -141,7 +141,7 @@ function uxTable(highlightIdx, stepNum) {
     <div class="wia-table">${head}${rows}</div>
     <div class="wia-step-counter">
       <span>You: step ${step}</span>
-      <span class="wia-step-nums">1 · 2 · 3</span>
+      <span class="wia-step-nums">1 &nbsp;·&nbsp; 2 &nbsp;·&nbsp; 3</span>
     </div>`);
 }
 

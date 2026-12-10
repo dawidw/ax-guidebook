@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_ax_cover.html" import ax_cover %}
 {% block content %}
 <article class="patterns-index-page v2-page">
   <header class="patterns-index-header">
@@ -13,10 +14,7 @@
         <span class="pattern-num">{{ card.number }}</span>
         {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
       </span>
-      <span class="pattern-cover-frame">
-        <img src="{{ asset_prefix }}assets/covers-v2/{{ card.coverBase }}-dark.svg" alt="" width="200" height="160" loading="lazy" class="ax-cover ax-cover--dark" />
-        <img src="{{ asset_prefix }}assets/covers-v2/{{ card.coverBase }}-light.svg" alt="" width="200" height="160" loading="lazy" class="ax-cover ax-cover--light" hidden />
-      </span>
+      <span class="pattern-cover-frame">{{ ax_cover(card.coverBase, 'card', true) }}</span>
       <h2>{{ card.title }}</h2>
       <p>{{ card.oneLine }}</p>
     </a>
@@ -30,7 +28,7 @@
         <span>Previous</span>
         <strong>{{ prev_page.label }}</strong>
       </div>
-      {% if prev_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ prev_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
+      {% if prev_page.coverBase %}{{ ax_cover(prev_page.coverBase, 'thumb', false) }}{% endif %}
     </a>
     {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
     {% if next_page %}
@@ -39,7 +37,7 @@
         <span>Next</span>
         <strong>{{ next_page.label }}</strong>
       </div>
-      {% if next_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ next_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
+      {% if next_page.coverBase %}{{ ax_cover(next_page.coverBase, 'thumb', false) }}{% endif %}
     </a>
     {% endif %}
   </nav>

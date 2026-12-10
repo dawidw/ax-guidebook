@@ -1,7 +1,25 @@
 import { mountDemo } from "../demos/registry.js";
 
+let escapeHandler = null;
+
+function closeDrawer(drawer) {
+  if (!drawer || drawer.hidden) return;
+  drawer.hidden = true;
+  drawer.innerHTML = "";
+  drawer.removeAttribute("role");
+  drawer.removeAttribute("aria-modal");
+  if (escapeHandler) {
+    document.removeEventListener("keydown", escapeHandler);
+    escapeHandler = null;
+  }
+}
+
 export function openCheckDrawer(drawer, item, basePath) {
+  if (!drawer) return;
   drawer.hidden = false;
+  drawer.setAttribute("role", "dialog");
+  drawer.setAttribute("aria-modal", "true");
+  drawer.setAttribute("aria-label", "Show me demo");
   drawer.innerHTML = `
     <div class="check-drawer-inner">
       <button type="button" class="check-drawer-close" aria-label="Close">×</button>
@@ -19,13 +37,19 @@ export function openCheckDrawer(drawer, item, basePath) {
       api.setState(item.state);
     } catch {}
   }
-  drawer.querySelector(".check-drawer-close")?.addEventListener("click", () => {
-    drawer.hidden = true;
-  });
+  drawer.querySelector(".check-drawer-close")?.addEventListener("click", () => closeDrawer(drawer));
+
+  escapeHandler = (e) => {
+    if (e.key === "Escape") closeDrawer(drawer);
+  };
+  document.addEventListener("keydown", escapeHandler);
+  drawer.querySelector(".check-drawer-close")?.focus();
 }
 
 export function initCheckDrawerHost(drawer) {
-  drawer?.addEventListener("click", (e) => {
-    if (e.target === drawer) drawer.hidden = true;
+  if (!drawer) return;
+  drawer.hidden = true;
+  drawer.addEventListener("click", (e) => {
+    if (e.target === drawer) closeDrawer(drawer);
   });
 }
