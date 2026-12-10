@@ -26,11 +26,11 @@
         </div>
         {% if lead %}<p class="pattern-lead">{{ lead }}</p>{% endif %}
       </div>
-      {% if cover_base and narrative_form.sticky != 'cover' %}{{ ax_cover(cover_base, 'pattern-hero', true) }}{% endif %}
+      {% if cover_base %}{{ ax_cover(cover_base, 'pattern-hero', true) }}{% endif %}
     </div>
   </header>
 
-  <div class="pattern-narrative-layout">
+  <div class="pattern-narrative-layout{% if narrative_form.term_callout %} pattern-narrative-layout--aside{% endif %}">
     {% if narrative_timeline %}
     <nav class="pattern-day-rail" aria-label="Day timeline">
       <ol class="pattern-day-rail-list">
@@ -48,8 +48,6 @@
 
     <div class="pattern-narrative-main">
       <div class="pattern-narrative-shell">
-        {% set narrative_sticky_demo_host = narrative_form.sticky == 'demo' and narrative_form.sticky_demo %}
-        {% set narrative_sticky_demo_id = narrative_form.sticky_demo if narrative_sticky_demo_host else none %}
         {% include "_pattern_narrative_body.html" %}
       </div>
 
@@ -103,23 +101,11 @@
       </nav>
     </div>
 
-    <aside class="pattern-narrative-sticky" data-narrative-sticky>
+    {% if narrative_form.term_callout %}
+    <aside class="pattern-narrative-aside" aria-hidden="true">
       {{ editorial_term_callout(narrative_form.term_callout) }}
-      {% if narrative_form.sticky == 'cover' and cover_base %}
-      <div class="pattern-narrative-sticky-cover">{{ ax_cover(cover_base, 'pattern-hero', true) }}</div>
-      {% elif narrative_form.sticky == 'demo' and narrative_form.sticky_demo %}
-      <p class="pattern-narrative-demo-label">{{ demo_labels.get(narrative_form.sticky_demo, narrative_form.sticky_demo) }} · Kettlewick</p>
-      <div class="pattern-narrative-demo pattern-narrative-demo--sticky" data-narrative-demo="{{ narrative_form.sticky_demo }}" data-narrative-slot="sticky">
-        <div class="stage-stage-shell pattern-narrative-stage-shell">
-          <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
-          <div class="kw-stage-wrap is-stage-scaled">
-            <div class="demo-stage kw-stage" id="demo-{{ narrative_form.sticky_demo }}-sticky" data-demo="{{ narrative_form.sticky_demo }}"></div>
-          </div>
-          <div class="kw-demo-sr" aria-live="polite"></div>
-        </div>
-      </div>
-      {% endif %}
     </aside>
+    {% endif %}
   </div>
 
   <script type="application/json" id="demo-meta">{{ demo_meta_json | safe }}</script>

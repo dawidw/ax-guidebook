@@ -4,8 +4,6 @@
     "d7"
   ],
   "form": {
-    "sticky": "cover",
-    "sticky_demo": null,
     "term_callout": "Recovery"
   },
   "contrast": {
@@ -64,7 +62,6 @@
       "type": "demo",
       "id": "d7",
       "slot": "recovery",
-      "layout": "split",
       "intro_statement": "Failed state with step reference and next actions."
     },
     {

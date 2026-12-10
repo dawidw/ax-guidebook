@@ -69,48 +69,58 @@
 </section>
 {%- endmacro %}
 
-{% macro narrative_demo(sec, demo_labels, sticky_host_demo=false, sticky_demo_id=none) -%}
-{% set split = sec.layout == 'split' %}
-{% set hide_mount = sticky_host_demo and sticky_demo_id and sec.id == sticky_demo_id %}
-{% if hide_mount and not (split and (sec.intro_paragraphs_html or sec.intro_statement or sec.note)) %}
-{# Sticky column already hosts this demo; skip empty placeholder. #}
-{% elif split and (sec.intro_paragraphs_html or sec.intro_statement or sec.note) %}
-<div class="editorial-split editorial-split--demo-right pattern-narrative-demo-split{% if hide_mount %} pattern-narrative-demo-split--sticky-hosted{% endif %}">
-  <div class="editorial-split-copy">
+{% macro narrative_demo_stage(sec, demo_labels) -%}
+<p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>
+<div
+  class="pattern-narrative-demo pattern-narrative-demo--full"
+  data-narrative-demo="{{ sec.id }}"
+  data-narrative-slot="{{ sec.slot }}"
+  data-narrative-frame="{{ sec.frame }}"
+>
+  <div class="stage-stage-shell pattern-narrative-stage-shell">
+    <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
+    <div class="kw-stage-wrap is-stage-natural">
+      <div class="demo-stage kw-stage" id="demo-{{ sec.id }}" data-demo="{{ sec.id }}"></div>
+    </div>
+    <div class="kw-demo-sr" aria-live="polite"></div>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro narrative_demo(sec, demo_labels) -%}
+<section class="pattern-narrative-demo-block pattern-narrative-demo-block--{{ sec.frame or 'statement' }}" data-demo-block="{{ sec.id }}">
+  {% if sec.frame == 'statement' %}
     {% if sec.intro_statement %}{{ editorial_statement(sec.intro_statement, 'solo') }}{% endif %}
-    {% if sec.intro_paragraphs_html %}<div class="editorial-prose-main">{{ sec.intro_paragraphs_html | safe }}</div>{% endif %}
+    {% if sec.intro_paragraphs_html %}<div class="editorial-prose-main pattern-narrative-demo-intro">{{ sec.intro_paragraphs_html | safe }}</div>{% endif %}
+    <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
+      {{ narrative_demo_stage(sec, demo_labels) }}
+    </div>
     {{ editorial_note(sec.note) }}
-  </div>
-  {% if not hide_mount %}
-  <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--split">
-    <p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>
-    <div class="pattern-narrative-demo" data-narrative-demo="{{ sec.id }}" data-narrative-slot="{{ sec.slot }}">
-      <div class="stage-stage-shell pattern-narrative-stage-shell">
-        <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
-        <div class="kw-stage-wrap is-stage-scaled">
-          <div class="demo-stage kw-stage" id="demo-{{ sec.id }}" data-demo="{{ sec.id }}"></div>
-        </div>
-        <div class="kw-demo-sr" aria-live="polite"></div>
-      </div>
+  {% elif sec.frame == 'captions' %}
+    <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
+      {{ narrative_demo_stage(sec, demo_labels) }}
     </div>
+    {% if sec.captions %}
+    <div class="pattern-narrative-demo-captions" role="group" aria-label="Demo notes">
+      {% for cap in sec.captions %}
+      <p class="pattern-narrative-demo-caption editorial-note">{{ cap | safe }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% elif sec.frame == 'pins' %}
+    <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
+      {{ narrative_demo_stage(sec, demo_labels) }}
+    </div>
+  <div class="pattern-narrative-pin-legend-wrap">
+    <p class="pattern-narrative-pin-legend-label">Anatomy</p>
+    <div class="pattern-narrative-pin-legend" data-pin-legend></div>
   </div>
+  {% else %}
+    <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
+      {{ narrative_demo_stage(sec, demo_labels) }}
+    </div>
   {% endif %}
-</div>
-{% elif hide_mount %}
-{% else %}
-<div class="pattern-narrative-demo-wrap">
-  <p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>
-  <div class="pattern-narrative-demo" data-narrative-demo="{{ sec.id }}" data-narrative-slot="{{ sec.slot }}">
-    <div class="stage-stage-shell pattern-narrative-stage-shell">
-      <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
-      <div class="kw-stage-wrap is-stage-scaled">
-        <div class="demo-stage kw-stage" id="demo-{{ sec.id }}" data-demo="{{ sec.id }}"></div>
-      </div>
-      <div class="kw-demo-sr" aria-live="polite"></div>
-    </div>
-  </div>
-</div>
-{% endif %}
+</section>
 {%- endmacro %}
 
 {% macro narrative_inspector(sec) -%}

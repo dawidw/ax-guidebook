@@ -1,5 +1,4 @@
 import { mountDemo } from "../demos/registry.js";
-import { layoutKwScale } from "../kettlewick/scale.js";
 import { initCallouts, renderPartList } from "../components/callouts.js";
 import { initStateSwitcher, renderStateList } from "../components/state-switcher.js";
 import { initCopyDeck, renderCopyList } from "../components/copy-deck.js";
@@ -15,37 +14,45 @@ function readDemoMeta() {
   }
 }
 
-function fitStageShell(host) {
+function fitNaturalStageShell(host) {
   const shell = host?.querySelector(".stage-stage-shell");
-  const wrap = host?.querySelector(".kw-stage-wrap.is-stage-scaled");
-  if (!shell || !wrap) return;
+  const stage = host?.querySelector(".kw-stage");
+  if (!shell || !stage) return;
   requestAnimationFrame(() => {
-    shell.style.height = wrap.offsetHeight ? `${Math.ceil(wrap.offsetHeight)}px` : "auto";
+    const h = stage.offsetHeight;
+    shell.style.height = h ? `${Math.ceil(h)}px` : "auto";
   });
 }
 
-function wireNarrativeDemo(host, metaByDemo, apis) {
+function wireNarrativeDemo(host, metaByDemo, apis, disposers) {
   const demoId = host.dataset.narrativeDemo;
   const stage = host.querySelector(`[data-demo="${demoId}"]`);
-  if (!stage) return null;
+  if (!stage) return;
 
   const live = host.querySelector(".kw-demo-sr");
-  const api = mountDemo(demoId, stage, { live, meta: metaByDemo[demoId] });
+  const meta = metaByDemo[demoId];
+  const api = mountDemo(demoId, stage, { live, meta });
   apis[demoId] = api;
   if (!api && !stage.querySelector(".kw-app, .static-demo-placeholder")) {
     stage.innerHTML = '<p class="static-demo-placeholder">Demo in design</p>';
   }
 
-  const scaledWrap = host.querySelector(".kw-stage-wrap.is-stage-scaled");
-  if (scaledWrap) {
-    layoutKwScale(scaledWrap);
-    const ro = new ResizeObserver(() => fitStageShell(host));
-    ro.observe(scaledWrap);
-    fitStageShell(host);
-    return () => ro.disconnect();
+  const block = host.closest(".pattern-narrative-demo-block");
+  const ro = new ResizeObserver(() => fitNaturalStageShell(host));
+  ro.observe(stage);
+  fitNaturalStageShell(host);
+  disposers.push(() => ro.disconnect());
+
+  if (host.dataset.narrativeFrame === "pins" && meta?.parts?.length) {
+    const legend = block?.querySelector("[data-pin-legend]");
+    const overlay = host.querySelector("[data-pin-overlay]");
+    if (legend && overlay) {
+      renderPartList(legend, meta.parts);
+      disposers.push(
+        initCallouts({ stage, overlay, listPanel: legend, parts: meta.parts || api?.parts || [] })
+      );
+    }
   }
-  fitStageShell(host);
-  return null;
 }
 
 function wireInspectorBlock(block, metaByDemo, apis, disposers) {
@@ -55,16 +62,14 @@ function wireInspectorBlock(block, metaByDemo, apis, disposers) {
   const panel = block.querySelector("[data-part-list], [data-state-panel], [data-copy-panel]");
   if (!panel || !meta) return;
 
-  const stageRoot =
-    document.querySelector(`.pattern-narrative-demo--sticky[data-narrative-demo="${demoId}"]`) ||
-    document.querySelector(`[data-narrative-demo="${demoId}"]`);
+  const stageRoot = document.querySelector(`[data-narrative-demo="${demoId}"]`);
   const stage = stageRoot?.querySelector(`[data-demo="${demoId}"]`);
   const api = apis[demoId];
 
   if (panelKind === "anatomy" && meta.parts?.length) {
     renderPartList(panel, meta.parts);
     const overlay = stageRoot?.querySelector("[data-pin-overlay]");
-    if (stage && overlay) {
+    if (stage && overlay && stageRoot?.dataset.narrativeFrame !== "pins") {
       disposers.push(
         initCallouts({ stage, overlay, listPanel: panel, parts: meta.parts || api?.parts || [] })
       );
@@ -107,19 +112,8 @@ export function initPatternNarrativePage(root = document) {
   const disposers = [];
   const apis = {};
 
-  const stickyHost = page.querySelector(".pattern-narrative-demo--sticky");
-  const stickyDemoId = stickyHost?.dataset.narrativeDemo;
-
   page.querySelectorAll("[data-narrative-demo]").forEach((host) => {
-    if (
-      stickyDemoId &&
-      host.dataset.narrativeDemo === stickyDemoId &&
-      !host.classList.contains("pattern-narrative-demo--sticky")
-    ) {
-      return;
-    }
-    const td = wireNarrativeDemo(host, metaByDemo, apis);
-    if (td) disposers.push(td);
+    wireNarrativeDemo(host, metaByDemo, apis, disposers);
   });
 
   page.querySelectorAll("[data-narrative-inspector]").forEach((block) => {

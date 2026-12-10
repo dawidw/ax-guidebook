@@ -5,8 +5,6 @@
     "d4b"
   ],
   "form": {
-    "sticky": "demo",
-    "sticky_demo": "d4",
     "term_callout": "Ladder"
   },
   "contrast": {
@@ -76,7 +74,6 @@
       "type": "demo",
       "id": "d4",
       "slot": "ladder",
-      "layout": "split",
       "caption": "Approval ladder",
       "intro_statement": "Four rungs on one row, plus the wrong pattern underneath."
     },
@@ -107,7 +104,6 @@
       "type": "demo",
       "id": "d4b",
       "slot": "question",
-      "layout": "split",
       "caption": "In-flow question",
       "intro_statement": "A question card, not an approval card."
     },

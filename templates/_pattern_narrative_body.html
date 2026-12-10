@@ -4,7 +4,7 @@
     {% if sec.type == "beat" %}
       {{ narrative_beat(sec) }}
     {% elif sec.type == "demo" %}
-      {{ narrative_demo(sec, demo_labels, narrative_sticky_demo_host|default(false), narrative_sticky_demo_id|default(none)) }}
+      {{ narrative_demo(sec, demo_labels) }}
     {% elif sec.type == "inspector" %}
       {{ narrative_inspector(sec) }}
     {% elif sec.type == "cheat_sheet" %}

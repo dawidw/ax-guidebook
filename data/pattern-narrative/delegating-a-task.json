@@ -4,8 +4,6 @@
     "d1"
   ],
   "form": {
-    "sticky": "cover",
-    "sticky_demo": null,
     "term_callout": "Delegate"
   },
   "contrast": {
@@ -63,7 +61,6 @@
       "type": "demo",
       "id": "d1",
       "slot": "delegate",
-      "layout": "split",
       "intro_statement": "Ana sends \"Prep Q1 renewals\" with the account list attached. Kettlewick confirms receipt and links her to Tasks before the plan appears.",
       "intro_paragraphs": [
         "Scope line: this agent can read CRM records and draft email. It cannot merge contacts or send without approval."

@@ -5,8 +5,6 @@
     "d10b"
   ],
   "form": {
-    "sticky": "demo",
-    "sticky_demo": "d10a",
     "term_callout": "Handoff"
   },
   "contrast": {
@@ -64,7 +62,6 @@
       "type": "demo",
       "id": "d10a",
       "slot": "handoff",
-      "layout": "split",
       "intro_statement": "Parent task, subagents, handoff line."
     },
     {
@@ -83,8 +80,7 @@
     {
       "type": "demo",
       "id": "d10b",
-      "slot": "conflict",
-      "layout": "full"
+      "slot": "conflict"
     },
     {
       "type": "cheat_sheet",

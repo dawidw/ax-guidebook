@@ -1091,9 +1091,12 @@ export function mountDemo(demoId, stageEl, options = {}) {
   const wrap = stageEl.closest(".kw-stage-wrap") || stageEl.parentElement;
   const multipage = document.body.classList.contains("site-multipage");
   const patternStage = Boolean(stageEl.closest(".pattern-page"));
+  const narrativeNatural = Boolean(stageEl.closest(".kw-stage-wrap.is-stage-natural"));
   const flowStage = Boolean(stageEl.closest(".two-flows-stage-host"));
   const multipageWrapClass = patternStage
-    ? "is-stage-scaled"
+    ? narrativeNatural
+      ? "is-stage-natural"
+      : "is-stage-scaled"
     : flowStage
       ? "is-flow-scaled"
       : "is-page-stage";
@@ -1104,7 +1107,13 @@ export function mountDemo(demoId, stageEl, options = {}) {
     stageEl.replaceWith(shellEl);
     shellEl.appendChild(stageEl);
   } else if (wrap) {
-    wrap.classList.remove("is-compact", "is-page-stage", "is-stage-scaled", "is-flow-scaled");
+    wrap.classList.remove(
+      "is-compact",
+      "is-page-stage",
+      "is-stage-scaled",
+      "is-stage-natural",
+      "is-flow-scaled"
+    );
     if (multipage) wrap.classList.add(multipageWrapClass);
     else wrap.classList.add("is-compact");
   }

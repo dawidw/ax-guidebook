@@ -4,8 +4,6 @@
     "d11"
   ],
   "form": {
-    "sticky": "cover",
-    "sticky_demo": null,
     "term_callout": "Read"
   },
   "contrast": {
@@ -63,7 +61,6 @@
       "type": "demo",
       "id": "d11",
       "slot": "docs",
-      "layout": "split",
       "intro_statement": "Three layers on the docs site."
     },
     {

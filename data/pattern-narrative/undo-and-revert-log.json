@@ -4,8 +4,6 @@
     "d6"
   ],
   "form": {
-    "sticky": "demo",
-    "sticky_demo": "d6",
     "term_callout": "Revert"
   },
   "contrast": {
@@ -63,7 +61,6 @@
       "type": "demo",
       "id": "d6",
       "slot": "log",
-      "layout": "split",
       "intro_statement": "Conflict before overwrite.",
       "intro_paragraphs": [
         "Irreversible sends stay marked Can't revert with the next step spelled out."

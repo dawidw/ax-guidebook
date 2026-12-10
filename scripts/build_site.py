@@ -484,6 +484,56 @@ def narrative_rich_inline(text: str) -> str:
     return md_inline(text)
 
 
+DEMO_FRAME_CYCLE = ("statement", "captions", "pins")
+
+
+def enrich_pattern_narrative_demos(data: dict, demos_meta: dict) -> dict:
+    """Assign rotating full-width demo frames; never split/sticky beside copy."""
+    out = json.loads(json.dumps(data))
+    demo_idx = 0
+    for sec in out.get("sections", []):
+        if sec.get("type") != "demo":
+            continue
+        sec.pop("layout", None)
+        frame = sec.get("frame") or DEMO_FRAME_CYCLE[demo_idx % len(DEMO_FRAME_CYCLE)]
+        sec["frame"] = frame
+        demo_idx += 1
+        demo_id = sec.get("id", "")
+
+        if frame == "statement":
+            continue
+
+        if frame == "captions":
+            caps: list[str] = list(sec.get("captions") or [])
+            intro = (sec.get("intro_statement") or "").strip()
+            if intro:
+                caps.insert(0, intro)
+                sec.pop("intro_statement", None)
+            for p in sec.pop("intro_paragraphs", []) or []:
+                p = str(p).strip()
+                if p and p not in caps:
+                    caps.append(p)
+            note = (sec.get("note") or "").strip()
+            if note and len(caps) < 3:
+                caps.append(note)
+                sec.pop("note", None)
+            sec["captions"] = caps[:3]
+            continue
+
+        if frame == "pins":
+            parts = demos_meta.get(demo_id, {}).get("parts") or []
+            sec["legend_parts"] = parts[:6]
+            sec.pop("intro_statement", None)
+            sec.pop("intro_paragraphs", None)
+            sec.pop("note", None)
+
+    form = dict(out.get("form") or {})
+    form.pop("sticky", None)
+    form.pop("sticky_demo", None)
+    out["form"] = form
+    return out
+
+
 def prepare_pattern_narrative(data: dict) -> dict:
     """Render markdown bullets/paragraphs in narrative sections for templates."""
     out = dict(data)
@@ -523,12 +573,25 @@ def prepare_pattern_narrative(data: dict) -> dict:
                 )
             if sec.get("intro_statement"):
                 sec["intro_statement"] = md_inline(sec["intro_statement"].strip())
+            if sec.get("captions"):
+                sec["captions"] = [md_inline(str(c).strip()) for c in sec["captions"]]
+            if sec.get("legend_parts"):
+                leg = []
+                for p in sec["legend_parts"]:
+                    leg.append(
+                        {
+                            "id": p.get("id", ""),
+                            "label": md_inline(str(p.get("label", "")).strip()),
+                            "hint": md_inline(str(p.get("hint", "")).strip()),
+                        }
+                    )
+                sec["legend_parts"] = leg
+            if sec.get("note"):
+                sec["note"] = narrative_rich_inline(str(sec["note"]))
         sections.append(sec)
     out["sections"] = sections
     out["timeline"] = timeline
-    form = dict(out.get("form") or {})
-    form.setdefault("sticky", "cover")
-    out["form"] = form
+    out["form"] = dict(out.get("form") or {})
     return out
 
 
@@ -703,7 +766,9 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
     nar_path = pattern_narrative_path(page_id)
     if not nar_path:
         return "pattern"
-    narrative = prepare_pattern_narrative(load_json(nar_path))
+    demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
+    narrative = enrich_pattern_narrative_demos(load_json(nar_path), demos_interactions)
+    narrative = prepare_pattern_narrative(narrative)
     ctx["pattern_narrative"] = narrative
     ctx["narrative_form"] = narrative["form"]
     ctx["narrative_timeline"] = narrative.get("timeline") or []
@@ -717,7 +782,6 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
             if sec.get("type") == "beat" and sec.get("paragraphs"):
                 ctx["lead"] = first_sentence(sec["paragraphs"][0])
                 break
-    demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
     demo_ids = narrative.get("demos") or pinfo.get("demos", [])
     contrast = narrative.get("contrast") or {}
     demo_meta: dict[str, dict] = {}
@@ -753,7 +817,10 @@ def inject_pattern_narratives_into_full(full_html: str, env: Environment, base_p
         if not nar_path:
             continue
         article_id = PATTERN_ARTICLE_IDS[slug]
-        narrative = prepare_pattern_narrative(load_json(nar_path))
+        demos_meta = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
+        narrative = prepare_pattern_narrative(
+            enrich_pattern_narrative_demos(load_json(nar_path), demos_meta)
+        )
         fragment = env.get_template("_pattern_narrative_full_embed.html").render(
             pattern_narrative=narrative,
             demo_labels=DEMO_TAB_LABELS,
@@ -794,16 +861,15 @@ def verify_pattern_narrative_pages(site_dir: Path) -> list[str]:
         counts: dict[str, int] = {}
         for did in demo_ids:
             counts[did] = counts.get(did, 0) + 1
-        sticky_m = re.search(
-            r'class="pattern-narrative-demo pattern-narrative-demo--sticky"[^>]*data-narrative-demo="([^"]+)"',
-            html,
-        )
-        sticky_id = sticky_m.group(1) if sticky_m else None
         for did, n in counts.items():
             if n > 1:
                 errors.append(f"{slug}: demo {did} mounted {n} times")
-        if sticky_id and counts.get(sticky_id, 0) > 1:
-            errors.append(f"{slug}: sticky demo {sticky_id} also mounted in main column")
+        if "pattern-narrative-demo--sticky" in html:
+            errors.append(f"{slug}: sticky demo markup present")
+        if "editorial-split--demo-right" in html or "pattern-narrative-demo-split" in html:
+            errors.append(f"{slug}: split demo beside copy present")
+        if 'is-stage-scaled' in html and "pattern-narrative-page" in html:
+            errors.append(f"{slug}: scaled narrative demo stage present")
         for phrase in NARRATIVE_LEAK_PHRASES:
             if phrase in html:
                 errors.append(f"{slug}: authoring leak {phrase!r}")
