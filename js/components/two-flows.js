@@ -60,13 +60,55 @@ const AX_BY_MOMENT = {
   },
 };
 
+/** Figma segmented AX bars (flex weights ≈ segment widths at plan moment). */
 const TIMELINE = [
-  { reg: [{ k: "you", w: 1 }], ax: [{ k: "you", w: 0.35 }, { k: "agent", w: 0.65 }] },
-  { reg: [{ k: "you", w: 1 }], ax: [{ k: "you", w: 0.2 }, { k: "agent", w: 0.8 }] },
-  { reg: [{ k: "you", w: 1 }], ax: [{ k: "agent", w: 1 }] },
-  { reg: [{ k: "you", w: 1 }], ax: [{ k: "agent", w: 0.6 }, { k: "person", w: 0.4 }] },
-  { reg: [{ k: "you", w: 1 }], ax: [{ k: "agent", w: 0.5 }, { k: "person", w: 0.5 }] },
-  { reg: [{ k: "you", w: 1 }], ax: [{ k: "agent", w: 0.7 }, { k: "person", w: 0.3 }] },
+  {
+    reg: [{ k: "you", w: 1 }],
+    ax: [
+      { k: "you", w: 70 },
+      { k: "agent", w: 260 },
+    ],
+  },
+  {
+    reg: [{ k: "you", w: 1 }],
+    ax: [
+      { k: "you", w: 70 },
+      { k: "you", w: 60 },
+      { k: "agent", w: 260 },
+      { k: "person", w: 14 },
+      { k: "agent", w: 330 },
+      { k: "person", w: 14 },
+      { k: "you", w: 80 },
+      { k: "later", w: 91 },
+    ],
+  },
+  {
+    reg: [{ k: "you", w: 1 }],
+    ax: [{ k: "agent", w: 1 }],
+  },
+  {
+    reg: [{ k: "you", w: 1 }],
+    ax: [
+      { k: "agent", w: 6 },
+      { k: "person", w: 1 },
+      { k: "agent", w: 4 },
+    ],
+  },
+  {
+    reg: [{ k: "you", w: 1 }],
+    ax: [
+      { k: "agent", w: 5 },
+      { k: "person", w: 1 },
+      { k: "you", w: 4 },
+    ],
+  },
+  {
+    reg: [{ k: "you", w: 1 }],
+    ax: [
+      { k: "agent", w: 7 },
+      { k: "person", w: 3 },
+    ],
+  },
 ];
 
 const UX_STEP = [1, 2, 2, 3, 3, 3];
@@ -156,7 +198,7 @@ export function initTwoFlows(root, data) {
         <div class="two-flows-pane-card wia-pane-card" data-ax-pane></div>
       </div>
     </div>
-    <div class="two-flows-timeline" data-timeline></motion.div>
+    <div class="two-flows-timeline" data-timeline></div>
     <div class="tl-legend-chips" aria-label="Timeline legend">
       <span class="tl-chip tl-chip-you">you are working</span>
       <span class="tl-chip tl-chip-agent">the agent works</span>

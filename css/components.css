@@ -673,9 +673,11 @@
   outline-offset: 2px;
 }
 
-.kw-person,
+.kw-stage .kw-person,
+.kw-stage .kw-person-em,
 .status-ticker-row.kw-person,
-.notify-pill.kw-person {
+.notify-pill.kw-person,
+.hero-status-pill .kw-person {
   color: #1d9bf0;
 }
 
