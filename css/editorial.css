@@ -749,6 +749,17 @@
   max-width: 100% !important;
 }
 
+.site-multipage .pattern-narrative-demo--full .pattern-narrative-stage-shell .kw-shell > .kw-window {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.site-multipage .pattern-narrative-demo--full .kw-pipeline {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .site-multipage .pattern-narrative-demo--full .kw-stage-wrap.is-stage-natural svg {
   width: 100%;
   height: auto;
