@@ -75,7 +75,7 @@
   </div>
   <ol class="landing-timeline landing-timeline--editorial">
     {% for row in ana_timeline %}
-    <li class="landing-timeline-row landing-timeline-row--editorial{% if row.aside %} is-aside{% endif %}">
+    <li class="landing-timeline-row landing-timeline-row--editorial{% if row.aside %} is-aside{% endif %}" id="landing-moment-{{ row.slug }}">
       <div class="landing-timeline-scene">
         {{ editorial_scene_rule(row.time, compact=true) }}
       </div>

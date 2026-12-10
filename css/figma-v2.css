@@ -2911,6 +2911,41 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   }
 }
 
+.site-multipage .what-is-ax-page--narrative > header.content-page-header {
+  padding-top: 64px;
+}
+
+@media (min-width: 900px) {
+  .site-multipage .what-is-ax-page--narrative > header.content-page-header {
+    padding-top: 96px;
+  }
+}
+
+.site-multipage .what-is-ax-page--narrative .what-is-ax-hero-row {
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .site-multipage .what-is-ax-page--narrative .what-is-ax-hero-row {
+    grid-template-columns: minmax(0, 1fr) min(42%, 400px);
+  }
+}
+
+.site-multipage .what-is-ax-page--narrative .what-is-ax-hero-row .ax-cover-host.pattern-cover-illus-hero {
+  width: 100%;
+  max-width: 400px;
+  height: 320px;
+  margin-left: auto;
+}
+
+.site-multipage .what-is-ax-page--narrative .what-is-ax-narrative .pattern-narrative-beat {
+  margin-bottom: 48px;
+}
+
+.site-multipage .what-is-ax-page--narrative .wia-narrative-two-flows .wia-two-flows-note {
+  margin-bottom: 16px;
+}
+
 .site-multipage .what-is-ax-hero-row.pattern-header-row {
   display: grid;
   gap: 24px;
