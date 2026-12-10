@@ -6,8 +6,6 @@
     "d3c"
   ],
   "form": {
-    "sticky": "demo",
-    "sticky_demo": "d3",
     "term_callout": "Trace"
   },
   "contrast": {
@@ -69,7 +67,6 @@
       "type": "demo",
       "id": "d3",
       "slot": "background",
-      "layout": "split",
       "intro_statement": "Persistent status and trace, not a spinner."
     },
     {
@@ -89,7 +86,6 @@
       "type": "demo",
       "id": "d3b",
       "slot": "steering",
-      "layout": "split",
       "intro_statement": "Add instruction, pause, or stop without losing the log."
     },
     {
@@ -109,8 +105,7 @@
     {
       "type": "demo",
       "id": "d3c",
-      "slot": "outside",
-      "layout": "full"
+      "slot": "outside"
     },
     {
       "type": "cheat_sheet",

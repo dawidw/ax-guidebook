@@ -4,8 +4,6 @@
     "d9"
   ],
   "form": {
-    "sticky": "demo",
-    "sticky_demo": "d9",
     "term_callout": "Memory"
   },
   "contrast": {
@@ -63,7 +61,6 @@
       "type": "demo",
       "id": "d9",
       "slot": "memory",
-      "layout": "split",
       "intro_statement": "Memory moment, context panel, exclude for this task."
     },
     {

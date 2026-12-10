@@ -4,8 +4,6 @@
     "d5"
   ],
   "form": {
-    "sticky": "demo",
-    "sticky_demo": "d5",
     "term_callout": "Queue"
   },
   "contrast": {
@@ -64,7 +62,6 @@
       "type": "demo",
       "id": "d5",
       "slot": "queue",
-      "layout": "split",
       "intro_statement": "18 drafted replies. 3 flagged for your attention.",
       "intro_paragraphs": [
         "Keyboard shortcuts match the item actions so editing stays as fast as approving."

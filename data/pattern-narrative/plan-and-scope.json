@@ -5,8 +5,6 @@
     "d2b"
   ],
   "form": {
-    "sticky": "demo",
-    "sticky_demo": "d2",
     "term_callout": "Scope"
   },
   "contrast": {
@@ -63,7 +61,6 @@
       "type": "demo",
       "id": "d2",
       "slot": "plan",
-      "layout": "split",
       "intro_statement": "Five steps, one editable assumption, one approve action.",
       "intro_paragraphs": [
         "Ana sets the plan to Start. The badge moves to Working, and step one names the first account batch."
@@ -86,8 +83,7 @@
     {
       "type": "demo",
       "id": "d2b",
-      "slot": "budget",
-      "layout": "full"
+      "slot": "budget"
     },
     {
       "type": "cheat_sheet",
