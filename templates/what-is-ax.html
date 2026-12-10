@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_ax_cover.html" import ax_cover %}
 {% block content %}
 <article class="what-is-ax-page v2-page">
   <header class="content-page-header what-is-ax-header">
@@ -9,8 +10,7 @@
         <p class="page-lead">{{ lead }}</p>
         <a class="header-more link-muted" href="{{ base_path }}full/#how-to-read-this-guide">More</a>
       </div>
-      <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-dark.svg" alt="" class="pattern-cover-illus ax-cover ax-cover--dark" width="150" height="120" />
-      <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-light.svg" alt="" class="pattern-cover-illus ax-cover ax-cover--light" width="150" height="120" hidden aria-hidden="true" />
+      {{ ax_cover('cover-hero', 'header', true) }}
     </div>
   </header>
 
@@ -50,23 +50,30 @@
 
   <section class="wia-section opinion-section wia-contained">
     <h2 class="opinion-heading">{{ opinion_quote }}</h2>
-    <ul class="related-chips wia-opinion-chips">
+    <ul class="wia-opinion-chips">
       {% for chip in opinion_chips %}
-      <li><a href="{{ base_path }}{{ chip.href }}"><span>{{ chip.q }}</span> <span class="chip-num">{{ chip.nums }}</span></a></li>
+      <li><a class="opinion-chip" href="{{ base_path }}{{ chip.href }}"><span>{{ chip.q }}</span> <span class="chip-num">{{ chip.nums }}</span></a></li>
       {% endfor %}
     </ul>
     <p class="opinion-footnote">Every pattern in this guide serves one of those four questions.</p>
   </section>
 
-  <section id="how-to-read" class="wia-section guide-legend wia-contained">
+  <section id="how-to-read" class="wia-section guide-legend wia-contained" data-how-to-read>
     <h2>How to read this guide</h2>
     <div class="v2-segmented wia-read-tabs" role="tablist" aria-label="Pattern chapter parts">
-      <button type="button" role="tab" aria-selected="true">Anatomy</button>
-      <button type="button" role="tab">States</button>
-      <button type="button" role="tab">Copy</button>
-      <button type="button" role="tab">Do and Don't</button>
+      {% for tab in how_to_read_tabs %}
+      <button type="button" role="tab" data-read-tab="{{ tab.id }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ tab.label }}</button>
+      {% endfor %}
     </div>
-    <p class="wia-proposal-note"><span class="label proposal">Proposal</span> A few patterns are my own proposals for gaps I could not find covered. They are marked Proposal and should be read as starting points to test, not settled rules.</p>
+    {% for tab in how_to_read_tabs %}
+    <div class="how-to-read-panel" data-read-panel="{{ tab.id }}" {% if not loop.first %}hidden{% endif %}>
+      <p class="how-to-read-body">{{ tab.body }}</p>
+    </div>
+    {% endfor %}
+    <div class="wia-proposal-note wia-proposal-contained">
+      <span class="label proposal">Proposal</span>
+      <p>A few patterns are my own proposals for gaps I could not find covered. They are marked Proposal and should be read as starting points to test, not settled rules.</p>
+    </div>
   </section>
 
   <nav class="prev-next wia-section wia-contained" aria-label="Guide pages">
@@ -76,7 +83,7 @@
         <span>Previous</span>
         <strong>{% if prev_page.href == '' or prev_page.href == '/' %}The AX Guidebook{% else %}{{ prev_page.label }}{% endif %}</strong>
       </div>
-      {% if prev_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ prev_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
+      {% if prev_page.coverBase %}{{ ax_cover(prev_page.coverBase, 'thumb', false) }}{% endif %}
     </a>
     {% endif %}
     {% if next_page %}
@@ -85,7 +92,7 @@
         <span>Next</span>
         <strong>{{ next_page.label }}</strong>
       </div>
-      {% if next_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ next_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
+      {% if next_page.coverBase %}{{ ax_cover(next_page.coverBase, 'thumb', false) }}{% endif %}
     </a>
     {% endif %}
   </nav>

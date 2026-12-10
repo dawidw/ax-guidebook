@@ -202,6 +202,38 @@ def html_for_markdown(md: str) -> str:
     return convert(wrapped)
 
 
+def extract_principle_prose(chunk: str) -> dict[str, str]:
+    chunk = (chunk or "").strip()
+    if not chunk:
+        return {"rule_html": "", "why_html": ""}
+    rule_m = re.search(r"\*\*Rule:\*\*\s*(.+?)(?=\n\n\*\*Why)", chunk, re.DOTALL)
+    why_m = re.search(
+        r"\*\*Why it matters:\*\*\s*(.+?)(?=\n\n\*\*Example|\Z)",
+        chunk,
+        re.DOTALL,
+    )
+    rule_html = ""
+    why_html = ""
+    if rule_m:
+        rule_html = f"<p><strong>Rule:</strong> {md_inline(rule_m.group(1).strip())}</p>"
+    if why_m:
+        why_html = (
+            f"<p><strong>Why it matters:</strong> {md_inline(why_m.group(1).strip())}</p>"
+        )
+    return {"rule_html": rule_html, "why_html": why_html}
+
+
+def principle_chunks_by_number(principles_md: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for m in re.finditer(
+        r"^### (2\.\d+) [^\n]+\n(.*?)(?=^### 2\.\d+|\Z)",
+        principles_md,
+        re.DOTALL | re.M,
+    ):
+        out[m.group(1)] = m.group(2).strip()
+    return out
+
+
 def intro_paragraph_html(text: str) -> str:
     text = (text or "").strip()
     if not text:
@@ -681,12 +713,38 @@ def main() -> None:
                     {**wia, "patternMeta": pattern_meta},
                     separators=(",", ":"),
                 )
+                ctx["how_to_read_tabs"] = [
+                    {
+                        "id": "anatomy",
+                        "label": "Anatomy",
+                        "body": "Which parts belong in the UI, labelled on the Kettlewick demo.",
+                    },
+                    {
+                        "id": "states",
+                        "label": "States",
+                        "body": "How the pattern behaves while the agent works, waits, or needs someone.",
+                    },
+                    {
+                        "id": "copy",
+                        "label": "Copy",
+                        "body": "Example strings you can adapt for your product voice.",
+                    },
+                    {
+                        "id": "contrast",
+                        "label": "Do and Don't",
+                        "body": "Short contrast lists so teams agree what good looks like.",
+                    },
+                ]
             if page_id == "principles":
                 pr = load_json(ROOT / "data" / "interactions" / "principles.json")
                 by_id = {x["id"]: x for x in pr.get("items", [])}
+                pr_chunks = principle_chunks_by_number(sections.get("principles", ""))
                 principles_items = []
                 for p in pinfo.get("principles", []):
                     mini = by_id.get(p["id"], {})
+                    prose = extract_principle_prose(pr_chunks.get(p["number"], ""))
+                    rel_slug = p.get("relatedPattern", "")
+                    rel_card = cards["patterns"].get(rel_slug, {})
                     principles_items.append(
                         {
                             "id": p["id"],
@@ -694,6 +752,11 @@ def main() -> None:
                             "title": p["title"],
                             "without": mini.get("without", ""),
                             "with": mini.get("with", ""),
+                            "rule_html": prose["rule_html"],
+                            "why_html": prose["why_html"],
+                            "pattern_slug": rel_slug,
+                            "pattern_label": f"{rel_card.get('number', '')} {rel_card.get('title', '')}".strip(),
+                            "pattern_href": f"patterns/{rel_slug}/" if rel_slug else "patterns/",
                         }
                     )
                 ctx["principles_items"] = principles_items

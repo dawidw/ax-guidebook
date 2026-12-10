@@ -1,0 +1,9 @@
+{% macro ax_cover(base, size='header', animate=true) -%}
+<span
+  class="ax-cover-host{% if size == 'header' %} pattern-cover-illus{% elif size == 'hero' %} page-cover-illus{% endif %}"
+  data-ax-cover-base="{{ base }}"
+  data-ax-cover-size="{{ size }}"
+  {% if animate %}data-ax-cover-animate{% endif %}
+  aria-hidden="true"
+></span>
+{%- endmacro %}

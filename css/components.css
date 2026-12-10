@@ -664,11 +664,6 @@
   color: var(--bg);
 }
 
-.workflow-ticks a.is-visited:not([aria-current="step"]) {
-  border-color: var(--text);
-  color: var(--text);
-}
-
 [data-part].is-dimmed {
   opacity: 0.35;
 }

@@ -1,7 +1,4 @@
 import { renderPartList } from "../components/callouts.js";
-import { initStateSwitcher, renderStateList } from "../components/state-switcher.js";
-import { initCopyDeck, renderCopyList } from "../components/copy-deck.js";
-import { renderContrastText } from "../components/contrast.js";
 import { initExpanders } from "../components/expander.js";
 
 function readJson(id) {
@@ -14,33 +11,40 @@ function readJson(id) {
   }
 }
 
-function parseContrastLines(panel) {
-  if (!panel) return { do: [], dont: [] };
-  const text = panel.textContent || "";
-  const lists = [...panel.querySelectorAll("ul li")].map((li) => li.textContent.trim());
-  const dontIdx = text.toLowerCase().indexOf("don't");
-  if (dontIdx === -1) return { do: lists, dont: [] };
-  const doPart = panel.querySelector(".contrast-text-block[data-contrast-text='Do']");
-  const dontPart = panel.querySelector(".contrast-text-block[data-contrast-text=\"Don't\"]");
-  if (doPart || dontPart) {
-    return {
-      do: [...(doPart?.querySelectorAll("li") || [])].map((li) => li.textContent.trim()),
-      dont: [...(dontPart?.querySelectorAll("li") || [])].map((li) => li.textContent.trim()),
-    };
-  }
-  return { do: lists, dont: [] };
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function setInspectorTab(inspector, activeTab) {
+  const tabs = [...inspector.querySelectorAll(".inspector-tabs [role=tab]")];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  tabs.forEach((tab, i) => {
+    const on = tab === activeTab;
+    tab.setAttribute("aria-selected", on ? "true" : "false");
+    tab.tabIndex = on ? 0 : -1;
+    if (panels[i]) panels[i].hidden = !on;
+  });
 }
 
 function wireInspectorTabs(inspector) {
   const tabs = [...inspector.querySelectorAll(".inspector-tabs [role=tab]")];
-  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  if (!tabs.length) return;
+  setInspectorTab(inspector, tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0]);
   tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t, i) => {
-        const on = t === tab;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        if (panels[i]) panels[i].hidden = !on;
-      });
+    tab.addEventListener("click", () => setInspectorTab(inspector, tab));
+    tab.addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(tab);
+      let next = i;
+      if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+      else return;
+      e.preventDefault();
+      tabs[next].focus();
+      setInspectorTab(inspector, tabs[next]);
     });
   });
 }
@@ -58,9 +62,85 @@ function wireAnatomySelection(listPanel) {
   });
 }
 
-function renderContrastFromMeta(panel, meta) {
-  if (!panel || !meta?.contrast) return;
-  renderContrastText(panel, meta.contrast.do || [], meta.contrast.dont || []);
+function renderInspectorStates(panel, states) {
+  if (!panel) return;
+  if (!states?.length) {
+    panel.innerHTML = "";
+    return;
+  }
+  panel.innerHTML =
+    '<div class="inspector-states-list" role="list">' +
+    states
+      .map(
+        (s) =>
+          `<div class="inspector-state-row" role="listitem">
+        <p class="inspector-state-label">
+          <span class="inspector-state-dot${s.person ? " is-person" : ""}" aria-hidden="true"></span>
+          <span>${escapeHtml(s.label)}</span>
+        </p>
+        <p class="inspector-state-hint">${escapeHtml(s.hint || "")}</p>
+      </div>`
+      )
+      .join("") +
+    "</div>";
+}
+
+function wireCopyButtons(panel) {
+  panel?.querySelectorAll("[data-copy-text]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = decodeURIComponent(btn.dataset.copyText || "");
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1200);
+      } catch {
+        btn.textContent = "Copy failed";
+      }
+    });
+  });
+}
+
+function renderInspectorCopy(panel, items) {
+  if (!panel) return;
+  if (!items?.length) {
+    panel.innerHTML = "";
+    return;
+  }
+  const show = 3;
+  const visible = items.slice(0, show);
+  const hidden = items.slice(show);
+  const card = (c) =>
+    `<div class="inspector-copy-card" data-copy-id="${escapeHtml(c.id)}">
+      <p class="inspector-copy-text">${escapeHtml(c.text)}</p>
+      <button type="button" class="inspector-copy-btn" data-copy-text="${encodeURIComponent(c.text)}">Copy</button>
+    </div>`;
+  panel.innerHTML = `<div class="inspector-copy-deck">${visible.map(card).join("")}${
+    hidden.length
+      ? `<details class="inspector-copy-more"><summary>Show all ${items.length}</summary>${hidden.map(card).join("")}</details>`
+      : ""
+  }</div>`;
+  wireCopyButtons(panel);
+}
+
+function renderInspectorContrast(panel, contrast) {
+  if (!panel) return;
+  const doLines = contrast?.do || [];
+  const dontLines = contrast?.dont || [];
+  if (!doLines.length && !dontLines.length) {
+    panel.innerHTML = "";
+    return;
+  }
+  const block = (label, lines) => {
+    if (!lines.length) return "";
+    return `<section class="inspector-contrast-block">
+      <h3 class="inspector-contrast-heading">${label}</h3>
+      <ul class="inspector-contrast-list">${lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>
+    </section>`;
+  };
+  panel.innerHTML = `<div class="inspector-contrast-stack">${block("Do", doLines)}${block("Don't", dontLines)}</div>`;
 }
 
 function applyDemoMeta(demoId, metaByDemo, inspector) {
@@ -73,26 +153,18 @@ function applyDemoMeta(demoId, metaByDemo, inspector) {
   if (meta.parts?.length) {
     renderPartList(anatomyPanel, meta.parts);
     wireAnatomySelection(anatomyPanel);
-  } else {
-    anatomyPanel.innerHTML = "<p class=\"pattern-more-note\">No anatomy data for this demo yet.</p>";
+  } else if (anatomyPanel) {
+    anatomyPanel.innerHTML = '<p class="pattern-more-note">No anatomy data for this demo yet.</p>';
   }
 
-  if (meta.states?.length) renderStateList(statesPanel, meta.states);
-  else statesPanel.innerHTML = "";
+  renderInspectorStates(statesPanel, meta.states);
+  renderInspectorCopy(copyPanel, meta.copy);
+  renderInspectorContrast(contrastPanel, meta.contrast);
 
-  if (meta.copy?.length) renderCopyList(copyPanel, meta.copy);
-  else copyPanel.innerHTML = "";
-
-  if (meta.contrast) {
-    renderContrastFromMeta(contrastPanel, meta);
-  } else if (contrastPanel) {
-    const { do: doLines, dont: dontLines } = parseContrastLines(contrastPanel);
-    if (doLines.length || dontLines.length) {
-      renderContrastText(contrastPanel, doLines, dontLines);
-    } else {
-      contrastPanel.innerHTML = "";
-    }
-  }
+  const activeTab =
+    inspector.querySelector('.inspector-tabs [role=tab][aria-selected="true"]') ||
+    inspector.querySelector(".inspector-tabs [role=tab]");
+  if (activeTab) setInspectorTab(inspector, activeTab);
 }
 
 function initPatternInspector() {
@@ -134,24 +206,6 @@ function initPatternInspector() {
     if (!tab) return;
     selectDemo(tab.dataset.demoTab);
   });
-
-  try {
-    const slug = location.pathname.split("/").filter(Boolean).pop();
-    if (slug) {
-      const key = "ax-workflow-visited";
-      const visited = JSON.parse(localStorage.getItem(key) || "[]");
-      if (!visited.includes(slug)) {
-        visited.push(slug);
-        localStorage.setItem(key, JSON.stringify(visited));
-      }
-      document.querySelectorAll(".workflow-ticks a").forEach((a) => {
-        const href = a.getAttribute("href") || "";
-        if (visited.some((s) => href.includes(s))) a.classList.add("is-visited");
-      });
-    }
-  } catch {
-    /* ignore */
-  }
 }
 
 initPatternInspector();

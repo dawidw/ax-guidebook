@@ -259,10 +259,31 @@ function initLandingTicker() {
     { t: "Ready for review", tail: "Prep Q1 renewals · Research agent", person: true },
     { t: "Completed", tail: "Prep Q1 renewals · Research agent", person: false, done: true },
   ];
+  const visual = document.querySelector("[data-hero-visual]");
+  const illusSync = document.querySelector("[data-hero-illus-sync]");
+
+  const syncKey = (label) =>
+    label
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "");
+
   const render = (s) => {
     const cls = ["hero-status-pill", s.person && "kw-person", s.done && "is-done"].filter(Boolean).join(" ");
     el.className = cls;
     el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span><span class="${s.person ? "kw-person" : ""}">${s.t}</span> · ${s.tail}</span>`;
+    const key = syncKey(s.t);
+    visual?.setAttribute("data-hero-sync", key);
+    if (illusSync) {
+      illusSync.textContent = s.t;
+      illusSync.className = [
+        "hero-illus-status",
+        s.person && "kw-person",
+        s.done && "is-done",
+      ]
+        .filter(Boolean)
+        .join(" ");
+    }
   };
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) {
