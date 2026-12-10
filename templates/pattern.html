@@ -14,7 +14,7 @@
 {% block content %}
 <article class="pattern-page">
   <header class="pattern-page-header">
-    <p class="breadcrumb"><a href="{{ base_path }}patterns/">Patterns</a> / {{ page.number }}</p>
+    <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}patterns/">Patterns</a> / {{ page.number }}</p>
     <div class="pattern-header-row">
       <div class="pattern-header-copy">
         <h1><span class="pattern-num">{{ page.number }}</span> {{ page.title }}</h1>
@@ -29,13 +29,15 @@
   </header>
 
   <section class="stage-band" data-ui-stage>
-    {% if page.demos|length > 1 %}
-    <div class="demo-segmented" role="tablist" aria-label="Demo views">
-      {% for demo in page.demos %}
-      <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo }}</button>
-      {% endfor %}
+    <div class="pattern-stage-toolbar">
+      {% if page.demos|length > 1 %}
+      <div class="demo-segmented" role="tablist" aria-label="Demo views">
+        {% for demo in page.demos %}
+        <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo_labels.get(demo, demo) }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
     </div>
-    {% endif %}
     <div class="stage-band-grid">
       <div class="stage-demo-wrap">
         {% for demo in page.demos %}
@@ -77,11 +79,27 @@
     </div>
   </section>
 
-  <section class="pattern-more reading-column">
+  <section class="pattern-more">
+    <div class="pattern-detail-head section-head">
+      <h2>More detail</h2>
+      <button type="button" class="link-arrow" data-expand-all>Expand all</button>
+    </div>
+    <div class="reading-column">
     <details class="ax-expander" hidden="until-found">
       <summary>Why and when</summary>
       <div class="pattern-more-body">{{ body_html | safe }}</div>
     </details>
+    <details class="ax-expander" hidden="until-found">
+      <summary>Sources and where it appears</summary>
+      <p class="kw-muted">Patterns draw on the guides cited in <a href="{{ base_path }}sources/">Sources</a>. Kettlewick demos use fictional sample data.</p>
+    </details>
+    {% if page.illustrationId %}
+    <details class="ax-expander" hidden="until-found">
+      <summary>Illustration note</summary>
+      <p class="kw-muted">Decorative cover only. The interactive stage above is the main content.</p>
+    </details>
+    {% endif %}
+    </div>
   </section>
 
   {% if related_cards %}

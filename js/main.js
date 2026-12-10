@@ -111,16 +111,26 @@ function initTheme() {
 
   const effectiveTheme = () => root.dataset.theme || (systemDark() ? "dark" : "light");
 
+  const themeButtons = () =>
+    document.querySelectorAll("#theme-toggle, #theme-toggle-footer, .theme-toggle-btn");
+
   const syncBtn = () => {
-    if (!btn) return;
     const t = effectiveTheme();
-    btn.textContent = t === "dark" ? "Light" : "Dark";
-    btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    themeButtons().forEach((b) => {
+      b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+      b.querySelector(".icon-theme-light")?.toggleAttribute("hidden", t === "light");
+      b.querySelector(".icon-theme-dark")?.toggleAttribute("hidden", t === "dark");
+    });
+    if (btn && !btn.querySelector(".icon-theme-dark")) {
+      btn.textContent = t === "dark" ? "Light" : "Dark";
+    }
   };
 
   syncBtn();
 
-  btn?.addEventListener("click", () => {
+  document.addEventListener("click", (e) => {
+    const hit = e.target.closest("#theme-toggle, #theme-toggle-footer, .theme-toggle-btn");
+    if (!hit) return;
     const next = effectiveTheme() === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try {
@@ -236,28 +246,29 @@ function markProposalPatterns() {
 
 function initMultipageTheme() {
   initTheme();
-  document.getElementById("theme-toggle-footer")?.addEventListener("click", () => {
-    document.getElementById("theme-toggle")?.click();
-  });
 }
 
 function initLandingTicker() {
   const el = document.querySelector("[data-hero-ticker]");
-  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    if (el) el.textContent = "Working · Needs input · Ready for review · Completed";
+  if (!el) return;
+  const states = [
+    { t: "Working", tail: "Prep Q1 renewals · Research agent · 1/3", person: false },
+    { t: "Needs input", tail: "Prep Q1 renewals · Research agent · 2/3", person: true },
+    { t: "Ready for review", tail: "Prep Q1 renewals · Research agent", person: true },
+    { t: "Completed", tail: "Prep Q1 renewals · Research agent", person: false },
+  ];
+  const render = (s) => {
+    el.className = `hero-status-pill${s.person ? " kw-person" : ""}`;
+    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span><span class="${s.person ? "kw-person" : ""}">${s.t}</span> · ${s.tail}</span>`;
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    render(states[1]);
     return;
   }
-  const states = [
-    { t: "Working", person: false },
-    { t: "Needs input", person: true },
-    { t: "Ready for review", person: true },
-    { t: "Completed", person: false },
-  ];
   let i = 0;
   let loops = 0;
   const tick = () => {
-    const s = states[i % states.length];
-    el.innerHTML = `<span class="status-ticker-row${s.person ? " kw-person" : ""}">${s.t}</span>`;
+    render(states[i % states.length]);
     i += 1;
     if (i % states.length === 0) loops += 1;
     if (loops < 1) setTimeout(tick, 3000);

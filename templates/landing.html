@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="landing-hero" id="hero">
+<div class="landing-page">
+<section class="landing-hero landing-block" id="hero">
   <div class="landing-hero-copy">
     <p class="chapter-label">The AX Guidebook</p>
     <h1>Your agent can act. Can your interface keep up?</h1>
@@ -12,13 +13,15 @@
     </p>
   </div>
   <div class="landing-hero-visual">
-    <img src="{{ asset_prefix }}assets/illustrations-v2/hero-shared-workbench.svg" alt="" width="320" height="240" class="page-cover-illus" />
-    <div class="data-ui-stage" data-ui-stage data-hero-ticker aria-live="polite"></div>
+    <img src="{{ asset_prefix }}assets/illustrations-v2/hero-shared-workbench.svg" alt="" width="400" height="320" class="page-cover-illus" />
+    <div class="hero-status-pill" data-ui-stage data-hero-ticker aria-live="polite"></div>
   </div>
 </section>
 
-<section class="landing-grid-section">
-  <h2>What changes when the agent acts</h2>
+<section class="landing-block">
+  <div class="section-head">
+    <h2>What changes when the agent acts</h2>
+  </div>
   <div class="landing-changes-grid">
     {% for title, desc in ax_changes %}
     <div class="landing-change-card">
@@ -27,11 +30,14 @@
     </div>
     {% endfor %}
   </div>
-  <p><a href="{{ base_path }}what-is-ax/">Read what AX is</a></p>
+  <p class="landing-changes-foot"><a class="link-arrow" href="{{ base_path }}what-is-ax/">Read what AX is →</a></p>
 </section>
 
-<section class="landing-grid-section">
-  <h2>Eight rules</h2>
+<section class="landing-block">
+  <div class="section-head">
+    <h2>Eight rules</h2>
+    <a class="link-arrow" href="{{ base_path }}principles/">All eight principles →</a>
+  </div>
   <div class="landing-principles-grid">
     {% for p in principles %}
     <a class="landing-principle-card" href="{{ base_path }}principles/#{{ p.id }}">
@@ -40,25 +46,29 @@
     </a>
     {% endfor %}
   </div>
-  <p><a href="{{ base_path }}principles/">All eight principles</a></p>
 </section>
 
-<section class="landing-grid-section">
-  <h2>Patterns along the flow of one task</h2>
+<section class="landing-block">
+  <div class="section-head">
+    <h2>Patterns along the flow of one task</h2>
+    <a class="link-arrow" href="{{ base_path }}patterns/">All patterns →</a>
+  </div>
   <div class="landing-patterns-grid">
     {% for card in pattern_cards %}
     <a class="landing-pattern-card" href="{{ base_path }}patterns/{{ card.slug }}/">
-      <span class="pattern-num">{{ card.number }}</span>
+      <div class="card-top">
+        <span class="pattern-num">{{ card.number }}</span>
+        {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
+      </div>
       <img src="{{ asset_prefix }}assets/illustrations-v2/{{ card.illustrationId }}.svg" alt="" width="160" height="120" loading="lazy" />
       <h3>{{ card.title }}</h3>
       <p>{{ card.oneLine }}</p>
-      {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
     </a>
     {% endfor %}
   </div>
 </section>
 
-<section class="landing-grid-section">
+<section class="landing-block">
   <div class="landing-entry-cards">
     {% for entry in entry_cards %}
     <a class="landing-entry-card" href="{{ base_path }}{{ entry.slug }}/">
@@ -69,8 +79,9 @@
   </div>
 </section>
 
-<section class="landing-closing" id="follow">
-  <p>Follow <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a> for new patterns and updates. More of my work at <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a>.</p>
-  <p>Agents are getting better at doing the work. The interface around them decides whether people let them.</p>
+<section class="landing-closing landing-block" id="follow">
+  <p class="landing-closing-statement">Agents are getting better at doing the work. The interface around them decides whether people let them.</p>
+  <p class="landing-closing-follow">Follow <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a> for new patterns and updates. More of my work at <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a>.</p>
 </section>
+</div>
 {% endblock %}

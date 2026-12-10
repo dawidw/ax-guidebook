@@ -1,13 +1,8 @@
 /* Multi-page layout */
-.site-multipage .page-main {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 24px clamp(16px, 3vw, 32px) 96px;
-}
+/* Page width: see css/figma-v2.css */
 
 .reading-column,
-.pattern-page-header,
-.landing-grid-section {
+.pattern-page-header {
   max-width: 640px;
 }
 
@@ -37,8 +32,7 @@
 }
 
 .site-nav-links a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-weight: 600;
 }
 
 @media (min-width: 900px) {

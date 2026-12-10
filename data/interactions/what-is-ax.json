@@ -14,6 +14,12 @@
     { "proposed": true, "text": "You read each account and update the stage yourself." },
     { "proposed": true, "text": "You draft the renewal email in the composer." }
   ],
+  "fourChanges": [
+    { "id": "time", "title": "Time stretches.", "body": "A click used to produce a result in a moment." },
+    { "id": "authorship", "title": "Authorship splits.", "body": "Something changed in your document, your repo or your calendar." },
+    { "id": "supervise", "title": "You supervise instead of steer.", "body": "People do not operate an agent click by click." },
+    { "id": "errors", "title": "Errors get ambiguous.", "body": "A button either works or it does not." }
+  ],
   "questionMap": [
     { "q": "What is it doing?", "patterns": ["background-work-and-progress"] },
     { "q": "What will it touch?", "patterns": ["plan-and-scope", "approval-ladder"] },

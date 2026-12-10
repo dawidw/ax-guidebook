@@ -12,7 +12,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #000000;
-  --bg-elevated: #0f1011;
+  --bg-elevated: #16181c;
   --text: #e7e9ea;
   --text-secondary: #71767b;
   --text-muted: #8b9096;

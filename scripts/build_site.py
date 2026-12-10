@@ -55,7 +55,7 @@ DEMO_TAB_LABELS = {
     "d3b": "Steering",
     "d3c": "Outside window",
     "d4": "Ladder",
-    "d4b": "Question",
+    "d4b": "Questions",
     "d5": "Review queue",
     "d6": "Revert log",
     "d7": "Recovery",

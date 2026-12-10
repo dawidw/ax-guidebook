@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="{{ asset_prefix }}css/main.css" />
     <link rel="stylesheet" href="{{ asset_prefix }}css/kettlewick.css" />
     <link rel="stylesheet" href="{{ asset_prefix }}css/components.css" />
+    {% if page_id != 'full' %}<link rel="stylesheet" href="{{ asset_prefix }}css/figma-v2.css" />{% endif %}
     {% if hash_redirect_script %}{{ hash_redirect_script | safe }}{% endif %}
     <script>if(location.hash&&/demo-d/.test(location.hash))document.documentElement.dataset.pendingDemoHash=location.hash;</script>
     <script>
@@ -49,7 +50,10 @@
           {% endfor %}
         </nav>
         <div class="site-nav-actions">
-          <button type="button" class="btn-icon" id="theme-toggle" aria-pressed="false">Theme</button>
+          <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle light or dark theme">
+            <svg class="icon-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icon-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
           <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu</a>
           <button type="button" class="btn-icon ax-menu-btn" id="mobile-menu" aria-expanded="false" aria-controls="mobile-sheet">Menu</button>
         </div>
@@ -72,9 +76,17 @@
     </main>
 
     <footer class="site-footer site-footer-multipage">
-      <p>Dawid Woźniak, Product Designer, AI design · <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a> · <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a></p>
-      <p><a href="{{ base_path }}full/">Read the whole guide on one page</a> · <a href="{{ base_path }}guide.md">Markdown version</a></p>
-      <button type="button" class="btn-icon" id="theme-toggle-footer" aria-pressed="false">Theme</button>
+      <p>Dawid Woźniak, Product Designer, AI design</p>
+      <div class="footer-links">
+        <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a>
+        <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a>
+        <a href="{{ base_path }}full/">Read the whole guide on one page</a>
+        <a href="{{ base_path }}guide.md">Markdown version</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-footer" aria-pressed="false" aria-label="Toggle theme">
+          <svg class="icon-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
     </footer>
 
     <script type="module" src="{{ asset_prefix }}js/main.js"></script>

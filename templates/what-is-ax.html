@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
 <article class="what-is-ax-page">
-  <header class="content-page-header reading-column">
+  <header class="content-page-header">
     <p class="chapter-label">What is AX</p>
-    <div class="pattern-header-row">
+    <div class="pattern-header-row what-is-ax-hero-row">
       <div>
         <h1>What AX is</h1>
         <p class="page-lead">{{ lead | safe }}</p>
@@ -17,15 +17,18 @@
     <div id="two-flows-root"></div>
   </section>
 
-  <section class="reading-column change-tabs-section" data-change-tabs>
-    <h2>What changes when the agent acts</h2>
+  <section class="change-tabs-section wia-four-changes" data-change-tabs>
+    <h2>Four changes</h2>
     <div class="change-tabs"></div>
+    <div class="change-tab-panel" data-change-panel></div>
   </section>
 
-  <section class="reading-column">
+  <section class="wia-not-section">
     <h2>What AX is not</h2>
-    <details class="ax-expander" hidden="until-found"><summary>Not a chat window</summary>{{ not_chat | safe }}</details>
-    <details class="ax-expander" hidden="until-found"><summary>Not AI everywhere</summary>{{ not_everywhere | safe }}</details>
+    <div class="wia-not-grid">
+    <details class="ax-expander surface-card" hidden="until-found"><summary>Not a chat window</summary><div class="expander-body">{{ not_chat | safe }}</div></details>
+    <details class="ax-expander surface-card" hidden="until-found"><summary>Not AI everywhere</summary><div class="expander-body">{{ not_everywhere | safe }}</div></details>
+    </div>
   </section>
 
   <section class="reading-column opinion-section">
