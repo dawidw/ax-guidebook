@@ -23,13 +23,13 @@
 
 {% macro editorial_note(text) -%}
 {% if text %}
-<p class="editorial-note">{{ text }}</p>
+<p class="editorial-note">{{ text | safe }}</p>
 {% endif %}
 {%- endmacro %}
 
 {% macro editorial_cite(text) -%}
 {% if text %}
-<p class="editorial-cite">{{ text }}</p>
+<p class="editorial-cite">{{ text | safe }}</p>
 {% endif %}
 {%- endmacro %}
 

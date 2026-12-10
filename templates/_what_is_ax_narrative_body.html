@@ -1,0 +1,51 @@
+{% from "_pattern_narrative_sections.html" import narrative_beat, narrative_transition %}
+{% from "_editorial.html" import editorial_term_callout %}
+
+<div class="what-is-ax-narrative prose">
+  {% for sec in wia_narrative.sections %}
+    {% if sec.type == "beat" %}
+      {% if sec.term_callout %}
+      <div class="what-is-ax-term">{{ editorial_term_callout(sec.term_callout) }}</div>
+      {% endif %}
+      {{ narrative_beat(sec) }}
+    {% elif sec.type == "two_flows" %}
+    <section class="wia-section wia-two-flows wia-contained wia-narrative-two-flows" id="same-task-two-flows">
+      <p class="wia-section-label">Same task, two flows</p>
+      <p class="two-flows-task">Task for both: <strong>{{ wia_task }}</strong></p>
+      <p class="editorial-note wia-two-flows-note">Regular UX: you steer every change. AX: you delegate, supervise, and review.</p>
+      <div class="wia-two-flows-mount" data-two-flows id="two-flows-root"></div>
+    </section>
+    {% elif sec.type == "opinion_chips" %}
+    <section class="wia-section opinion-section wia-contained wia-narrative-opinion" id="legibility-questions">
+      <ul class="wia-opinion-chips">
+        {% for chip in opinion_chips %}
+        <li><a class="opinion-chip" href="{{ base_path }}{{ chip.href }}"><span>{{ chip.q }}</span> <span class="chip-num">{{ chip.nums }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <p class="opinion-footnote">Every pattern in this guide serves one of those four questions.</p>
+    </section>
+    {% elif sec.type == "how_to_read" %}
+    <section id="how-to-read" class="wia-section guide-legend wia-contained" data-how-to-read>
+      <h2 class="editorial-heading">How to read this guide</h2>
+      {% if how_to_read_intro %}<div class="how-to-read-intro prose-compact">{{ how_to_read_intro | safe }}</div>{% endif %}
+      <div class="v2-segmented wia-read-tabs" role="tablist" aria-label="Pattern chapter parts">
+        {% for tab in how_to_read_tabs %}
+        <button type="button" role="tab" data-read-tab="{{ tab.id }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ tab.label }}</button>
+        {% endfor %}
+      </div>
+      {% for tab in how_to_read_tabs %}
+      <div class="how-to-read-panel" data-read-panel="{{ tab.id }}" {% if not loop.first %}hidden{% endif %}>
+        <p class="how-to-read-body">{{ tab.body }}</p>
+      </div>
+      {% endfor %}
+      <div class="wia-proposal-note wia-proposal-contained">
+        <span class="label proposal">Proposal</span>
+        <p>{{ how_to_read_proposal_note }}</p>
+      </div>
+    </section>
+    {% endif %}
+  {% endfor %}
+  {% if wia_narrative.transition %}
+    {{ narrative_transition(wia_narrative.transition) }}
+  {% endif %}
+</div>

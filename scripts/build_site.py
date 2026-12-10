@@ -474,6 +474,16 @@ PATTERN_ARTICLE_IDS: dict[str, str] = {
 }
 
 
+def narrative_rich_inline(text: str) -> str:
+    """Markdown inline unless the string already carries trusted anchor HTML from the build."""
+    text = (text or "").strip()
+    if not text:
+        return ""
+    if re.search(r"<a\s", text, re.I):
+        return text
+    return md_inline(text)
+
+
 def prepare_pattern_narrative(data: dict) -> dict:
     """Render markdown bullets/paragraphs in narrative sections for templates."""
     out = dict(data)
@@ -491,9 +501,12 @@ def prepare_pattern_narrative(data: dict) -> dict:
                         "label": (sec.get("title") or "")[:48],
                     }
                 )
-            for key in ("statement", "note", "cite", "quote", "stat_label", "stat_caption"):
+            for key in ("statement", "quote", "stat_label", "stat_caption"):
                 if sec.get(key):
                     sec[key] = md_inline(str(sec[key]).strip())
+            for key in ("note", "cite"):
+                if sec.get(key):
+                    sec[key] = narrative_rich_inline(str(sec[key]))
             if sec.get("stat_value"):
                 sec["stat_value"] = md_inline(str(sec["stat_value"]).strip())
             if sec.get("paragraphs"):
@@ -517,6 +530,172 @@ def prepare_pattern_narrative(data: dict) -> dict:
     form.setdefault("sticky", "cover")
     out["form"] = form
     return out
+
+
+WHAT_IS_AX_NARRATIVE_PATH = ROOT / "data" / "what-is-ax-narrative.json"
+
+
+def _narrative_index_base(base_path: str) -> str:
+    bp = (base_path or "/").strip()
+    if not bp.endswith("/"):
+        bp = f"{bp}/"
+    return bp
+
+
+def _apply_narrative_home_links(text: str, index_base: str) -> str:
+    return text.replace("{{BASE}}", index_base.rstrip("/") or "")
+
+
+def prepare_what_is_ax_narrative(data: dict, base_path: str) -> dict:
+    index_base = _narrative_index_base(base_path)
+    raw = json.loads(json.dumps(data))
+    for sec in raw.get("sections", []):
+        if sec.get("type") != "beat":
+            continue
+        for key in (
+            "statement",
+            "note",
+            "cite",
+            "quote",
+            "stat_label",
+            "stat_caption",
+            "term_callout",
+        ):
+            if sec.get(key):
+                sec[key] = _apply_narrative_home_links(str(sec[key]), index_base)
+        for list_key in ("paragraphs", "bullets", "prose_after_bullets"):
+            if sec.get(list_key):
+                sec[list_key] = [
+                    _apply_narrative_home_links(str(p), index_base) for p in sec[list_key]
+                ]
+    return prepare_pattern_narrative(raw)
+
+
+def what_is_ax_interaction_ctx(
+    wia_md: str, cards: dict, sections_guide: dict
+) -> dict:
+    """Shared What is AX data: two-flows JSON, opinion chips, how-to-read tabs."""
+    wia = load_json(ROOT / "data" / "interactions" / "what-is-ax.json")
+    how_md = ""
+    ax_md = wia_md
+    if "## 1. What AX is" in wia_md:
+        how_md = wia_md.split("## 1. What AX is", 1)[0].strip()
+        ax_md = ("## 1. What AX is" + wia_md.split("## 1. What AX is", 1)[1]).strip()
+    intro_bits: list[str] = []
+    if how_md:
+        intro_bits = [
+            p.strip()
+            for p in re.split(
+                r"\n\n+",
+                how_md.replace("## How to read this guide", "").strip(),
+            )
+            if p.strip() and not p.startswith("---")
+        ]
+        how_to_read_intro = intro_paragraph_html(intro_bits[0]) if intro_bits else ""
+    else:
+        how_to_read_intro = ""
+    lead_m = re.search(
+        r"## 1\. What AX is\s*\n+(.+?)(?:\n\n|\Z)",
+        ax_md,
+        re.DOTALL,
+    )
+    lead = (
+        lead_m.group(1).strip().split("\n\n")[0].strip()
+        if lead_m
+        else "AX is the experience of working with an AI that does things, not only says things."
+    )
+    pattern_meta = {
+        slug: {"number": cards["patterns"][slug]["number"], "title": cards["patterns"][slug]["title"]}
+        for slug in cards["patterns"]
+    }
+    opinion_chips = []
+    for qm in wia.get("questionMap", []):
+        pats = [s for s in qm.get("patterns", []) if s in pattern_meta]
+        nums = ", ".join(pattern_meta[s]["number"] for s in pats)
+        href = f"patterns/{pats[0]}/" if pats else "patterns/"
+        opinion_chips.append({"q": qm["q"], "nums": nums, "href": href})
+    how_to_read_tabs = [
+        {
+            "id": "anatomy",
+            "label": "Anatomy",
+            "body": "Which parts belong in the UI, labelled on the Kettlewick demo.",
+        },
+        {
+            "id": "states",
+            "label": "States",
+            "body": "How the pattern behaves while the agent works, waits, or needs someone.",
+        },
+        {
+            "id": "copy",
+            "label": "Copy",
+            "body": "Example strings you can adapt for your product voice.",
+        },
+        {
+            "id": "contrast",
+            "label": "Do and Don't",
+            "body": "Short contrast lists so teams agree what good looks like.",
+        },
+    ]
+    if intro_bits:
+        parts_m = re.search(
+            r"its anatomy, its states, example copy you can adapt, do and don't",
+            intro_bits[0],
+            re.I,
+        )
+        if parts_m:
+            how_to_read_tabs[0]["body"] = (
+                "Which parts belong in the UI, labelled on the Kettlewick demo."
+            )
+            how_to_read_tabs[1]["body"] = (
+                "Its states while the agent works, waits, or needs someone."
+            )
+            how_to_read_tabs[2]["body"] = (
+                "Example copy you can adapt for your product voice."
+            )
+            how_to_read_tabs[3]["body"] = (
+                "Do and don't lists so teams agree what good looks like."
+            )
+    how_to_read_proposal_note = (
+        re.sub(r"\*\*([^*]+)\*\*", r"\1", intro_bits[1]).strip()
+        if len(intro_bits) >= 2
+        else "A few patterns are my own proposals for gaps I could not find covered. They are marked Proposal and should be read as starting points to test, not settled rules."
+    )
+    return {
+        "lead": lead,
+        "wia_task": wia.get("task", "Prep Q1 renewals"),
+        "opinion_chips": opinion_chips,
+        "how_to_read_intro": how_to_read_intro,
+        "how_to_read_tabs": how_to_read_tabs,
+        "how_to_read_proposal_note": how_to_read_proposal_note,
+        "what_is_ax_json": json.dumps(
+            {**wia, "patternMeta": pattern_meta},
+            separators=(",", ":"),
+        ),
+    }
+
+
+def inject_what_is_ax_narrative_into_full(
+    full_html: str, env: Environment, base_path: str, cards: dict, sections: dict
+) -> str:
+    if not WHAT_IS_AX_NARRATIVE_PATH.exists():
+        return full_html
+    wia_md = sections.get("what-is-ax", "")
+    shared = what_is_ax_interaction_ctx(wia_md, cards, sections)
+    narrative = prepare_what_is_ax_narrative(load_json(WHAT_IS_AX_NARRATIVE_PATH), base_path)
+    fragment = env.get_template("_what_is_ax_full_embed.html").render(
+        wia_narrative=narrative,
+        base_path=base_path,
+        **{k: v for k, v in shared.items() if k != "lead"},
+    )
+    pattern = re.compile(
+        r'(<section class="chapter" id="what-ax">\s*<p class="chapter-label">1\. What AX is</p>\s*<h2 id="what-ax-heading">What AX is</h2>)(.*?)(</section>)',
+        re.DOTALL | re.IGNORECASE,
+    )
+
+    def repl(m: re.Match[str], frag: str = fragment) -> str:
+        return m.group(1) + frag + m.group(3)
+
+    return pattern.sub(repl, full_html, count=1)
 
 
 def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: str, cards: dict) -> str:
@@ -589,6 +768,14 @@ def inject_pattern_narratives_into_full(full_html: str, env: Environment, base_p
             return m.group(1) + frag + m.group(3)
 
         full_html = pattern.sub(repl, full_html, count=1)
+    return full_html
+
+
+def inject_narratives_into_full(
+    full_html: str, env: Environment, base_path: str, cards: dict, sections: dict
+) -> str:
+    full_html = inject_pattern_narratives_into_full(full_html, env, base_path)
+    full_html = inject_what_is_ax_narrative_into_full(full_html, env, base_path, cards, sections)
     return full_html
 
 
@@ -696,7 +883,8 @@ def intro_paragraph_html(text: str) -> str:
     text = (text or "").strip()
     if not text:
         return ""
-    return f"<p>{md_inline(text)}</p>"
+    inner = narrative_rich_inline(text)
+    return f"<p>{inner}</p>"
 
 
 def md_prose_to_html(md: str) -> str:
@@ -1214,7 +1402,7 @@ def main() -> None:
 
         md_chunk = sections.get(page_id, "")
         if page_id == "full":
-            ctx["body_html"] = inject_pattern_narratives_into_full(full_body, env, base_path)
+            ctx["body_html"] = inject_narratives_into_full(full_body, env, base_path, cards, sections)
             ctx["demos_meta_json"] = json.dumps(
                 load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {}),
                 separators=(",", ":"),
@@ -1277,120 +1465,16 @@ def main() -> None:
             if page_id not in ("what-is-ax", "principles", "state-vocabulary", "patterns"):
                 ctx["body_html"] = html_for_markdown(md_chunk) if md_chunk else ""
             if page_id == "what-is-ax":
-                wia = load_json(ROOT / "data" / "interactions" / "what-is-ax.json")
                 wia_md = sections.get("what-is-ax", "")
-                how_md = ""
-                ax_md = wia_md
-                if "## 1. What AX is" in wia_md:
-                    how_md = wia_md.split("## 1. What AX is", 1)[0].strip()
-                    ax_md = ("## 1. What AX is" + wia_md.split("## 1. What AX is", 1)[1]).strip()
-                intro_bits: list[str] = []
-                if how_md:
-                    intro_bits = [
-                        p.strip()
-                        for p in re.split(
-                            r"\n\n+",
-                            how_md.replace("## How to read this guide", "").strip(),
-                        )
-                        if p.strip() and not p.startswith("---")
-                    ]
-                    ctx["how_to_read_intro"] = (
-                        intro_paragraph_html(intro_bits[0]) if intro_bits else ""
+                shared = what_is_ax_interaction_ctx(wia_md, cards, sections)
+                ctx.update(shared)
+                ctx["body_html"] = ""
+                if WHAT_IS_AX_NARRATIVE_PATH.exists():
+                    ctx["wia_narrative"] = prepare_what_is_ax_narrative(
+                        load_json(WHAT_IS_AX_NARRATIVE_PATH), base_path
                     )
                 else:
-                    ctx["how_to_read_intro"] = ""
-                ctx["body_html"] = convert(ax_md) if ax_md else ""
-                lead_m = re.search(
-                    r"## 1\. What AX is\s*\n+(.+?)(?:\n\n|\Z)",
-                    ax_md,
-                    re.DOTALL,
-                )
-                if lead_m:
-                    ctx["lead"] = lead_m.group(1).strip().split("\n\n")[0].strip()
-                else:
-                    ctx["lead"] = first_sentence(ctx["body_html"])
-                not_m = re.search(r"### What AX is not\s+(.*?)(?=###|\Z)", ax_md, re.DOTALL)
-                not_paras = (
-                    [p.strip() for p in not_m.group(1).strip().split("\n\n") if p.strip()] if not_m else []
-                )
-
-                def _not_teaser(para: str) -> str:
-                    plain = re.sub(r"\*\*([^*]+)\*\*", r"\1", para)
-                    return first_sentence(plain)
-
-                def _not_body(para: str) -> str:
-                    return re.sub(r"\*\*([^*]+)\*\*", r"\1", para).strip()
-
-                ctx["not_chat_teaser"] = _not_teaser(not_paras[0]) if len(not_paras) >= 1 else ""
-                ctx["not_everywhere_teaser"] = _not_teaser(not_paras[1]) if len(not_paras) >= 2 else ""
-                ctx["not_chat_body"] = _not_body(not_paras[0]) if len(not_paras) >= 1 else ""
-                ctx["not_everywhere_body"] = _not_body(not_paras[1]) if len(not_paras) >= 2 else ""
-                ctx["opinion_quote"] = (
-                    "People do not need agents to feel magical. They need agents to be legible."
-                )
-                pattern_meta = {
-                    slug: {"number": cards["patterns"][slug]["number"], "title": cards["patterns"][slug]["title"]}
-                    for slug in cards["patterns"]
-                }
-                opinion_chips = []
-                for qm in wia.get("questionMap", []):
-                    pats = [s for s in qm.get("patterns", []) if s in pattern_meta]
-                    nums = ", ".join(pattern_meta[s]["number"] for s in pats)
-                    href = f"patterns/{pats[0]}/" if pats else "patterns/"
-                    opinion_chips.append({"q": qm["q"], "nums": nums, "href": href})
-                ctx["opinion_chips"] = opinion_chips
-                ctx["wia_task"] = wia.get("task", "Prep Q1 renewals")
-                ctx["four_changes_merged"] = build_four_changes_merged()
-                ctx["what_is_ax_json"] = json.dumps(
-                    {**wia, "patternMeta": pattern_meta},
-                    separators=(",", ":"),
-                )
-                ctx["how_to_read_tabs"] = [
-                    {
-                        "id": "anatomy",
-                        "label": "Anatomy",
-                        "body": "Which parts belong in the UI, labelled on the Kettlewick demo.",
-                    },
-                    {
-                        "id": "states",
-                        "label": "States",
-                        "body": "How the pattern behaves while the agent works, waits, or needs someone.",
-                    },
-                    {
-                        "id": "copy",
-                        "label": "Copy",
-                        "body": "Example strings you can adapt for your product voice.",
-                    },
-                    {
-                        "id": "contrast",
-                        "label": "Do and Don't",
-                        "body": "Short contrast lists so teams agree what good looks like.",
-                    },
-                ]
-                if intro_bits:
-                    parts_m = re.search(
-                        r"its anatomy, its states, example copy you can adapt, do and don't",
-                        intro_bits[0],
-                        re.I,
-                    )
-                    if parts_m:
-                        ctx["how_to_read_tabs"][0]["body"] = (
-                            "Which parts belong in the UI, labelled on the Kettlewick demo."
-                        )
-                        ctx["how_to_read_tabs"][1]["body"] = (
-                            "Its states while the agent works, waits, or needs someone."
-                        )
-                        ctx["how_to_read_tabs"][2]["body"] = (
-                            "Example copy you can adapt for your product voice."
-                        )
-                        ctx["how_to_read_tabs"][3]["body"] = (
-                            "Do and don't lists so teams agree what good looks like."
-                        )
-                ctx["how_to_read_proposal_note"] = (
-                    re.sub(r"\*\*([^*]+)\*\*", r"\1", intro_bits[1]).strip()
-                    if len(intro_bits) >= 2
-                    else "A few patterns are my own proposals for gaps I could not find covered. They are marked Proposal and should be read as starting points to test, not settled rules."
-                )
+                    ctx["wia_narrative"] = {"sections": [], "transition": None}
             if page_id == "principles":
                 pr = load_json(ROOT / "data" / "interactions" / "principles.json")
                 by_id = {x["id"]: x for x in pr.get("items", [])}

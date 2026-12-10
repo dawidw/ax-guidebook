@@ -1,82 +1,20 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
-{% from "_four_changes_merged.html" import four_changes_merged_block %}
 {% block content %}
-<article class="what-is-ax-page v2-page">
-  <header class="content-page-header what-is-ax-header">
+<article class="what-is-ax-page what-is-ax-page--narrative v2-page" data-what-is-ax-narrative-page>
+  <header class="content-page-header what-is-ax-header pattern-narrative-header">
     <p class="chapter-label">What is AX</p>
-    <div class="pattern-header-row what-is-ax-hero-row">
-      <div class="what-is-ax-header-copy">
+    <div class="pattern-header-row what-is-ax-hero-row pattern-narrative-header-row">
+      <div class="what-is-ax-header-copy pattern-header-copy">
         <h1>What AX is</h1>
-        <p class="page-lead">{{ lead }}</p>
-        <a class="header-more link-muted" href="{{ base_path }}full/#how-to-read-this-guide">More</a>
+        {% if lead %}<p class="page-lead pattern-lead">{{ lead }}</p>{% endif %}
+        <a class="header-more link-muted link-arrow" href="{{ base_path }}#ana-day">Ana's day on the home page</a>
       </div>
-      {{ ax_cover('cover-hero', 'header', true) }}
+      {{ ax_cover('cover-hero', 'pattern-hero', true) }}
     </div>
   </header>
 
-  <section class="wia-section wia-two-flows wia-contained">
-    <p class="wia-section-label">Same task, two flows</p>
-    <p class="two-flows-task">Task for both: <strong>{{ wia_task }}</strong></p>
-    <div class="wia-two-flows-mount" data-two-flows id="two-flows-root"></div>
-  </section>
-
-  <section class="wia-section wia-four-changes wia-contained" id="how-ax-differs">
-    <h2>Four changes</h2>
-    <p class="landing-section-lead">Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in four ways.</p>
-    {{ four_changes_merged_block(four_changes_merged) }}
-  </section>
-
-  <section class="wia-section wia-not-section wia-contained">
-    <h2>What AX is not</h2>
-    <div class="wia-not-grid">
-      <article class="wia-not-card">
-        <h3>Not a chat window</h3>
-        <p class="wia-not-line">{{ not_chat_teaser }}</p>
-        <details class="wia-not-more">
-          <summary>Read more</summary>
-          <p>{{ not_chat_body }}</p>
-        </details>
-      </article>
-      <article class="wia-not-card">
-        <h3>Not AI everywhere</h3>
-        <p class="wia-not-line">{{ not_everywhere_teaser }}</p>
-        <details class="wia-not-more">
-          <summary>Read more</summary>
-          <p>{{ not_everywhere_body }}</p>
-        </details>
-      </article>
-    </div>
-  </section>
-
-  <section class="wia-section opinion-section wia-contained">
-    <h2 class="opinion-heading">{{ opinion_quote }}</h2>
-    <ul class="wia-opinion-chips">
-      {% for chip in opinion_chips %}
-      <li><a class="opinion-chip" href="{{ base_path }}{{ chip.href }}"><span>{{ chip.q }}</span> <span class="chip-num">{{ chip.nums }}</span></a></li>
-      {% endfor %}
-    </ul>
-    <p class="opinion-footnote">Every pattern in this guide serves one of those four questions.</p>
-  </section>
-
-  <section id="how-to-read" class="wia-section guide-legend wia-contained" data-how-to-read>
-    <h2>How to read this guide</h2>
-    {% if how_to_read_intro %}<div class="how-to-read-intro prose-compact">{{ how_to_read_intro | safe }}</div>{% endif %}
-    <div class="v2-segmented wia-read-tabs" role="tablist" aria-label="Pattern chapter parts">
-      {% for tab in how_to_read_tabs %}
-      <button type="button" role="tab" data-read-tab="{{ tab.id }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ tab.label }}</button>
-      {% endfor %}
-    </div>
-    {% for tab in how_to_read_tabs %}
-    <div class="how-to-read-panel" data-read-panel="{{ tab.id }}" {% if not loop.first %}hidden{% endif %}>
-      <p class="how-to-read-body">{{ tab.body }}</p>
-    </div>
-    {% endfor %}
-    <div class="wia-proposal-note wia-proposal-contained">
-      <span class="label proposal">Proposal</span>
-      <p>{{ how_to_read_proposal_note }}</p>
-    </div>
-  </section>
+  {% include "_what_is_ax_narrative_body.html" %}
 
   <nav class="prev-next wia-section wia-contained" aria-label="Guide pages">
     {% if prev_page %}
