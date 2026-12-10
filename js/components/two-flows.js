@@ -170,6 +170,12 @@ function segBar(segments) {
     .join("")}</div>`;
 }
 
+const MEDIA_ICONS = {
+  play: `<svg class="v2-media-svg" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M4 2.5v9l8-4.5z"/></svg>`,
+  pause: `<svg class="v2-media-svg" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" fill="currentColor"/><rect x="8" y="2" width="3" height="10" fill="currentColor"/></svg>`,
+  replay: `<svg class="v2-media-svg" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M7 2.2a4.8 4.8 0 1 1-4.1 2.3H3.5L6 7.2 8.5 4.7H6.7A3.2 3.2 0 1 0 7 10.2a3.2 3.2 0 0 0 2.2-.9l1.1 1.1A4.8 4.8 0 0 1 7 13a4.8 4.8 0 0 1 0-9.6V2.2z"/></svg>`,
+};
+
 export function initTwoFlows(root, data) {
   if (!root || !data) return;
   const moments = data.moments || [];
@@ -179,12 +185,10 @@ export function initTwoFlows(root, data) {
   root.innerHTML = `
     <div class="two-flows-controls">
       <div class="moment-pills v2-segmented" role="tablist" aria-label="Moments"></div>
-      <div class="two-flows-buttons v2-toolbar">
-        <button type="button" class="v2-btn" data-back>Back</button>
-        <button type="button" class="v2-btn v2-btn-primary" data-next>Next moment</button>
-        <button type="button" class="v2-btn" data-restart>Restart</button>
-        <button type="button" class="v2-btn" data-play>Play</button>
-      </div>
+      <button type="button" class="v2-btn v2-btn-primary v2-btn-media" data-play-pause aria-label="Play">
+        <span class="v2-media-icon" data-media-icon>${MEDIA_ICONS.play}</span>
+        <span data-media-label>Play</span>
+      </button>
     </div>
     <div class="two-flows-grid">
       <div class="two-flows-pane">
@@ -218,7 +222,21 @@ export function initTwoFlows(root, data) {
   const uxPane = root.querySelector("[data-ux-pane]");
   const axPane = root.querySelector("[data-ax-pane]");
   const timelineEl = root.querySelector("[data-timeline]");
+  const playBtn = root.querySelector("[data-play-pause]");
+  const mediaIcon = root.querySelector("[data-media-icon]");
+  const mediaLabel = root.querySelector("[data-media-label]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playTimer = null;
+
+  const syncMediaBtn = () => {
+    if (!playBtn) return;
+    const atEnd = idx >= moments.length - 1;
+    const mode = playTimer ? "pause" : atEnd ? "replay" : "play";
+    const label = mode === "play" ? "Play" : mode === "pause" ? "Pause" : "Replay";
+    if (mediaIcon) mediaIcon.innerHTML = MEDIA_ICONS[mode];
+    if (mediaLabel) mediaLabel.textContent = label;
+    playBtn.setAttribute("aria-label", label);
+  };
 
   const renderTimeline = () => {
     const t = TIMELINE[Math.min(idx, TIMELINE.length - 1)] || TIMELINE[0];
@@ -237,46 +255,55 @@ export function initTwoFlows(root, data) {
     uxPane.innerHTML = uxTable(hi, step);
     axPane.innerHTML = axSession(m.id);
     renderTimeline();
+    syncMediaBtn();
   };
 
-  root.querySelector("[data-next]")?.addEventListener("click", () => {
-    if (playTimer) clearInterval(playTimer);
-    playTimer = null;
-    idx = Math.min(moments.length - 1, idx + 1);
-    render();
-  });
-  root.querySelector("[data-back]")?.addEventListener("click", () => {
-    if (playTimer) clearInterval(playTimer);
-    playTimer = null;
-    idx = Math.max(0, idx - 1);
-    render();
-  });
-  root.querySelector("[data-restart]")?.addEventListener("click", () => {
-    if (playTimer) clearInterval(playTimer);
-    playTimer = null;
-    idx = 0;
-    render();
-  });
+  const stopPlay = () => {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+    }
+  };
+
   pills.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-i]");
     if (!b) return;
-    if (playTimer) clearInterval(playTimer);
-    playTimer = null;
+    stopPlay();
     idx = Number(b.dataset.i);
     render();
   });
-  root.querySelector("[data-play]")?.addEventListener("click", () => {
-    if (playTimer) clearInterval(playTimer);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  playBtn?.addEventListener("click", () => {
+    if (playTimer) {
+      stopPlay();
+      syncMediaBtn();
+      return;
+    }
+    if (idx >= moments.length - 1) {
+      idx = 0;
+      render();
+    }
+    if (reducedMotion) {
+      if (idx < moments.length - 1) {
+        idx += 1;
+        render();
+      }
+      return;
+    }
     playTimer = setInterval(() => {
       if (idx >= moments.length - 1) {
-        clearInterval(playTimer);
-        playTimer = null;
+        stopPlay();
+        syncMediaBtn();
         return;
       }
       idx += 1;
       render();
     }, 2500);
+    syncMediaBtn();
+  });
+
+  root.addEventListener("focusin", (e) => {
+    if (e.target.closest(".moment-pills")) stopPlay();
   });
 
   render();
