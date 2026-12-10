@@ -13,7 +13,8 @@
     </p>
   </div>
   <div class="landing-hero-visual">
-    <img src="{{ asset_prefix }}assets/illustrations-v2/hero-shared-workbench.svg" alt="" width="400" height="320" class="page-cover-illus" />
+    <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-dark.svg" alt="" width="400" height="320" class="page-cover-illus ax-cover ax-cover--dark" />
+    <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-light.svg" alt="" width="400" height="320" class="page-cover-illus ax-cover ax-cover--light" hidden />
     <div class="hero-status-pill" data-ui-stage data-hero-ticker aria-live="polite"></div>
   </div>
 </section>
@@ -60,7 +61,10 @@
         <span class="pattern-num">{{ card.number }}</span>
         {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
       </div>
-      <img src="{{ asset_prefix }}assets/illustrations-v2/{{ card.illustrationId }}.svg" alt="" width="160" height="120" loading="lazy" />
+      <div class="pattern-cover-frame">
+        <img src="{{ asset_prefix }}assets/covers-v2/{{ card.coverBase }}-dark.svg" alt="" width="200" height="160" loading="lazy" class="ax-cover ax-cover--dark" />
+        <img src="{{ asset_prefix }}assets/covers-v2/{{ card.coverBase }}-light.svg" alt="" width="200" height="160" loading="lazy" class="ax-cover ax-cover--light" hidden />
+      </div>
       <h3>{{ card.title }}</h3>
       <p>{{ card.oneLine }}</p>
     </a>

@@ -10,6 +10,28 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+ILLUSTRATION_TO_COVER = {
+    "hero-shared-workbench": "cover-hero",
+    "3-1-delegating-a-task": "cover-3-1-delegating-a-task",
+    "3-2-plan-and-scope": "cover-3-2-plan-and-scope",
+    "3-3-background-work-and-progress": "cover-3-3-background-work-and-progress",
+    "3-4-approval-ladder": "cover-3-4-approval-ladder",
+    "3-5-review-queue": "cover-3-5-review-queue",
+    "3-6-undo-revert-log": "cover-3-6-undo-revert-log",
+    "3-7-errors-and-recovery": "cover-3-7-errors-and-recovery",
+    "3-8-identity-presence-explainability": "cover-3-8-identity-presence-explainability",
+    "3-9-memory-and-context": "cover-3-9-memory-and-context",
+    "3-10-many-agents-handoffs-conflicts": "cover-3-10-many-agents-handoffs-conflicts",
+    "3-11-design-system-read-by-agents": "cover-3-11-design-system-read-by-agents",
+    "4-state-vocabulary": "cover-4-state-vocabulary",
+}
+
+
+def cover_base(illustration_id: str | None) -> str | None:
+    if not illustration_id:
+        return None
+    return ILLUSTRATION_TO_COVER.get(illustration_id, f"cover-{illustration_id}")
+
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -362,6 +384,7 @@ def main() -> None:
                 "title": c["title"],
                 "oneLine": c["oneLine"],
                 "illustrationId": p["illustrationId"],
+                "coverBase": cover_base(p["illustrationId"]),
                 "proposal": p.get("proposal", False),
             }
         )

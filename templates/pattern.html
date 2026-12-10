@@ -31,7 +31,7 @@
   <section class="stage-band" data-ui-stage>
     <div class="pattern-stage-toolbar">
       {% if page.demos|length > 1 %}
-      <div class="demo-segmented" role="tablist" aria-label="Demo views">
+      <div class="demo-segmented v2-segmented" role="tablist" aria-label="Demo views">
         {% for demo in page.demos %}
         <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo_labels.get(demo, demo) }}</button>
         {% endfor %}
@@ -49,7 +49,7 @@
               <div class="kw-demo-sr" aria-live="polite"></div>
             </div>
           </div>
-          <div class="contrast-bar" data-contrast-bar role="tablist" aria-label="Do and don't comparison">
+          <div class="contrast-bar v2-segmented demo-segmented" data-contrast-bar role="tablist" aria-label="Do and don't comparison">
             <button type="button" role="tab" data-contrast-mode="dont" aria-selected="false">Don't</button>
             <button type="button" role="tab" data-contrast-mode="do" aria-selected="true">Do</button>
           </div>
