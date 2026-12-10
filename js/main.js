@@ -1,6 +1,7 @@
 import { SYSTEMS } from "./systems.js";
 import { HERO_ACTIVE, HERO_VARIANTS } from "./hero.js";
-import { mountAllDemos } from "./demos/registry.js";
+import { mountAllDemos, mountDemo } from "./demos/registry.js";
+import { initInspector, initDemoSegments } from "./components/inspector.js";
 import { mountIllustrations } from "./illustrations.js";
 
 const TOC = [
@@ -36,13 +37,14 @@ function applyHero() {
   const secondary = document.getElementById("hero-secondary");
   if (title) title.textContent = h.title;
   if (sub) sub.textContent = h.subhead;
+  const base = document.querySelector('meta[name="ax-base"]')?.getAttribute("content") || "";
   if (primary) {
     primary.textContent = h.primary.label;
-    primary.href = h.primary.href;
+    primary.href = h.primary.href.startsWith("#") ? h.primary.href : base + h.primary.href;
   }
   if (secondary) {
     secondary.textContent = h.secondary.label;
-    secondary.href = h.secondary.href;
+    secondary.href = h.secondary.href.startsWith("#") ? h.secondary.href : base + h.secondary.href;
   }
   document.title = `${h.title} · AX Guidebook`;
   const desc = document.querySelector('meta[name="description"]');
@@ -232,7 +234,46 @@ function markProposalPatterns() {
   });
 }
 
-async function boot() {
+function initMultipageTheme() {
+  initTheme();
+  document.getElementById("theme-toggle-footer")?.addEventListener("click", () => {
+    document.getElementById("theme-toggle")?.click();
+  });
+}
+
+function initLandingTicker() {
+  const el = document.querySelector("[data-hero-ticker]");
+  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (el) el.textContent = "Working · Needs input · Ready for review · Completed";
+    return;
+  }
+  const states = [
+    { t: "Working", person: false },
+    { t: "Needs input", person: true },
+    { t: "Ready for review", person: true },
+    { t: "Completed", person: false },
+  ];
+  let i = 0;
+  let loops = 0;
+  const tick = () => {
+    const s = states[i % states.length];
+    el.innerHTML = `<span class="status-ticker-row${s.person ? " kw-person" : ""}">${s.t}</span>`;
+    i += 1;
+    if (i % states.length === 0) loops += 1;
+    if (loops < 1) setTimeout(tick, 3000);
+  };
+  tick();
+}
+
+async function bootMultipage() {
+  initMultipageTheme();
+  initInspector();
+  initDemoSegments();
+  initLandingTicker();
+  await mountIllustrations();
+}
+
+async function bootFull() {
   applyHero();
   buildToc();
   initProgress();
@@ -244,6 +285,18 @@ async function boot() {
   markProposalPatterns();
   await mountIllustrations();
   mountAllDemos();
+}
+
+async function boot() {
+  if (document.body.classList.contains("site-full-guide")) {
+    await bootFull();
+    return;
+  }
+  if (document.body.classList.contains("site-multipage")) {
+    await bootMultipage();
+    return;
+  }
+  await bootFull();
 }
 
 boot();

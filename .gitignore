@@ -1,2 +1,5 @@
 node_modules/
+_site/
+guide-body.html
+scripts/__pycache__/
 _site/scripts/__pycache__/

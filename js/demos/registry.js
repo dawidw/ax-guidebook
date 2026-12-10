@@ -713,3 +713,33 @@ export function mountAllDemos() {
     });
   });
 }
+
+/** Mount one demo into a bare stage element (multi-page pattern pages). */
+export function mountDemo(demoId, stageEl) {
+  if (!stageEl) return null;
+  const meta = DEMOS[demoId];
+  if (!meta) return null;
+  stageEl.classList.add("kw-stage", "kw-size-wide");
+  const wrap = stageEl.closest(".kw-stage-wrap") || stageEl.parentElement;
+  if (wrap && !wrap.classList.contains("kw-stage-wrap")) {
+    const shell = document.createElement("div");
+    shell.className = "kw-stage-wrap is-compact";
+    stageEl.replaceWith(shell);
+    shell.appendChild(stageEl);
+  } else if (wrap) {
+    wrap.classList.add("is-compact");
+  }
+  const live = stageEl.parentElement?.querySelector("[aria-live]") || document.createElement("div");
+  if (!live.parentElement) {
+    live.className = "kw-demo-sr";
+    live.setAttribute("aria-live", "polite");
+    stageEl.parentElement?.appendChild(live);
+  }
+  const rerender = () =>
+    meta.mount(stageEl, {
+      live,
+      compact: true,
+      rerender,
+    });
+  return rerender();
+}

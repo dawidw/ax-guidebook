@@ -8,6 +8,7 @@
     {% if noindex %}<meta name="robots" content="noindex, follow" />{% else %}<meta name="robots" content="index, follow" />{% endif %}
     <link rel="canonical" href="{{ canonical_url }}" />
     <meta name="theme-color" content="#000000" />
+    <meta name="ax-base" content="{{ base_path }}" />
     <meta property="og:type" content="{{ og_type }}" />
     <meta property="og:title" content="{{ og_title }}" />
     <meta property="og:description" content="{{ meta_description }}" />
@@ -25,7 +26,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset_prefix }}css/main.css" />
     <link rel="stylesheet" href="{{ asset_prefix }}css/kettlewick.css" />
+    <link rel="stylesheet" href="{{ asset_prefix }}css/components.css" />
     {% if hash_redirect_script %}{{ hash_redirect_script | safe }}{% endif %}
+    <script>if(location.hash&&/demo-d/.test(location.hash))document.documentElement.dataset.pendingDemoHash=location.hash;</script>
     <script>
       (function () {
         try {
@@ -36,7 +39,7 @@
     </script>
     {% block head_extra %}{% endblock %}
   </head>
-  <body class="site-multipage">
+  <body class="site-multipage{% if page_id == 'full' %} site-full-guide{% endif %}">
     <header class="site-nav" data-site-nav style="height: 56px">
       <div class="site-nav-inner">
         <a class="site-wordmark" href="{{ base_path }}"><b>AX Guidebook</b></a>

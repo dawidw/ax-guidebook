@@ -32,14 +32,17 @@
     {% if page.demos|length > 1 %}
     <div class="demo-segmented" role="tablist" aria-label="Demo views">
       {% for demo in page.demos %}
-      <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo | upper }}</button>
+      <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo }}</button>
       {% endfor %}
     </div>
     {% endif %}
     <div class="stage-band-grid">
       <div class="stage-demo-wrap">
         {% for demo in page.demos %}
-        <div class="demo-stage" id="demo-{{ demo }}" data-demo="{{ demo }}" {% if not loop.first %}hidden{% endif %}></div>
+        <div class="kw-stage-wrap is-compact">
+          <div class="demo-stage kw-stage" id="demo-{{ demo }}" data-demo="{{ demo }}" {% if not loop.first %}hidden{% endif %}></div>
+          <div class="kw-demo-sr" aria-live="polite"></div>
+        </div>
         {% endfor %}
       </div>
       <aside class="inspector-panel" data-inspector>
@@ -65,8 +68,11 @@
     </div>
   </section>
 
-  <section class="pattern-more guide-main reading-column">
-    {{ body_html | safe }}
+  <section class="pattern-more reading-column">
+    <details class="ax-expander" hidden="until-found">
+      <summary>Why and when</summary>
+      <div class="pattern-more-body">{{ body_html | safe }}</div>
+    </details>
   </section>
 
   {% if related_cards %}

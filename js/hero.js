@@ -14,8 +14,8 @@ export const HERO_VARIANTS = {
     title: "Your agent can act. Can your interface keep up?",
     subhead:
       "A practical guide to designing agentic experience: delegating, planning, waiting, approving, reviewing, undoing. Patterns, states, copy and a pre-ship checklist, written by a designer for designers.",
-    primary: { label: "Start with the principles", href: "#principles" },
-    secondary: { label: "Jump to the checklist", href: "#checklist" },
+    primary: { label: "Start with the workflow", href: "patterns/delegating-a-task/" },
+    secondary: { label: "Jump to the checklist", href: "checklist/" },
   },
   C: {
     title: "Design the agent's side of the work.",

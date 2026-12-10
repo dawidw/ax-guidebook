@@ -169,7 +169,7 @@ def redirect_script(redirects: dict[str, str], base_path: str) -> str:
   var raw = location.hash.replace(/^#/, "");
   if (!raw) return;
   var target = map[raw];
-  if (target) location.replace(base + target.replace(/^\\//, ""));
+  if (target) location.replace(base.replace(/\\/$/, "") + (target.charAt(0) === "/" ? target : "/" + target));
 }})();
 </script>"""
 
@@ -273,6 +273,8 @@ def main() -> None:
 
     base_path = config["basePath"]
     base_url = config["baseUrl"].rstrip("/") + base_path
+    if not base_url.endswith("/"):
+        base_url += "/"
 
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_guide_html.py")], check=True)
     guide = GUIDE.read_text(encoding="utf-8")
@@ -298,13 +300,13 @@ def main() -> None:
         page_title, meta_desc = meta_for_page(page_id, cards, pages_data)
         page_meta = pages_data["pages"].get(page_id, {})
         path = page_meta.get("path", "/")
-        canonical = base_url.rstrip("/") + path.lstrip("/")
-        if not canonical.endswith("/") and not path.endswith(".html"):
-            canonical += "/" if path != "/" else ""
-        asset_prefix = "../" * depth if depth else ""
+        canonical = base_url + path.lstrip("/")
+        if path == "/":
+            canonical = base_url
         return {
+            "page_id": page_id,
             "base_path": base_path,
-            "asset_prefix": asset_prefix,
+            "asset_prefix": base_path,
             "base_url": base_url,
             "page_title": page_title,
             "meta_description": meta_desc,
@@ -315,7 +317,7 @@ def main() -> None:
             "noindex": page_meta.get("noindex", False),
             "nav_links": nav_links,
             "current_nav": page_meta.get("navId"),
-            "hash_redirect_script": hash_script if page_id in ("landing",) else None,
+            "hash_redirect_script": hash_script if page_id in ("landing", "404") else None,
         }
 
     # Landing
@@ -416,6 +418,7 @@ def main() -> None:
 
     # 404
     ctx404 = base_ctx("landing", 0)
+    ctx404["page_id"] = "404"
     ctx404["hash_redirect_script"] = hash_script
     write_page(env, "404.html", "404.html", **ctx404)
 
