@@ -1860,9 +1860,29 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   flex: 1 1 200px;
 }
 
+.site-multipage .how-to-read-intro {
+  max-width: var(--read-col);
+  margin: 12px 0 20px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
 .site-multipage .how-to-read-panel {
   max-width: var(--read-col);
   margin-top: 16px;
+}
+
+.site-multipage .market-page .market-matrix-wrap {
+  max-width: var(--container);
+  margin: 32px auto;
+  padding: 0 max(20px, calc((100% - var(--container)) / 2));
+}
+
+.site-multipage .market-page .guide-body {
+  max-width: var(--read-col);
+  margin: 0 auto;
+  padding: 0 max(20px, calc((100% - var(--container)) / 2));
 }
 
 .site-multipage .wia-opinion-chips {

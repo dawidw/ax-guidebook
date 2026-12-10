@@ -60,6 +60,7 @@
 
   <section id="how-to-read" class="wia-section guide-legend wia-contained" data-how-to-read>
     <h2>How to read this guide</h2>
+    {% if how_to_read_intro %}<div class="how-to-read-intro prose-compact">{{ how_to_read_intro | safe }}</div>{% endif %}
     <div class="v2-segmented wia-read-tabs" role="tablist" aria-label="Pattern chapter parts">
       {% for tab in how_to_read_tabs %}
       <button type="button" role="tab" data-read-tab="{{ tab.id }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ tab.label }}</button>
@@ -72,7 +73,7 @@
     {% endfor %}
     <div class="wia-proposal-note wia-proposal-contained">
       <span class="label proposal">Proposal</span>
-      <p>A few patterns are my own proposals for gaps I could not find covered. They are marked Proposal and should be read as starting points to test, not settled rules.</p>
+      <p>{{ how_to_read_proposal_note }}</p>
     </div>
   </section>
 
