@@ -1,0 +1,75 @@
+{
+  "slug": "design-system-for-agents",
+  "demos": [
+    "d11"
+  ],
+  "form": {
+    "sticky": "cover",
+    "sticky_demo": null,
+    "term_callout": "Read"
+  },
+  "contrast": {
+    "do": [
+      "Ship all three layers. Reading without checking means the agent drifts.",
+      "Write usage rules as rules (\"Use Banner for page level messages, not Toast\"), not as mood.",
+      "Include your agent patterns in what the agent can read, so agents build AX correctly too."
+    ],
+    "dont": [
+      "Rely on the agent's training data for current guidance.",
+      "Treat an MCP server as the finish line. It is the access layer, not the quality layer."
+    ]
+  },
+  "transition": {
+    "text": "Next in Ana's week: vocabulary and agent copy.",
+    "next_href": "state-vocabulary/",
+    "next_label": "State vocabulary and agent copy"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": null,
+      "title": "Where we are",
+      "statement": "The other half of AX: designing with agents. Coding agents now build interfaces from your design system. If they cannot read it, they guess, and their guesses are trained on last year's docs. **When to use:** If your team, or anyone using your system, builds UI with coding agents. **Anatomy, three layers**",
+      "paragraphs": []
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "What this pattern covers",
+      "paragraphs": [
+        "**Read:** docs as Markdown pages or an llms.txt index, so an agent can load current guidance."
+      ],
+      "bullets": [
+        "**Read:** docs as Markdown pages or an llms.txt index, so an agent can load current guidance.",
+        "**Ask:** an MCP server, so an agent can look up components, tokens and usage rules when it needs them.",
+        "**Check:** rules, linters or audits that verify the result follows the system."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d11",
+      "slot": "docs",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "If your team, or anyone using your system, builds UI with coding agents.",
+      "anatomy": [],
+      "states": "",
+      "copy_examples": []
+    },
+    {
+      "type": "inspector",
+      "demo": "d11",
+      "slot": "docs",
+      "panel": "anatomy",
+      "heading": "Anatomy in the demo"
+    }
+  ]
+}

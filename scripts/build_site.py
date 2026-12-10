@@ -432,6 +432,165 @@ DEMO_TAB_LABELS = {
     "d13": "Copy",
 }
 
+# Pages whose demo tabs are scenarios (label + caption under stage).
+PATTERN_SCENARIO_SWITCHERS: dict[str, dict[str, str]] = {
+    "background-work-and-progress": {
+        "d3": "The agent keeps working on the task while you do something else; each card shows status and trace.",
+        "d3b": "You correct the run mid-flight with pause, a new instruction, or stop.",
+        "d3c": "You closed the tab; when agents need you, the same summary reaches you on the menu bar and lock screen.",
+    },
+    "plan-and-scope": {
+        "d2": "The agent shows numbered steps, what it will touch, and editable assumptions before work starts.",
+        "d2b": "A usage meter pauses at your limit so you can add capacity or finish with what you have.",
+    },
+    "many-agents-handoffs-and-conflicts": {
+        "d10a": "One parent task lists nested agents with a visible handoff line between them.",
+        "d10b": "A person and an agent both changed the same field; you see both versions before resolving.",
+    },
+    "identity-presence-and-explainability": {
+        "d8": "Hexagon agent mark, round people avatars, and fixed attribution on a shared record.",
+        "d8b": "AI-produced text carries a marker, sources on explain, and restore after your edit.",
+    },
+}
+
+
+def pattern_narrative_path(slug: str) -> Path | None:
+    path = ROOT / "data" / "pattern-narrative" / f"{slug}.json"
+    return path if path.is_file() else None
+
+
+PATTERN_ARTICLE_IDS: dict[str, str] = {
+    "delegating-a-task": "pattern-1-delegating-a-task",
+    "plan-and-scope": "pattern-2-plan-and-scope",
+    "background-work-and-progress": "pattern-3-background-work-and-progress",
+    "approval-ladder": "pattern-4-asking-for-approval-the-approval-ladde",
+    "review-queue": "pattern-5-handing-off-the-result-the-review-queu",
+    "undo-and-revert-log": "pattern-6-undo-and-the-revert-log",
+    "errors-and-recovery": "pattern-7-errors-and-recovery",
+    "identity-and-explainability": "pattern-8-identity-presence-and-explainability",
+    "memory-and-context": "pattern-9-memory-and-context",
+    "many-agents": "pattern-10-many-agents-handoffs-and-conflicts",
+    "design-system-for-agents": "pattern-11-your-design-system-read-by-agents",
+}
+
+
+def prepare_pattern_narrative(data: dict) -> dict:
+    """Render markdown bullets/paragraphs in narrative sections for templates."""
+    out = dict(data)
+    sections: list[dict] = []
+    timeline: list[dict] = []
+    for i, sec in enumerate(data.get("sections", [])):
+        sec = dict(sec)
+        if sec.get("type") == "beat":
+            sec.setdefault("id", f"beat-{i}")
+            if sec.get("time"):
+                timeline.append(
+                    {
+                        "id": sec["id"],
+                        "time": sec["time"],
+                        "label": (sec.get("title") or "")[:48],
+                    }
+                )
+            for key in ("statement", "note", "cite", "quote", "stat_label", "stat_caption"):
+                if sec.get(key):
+                    sec[key] = md_inline(str(sec[key]).strip())
+            if sec.get("stat_value"):
+                sec["stat_value"] = md_inline(str(sec["stat_value"]).strip())
+            if sec.get("paragraphs"):
+                sec["paragraphs_html"] = "".join(intro_paragraph_html(p) for p in sec["paragraphs"])
+            if sec.get("bullets"):
+                items = "".join(f"<li>{md_inline(b)}</li>" for b in sec["bullets"])
+                sec["bullets_html"] = f"<ul>{items}</ul>"
+            if sec.get("prose_after_bullets"):
+                sec["prose_after_html"] = "".join(intro_paragraph_html(p) for p in sec["prose_after_bullets"])
+        elif sec.get("type") == "demo":
+            if sec.get("intro_paragraphs"):
+                sec["intro_paragraphs_html"] = "".join(
+                    intro_paragraph_html(p) for p in sec["intro_paragraphs"]
+                )
+            if sec.get("intro_statement"):
+                sec["intro_statement"] = md_inline(sec["intro_statement"].strip())
+        sections.append(sec)
+    out["sections"] = sections
+    out["timeline"] = timeline
+    form = dict(out.get("form") or {})
+    form.setdefault("sticky", "cover")
+    out["form"] = form
+    return out
+
+
+def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: str, cards: dict) -> str:
+    """Fill template context for narrative pattern pages. Returns template name."""
+    nar_path = pattern_narrative_path(page_id)
+    if not nar_path:
+        return "pattern"
+    narrative = prepare_pattern_narrative(load_json(nar_path))
+    ctx["pattern_narrative"] = narrative
+    ctx["narrative_form"] = narrative["form"]
+    ctx["narrative_timeline"] = narrative.get("timeline") or []
+    ctx["pattern_article_id"] = PATTERN_ARTICLE_IDS.get(page_id, "")
+    ctx["pattern_explainer_html"] = ""
+    ctx["use_when"] = ""
+    fields = extract_pattern_fields(html_for_markdown(md_chunk) if md_chunk else "")
+    ctx["lead"] = fields.get("lead") or ""
+    if not ctx["lead"]:
+        for sec in narrative.get("sections", []):
+            if sec.get("type") == "beat" and sec.get("paragraphs"):
+                ctx["lead"] = first_sentence(sec["paragraphs"][0])
+                break
+    demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
+    demo_ids = narrative.get("demos") or pinfo.get("demos", [])
+    contrast = narrative.get("contrast") or {}
+    demo_meta: dict[str, dict] = {}
+    for d in demo_ids:
+        if d not in demos_interactions:
+            continue
+        entry = dict(demos_interactions[d])
+        if contrast.get("do") or contrast.get("dont"):
+            entry["contrast"] = contrast
+        demo_meta[d] = entry
+    ctx["demo_meta_json"] = json.dumps(demo_meta, separators=(",", ":"))
+    ctx["demo_labels"] = DEMO_TAB_LABELS
+    idx = PATTERN_SLUGS.index(page_id) + 1
+    ctx["pattern_index"] = idx
+    ctx["workflow_ticks"] = [
+        {
+            "index": n + 1,
+            "number": cards["patterns"][PATTERN_SLUGS[n]]["number"],
+            "slug": PATTERN_SLUGS[n],
+            "title": cards["patterns"][PATTERN_SLUGS[n]]["title"],
+            "current": PATTERN_SLUGS[n] == page_id,
+        }
+        for n in range(11)
+    ]
+    ctx["related_cards"] = pattern_related_cards(page_id, pinfo, cards)
+    ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
+    return "pattern-narrative"
+
+
+def inject_pattern_narratives_into_full(full_html: str, env: Environment, base_path: str) -> str:
+    for slug in PATTERN_SLUGS:
+        nar_path = pattern_narrative_path(slug)
+        if not nar_path:
+            continue
+        article_id = PATTERN_ARTICLE_IDS[slug]
+        narrative = prepare_pattern_narrative(load_json(nar_path))
+        fragment = env.get_template("_pattern_narrative_full_embed.html").render(
+            pattern_narrative=narrative,
+            demo_labels=DEMO_TAB_LABELS,
+            base_path=base_path,
+        )
+        pattern = re.compile(
+            rf'(<article class="pattern" id="{re.escape(article_id)}">\s*<h3 class="pattern-title">.*?</h3>)(.*?)(</article>)',
+            re.DOTALL | re.IGNORECASE,
+        )
+
+        def repl(m: re.Match[str], frag: str = fragment) -> str:
+            return m.group(1) + frag + m.group(3)
+
+        full_html = pattern.sub(repl, full_html, count=1)
+    return full_html
+
 
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -558,11 +717,18 @@ def extract_pattern_why_when(md_chunk: str) -> str:
     if not m:
         return ""
     prose = m.group(1).strip()
-    for marker in ("**Illustration:**", "**Seen in:**", "**Status:**"):
+    for marker in ("**When to use:**", "**Illustration:**", "**Seen in:**", "**Status:**"):
         idx = prose.find(marker)
         if idx != -1:
             prose = prose[:idx].strip()
-    return md_prose_to_html(prose)
+    html = md_prose_to_html(prose)
+    html = re.sub(
+        r'<h4 class="guide-label">When to use</h4>\s*<p>.*?</p>\s*',
+        "",
+        html,
+        flags=re.I | re.DOTALL,
+    )
+    return html.strip()
 
 
 def extract_contrast_lists(body_html: str) -> dict[str, list[str]]:
@@ -1048,7 +1214,7 @@ def main() -> None:
 
         md_chunk = sections.get(page_id, "")
         if page_id == "full":
-            ctx["body_html"] = full_body
+            ctx["body_html"] = inject_pattern_narratives_into_full(full_body, env, base_path)
             ctx["demos_meta_json"] = json.dumps(
                 load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {}),
                 separators=(",", ":"),
@@ -1063,44 +1229,49 @@ def main() -> None:
                 else "Eleven patterns along the flow of agentic work."
             )
         elif tpl == "pattern":
-            body = html_for_markdown(md_chunk) if md_chunk else ""
-            fields = extract_pattern_fields(body)
-            ctx.update(fields)
-            explainer = extract_pattern_why_when(md_chunk)
-            ctx["why_when_html"] = explainer
-            ctx["pattern_explainer_html"] = explainer
-            ctx["demo_previews"] = {
-                d: demo_preview_path(d) for d in pinfo.get("demos", []) if demo_preview_path(d)
-            }
-            demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
-            page_demos = pinfo.get("demos", [])
-            contrast = extract_contrast_lists(body)
-            demo_meta: dict[str, dict] = {}
-            for d in page_demos:
-                if d not in demos_interactions:
-                    continue
-                entry = dict(demos_interactions[d])
-                if contrast["do"] or contrast["dont"]:
-                    entry["contrast"] = contrast
-                demo_meta[d] = entry
-            ctx["demo_meta_json"] = json.dumps(demo_meta, separators=(",", ":"))
-            ctx["demo_labels"] = DEMO_TAB_LABELS
-            ctx["demo_captions"] = DEMO_CAPTION_LABELS
-            ctx["demo_captions_json"] = json.dumps(DEMO_CAPTION_LABELS, separators=(",", ":"))
-            idx = PATTERN_SLUGS.index(page_id) + 1
-            ctx["pattern_index"] = idx
-            ctx["workflow_ticks"] = [
-                {
-                    "index": n + 1,
-                    "number": cards["patterns"][PATTERN_SLUGS[n]]["number"],
-                    "slug": PATTERN_SLUGS[n],
-                    "title": cards["patterns"][PATTERN_SLUGS[n]]["title"],
-                    "current": PATTERN_SLUGS[n] == page_id,
+            nar_tpl = apply_pattern_narrative_ctx(ctx, page_id, pinfo, md_chunk, cards)
+            ctx["pattern_tpl"] = nar_tpl
+            if nar_tpl == "pattern":
+                body = html_for_markdown(md_chunk) if md_chunk else ""
+                fields = extract_pattern_fields(body)
+                ctx.update(fields)
+                explainer = extract_pattern_why_when(md_chunk)
+                ctx["why_when_html"] = explainer
+                ctx["pattern_explainer_html"] = explainer
+                ctx["demo_previews"] = {
+                    d: demo_preview_path(d) for d in pinfo.get("demos", []) if demo_preview_path(d)
                 }
-                for n in range(11)
-            ]
-            ctx["related_cards"] = pattern_related_cards(page_id, pinfo, cards)
-            ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
+                demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get(
+                    "demos", {}
+                )
+                page_demos = pinfo.get("demos", [])
+                contrast = extract_contrast_lists(body)
+                demo_meta: dict[str, dict] = {}
+                for d in page_demos:
+                    if d not in demos_interactions:
+                        continue
+                    entry = dict(demos_interactions[d])
+                    if contrast["do"] or contrast["dont"]:
+                        entry["contrast"] = contrast
+                    demo_meta[d] = entry
+                ctx["demo_meta_json"] = json.dumps(demo_meta, separators=(",", ":"))
+                ctx["demo_labels"] = DEMO_TAB_LABELS
+                ctx["demo_captions"] = DEMO_CAPTION_LABELS
+                ctx["demo_captions_json"] = json.dumps(DEMO_CAPTION_LABELS, separators=(",", ":"))
+                idx = PATTERN_SLUGS.index(page_id) + 1
+                ctx["pattern_index"] = idx
+                ctx["workflow_ticks"] = [
+                    {
+                        "index": n + 1,
+                        "number": cards["patterns"][PATTERN_SLUGS[n]]["number"],
+                        "slug": PATTERN_SLUGS[n],
+                        "title": cards["patterns"][PATTERN_SLUGS[n]]["title"],
+                        "current": PATTERN_SLUGS[n] == page_id,
+                    }
+                    for n in range(11)
+                ]
+                ctx["related_cards"] = pattern_related_cards(page_id, pinfo, cards)
+                ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
         else:
             ctx["subnav"] = None
             if page_id not in ("what-is-ax", "principles", "state-vocabulary", "patterns"):
@@ -1278,7 +1449,12 @@ def main() -> None:
                     ctx["state_vocab_rows"][4],
                 )
 
-        page_tpl = "patterns.html" if page_id == "patterns" else f"{tpl}.html"
+        if page_id == "patterns":
+            page_tpl = "patterns.html"
+        elif tpl == "pattern" and ctx.get("pattern_tpl") == "pattern-narrative":
+            page_tpl = "pattern-narrative.html"
+        else:
+            page_tpl = f"{tpl}.html"
         out_file = f"{rel}index.html" if not rel.endswith(".html") else rel
         write_page(env, out_file, page_tpl, **ctx)
 

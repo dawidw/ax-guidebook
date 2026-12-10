@@ -22,6 +22,18 @@
   height: 120px;
 }
 
+.ax-cover-host.ax-cover--pattern-hero {
+  width: 400px;
+  height: 320px;
+  max-width: 100%;
+}
+
+.ax-cover-host.ax-cover--pattern-hero svg {
+  width: 400px;
+  height: 320px;
+  max-width: 100%;
+}
+
 .ax-cover-host.ax-cover--card {
   width: 200px;
   height: 160px;

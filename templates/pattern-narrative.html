@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% from "_ax_cover.html" import ax_cover %}
+{% from "_editorial.html" import editorial_term_callout %}
+{% block workflow_rail %}
+<nav class="workflow-rail" aria-label="Pattern workflow" data-workflow-rail>
+  <div class="workflow-rail-inner">
+    <ol class="workflow-ticks">
+      {% for tick in workflow_ticks %}
+      <li><a class="workflow-step-link" href="{{ base_path }}patterns/{{ tick.slug }}/" {% if tick.current %}aria-current="step"{% endif %} title="{{ tick.number }} {{ tick.title }}"><span class="workflow-step-num">{{ tick.number }}</span><span class="workflow-step-name">{{ tick.title }}</span></a></li>
+      {% endfor %}
+    </ol>
+    <span class="workflow-label">{{ pattern_index }} of 11</span>
+  </div>
+</nav>
+{% endblock %}
+{% block content %}
+<article class="pattern-page pattern-narrative-page v2-page" data-pattern-narrative>
+  <header class="pattern-page-header pattern-narrative-header">
+    <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}patterns/">Patterns</a> / {{ page.number }}</p>
+    <div class="pattern-header-row pattern-narrative-header-row">
+      <div class="pattern-header-copy">
+        <p class="pattern-narrative-number" aria-hidden="true">{{ page.number }}</p>
+        <div class="pattern-title-row">
+          <h1>{{ page.title }}</h1>
+          {% if page.proposal %}<span class="label proposal pattern-proposal-badge">Proposal</span>{% endif %}
+        </div>
+        {% if lead %}<p class="pattern-lead">{{ lead }}</p>{% endif %}
+      </div>
+      {% if cover_base and narrative_form.sticky != 'cover' %}{{ ax_cover(cover_base, 'pattern-hero', true) }}{% endif %}
+    </div>
+  </header>
+
+  <div class="pattern-narrative-layout">
+    {% if narrative_timeline %}
+    <nav class="pattern-day-rail" aria-label="Day timeline">
+      <ol class="pattern-day-rail-list">
+        {% for mark in narrative_timeline %}
+        <li>
+          <a class="pattern-day-rail-link" href="#beat-{{ mark.id }}" data-rail-beat="{{ mark.id }}">
+            <span class="pattern-day-rail-time">{{ mark.time }}</span>
+            {% if mark.label %}<span class="pattern-day-rail-label">{{ mark.label }}</span>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+    </nav>
+    {% endif %}
+
+    <div class="pattern-narrative-main">
+      <div class="pattern-narrative-shell">
+        {% include "_pattern_narrative_body.html" %}
+      </div>
+
+      <section class="pattern-more pattern-more-column">
+        <div class="pattern-detail-head">
+          <h2>More detail</h2>
+          <button type="button" class="link-arrow" data-expand-all>Expand all</button>
+        </div>
+        <details class="ax-expander pattern-more-expander">
+          <summary>Sources and where it appears</summary>
+          <p class="pattern-more-note">Patterns draw on the guides cited in <a href="{{ base_path }}sources/">Sources</a>. Kettlewick demos use fictional sample data. Seen in and illustration notes stay in the <a href="{{ base_path }}full/#{{ pattern_article_id }}">whole guide</a> chapter.</p>
+        </details>
+        {% if page.illustrationId %}
+        <details class="ax-expander pattern-more-expander">
+          <summary>Illustration note</summary>
+          <p class="pattern-more-note">Decorative cover only. Kettlewick shows a working preview of the pattern.</p>
+        </details>
+        {% endif %}
+      </section>
+
+      {% if related_cards %}
+      <section class="pattern-related">
+        <p class="related-label">Related</p>
+        <ul class="related-chips">
+          {% for rel in related_cards %}
+          <li><a href="{{ base_path }}{{ rel.href }}">{{ rel.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <nav class="prev-next" aria-label="Guide pages">
+        {% if prev_page %}
+        <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+          <div class="prev-next-text">
+            <span>Previous</span>
+            <strong>{{ prev_page.label }}</strong>
+          </div>
+          {% if prev_page.coverBase %}{{ ax_cover(prev_page.coverBase, 'thumb', false) }}{% endif %}
+        </a>
+        {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
+        {% if next_page %}
+        <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+          <div class="prev-next-text">
+            <span>Next</span>
+            <strong>{{ next_page.label }}</strong>
+          </div>
+          {% if next_page.coverBase %}{{ ax_cover(next_page.coverBase, 'thumb', false) }}{% endif %}
+        </a>
+        {% endif %}
+      </nav>
+    </div>
+
+    <aside class="pattern-narrative-sticky" data-narrative-sticky>
+      {{ editorial_term_callout(narrative_form.term_callout) }}
+      {% if narrative_form.sticky == 'cover' and cover_base %}
+      <div class="pattern-narrative-sticky-cover">{{ ax_cover(cover_base, 'pattern-hero', true) }}</div>
+      {% elif narrative_form.sticky == 'demo' and narrative_form.sticky_demo %}
+      <p class="pattern-narrative-demo-label">{{ demo_labels.get(narrative_form.sticky_demo, narrative_form.sticky_demo) }} · Kettlewick</p>
+      <div class="pattern-narrative-demo pattern-narrative-demo--sticky" data-narrative-demo="{{ narrative_form.sticky_demo }}" data-narrative-slot="sticky">
+        <div class="stage-stage-shell pattern-narrative-stage-shell">
+          <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
+          <div class="kw-stage-wrap is-stage-scaled">
+            <div class="demo-stage kw-stage" id="demo-{{ narrative_form.sticky_demo }}-sticky" data-demo="{{ narrative_form.sticky_demo }}"></div>
+          </div>
+          <div class="kw-demo-sr" aria-live="polite"></div>
+        </div>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+
+  <script type="application/json" id="demo-meta">{{ demo_meta_json | safe }}</script>
+</article>
+{% endblock %}
+{% block page_scripts %}
+<script type="module" src="{{ asset_prefix }}js/pages/pattern-narrative.js?v={{ asset_v }}"></script>
+{% endblock %}

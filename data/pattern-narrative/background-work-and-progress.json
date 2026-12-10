@@ -1,0 +1,124 @@
+{
+  "slug": "background-work-and-progress",
+  "demos": [
+    "d3",
+    "d3b",
+    "d3c"
+  ],
+  "form": {
+    "sticky": "demo",
+    "sticky_demo": "d3",
+    "term_callout": "Trace"
+  },
+  "contrast": {
+    "do": [
+      "Use a persistent status, not a spinner. Primer's Delegate pattern asks for a persistent status indicator and progress in the context of the task ([Primer, Delegate](https://primer.style/product/scenario-patterns/delegate/)).",
+      "Describe what is happening, not that something is happening. Fluent's guidance is to say what the AI is doing during waits, like \"Gathering sources\" ([Fluent 2, Responsible AI](https://fluent2.microsoft.design/responsible-AI)).",
+      "Update one status in place instead of adding a new message per step ([GitLab Pajamas, Agents and Flows](https://design.gitlab.com/patterns/duo-agents-and-flows/)).",
+      "Announce state changes to assistive tech. Primer's Copilot accessibility practices cover live regions for state changes ([Primer, Copilot accessibility practices](https://primer.style/accessibility/patterns/copilot-accessibility-practices/))."
+    ],
+    "dont": [
+      "Show every token of reasoning inline by default.",
+      "Make \"Stop\" destroy the work done so far without asking.",
+      "Use progress bars with a percentage the agent cannot actually know."
+    ]
+  },
+  "transition": {
+    "text": "Next in Ana's week: Asking for approval: the approval ladder.",
+    "next_href": "patterns/approval-ladder/",
+    "next_label": "3.4 Asking for approval: the approval ladder"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 10:45",
+      "title": "Where we are",
+      "statement": "The agent is working. The person is not watching. This is where most of an agent's life happens and where most products give it a spinner. **When to use:** Any task that runs longer than a person would stare at a screen, or runs while they do something else. **Anatomy**",
+      "paragraphs": [
+        "Agents keep working after the person closes the tab. The interface for them then lives in the operating system: menu bar, system notifications, a lock screen, a watch."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "What this pattern covers",
+      "paragraphs": [
+        "**Status line.** One sentence, present tense, on the object being worked on: \"Updating page 7 of 12\"."
+      ],
+      "bullets": [
+        "**Status line.** One sentence, present tense, on the object being worked on: \"Updating page 7 of 12\".",
+        "**State badge.** One of the shared states from chapter 4.",
+        "**Trace.** The steps so far, collapsed. Reasoning, tool calls and sources share one shape.",
+        "**Steering controls.** Pause, Add instruction, Stop.",
+        "**Return point.** A link that brings the person back to exactly this view from anywhere: a notification, a task list, a comment."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d3",
+      "slot": "background",
+      "layout": "split",
+      "intro_statement": "The agent is working. The person is not watching. This is where most of an agent's life happens and where most products "
+    },
+    {
+      "type": "demo",
+      "id": "d3b",
+      "slot": "steering",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "demo",
+      "id": "d3c",
+      "slot": "outside",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Any task that runs longer than a person would stare at a screen, or runs while they do something else.",
+      "anatomy": [
+        {
+          "part": "Status line",
+          "desc": "One sentence, present tense, on the object being worked on: \"Updating page 7 of 12\"."
+        },
+        {
+          "part": "State badge",
+          "desc": "One of the shared states from chapter 4."
+        },
+        {
+          "part": "Trace",
+          "desc": "The steps so far, collapsed. Reasoning, tool calls and sources share one shape."
+        },
+        {
+          "part": "Steering controls",
+          "desc": "Pause, Add instruction, Stop."
+        },
+        {
+          "part": "Return point",
+          "desc": "A link that brings the person back to exactly this view from anywhere: a notification, a task list, a comment."
+        }
+      ],
+      "states": "Queued, Working, Needs input, Paused, Completed, Failed, Stopped. Definitions in chapter 4.",
+      "copy_examples": [
+        "Status: \"Reading the support macros (3 of 9)\"",
+        "Waiting on a tool: \"Waiting for the CRM. This usually takes a moment.\"",
+        "Steering confirmation: \"Paused after step 5. Nothing was changed after your pause.\"",
+        "Added instruction: \"Noted: skip archived customers. Applies from step 6.\"",
+        "Stopped: \"Stopped by Ana Kim at step 6. Steps 1 to 5 are kept. Revert them?\""
+      ]
+    },
+    {
+      "type": "inspector",
+      "demo": "d3",
+      "slot": "background",
+      "panel": "anatomy",
+      "heading": "Anatomy in the demo"
+    }
+  ]
+}

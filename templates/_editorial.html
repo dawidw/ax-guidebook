@@ -1,0 +1,57 @@
+{# Reusable editorial primitives: flat tokens, no fills/shadows. #}
+
+{% macro editorial_scene_rule(time, compact=false) -%}
+{% if time %}
+<div class="editorial-scene-rule-wrap{% if compact %} editorial-scene-rule-wrap--compact{% endif %}">
+  <hr class="editorial-scene-rule{% if compact %} editorial-scene-rule--compact{% endif %}" />
+  <span class="editorial-time-on-rule">{{ time }}</span>
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro editorial_term_callout(term) -%}
+{% if term %}
+<p class="editorial-term-callout" aria-hidden="true">{{ term }}</p>
+{% endif %}
+{%- endmacro %}
+
+{% macro editorial_statement(text, modifier='') -%}
+{% if text %}
+<p class="editorial-statement{% if modifier %} editorial-statement--{{ modifier }}{% endif %}">{{ text }}</p>
+{% endif %}
+{%- endmacro %}
+
+{% macro editorial_note(text) -%}
+{% if text %}
+<p class="editorial-note">{{ text }}</p>
+{% endif %}
+{%- endmacro %}
+
+{% macro editorial_cite(text) -%}
+{% if text %}
+<p class="editorial-cite">{{ text }}</p>
+{% endif %}
+{%- endmacro %}
+
+{% macro editorial_quote(text) -%}
+{% if text %}
+<blockquote class="editorial-quote">{{ text }}</blockquote>
+{% endif %}
+{%- endmacro %}
+
+{% macro editorial_prose_main(paragraphs_html, bullets_html, prose_after_html) -%}
+<div class="editorial-prose-main">
+  {% if paragraphs_html %}{{ paragraphs_html | safe }}{% endif %}
+  {% if bullets_html %}{{ bullets_html | safe }}{% endif %}
+  {% if prose_after_html %}{{ prose_after_html | safe }}{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro editorial_prose_gutter(note, cite) -%}
+{% if note or cite %}
+<aside class="editorial-prose-gutter" aria-label="Notes">
+  {{ editorial_note(note) }}
+  {{ editorial_cite(cite) }}
+</aside>
+{% endif %}
+{%- endmacro %}

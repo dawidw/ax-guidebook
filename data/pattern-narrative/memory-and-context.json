@@ -1,0 +1,97 @@
+{
+  "slug": "memory-and-context",
+  "demos": [
+    "d9"
+  ],
+  "form": {
+    "sticky": "cover",
+    "sticky_demo": null,
+    "term_callout": "Memory"
+  },
+  "contrast": {
+    "do": [
+      "Say when something is remembered, at the moment it happens, with an undo.",
+      "Show context in human sentences, not as raw data.",
+      "Let people exclude a memory for one task without deleting it."
+    ],
+    "dont": [
+      "Use remembered information silently in a way that surprises the person.",
+      "Bury memory controls in settings only."
+    ]
+  },
+  "transition": {
+    "text": "Next in Ana's week: Many agents: handoffs and conflicts.",
+    "next_href": "patterns/many-agents/",
+    "next_label": "3.10 Many agents: handoffs and conflicts"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 14:25",
+      "title": "Where we are",
+      "statement": "Agents carry context: what they were told, what they read, what they remember from last time. People need to see and edit that context, or the agent's behaviour feels arbitrary. **When to use:** Any agent that remembers across sessions, or that uses context the person did not explicitly attach in this task. **Anatomy**",
+      "paragraphs": []
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "What this pattern covers",
+      "paragraphs": [
+        "**Context panel.** What the agent is using for this task: attached items, items it found, standing instructions."
+      ],
+      "bullets": [
+        "**Context panel.** What the agent is using for this task: attached items, items it found, standing instructions.",
+        "**Memory list.** What it remembers across tasks, in plain sentences, each removable.",
+        "**Source of memory.** When and from where each memory came.",
+        "**Memory moment.** A visible line when the agent saves something new."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d9",
+      "slot": "memory",
+      "layout": "full",
+      "intro_statement": null
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Any agent that remembers across sessions, or that uses context the person did not explicitly attach in this task.",
+      "anatomy": [
+        {
+          "part": "Context panel",
+          "desc": "What the agent is using for this task: attached items, items it found, standing instructions."
+        },
+        {
+          "part": "Memory list",
+          "desc": "What it remembers across tasks, in plain sentences, each removable."
+        },
+        {
+          "part": "Source of memory",
+          "desc": "When and from where each memory came."
+        },
+        {
+          "part": "Memory moment",
+          "desc": "A visible line when the agent saves something new."
+        }
+      ],
+      "states": "Active, Paused for this task, Forgotten.",
+      "copy_examples": [
+        "Saving: \"I'll remember that invoices go to finance@ first. Undo\"",
+        "Using: \"Using your note from 3 Dec: invoices go to finance@ first.\"",
+        "Panel header: \"What I'm using for this task\""
+      ]
+    },
+    {
+      "type": "inspector",
+      "demo": "d9",
+      "slot": "memory",
+      "panel": "anatomy",
+      "heading": "Anatomy in the demo"
+    }
+  ]
+}
