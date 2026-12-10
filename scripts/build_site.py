@@ -750,6 +750,109 @@ def copy_assets() -> None:
             shutil.copytree(src, dst)
 
 
+def _cache_bust_specifier(spec: str, version: str) -> str:
+    """Append build version to relative asset URLs in import specifiers."""
+    if not spec or not spec.startswith("."):
+        return spec
+    if spec.startswith("data:"):
+        return spec
+    if "?v=" in spec or "&v=" in spec:
+        return spec
+    if "?" in spec:
+        return f"{spec}&v={version}"
+    return f"{spec}?v={version}"
+
+
+def _sub_relative_specifiers(text: str, version: str) -> str:
+    """Rewrite quoted relative paths in import/export/dynamic import."""
+
+    def bust(spec: str) -> str:
+        return _cache_bust_specifier(spec, version)
+
+    def from_repl(match: re.Match[str]) -> str:
+        quote, spec = match.group(2), match.group(3)
+        return f"{match.group(1)}{quote}{bust(spec)}{quote}"
+
+    def export_repl(match: re.Match[str]) -> str:
+        quote, spec = match.group(2), match.group(3)
+        return f"{match.group(1)}{quote}{bust(spec)}{quote}"
+
+    def dynamic_repl(match: re.Match[str]) -> str:
+        quote, spec = match.group(2), match.group(3)
+        return f"{match.group(1)}{quote}{bust(spec)}{quote}{match.group(4)}"
+
+    def side_import_repl(match: re.Match[str]) -> str:
+        quote, spec = match.group(2), match.group(3)
+        return f"{match.group(1)}{quote}{bust(spec)}{quote}{match.group(4)}"
+
+    text = re.sub(r"(\bfrom\s+)(['\"])(\.\.?[^'\"]+)\2", from_repl, text)
+    text = re.sub(
+        r"(\bexport\s+[^'\";]+?\s+from\s+)(['\"])(\.\.?[^'\"]+)\2",
+        export_repl,
+        text,
+    )
+    text = re.sub(
+        r"(\bimport\s*\(\s*)(['\"])(\.\.?[^'\"]+)\2(\s*\))",
+        dynamic_repl,
+        text,
+    )
+    text = re.sub(
+        r"(\bimport\s+)(['\"])(\.\.?[^'\"]+)\2(\s*;)",
+        side_import_repl,
+        text,
+    )
+    return text
+
+
+def bust_js_cache(js_root: Path, version: str) -> None:
+    if not js_root.is_dir():
+        return
+    for path in js_root.rglob("*.js"):
+        original = path.read_text(encoding="utf-8")
+        updated = _sub_relative_specifiers(original, version)
+        if updated != original:
+            path.write_text(updated, encoding="utf-8")
+
+
+def _sub_css_local_urls(text: str, version: str) -> str:
+    patterns = [
+        r"(@import\s+)(['\"])(\.\.?[^'\"]+)\2",
+        r"(@import\s+url\(\s*)(['\"]?)(\.\.?[^'\")]+)\2(\s*\))",
+        r"(url\(\s*)(['\"]?)(\.\.?[^'\")]+)\2(\s*\))",
+    ]
+
+    def swap_import(match: re.Match[str]) -> str:
+        prefix, quote, spec = match.group(1), match.group(2), match.group(3)
+        return f"{prefix}{quote}{_cache_bust_specifier(spec, version)}{quote}"
+
+    def swap_url(match: re.Match[str]) -> str:
+        prefix, quote, spec, suffix = match.group(1), match.group(2) or "", match.group(3), match.group(4)
+        busted = _cache_bust_specifier(spec, version)
+        if quote:
+            return f"{prefix}{quote}{busted}{quote}{suffix}"
+        return f"{prefix}{busted}{suffix}"
+
+    text = re.sub(patterns[0], swap_import, text)
+    text = re.sub(patterns[1], swap_url, text)
+    text = re.sub(patterns[2], swap_url, text)
+    return text
+
+
+def bust_css_cache(css_root: Path, version: str) -> None:
+    if not css_root.is_dir():
+        return
+    for path in css_root.rglob("*.css"):
+        original = path.read_text(encoding="utf-8")
+        updated = _sub_css_local_urls(original, version)
+        if updated != original:
+            path.write_text(updated, encoding="utf-8")
+
+
+def bust_cached_assets(out_dir: Path, version: str) -> None:
+    bust_js_cache(out_dir / "js", version)
+    bust_css_cache(out_dir / "css", version)
+
+
 def emit_llms_txt(base_url: str, base_path: str, cards: dict, pages: dict, spine: list[str]) -> None:
     lines = [
         "# AX Guidebook",
@@ -814,6 +917,8 @@ def main() -> None:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     copy_assets()
+    asset_v = git_asset_version()
+    bust_cached_assets(OUT, asset_v)
     shutil.copy2(GUIDE, OUT / "guide.md")
 
     hash_script = redirect_script(redirects, base_path)
@@ -824,7 +929,6 @@ def main() -> None:
 
     spine = pages_data["spine"]
     nav_links = pages_data["nav"]
-    asset_v = git_asset_version()
 
     def base_ctx(page_id: str, depth: int = 0) -> dict:
         page_title, meta_desc = meta_for_page(page_id, cards, pages_data)
