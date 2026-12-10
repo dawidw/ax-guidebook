@@ -1,10 +1,10 @@
-{% from "_editorial.html" import editorial_scene_rule, editorial_statement, editorial_quote, editorial_prose_main, editorial_prose_gutter, editorial_note, editorial_cite %}
+{% from "_editorial.html" import editorial_scene_rule, editorial_statement, editorial_statement_render, editorial_quote, editorial_prose_main, editorial_prose_gutter, editorial_note, editorial_cite %}
 
 {% macro narrative_beat(sec) -%}
 {% set layout = sec.layout or 'prose' %}
-<section class="pattern-narrative-beat pattern-narrative-beat--{{ layout }}{% if sec.tight %} pattern-narrative-beat--tight{% endif %}"{% if sec.id %} id="beat-{{ sec.id }}" data-beat-id="{{ sec.id }}"{% endif %}{% if sec.time %} data-beat-time="{{ sec.time }}"{% endif %}>
+<section class="pattern-narrative-beat pattern-narrative-beat--{{ layout }}{% if sec.tight %} pattern-narrative-beat--tight{% endif %}{% if sec.statement_is_display %} pattern-narrative-beat--display{% endif %}"{% if sec.id %} id="beat-{{ sec.id }}" data-beat-id="{{ sec.id }}"{% endif %}{% if sec.time %} data-beat-time="{{ sec.time }}"{% endif %}>
   {% if sec.scene_rule and sec.time %}
-  <div class="pattern-narrative-scene">
+  <div class="pattern-narrative-scene{% if sec.time_class %} {{ sec.time_class }}{% endif %}">
     {{ editorial_scene_rule(sec.time) }}
   </div>
   {% elif sec.time and not sec.scene_rule %}
@@ -12,7 +12,7 @@
   {% endif %}
 
   {% if layout == 'statement' %}
-    {{ editorial_statement(sec.statement, 'solo') }}
+    {% if sec.statement_html %}{{ editorial_statement_render(sec.statement_html, sec.statement_modifiers, 'editorial-statement--solo') }}{% else %}{{ editorial_statement(sec.statement, 'solo') }}{% endif %}
     {% if sec.title %}<h2 class="editorial-heading">{{ sec.title }}</h2>{% endif %}
     <div class="editorial-prose-grid">
       {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
@@ -51,7 +51,7 @@
 
   {% elif layout == 'scene' %}
     {% if sec.title %}<h2 class="editorial-heading">{{ sec.title }}</h2>{% endif %}
-    {{ editorial_statement(sec.statement, 'after-title') }}
+    {% if sec.statement_html %}{{ editorial_statement_render(sec.statement_html, sec.statement_modifiers, 'editorial-statement--after-title') }}{% else %}{{ editorial_statement(sec.statement, 'after-title') }}{% endif %}
     <div class="editorial-prose-grid">
       {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
       {{ editorial_prose_gutter(sec.note, sec.cite) }}
@@ -59,7 +59,7 @@
 
   {% else %}
     {% if sec.title %}<h2 class="editorial-heading">{{ sec.title }}</h2>{% endif %}
-    {% if sec.statement %}{{ editorial_statement(sec.statement, 'after-title') }}{% endif %}
+    {% if sec.statement_html %}{{ editorial_statement_render(sec.statement_html, sec.statement_modifiers, 'editorial-statement--after-title') }}{% elif sec.statement %}{{ editorial_statement(sec.statement, 'after-title') }}{% endif %}
     {% if sec.quote %}{{ editorial_quote(sec.quote) }}{% endif %}
     <div class="editorial-prose-grid">
       {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
@@ -90,7 +90,7 @@
 {% macro narrative_demo(sec, demo_labels) -%}
 <section class="pattern-narrative-demo-block pattern-narrative-demo-block--{{ sec.frame or 'statement' }}" data-demo-block="{{ sec.id }}">
   {% if sec.frame == 'statement' %}
-    {% if sec.intro_statement %}{{ editorial_statement(sec.intro_statement, 'solo') }}{% endif %}
+    {% if sec.intro_statement_html %}{{ editorial_statement_render(sec.intro_statement_html, sec.intro_statement_modifiers, 'editorial-statement--demo-lead') }}{% elif sec.intro_statement %}{{ editorial_statement(sec.intro_statement, 'demo-lead') }}{% endif %}
     {% if sec.intro_paragraphs_html %}<div class="editorial-prose-main pattern-narrative-demo-intro">{{ sec.intro_paragraphs_html | safe }}</div>{% endif %}
     <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
       {{ narrative_demo_stage(sec, demo_labels) }}

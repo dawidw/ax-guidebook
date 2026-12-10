@@ -42,6 +42,7 @@ TEMPLATES = ROOT / "templates"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_guide_html import convert, md_inline  # noqa: E402
+from editorial_rhythm import enrich_sections_editorial  # noqa: E402
 
 PATTERN_SLUGS = [
     "delegating-a-task",
@@ -551,7 +552,7 @@ def prepare_pattern_narrative(data: dict) -> dict:
                         "label": (sec.get("title") or "")[:48],
                     }
                 )
-            for key in ("statement", "quote", "stat_label", "stat_caption"):
+            for key in ("quote", "stat_label", "stat_caption"):
                 if sec.get(key):
                     sec[key] = md_inline(str(sec[key]).strip())
             for key in ("note", "cite"):
@@ -571,8 +572,6 @@ def prepare_pattern_narrative(data: dict) -> dict:
                 sec["intro_paragraphs_html"] = "".join(
                     intro_paragraph_html(p) for p in sec["intro_paragraphs"]
                 )
-            if sec.get("intro_statement"):
-                sec["intro_statement"] = md_inline(sec["intro_statement"].strip())
             if sec.get("captions"):
                 sec["captions"] = [md_inline(str(c).strip()) for c in sec["captions"]]
             if sec.get("legend_parts"):
@@ -589,6 +588,7 @@ def prepare_pattern_narrative(data: dict) -> dict:
             if sec.get("note"):
                 sec["note"] = narrative_rich_inline(str(sec["note"]))
         sections.append(sec)
+    enrich_sections_editorial(sections, md_inline)
     out["sections"] = sections
     out["timeline"] = timeline
     out["form"] = dict(out.get("form") or {})
@@ -873,6 +873,20 @@ def verify_pattern_narrative_pages(site_dir: Path) -> list[str]:
         for phrase in NARRATIVE_LEAK_PHRASES:
             if phrase in html:
                 errors.append(f"{slug}: authoring leak {phrase!r}")
+    return errors
+
+
+def verify_no_literal_entity_leaks(site_dir: Path) -> list[str]:
+    """Fail when editorial copy was double-escaped (visible &quot; on screen)."""
+    errors: list[str] = []
+    pat = re.compile(r"&amp;quot;|&amp;lt;|&amp;gt;|&amp;amp;")
+    for path in sorted(site_dir.rglob("*.html")):
+        html = path.read_text(encoding="utf-8")
+        if pat.search(html) and (
+            "editorial-statement" in html or "editorial-quote" in html
+        ):
+            rel = path.relative_to(site_dir).as_posix()
+            errors.append(f"{rel}: double-escaped HTML entity in editorial copy")
     return errors
 
 
@@ -1713,6 +1727,7 @@ def main() -> None:
         verify_pattern_narrative_pages(OUT)
         + verify_editorial_landing_pages(OUT)
         + verify_no_placeholder_copy(OUT)
+        + verify_no_literal_entity_leaks(OUT)
     )
     if layout_qa:
         raise SystemExit(

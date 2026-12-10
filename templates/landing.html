@@ -33,13 +33,12 @@
   <div class="landing-editorial-scene">
     {{ editorial_scene_rule('Thu 10:40') }}
   </div>
-  {{ editorial_term_callout('Prep Q1 renewals') }}
-  <div class="editorial-split editorial-split--demo-right landing-meet-ana-split">
-    <div class="editorial-split-copy">
-      <h2 class="editorial-heading">Meet Ana: Prep Q1 renewals</h2>
-      <div class="editorial-prose-grid editorial-prose-grid--landing-intro">
+  <p class="editorial-statement editorial-statement--solo editorial-statement--meet-ana">Prep Q1 renewals</p>
+  <div class="landing-meet-ana-layout">
+    <div class="landing-meet-ana-body">
+      <div class="editorial-prose-grid editorial-prose-grid--stack">
         <div class="editorial-prose-main landing-meet-ana-copy">
-          <p>Ana Kim is an account manager at Fernlight Software, a small company that sells a project planning tool by annual subscription. The boring work around renewals, reading account history, cleaning contact data, writing the nudge emails, is done by agents inside Kettlewick, her CRM. Ana keeps the decisions: what goes out, what gets changed, what gets undone.</p>
+          <p>Ana Kim is an account manager at Fernlight Software, a small company that sells a project planning tool by annual subscription. The boring work around renewals, reading account history, cleaning contact data, writing the nudge emails, is done by agents inside Kettlewick, her CRM.</p>
           <p>On Thursday 10 December, at 10:40, she selects the 24 accounts renewing between January and March and hands them to the Research agent: "Prep Q1 renewals: check each account, fix contact data, draft renewal emails."</p>
           <p>The rest of this page follows that task until the next morning.</p>
         </div>
@@ -48,8 +47,8 @@
         </aside>
       </div>
     </div>
-    <div class="landing-meet-ana-visual">
-      <div class="landing-pattern-cover-standalone">{{ ax_cover(meet_ana_cover, 'card', true) }}</div>
+    <div class="landing-meet-ana-visual" aria-hidden="true">
+      <div class="landing-meet-ana-illus">{{ ax_cover(meet_ana_cover, 'card', true) }}</div>
     </div>
   </div>
   {{ landing_bridge("Before we follow Ana, it helps to see why a task like this is harder to design for than a button.") }}
@@ -65,7 +64,7 @@
 
 <section class="landing-block landing-editorial-beat landing-editorial-beat--timeline" id="ana-day">
   <h2 class="editorial-heading">Ana's day, moment by moment</h2>
-  <div class="editorial-prose-grid">
+  <div class="editorial-prose-grid editorial-prose-grid--stack">
     <div class="editorial-prose-main">
       <p class="landing-section-lead">From Thursday morning to Friday morning, Ana's task passes through the patterns in this guide, one moment at a time. Each moment below links to its page.</p>
     </div>
@@ -116,7 +115,7 @@
     {{ editorial_scene_rule('Fri 09:00', compact=true) }}
   </div>
   <h2 class="editorial-heading">Friday morning: check your own product</h2>
-  <div class="editorial-prose-grid">
+  <div class="editorial-prose-grid editorial-prose-grid--stack">
     <div class="editorial-prose-main landing-friday-copy">
       <p>On Friday at 09:00, Ana opens the revert log. It shows 31 merges, 1 conflict, and 17 sent emails marked "can't revert". She reverts 30 of 31 and skips 1.</p>
       <p>Now it is your turn. The pre-ship checklist asks 31 yes or no questions about the same moments: delegating, progress, approval, results and undo, errors, identity, vocabulary. Every no is a decision you should be able to defend.</p>

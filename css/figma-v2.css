@@ -3,7 +3,7 @@
 .site-multipage {
   --container: 1040px;
   --read-col: 640px;
-  --section-gap: 96px;
+  --section-gap: 200px;
   --heading-gap: 28px;
   --grid-gap: 16px;
   --radius-card: 12px;
@@ -16,7 +16,7 @@
 
 @media (max-width: 767px) {
   .site-multipage {
-    --section-gap: 56px;
+    --section-gap: 120px;
     --heading-gap: 20px;
     --grid-gap: 12px;
   }
@@ -2939,7 +2939,7 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
 }
 
 .site-multipage .what-is-ax-page--narrative .what-is-ax-narrative .pattern-narrative-beat {
-  margin-bottom: 48px;
+  margin-bottom: var(--section-gap, 200px);
 }
 
 .site-multipage .what-is-ax-page--narrative .wia-narrative-two-flows .wia-two-flows-note {

@@ -10,15 +10,13 @@
       "paragraphs": [
         "AX, agentic experience, is the experience of working with an AI that does things, not only says things. It plans, calls tools, works in the background, asks for permission and hands work back to a person.",
         "That is a working definition, not an industry standard. It is useful because it draws a line most interfaces still blur: the line between an assistant that answers and an agent that acts."
-      ],
-      "note": "Follow the task on the <a href=\"{{BASE}}#ana-day\">home page</a>, then return here for the vocabulary."
+      ]
     },
     {
       "type": "beat",
       "id": "define",
       "layout": "scene",
       "title": "Working definition",
-      "term_callout": "Agentic experience",
       "statement": "An agent that acts, not only answers.",
       "paragraphs": [
         "The person is no longer the only actor on the screen. Someone sets a goal, checks a plan, approves what is risky, and reviews what comes back. The product has to support that supervisor, not only the driver."
@@ -36,9 +34,8 @@
       "quote": "People do not operate an agent click by click.",
       "paragraphs": [
         "They set the goal, check the plan, approve the risky parts and review the result. Your interface needs places for those four moments, not a better form.",
-        "The comparison above uses Prep Q1 renewals only as a shared example task. It is the same label as on the home page, but the point is the shift in who drives each minute."
-      ],
-      "cite": "On the home page, Ana delegates at 10:40 (<a href=\"{{BASE}}#meet-ana\">Meet Ana</a>)."
+        "At 10:40 on Thursday, Ana hands off Prep Q1 renewals. From that point the product has to make clear who is driving each minute."
+      ]
     },
     {
       "type": "beat",
@@ -53,8 +50,7 @@
         "**Authorship splits.** Something changed in your document, your repo or your calendar. Who did it, on whose behalf, and why? In regular UX the answer is \"you\". In AX it can be an agent you started yesterday, or one somebody else started.",
         "**Control moves from steering to supervising.** People do not operate an agent click by click. They set the goal, check the plan, approve the risky parts and review the result. Your interface needs places for those four moments, not a better form.",
         "**Errors become ambiguous.** A button either works or it does not. An agent can succeed at the wrong thing, fail halfway, or finish with side effects nobody asked for. Designing recovery is part of the job, not an edge case."
-      ],
-      "note": "See those four shifts as timelines on the <a href=\"{{BASE}}#what-changes\">home page</a>. This page stays with the ideas; the landing stays with Ana's day."
+      ]
     },
     {
       "type": "beat",
@@ -62,8 +58,7 @@
       "layout": "stat",
       "title": "What AX is not",
       "stat_label": "Not",
-      "stat_value": "A chat window",
-      "stat_caption": "alone",
+      "stat_value": "A chat window, alone",
       "paragraphs": [
         "Chat is one surface an agent can use, and often a good one for starting work. But most of an agent's life happens elsewhere: in a status on a task, a comment on a pull request, a notification, a review screen, a log. If your AX design ends at the prompt box, you have designed the first ten seconds."
       ]
@@ -82,11 +77,11 @@
       "id": "legibility",
       "layout": "statement",
       "title": "The opinion behind this guide",
-      "statement": "People do not need agents to feel magical. They need agents to be legible.",
+      "statement": "People do not need agents to feel magical. They need agents to be **legible**.",
       "paragraphs": [
         "What is it doing, what will it touch, what does it need from me, and how do I take it back. Every pattern in this guide serves one of those four questions."
       ],
-      "note": "Remember <a href=\"{{BASE}}#landing-moment-approval-ladder\">Thu 12:10</a>, when the Cleanup agent asked to merge 31 duplicate contacts? That is what legibility looks like when risk rises."
+      "note": "Remember Thu 12:10, when the Cleanup agent asked to merge 31 duplicate contacts? That is what legibility looks like when risk rises."
     },
     {
       "type": "opinion_chips",
@@ -98,7 +93,7 @@
       "layout": "prose",
       "tight": true,
       "paragraphs": [
-        "While Ana works in another tab, one status line has to stay honest (<a href=\"{{BASE}}#landing-moment-background-work-and-progress\">Thu 10:45 on the home page</a>). When something breaks, the failure has to say which step failed and what is kept (<a href=\"{{BASE}}#landing-moment-errors-and-recovery\">Thu 12:40</a>). Friday morning, take it back needs a list, not a guess (<a href=\"{{BASE}}#friday-checklist\">Fri 09:00</a>)."
+        "At 10:45, while Ana works in another tab, one status line has to stay honest. At 12:40, when billing sync fails, the failure has to say which step failed and what is kept. Friday at 09:00, take it back needs a list, not a guess."
       ]
     },
     {

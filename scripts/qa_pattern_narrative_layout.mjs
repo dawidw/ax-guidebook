@@ -1,11 +1,10 @@
 /**
- * Layout QA for pattern narrative pages — real getBoundingClientRect after demos mount.
- * Usage: python3 -m http.server 8787 --directory _site &
- *        node scripts/qa_pattern_narrative_layout.mjs http://127.0.0.1:8787/
+ * Editorial layout QA: landing, What is AX, /full/, all pattern narratives.
+ * Real getBoundingClientRect after fonts + demo mount where applicable.
  */
 import { chromium } from "playwright";
 
-const SLUGS = [
+const PATTERN_SLUGS = [
   "delegating-a-task",
   "plan-and-scope",
   "background-work-and-progress",
@@ -21,148 +20,189 @@ const SLUGS = [
 
 const WIDTHS = [1280, 1440];
 
-function boxRight(el) {
-  if (!el) return 0;
-  const r = el.getBoundingClientRect();
-  return r.right;
-}
+const ROUTES = [
+  { id: "landing", path: "/", waitSelector: ".landing-page--editorial", demos: false },
+  {
+    id: "what-is-ax",
+    path: "what-is-ax/",
+    waitSelector: ".what-is-ax-page--narrative",
+    demos: false,
+  },
+  { id: "full", path: "full/", waitSelector: ".site-full-guide", demos: false },
+  ...PATTERN_SLUGS.map((slug) => ({
+    id: `pattern-${slug}`,
+    path: `patterns/${slug}/`,
+    waitSelector: ".pattern-narrative-page",
+    demos: true,
+  })),
+];
 
-function boxLeft(el) {
-  if (!el) return 0;
-  return el.getBoundingClientRect().left;
-}
-
-function hOverlap(a, b, minPx = 8) {
-  const overlap = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-  return overlap > minPx;
-}
-
-function vOverlap(a, b, minPx = 8) {
-  const overlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-  return overlap > minPx;
-}
-
-async function auditPage(page, slug) {
-  return page.evaluate(({ slug: s }) => {
+function auditInPage(page, routeId) {
+  return page.evaluate((id) => {
     const errors = [];
     const viewportW = document.documentElement.clientWidth;
-    const main = document.querySelector(".pattern-narrative-main");
-    const containerR =
-      document.querySelector(".pattern-narrative-shell")?.getBoundingClientRect().right ||
-      main?.getBoundingClientRect().right ||
-      viewportW;
+    const minProse = viewportW < 620 ? 260 : 400;
 
-    if (document.querySelector(".pattern-narrative-demo--sticky")) {
-      errors.push("sticky demo markup present");
+    const scope =
+      id === "landing"
+        ? document.querySelector(".landing-page--editorial")
+        : id === "what-is-ax"
+          ? document.querySelector(".what-is-ax-page--narrative")
+          : id === "full"
+            ? document.querySelector(".site-full-guide") || document.body
+            : document.querySelector(".pattern-narrative-page");
+
+    if (!scope) return { errors: ["scope not found"] };
+
+    if (scope.querySelector(".editorial-split--demo-right")) {
+      errors.push("editorial-split--demo-right present");
     }
-    if (document.querySelector(".editorial-split--demo-right")) {
-      errors.push("split demo beside copy present");
+
+    if (id === "landing" && document.body.textContent.includes("Meet Ana: Prep Q1 renewals")) {
+      errors.push("duplicate Meet Ana heading");
     }
 
-    const hosts = [...document.querySelectorAll("[data-narrative-demo]")];
-    const byId = {};
-    hosts.forEach((h) => {
-      byId[h.dataset.narrativeDemo] = (byId[h.dataset.narrativeDemo] || 0) + 1;
-    });
-    Object.entries(byId).forEach(([id, n]) => {
-      if (n > 1) errors.push(`duplicate demo mount ${id} (${n}x)`);
-    });
-
-    hosts.forEach((host) => {
-      const wrap = host.querySelector(".kw-stage-wrap");
-      if (wrap?.classList.contains("is-stage-scaled")) {
-        errors.push(`demo ${host.dataset.narrativeDemo} uses transform-scaled stage`);
+    scope.querySelectorAll(".editorial-prose-main").forEach((main, idx) => {
+      const w = main.getBoundingClientRect().width;
+      if (w > 0 && w < minProse) {
+        errors.push(`prose column ${idx + 1} too narrow: ${Math.round(w)}px`);
       }
     });
 
-    document.querySelectorAll(".editorial-statement--solo").forEach((st) => {
-      const block = st.closest(".pattern-narrative-demo-block");
-      if (!block || block.dataset.demoBlock === undefined) return;
-      if (block.querySelector("[data-narrative-frame='statement']") === null) return;
-      const demo = block.querySelector("[data-narrative-demo]");
-      if (!demo) return;
-      const sr = st.getBoundingClientRect();
-      const dr = demo.getBoundingClientRect();
-      if (sr.bottom > dr.top + 4 && hOverlap(sr, dr, 40)) {
-        errors.push("statement overlaps demo horizontally in same band");
+    scope.querySelectorAll(".editorial-prose-grid").forEach((grid, idx) => {
+      const main = grid.querySelector(".editorial-prose-main");
+      const gutter = grid.querySelector(".editorial-prose-gutter");
+      if (!main || !gutter) return;
+      const mr = main.getBoundingClientRect();
+      const gr = gutter.getBoundingClientRect();
+      const beside =
+        gr.left < mr.right - 16 &&
+        gr.right > mr.left + 16 &&
+        gr.top < mr.bottom - 8 &&
+        gr.bottom > mr.top + 8;
+      if (viewportW < 1400 && beside) {
+        errors.push(`gutter ${idx + 1} beside prose below 1400px (should stack)`);
       }
-      if (sr.width > 0 && sr.width < 280) {
-        errors.push(`statement squeezed: ${Math.round(sr.width)}px wide`);
+      if (beside && mr.width < 560 && viewportW >= 900) {
+        errors.push(`prose+gutter crush in grid ${idx + 1}: prose ${Math.round(mr.width)}px`);
       }
     });
 
-    hosts.forEach((host) => {
-      const shell = host.querySelector(".stage-stage-shell");
-      const canvas = host.querySelector(".kw-app-canvas") || host.querySelector(".kw-stage");
-      const pins = [...host.querySelectorAll(".stage-pin")];
-      const shellR = shell?.getBoundingClientRect();
-      const canvasR = canvas?.getBoundingClientRect();
-      if (shellR && canvasR && canvasR.right > containerR + 6) {
+    const illus = scope.querySelector(".landing-meet-ana-illus");
+    const cover =
+      illus?.querySelector(".ax-cover-host") ||
+      illus?.querySelector("svg") ||
+      illus?.querySelector(".page-cover-illus");
+    if (illus && cover) {
+      const wr = illus.getBoundingClientRect();
+      const cr = cover.getBoundingClientRect();
+      const pad = wr.height - cr.height;
+      if (pad > 96 && wr.height > cr.height * 1.65) {
+        errors.push(`meet ana illustration box too tall (extra ${Math.round(pad)}px)`);
+      }
+    }
+
+    if (id.startsWith("pattern-") || id === "what-is-ax" || id === "full") {
+      const containerR =
+        scope.querySelector(".pattern-narrative-shell")?.getBoundingClientRect().right ||
+        scope.querySelector(".what-is-ax-narrative")?.getBoundingClientRect().right ||
+        scope.getBoundingClientRect().right;
+
+      if (scope.querySelector(".pattern-narrative-demo--sticky")) {
+        errors.push("sticky demo markup present");
+      }
+
+      const hosts = [...scope.querySelectorAll("[data-narrative-demo]")];
+      const byId = {};
+      hosts.forEach((h) => {
+        byId[h.dataset.narrativeDemo] = (byId[h.dataset.narrativeDemo] || 0) + 1;
+      });
+      Object.entries(byId).forEach(([demo, n]) => {
+        if (n > 1) errors.push(`duplicate demo mount ${demo} (${n}x)`);
+      });
+
+      hosts.forEach((host) => {
+        const wrap = host.querySelector(".kw-stage-wrap");
+        if (wrap?.classList.contains("is-stage-scaled")) {
+          errors.push(`demo ${host.dataset.narrativeDemo} uses transform-scaled stage`);
+        }
+        const shell = host.querySelector(".stage-stage-shell");
+        const canvas = host.querySelector(".kw-app-canvas") || host.querySelector(".kw-stage");
+        const canvasR = canvas?.getBoundingClientRect();
+        if (canvasR && canvasR.right > containerR + 6) {
+          errors.push(
+            `demo ${host.dataset.narrativeDemo} overflows container by ${Math.round(canvasR.right - containerR)}px`
+          );
+        }
+        if (canvasR && canvasR.right > viewportW + 4) {
+          errors.push(`demo ${host.dataset.narrativeDemo} exceeds viewport`);
+        }
+        [...host.querySelectorAll(".stage-pin")].forEach((pin, i) => {
+          const shellR = shell?.getBoundingClientRect();
+          const pr = pin.getBoundingClientRect();
+          if (shellR && (pr.right > shellR.right + 4 || pr.left < shellR.left - 4)) {
+            errors.push(`pin ${i + 1} outside shell on ${host.dataset.narrativeDemo}`);
+          }
+        });
+      });
+    }
+
+    const overflow = document.documentElement.scrollWidth - viewportW;
+    if (overflow > 12) {
+      errors.push(`document horizontal overflow ${overflow}px`);
+    }
+
+    const displays = [...scope.querySelectorAll(".editorial-statement--display")];
+    for (let i = 1; i < displays.length; i++) {
+      const a = displays[i - 1].getBoundingClientRect();
+      const b = displays[i].getBoundingClientRect();
+      const gap = b.top - a.bottom;
+      if (gap < window.innerHeight * 0.92) {
         errors.push(
-          `demo ${host.dataset.narrativeDemo} canvas overflows container by ${Math.round(canvasR.right - containerR)}px`
+          `display statements ${i} and ${i + 1} only ${Math.round(gap)}px apart (need ~1 viewport)`
         );
       }
-      if (canvasR && canvasR.right > viewportW + 4) {
-        errors.push(`demo ${host.dataset.narrativeDemo} exceeds viewport right`);
+    }
+
+    scope.querySelectorAll(".kw-main-body, .kw-pipeline, .kw-delegate-layout").forEach((el, i) => {
+      if (el.scrollWidth > el.clientWidth + 4) {
+        errors.push(`kw pane ${i + 1} clipped (${el.scrollWidth - el.clientWidth}px)`);
       }
-      pins.forEach((pin, i) => {
-        const pr = pin.getBoundingClientRect();
-        if (shellR && (pr.right > shellR.right + 4 || pr.left < shellR.left - 4)) {
-          errors.push(`pin ${i + 1} on ${host.dataset.narrativeDemo} outside shell`);
-        }
-      });
     });
 
-    const prose = document.querySelector(".pattern-narrative-main .editorial-prose-main");
-    if (prose) {
-      const w = prose.getBoundingClientRect().width;
-      if (w > 0 && w < 400) {
-        errors.push(`prose main column ${Math.round(w)}px`);
+    displays.forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      if (r.right > viewportW + 4) {
+        errors.push(`display statement ${i + 1} overflows viewport`);
       }
-    }
+    });
 
-    const docOverflow = document.documentElement.scrollWidth - viewportW;
-    if (docOverflow > 12) {
-      errors.push(`document horizontal overflow ${docOverflow}px`);
-    }
-
-    return { slug: s, errors };
-  }, { slug });
+    return { errors };
+  }, routeId);
 }
 
 async function waitForDemos(page) {
+  const hostCount = await page.locator("[data-narrative-demo]").count();
+  if (!hostCount) return;
   await page.waitForFunction(
     () => {
-      const hosts = [...document.querySelectorAll(".pattern-narrative-page [data-narrative-demo]")];
+      const hosts = [...document.querySelectorAll("[data-narrative-demo]")];
       if (!hosts.length) return true;
       return hosts.every((h) => {
         const stage = h.querySelector(".kw-stage");
         return stage && stage.children.length > 0;
       });
     },
-    { timeout: 90000 }
+    { timeout: 120000 }
   );
-  await page.waitForTimeout(600);
-  await page.evaluate(
-    () =>
-      new Promise((resolve) => {
-        let n = 0;
-        const step = () => {
-          n += 1;
-          if (n >= 3) resolve();
-          else requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      })
-  );
+  await page.waitForTimeout(800);
 }
 
 async function run() {
   const base = new URL(process.argv[2] || "http://127.0.0.1:8787/");
+  const origin = base.origin;
   const browser = await chromium.launch();
   const failures = [];
-
-  const origin = base.origin;
 
   for (const width of WIDTHS) {
     const ctx = await browser.newContext({
@@ -180,18 +220,16 @@ async function run() {
       } catch {}
     });
 
-    for (const slug of SLUGS) {
+    for (const route of ROUTES) {
       const page = await ctx.newPage();
-      await page.goto(new URL(`patterns/${slug}/`, base).href, {
+      await page.goto(new URL(route.path, base).href, {
         waitUntil: "networkidle",
         timeout: 120000,
       });
-      await page.waitForSelector(".pattern-narrative-page", { timeout: 60000 });
-      await waitForDemos(page);
-      const { errors } = await auditPage(page, slug);
-      if (errors.length) {
-        failures.push({ width, slug, errors });
-      }
+      await page.waitForSelector(route.waitSelector, { timeout: 60000 });
+      if (route.demos) await waitForDemos(page);
+      const { errors } = await auditInPage(page, route.id);
+      if (errors.length) failures.push({ width, route: route.id, errors });
       await page.close();
     }
     await ctx.close();
@@ -200,14 +238,14 @@ async function run() {
   await browser.close();
 
   if (failures.length) {
-    console.error("Pattern narrative layout QA failed:");
+    console.error("Editorial layout QA failed:");
     for (const f of failures) {
-      console.error(`  ${f.width}px ${f.slug}:`);
+      console.error(`  ${f.width}px ${f.route}:`);
       f.errors.forEach((e) => console.error(`    - ${e}`));
     }
     process.exit(1);
   }
-  console.log(`OK: ${SLUGS.length} patterns × ${WIDTHS.length} widths`);
+  console.log(`OK: ${ROUTES.length} routes × ${WIDTHS.length} widths`);
 }
 
 run().catch((e) => {
