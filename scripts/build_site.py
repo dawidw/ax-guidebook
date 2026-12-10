@@ -274,7 +274,7 @@ def extract_contrast_lists(body_html: str) -> dict[str, list[str]]:
         re.DOTALL | re.I,
     )
     dont_m = re.search(
-        r'<h4 class="guide-label">Don\'t</h4>\s*<ul>(.*?)</ul>',
+        r'<h4 class="guide-label">Don(?:&#x27;|&#39;|\')t</h4>\s*<ul>(.*?)</ul>',
         body_html,
         re.DOTALL | re.I,
     )
@@ -647,6 +647,7 @@ def main() -> None:
             ctx["workflow_ticks"] = [
                 {
                     "index": n + 1,
+                    "number": cards["patterns"][PATTERN_SLUGS[n]]["number"],
                     "slug": PATTERN_SLUGS[n],
                     "title": cards["patterns"][PATTERN_SLUGS[n]]["title"],
                     "current": PATTERN_SLUGS[n] == page_id,

@@ -1,5 +1,26 @@
-/** Don't | Do segmented control wired to demo variants. */
+/** Don't | Do lists for pattern inspector (all items visible). */
 
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function renderPatternContrastLists(panel, doLines = [], dontLines = []) {
+  if (!panel) return;
+  const block = (label, lines, markerClass) => {
+    if (!lines?.length) return "";
+    return `<section class="inspector-contrast-block">
+      <h3 class="inspector-contrast-heading">${label}</h3>
+      <ul class="inspector-contrast-list ${markerClass}">${lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>
+    </section>`;
+  };
+  panel.innerHTML = `<div class="inspector-contrast-stack">${block("Don't", dontLines, "is-dont")}${block("Do", doLines, "is-do")}</div>`;
+}
+
+/** @deprecated Use renderPatternContrastLists on pattern pages. */
 export function renderContrastText(panel, doLines, dontLines) {
   if (!panel) return;
   const fmt = (lines, label) => {

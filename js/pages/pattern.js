@@ -2,7 +2,7 @@ import { mountDemo } from "../demos/registry.js";
 import { initCallouts, renderPartList } from "../components/callouts.js";
 import { initStateSwitcher, renderStateList } from "../components/state-switcher.js";
 import { initCopyDeck, renderCopyList } from "../components/copy-deck.js";
-import { renderContrastText, wireContrastToInspector } from "../components/contrast.js";
+import { renderPatternContrastLists } from "../components/contrast.js";
 import { initExpanders } from "../components/expander.js";
 
 function readDemoCaptions() {
@@ -25,21 +25,13 @@ function readDemoMeta() {
   }
 }
 
-function parseContrastLines(panel) {
+function parseContrastFromPanel(panel) {
   if (!panel) return { do: [], dont: [] };
-  const text = panel.textContent || "";
-  const lists = [...panel.querySelectorAll("ul li")].map((li) => li.textContent.trim());
-  const dontIdx = text.toLowerCase().indexOf("don't");
-  if (dontIdx === -1) return { do: lists, dont: [] };
-  const doPart = panel.querySelector(".contrast-text-block[data-contrast-text='Do']");
-  const dontPart = panel.querySelector(".contrast-text-block[data-contrast-text=\"Don't\"]");
-  if (doPart || dontPart) {
-    return {
-      do: [...(doPart?.querySelectorAll("li") || [])].map((li) => li.textContent.trim()),
-      dont: [...(dontPart?.querySelectorAll("li") || [])].map((li) => li.textContent.trim()),
-    };
-  }
-  return { do: lists, dont: [] };
+  const uls = [...panel.querySelectorAll("ul")];
+  const liText = (ul) => [...ul.querySelectorAll("li")].map((li) => li.textContent.trim()).filter(Boolean);
+  if (uls.length >= 2) return { do: liText(uls[0]), dont: liText(uls[1]) };
+  if (uls.length === 1) return { do: liText(uls[0]), dont: [] };
+  return { do: [], dont: [] };
 }
 
 function setInspectorTab(inspector, activeTab) {
@@ -109,12 +101,10 @@ function wireDemo(demoId, meta, inspector, disposers) {
   disposers.push(initStateSwitcher({ panel: statesPanel, api }));
   disposers.push(initCopyDeck({ panel: copyPanel, stage }));
 
-  if (contrastPanel && !contrastPanel.querySelector(".contrast-text")) {
-    const { do: doLines, dont: dontLines } = parseContrastLines(contrastPanel);
-    renderContrastText(contrastPanel, doLines, dontLines);
-  }
-
-  disposers.push(wireContrastToInspector(contrastPanel, host, api));
+  const fallbackContrast = parseContrastFromPanel(contrastPanel);
+  const doLines = meta?.contrast?.do?.length ? meta.contrast.do : fallbackContrast.do;
+  const dontLines = meta?.contrast?.dont?.length ? meta.contrast.dont : fallbackContrast.dont;
+  renderPatternContrastLists(contrastPanel, doLines, dontLines);
 
   const scaledWrap = host.querySelector(".kw-stage-wrap.is-stage-scaled");
   fitStageShell(host);
