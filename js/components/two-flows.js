@@ -1,4 +1,6 @@
-/** What is AX — Figma N1 two-flow panes (readable mock UI, not scaled Kettlewick demos). */
+import { layoutWiaPaneScale, WIA_PANE_WIDTH } from "../kettlewick/scale.js";
+
+/** What is AX — Figma N1 two-flow panes (readable mock UI, scaled not reflowed). */
 
 const UX_ROWS = [
   { account: "Alder & Finch", value: "$42k", renewal: "15 Jan", stage: "Upcoming" },
@@ -112,14 +114,30 @@ const TIMELINE = [
 const UX_STEP = [1, 2, 2, 3, 3, 3];
 const UX_HIGHLIGHT = [0, 1, 1, 2, 2, 2];
 
-function windowChrome(body) {
-  return `<div class="wia-kw-window" role="group">
+function windowChrome(body, { screen = "Pipeline", statusPill = "" } = {}) {
+  const pill = statusPill
+    ? `<span class="wia-kw-working-pill">${statusPill}</span>`
+    : `<span class="wia-kw-working-pill">3 working</span>`;
+  return `<div class="wia-kw-scale-inner" style="width:${WIA_PANE_WIDTH}px">
+  <div class="wia-kw-window" role="group">
     <div class="wia-kw-bar" aria-hidden="true">
       <span class="wia-kw-dot"></span><span class="wia-kw-dot"></span><span class="wia-kw-dot"></span>
       <span class="wia-kw-bar-title">Kettlewick</span>
     </div>
-    <div class="wia-kw-body">${body}</div>
-  </div>`;
+    <div class="wia-kw-body">
+      <header class="wia-kw-topbar">
+        <div class="wia-kw-topbar-left">
+          <p class="wia-pane-screen-title">${screen}</p>
+          <p class="wia-kw-meta">Thu 10 Dec · 14:02</p>
+        </div>
+        <div class="wia-kw-topbar-actions">
+          ${pill}
+          <button type="button" class="wia-delegate-btn wia-kw-delegate-top" tabindex="-1">Delegate</button>
+        </div>
+      </header>
+      ${body}
+    </div>
+  </div></div>`;
 }
 
 function uxTable(highlightIdx, stepNum) {
@@ -134,28 +152,27 @@ function uxTable(highlightIdx, stepNum) {
     </div>`;
   }).join("");
   const step = stepNum ?? 2;
-  return windowChrome(`
-    <p class="wia-pane-screen-title">Pipeline</p>
-    <div class="wia-table">${head}${rows}</div>
+  return windowChrome(
+    `<div class="wia-table">${head}${rows}</div>
     <div class="wia-step-counter">
       <span>You: step ${step}</span>
       <span class="wia-step-nums">1 &nbsp;·&nbsp; 2 &nbsp;·&nbsp; 3</span>
-    </div>`);
+    </div>`,
+    { screen: "Pipeline" }
+  );
 }
 
 function axSession(momentId) {
   if (momentId === "brief") {
     const ax = AX_BY_MOMENT.brief;
-    return windowChrome(`
-      <div class="wia-session-top">
-        <p class="wia-pane-screen-title">New task</p>
-        <span class="wia-session-status">${ax.status}</span>
-      </div>
-      <div class="wia-brief-card">
+    return windowChrome(
+      `<div class="wia-brief-card">
         <p class="wia-brief-goal">${ax.briefText}</p>
         <p class="wia-brief-scope"><span class="wia-scope-chip">${ax.scope}</span></p>
         <button type="button" class="wia-delegate-btn" tabindex="-1">Delegate</button>
-      </div>`);
+      </div>`,
+      { screen: "New task", statusPill: ax.status }
+    );
   }
 
   const ax = AX_BY_MOMENT[momentId] || AX_BY_MOMENT.plan;
@@ -163,17 +180,15 @@ function axSession(momentId) {
   const start = ax.showStart
     ? `<button type="button" class="wia-start-btn" tabindex="-1">Start</button>`
     : "";
-  return windowChrome(`
-    <div class="wia-session-top">
-      <p class="wia-pane-screen-title">Session</p>
-      <span class="wia-session-status">${ax.status}</span>
-    </div>
-    <div class="wia-plan-card">
+  return windowChrome(
+    `<div class="wia-plan-card">
       <p class="wia-plan-goal">${ax.goal}</p>
       ${steps}
       <p class="wia-plan-footer">${ax.footer}</p>
       ${start}
-    </div>`);
+    </div>`,
+    { screen: "Session", statusPill: ax.status }
+  );
 }
 
 function segBar(segments) {
@@ -266,6 +281,8 @@ export function initTwoFlows(root, data) {
     const step = UX_STEP[Math.min(idx, UX_STEP.length - 1)] ?? 2;
     uxPane.innerHTML = uxTable(hi, step);
     axPane.innerHTML = axSession(m.id);
+    layoutWiaPaneScale(uxPane);
+    layoutWiaPaneScale(axPane);
     renderTimeline();
     syncMediaBtn();
   };

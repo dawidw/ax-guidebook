@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/** Don't | Do lists (all items visible, two cards). */
-=======
 /** Don't | Do lists for pattern inspector (all items visible). */
->>>>>>> origin/main
 
 function decodeEntities(s) {
   const t = document.createElement("textarea");

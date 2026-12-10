@@ -13,6 +13,7 @@ import {
   syncStageTheme,
   mountDemoBlock,
 } from "../kettlewick/shared.js";
+import { layoutKwScale } from "../kettlewick/scale.js";
 
 function paint(stage, html) {
   stage.className = "kw-stage kw-size-wide";
@@ -75,7 +76,7 @@ export function mountD4(stage, { live } = {}) {
       <div class="kw-session-block">
         <div class="kw-session-meta">${stateBadge("waiting")}<span class="kw-muted">Cleanup agent · Merge duplicate contacts</span></div>
         <p class="kw-ladder-axis">How bad if wrong? How hard to undo?</p>
-        <div class="kw-ladder">
+        <div class="kw-ladder kw-ladder-rows">
           <article class="kw-ladder-rung kw-rung-0 kw-card kw-card-flat">
             <h5>Rung 0</h5>
             <div class="kw-rung-silent">
@@ -1115,5 +1116,7 @@ export function mountDemo(demoId, stageEl, options = {}) {
     api = enrichApi(raw, pageMeta, stageEl, rerender);
   };
   rerender();
+  const scaledWrap = stageEl.closest(".kw-stage-wrap");
+  if (scaledWrap) layoutKwScale(scaledWrap);
   return api;
 }
