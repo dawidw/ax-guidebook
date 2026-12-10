@@ -1,15 +1,9 @@
 import { initTwoFlows } from "../components/two-flows.js";
-import { initFourChanges } from "../components/four-changes.js";
 
 const data = JSON.parse(document.getElementById("what-is-ax-data")?.textContent || "{}");
 
 const twoRoot = document.getElementById("two-flows-root") || document.querySelector("[data-two-flows]");
 if (twoRoot) initTwoFlows(twoRoot, data);
-
-const changeSection = document.querySelector("[data-change-tabs]");
-if (changeSection && data.fourChanges?.length) {
-  initFourChanges(changeSection, data.fourChanges);
-}
 
 const readSection = document.querySelector("[data-how-to-read]");
 const readTabs = readSection?.querySelector(".wia-read-tabs");

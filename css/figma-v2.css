@@ -681,6 +681,79 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   margin: 28px 0 0;
 }
 
+/* Four changes — merged stack (landing + What is AX) */
+.site-multipage .four-changes-merged {
+  width: 100%;
+}
+
+.site-multipage .four-changes-row {
+  display: grid;
+  gap: 20px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+
+.site-multipage .four-changes-row:first-child {
+  border-top: none;
+  padding-top: 8px;
+}
+
+@media (min-width: 900px) {
+  .site-multipage .four-changes-row {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+    gap: 32px;
+    padding: 32px 0;
+  }
+}
+
+.site-multipage .four-changes-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.site-multipage .four-changes-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.site-multipage .four-changes-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.site-multipage .four-changes-bars .tl-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.site-multipage .four-changes-bars .tl-row:last-child {
+  margin-bottom: 0;
+}
+
+.site-multipage .four-changes-markers {
+  margin-top: 2px;
+}
+
+.site-multipage .four-changes-legend {
+  margin-top: 4px;
+  gap: 6px;
+}
+
+.site-multipage .four-changes-legend .tl-chip {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
 /* Narrative handoffs between landing sections — every bridge uses this block only */
 .landing-section-bridge {
   display: block;

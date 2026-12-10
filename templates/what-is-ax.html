@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
+{% from "_four_changes_merged.html" import four_changes_merged_block %}
 {% block content %}
 <article class="what-is-ax-page v2-page">
   <header class="content-page-header what-is-ax-header">
@@ -20,10 +21,10 @@
     <div class="wia-two-flows-mount" data-two-flows id="two-flows-root"></div>
   </section>
 
-  <section class="wia-section wia-four-changes wia-contained" data-change-tabs>
+  <section class="wia-section wia-four-changes wia-contained" id="how-ax-differs">
     <h2>Four changes</h2>
-    <div class="change-tabs v2-segmented wia-change-tabs" role="tablist" aria-label="Four changes"></div>
-    <div class="wia-scene-panel" data-change-panel hidden></div>
+    <p class="landing-section-lead">Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in four ways.</p>
+    {{ four_changes_merged_block(four_changes_merged) }}
   </section>
 
   <section class="wia-section wia-not-section wia-contained">

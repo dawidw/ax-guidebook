@@ -76,6 +76,29 @@ AX_CHANGES = [
     ),
 ]
 
+FOUR_CHANGE_IDS = ("time", "authorship", "supervise", "errors")
+
+
+def build_four_changes_merged() -> list[dict]:
+    wia = load_json(ROOT / "data" / "interactions" / "what-is-ax.json")
+    by_id = {c["id"]: c for c in wia.get("fourChanges", [])}
+    items: list[dict] = []
+    for i, cid in enumerate(FOUR_CHANGE_IDS):
+        title, text = AX_CHANGES[i]
+        fc = by_id.get(cid, {})
+        bars = fc.get("bars", {})
+        items.append(
+            {
+                "id": cid,
+                "title": title,
+                "text": text,
+                "bars_reg": bars.get("reg", [{"k": "you", "w": 1}]),
+                "bars_ax": bars.get("ax", [{"k": "you", "w": 1}]),
+                "markers": fc.get("markers"),
+            }
+        )
+    return items
+
 ANA_TIMELINE = [
     {
         "time": "Thu 10:40",
@@ -695,6 +718,7 @@ def main() -> None:
             "pattern_cards": pattern_cards,
             "principles": landing_principles,
             "ax_changes": AX_CHANGES,
+            "four_changes_merged": build_four_changes_merged(),
             "ana_timeline": ana_timeline,
             "meet_ana_cover": meet_ana_cover,
             "also_in_guide": [{"slug": s, "title": t, "description": d} for s, t, d in ALSO_IN_GUIDE],
@@ -852,6 +876,7 @@ def main() -> None:
                     opinion_chips.append({"q": qm["q"], "nums": nums, "href": href})
                 ctx["opinion_chips"] = opinion_chips
                 ctx["wia_task"] = wia.get("task", "Prep Q1 renewals")
+                ctx["four_changes_merged"] = build_four_changes_merged()
                 ctx["what_is_ax_json"] = json.dumps(
                     {**wia, "patternMeta": pattern_meta},
                     separators=(",", ":"),

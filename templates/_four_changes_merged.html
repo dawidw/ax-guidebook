@@ -1,0 +1,52 @@
+{% macro tl_track(segments) %}
+<div class="tl-track" role="img" aria-hidden="true">
+  {% for s in segments %}
+  <span class="tl-seg tl-{{ s.k }}" style="flex:{{ s.w }}"></span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro four_changes_merged_block(items) %}
+<div class="four-changes-merged">
+  {% for item in items %}
+  {% set ns = namespace(need_legend=false) %}
+  {% for s in item.bars_reg %}
+    {% if s.k in ['agent', 'person'] %}{% set ns.need_legend = true %}{% endif %}
+  {% endfor %}
+  {% for s in item.bars_ax %}
+    {% if s.k in ['agent', 'person'] %}{% set ns.need_legend = true %}{% endif %}
+  {% endfor %}
+  <article class="four-changes-row" id="four-change-{{ item.id }}">
+    <div class="four-changes-copy">
+      <h3 class="four-changes-title">{{ item.title }}</h3>
+      <p class="four-changes-text">{{ item.text }}</p>
+    </div>
+    <div class="four-changes-visual">
+      <div class="four-changes-bars">
+        <div class="tl-row">
+          <span class="tl-label">Regular UX</span>
+          {{ tl_track(item.bars_reg) }}
+        </div>
+        <div class="tl-row">
+          <span class="tl-label">AX</span>
+          {{ tl_track(item.bars_ax) }}
+        </div>
+      </div>
+      {% if item.markers %}
+      <div class="wia-scene-markers four-changes-markers">
+        <span class="wia-scene-marker-left">{{ item.markers.left }}</span>
+        <span class="wia-scene-marker-right">{{ item.markers.right }}</span>
+      </div>
+      {% endif %}
+      {% if ns.need_legend %}
+      <div class="tl-legend-chips four-changes-legend" aria-label="Timeline legend">
+        <span class="tl-chip tl-chip-you">you are working</span>
+        <span class="tl-chip tl-chip-agent">the agent works</span>
+        <span class="tl-chip tl-chip-person">a person is needed</span>
+      </div>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}
