@@ -1,0 +1,54 @@
+{
+  "proposed": true,
+  "items": [
+    {
+      "id": "show-who-acted",
+      "title": "Show who acted, every time",
+      "without": "A field shows Updated with no actor name.",
+      "with": "Edited by Docs agent, on behalf of Ana Kim, with a View session link.",
+      "demo": "d8"
+    },
+    {
+      "id": "agents-never-pass-as-people",
+      "without": "An agent uses a round avatar beside people.",
+      "with": "Hexagon agent mark beside round people avatars.",
+      "demo": "d8"
+    },
+    {
+      "id": "match-friction-to-risk",
+      "without": "One modal style for every action.",
+      "with": "Four rungs from silent trace to typed confirmation.",
+      "demo": "d4"
+    },
+    {
+      "id": "never-make-people-babysit",
+      "without": "Five separate notifications stack up.",
+      "with": "One status line updates in place.",
+      "demo": "d3"
+    },
+    {
+      "id": "show-the-work",
+      "without": "A single Done label with no steps.",
+      "with": "A trace you can expand to its steps.",
+      "demo": "d3"
+    },
+    {
+      "id": "delegation-is-not-the-end-of-control",
+      "without": "A running task with no controls.",
+      "with": "Pause, Add instruction, and Stop on the session.",
+      "demo": "d3b"
+    },
+    {
+      "id": "every-action-has-a-way-back",
+      "without": "A sent email shows only a green tick.",
+      "with": "Revert rows plus Can't be unsent where honest.",
+      "demo": "d6"
+    },
+    {
+      "id": "one-name-per-state",
+      "without": "Working, In progress, and Almost done on one task.",
+      "with": "The same state name on card, notification, and log.",
+      "demo": "d12"
+    }
+  ]
+}

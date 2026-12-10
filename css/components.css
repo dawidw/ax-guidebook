@@ -604,6 +604,77 @@
   position: relative;
 }
 
+.stage-host {
+  position: relative;
+}
+
+.stage-host[hidden] {
+  display: none;
+}
+
+.pattern-stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.contrast-demo-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.contrast-demo-bar [role="tab"] {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+
+.contrast-demo-bar [role="tab"][aria-selected="true"] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.stage-pin {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--text-secondary);
+  background: var(--bg);
+  pointer-events: auto;
+  font-size: 11px;
+  font-weight: 700;
+  transform: translate(-50%, 0);
+  cursor: pointer;
+  z-index: 2;
+}
+
+.stage-pin.is-active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.workflow-ticks a.is-visited span {
+  outline: 2px solid var(--text-secondary);
+}
+
+[data-part].is-dimmed {
+  opacity: 0.35;
+}
+
+[data-part].is-pin-active {
+  outline: 2px solid #1d9bf0;
+  outline-offset: 2px;
+}
+
 .kw-person,
 .status-ticker-row.kw-person,
 .notify-pill.kw-person {

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="what-is-ax-page">
+  <header class="content-page-header reading-column">
+    <p class="chapter-label">What is AX</p>
+    <div class="pattern-header-row">
+      <div>
+        <h1>What AX is</h1>
+        <p class="page-lead">{{ lead | safe }}</p>
+      </div>
+      <img src="{{ asset_prefix }}assets/illustrations-v2/hero-shared-workbench.svg" alt="" class="pattern-cover-illus" width="120" height="90" />
+    </div>
+  </header>
+
+  <section class="two-flows-band stage-band" data-ui-stage data-two-flows>
+    <p class="two-flows-task"><strong>Task for both:</strong> Prep Q1 renewals</p>
+    <div id="two-flows-root"></div>
+  </section>
+
+  <section class="reading-column change-tabs-section" data-change-tabs>
+    <h2>What changes when the agent acts</h2>
+    <div class="change-tabs"></div>
+  </section>
+
+  <section class="reading-column">
+    <h2>What AX is not</h2>
+    <details class="ax-expander" hidden="until-found"><summary>Not a chat window</summary>{{ not_chat | safe }}</details>
+    <details class="ax-expander" hidden="until-found"><summary>Not AI everywhere</summary>{{ not_everywhere | safe }}</details>
+  </section>
+
+  <section class="reading-column opinion-section">
+    <blockquote class="opinion-pull">{{ opinion_quote | safe }}</blockquote>
+    <p class="opinion-map-note"><span class="label proposal">Proposal</span> Links below map each question to patterns Dawid may adjust.</p>
+    <div class="opinion-chips" data-opinion-chips></div>
+  </section>
+
+  <section class="reading-column guide-legend">
+    <h2>How to read this guide</h2>
+    {{ how_to_read | safe }}
+  </section>
+
+  <details class="ax-expander reading-column" hidden="until-found">
+    <summary>Full chapter text</summary>
+    <div class="guide-body">{{ body_html | safe }}</div>
+  </details>
+
+  <nav class="prev-next" aria-label="Guide pages">
+    {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><img src="{{ asset_prefix }}assets/illustrations-v2/hero-shared-workbench.svg" alt="" width="80" height="60" /><span>Previous</span><strong>{{ prev_page.label }}</strong></a>{% endif %}
+    {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><img src="{{ asset_prefix }}assets/illustrations-v2/hero-shared-workbench.svg" alt="" width="80" height="60" /><span>Next</span><strong>{{ next_page.label }}</strong></a>{% endif %}
+  </nav>
+</article>
+<script type="application/json" id="what-is-ax-data">{{ what_is_ax_json | safe }}</script>
+{% endblock %}
+{% block page_scripts %}
+<script type="module" src="{{ asset_prefix }}js/pages/what-is-ax.js"></script>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="market-page">
+  <header class="reading-column content-page-header">
+    <h1>State of the market</h1>
+    <p class="page-lead">Most design systems made their docs readable for agents. Fewer designed the agent's own experience.</p>
+    <p class="market-method">17 large design systems, official sites, as of 10 December 2026.</p>
+  </header>
+  <div class="market-matrix-wrap stage-band" data-ui-stage id="market-matrix"></div>
+  <div class="reading-column guide-body">{{ body_html | safe }}</div>
+  <nav class="prev-next" aria-label="Guide pages">
+    {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><span>Previous</span><strong>{{ prev_page.label }}</strong></a>{% endif %}
+    {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><span>Next</span><strong>{{ next_page.label }}</strong></a>{% endif %}
+  </nav>
+</article>
+{% endblock %}
+{% block page_scripts %}
+<script type="module" src="{{ asset_prefix }}js/pages/market.js"></script>
+{% endblock %}

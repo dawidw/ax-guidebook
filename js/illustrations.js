@@ -78,13 +78,21 @@ export function prepareSvgMarkup(svgText) {
   return svg;
 }
 
+function assetUrl(src) {
+  if (src.startsWith("http") || src.startsWith("/")) return src;
+  const base = document.querySelector('meta[name="ax-base"]')?.getAttribute("content") || "/";
+  return `${base.replace(/\/?$/, "/")}${src.replace(/^\//, "")}`;
+}
+
 export async function fetchInlineSvg(src) {
-  const res = await fetch(src);
-  if (!res.ok) throw new Error(`Failed to load ${src}`);
+  const url = assetUrl(src);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to load ${url}`);
   return prepareSvgMarkup(await res.text());
 }
 
 export async function mountIllustrations() {
+  const multipage = document.body.classList.contains("site-multipage");
   const tasks = [];
 
   const heroSlot = document.querySelector("[data-illus-slot='hero']");
@@ -100,6 +108,7 @@ export async function mountIllustrations() {
     if (id === "hero") return;
     const section = document.getElementById(id);
     if (!section || section.querySelector(".chapter-illus")) return;
+    if (multipage && section.closest(".pattern-more-body, .guide-body")) return;
     tasks.push(
       fetchInlineSvg(meta.src).then((svg) => {
         const wrap = document.createElement("div");

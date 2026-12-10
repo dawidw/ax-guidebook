@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="principles-page">
+  <header class="reading-column content-page-header">
+    <h1>Principles</h1>
+    <p class="page-lead">Eight rules that show up across the patterns.</p>
+  </header>
+  <div class="principles-deck stage-band" data-ui-stage data-principles-deck>
+    <div class="principles-list-col" id="principles-rail"></div>
+    <div class="principles-detail-col" id="principles-detail"></div>
+  </div>
+  <details class="ax-expander reading-column" hidden="until-found">
+    <summary>Full chapter text</summary>
+    <div class="guide-body">{{ body_html | safe }}</div>
+  </details>
+  <nav class="prev-next" aria-label="Guide pages">
+    {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><span>Previous</span><strong>{{ prev_page.label }}</strong></a>{% endif %}
+    {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><span>Next</span><strong>{{ next_page.label }}</strong></a>{% endif %}
+  </nav>
+</article>
+<script type="application/json" id="principles-data">{{ principles_json | safe }}</script>
+{% endblock %}
+{% block page_scripts %}
+<script type="module" src="{{ asset_prefix }}js/pages/principles.js"></script>
+{% endblock %}

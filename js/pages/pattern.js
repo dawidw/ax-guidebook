@@ -1,5 +1,4 @@
 import { mountDemo } from "../demos/registry.js";
-import { initInspector } from "../components/inspector.js";
 import { initCallouts, renderPartList } from "../components/callouts.js";
 import { initStateSwitcher, renderStateList } from "../components/state-switcher.js";
 import { initCopyDeck, renderCopyList } from "../components/copy-deck.js";
@@ -82,7 +81,6 @@ export function initPatternPage() {
 
   const metaByDemo = readDemoMeta();
   const inspector = document.querySelector("[data-inspector]");
-  initInspector(inspector);
   initExpanders(document);
 
   let disposers = [];
@@ -112,6 +110,24 @@ export function initPatternPage() {
     panels[0]?.dataset.demo;
 
   if (initial) selectDemo(initial);
+
+  try {
+    const slug = location.pathname.split("/").filter(Boolean).pop();
+    if (slug) {
+      const key = "ax-workflow-visited";
+      const visited = JSON.parse(localStorage.getItem(key) || "[]");
+      if (!visited.includes(slug)) {
+        visited.push(slug);
+        localStorage.setItem(key, JSON.stringify(visited));
+      }
+      document.querySelectorAll(".workflow-ticks a").forEach((a) => {
+        const href = a.getAttribute("href") || "";
+        if (visited.some((s) => href.includes(s))) a.classList.add("is-visited");
+      });
+    }
+  } catch {
+    /* ignore */
+  }
 
   segmented?.addEventListener("click", (e) => {
     const tab = e.target.closest("[data-demo-tab]");

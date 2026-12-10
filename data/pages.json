@@ -40,7 +40,7 @@
     "what-is-ax": {
       "slug": "what-is-ax",
       "path": "/what-is-ax/",
-      "template": "simple",
+      "template": "what-is-ax",
       "title": "What AX is",
       "navId": "what-is-ax",
       "illustrationId": "hero-shared-workbench",
@@ -50,7 +50,7 @@
     "principles": {
       "slug": "principles",
       "path": "/principles/",
-      "template": "simple",
+      "template": "principles",
       "title": "Principles",
       "navId": "principles",
       "illustrationId": "hero-shared-workbench",
@@ -221,7 +221,7 @@
     "state-vocabulary": {
       "slug": "state-vocabulary",
       "path": "/state-vocabulary/",
-      "template": "simple",
+      "template": "state-vocabulary",
       "title": "State vocabulary and agent copy",
       "navId": "state-vocabulary",
       "illustrationId": "4-state-vocabulary",
@@ -231,7 +231,7 @@
     "checklist": {
       "slug": "checklist",
       "path": "/checklist/",
-      "template": "simple",
+      "template": "checklist",
       "title": "Pre-ship checklist",
       "navId": "checklist",
       "illustrationId": null,
@@ -240,7 +240,7 @@
     "market": {
       "slug": "market",
       "path": "/market/",
-      "template": "simple",
+      "template": "market",
       "title": "State of the market",
       "navId": "market",
       "illustrationId": null,

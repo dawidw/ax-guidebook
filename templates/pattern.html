@@ -109,8 +109,8 @@
     </a>
     {% endif %}
   </nav>
+  <script type="application/json" id="demo-meta">{{ demo_meta_json | safe }}</script>
 </article>
-<script type="application/json" id="demo-meta">{{ demo_meta_json | safe }}</script>
 {% endblock %}
 {% block page_scripts %}
 <script type="module" src="{{ asset_prefix }}js/pages/pattern.js"></script>

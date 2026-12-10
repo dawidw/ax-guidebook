@@ -417,6 +417,7 @@ def main() -> None:
                 {d: demos_interactions[d] for d in page_demos if d in demos_interactions},
                 separators=(",", ":"),
             )
+            ctx["demo_labels"] = DEMO_TAB_LABELS
             idx = PATTERN_SLUGS.index(page_id) + 1
             ctx["pattern_index"] = idx
             ctx["workflow_ticks"] = [

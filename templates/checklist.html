@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="checklist-page">
+  <header class="reading-column content-page-header">
+    <h1>Pre-ship checklist</h1>
+    <p class="page-lead">31 yes or no questions in eight groups.</p>
+  </header>
+  <div class="checklist-summary-bar" data-checklist-summary aria-live="polite">0 of 31 answered yes</div>
+  <div class="checklist-tool stage-band" data-ui-stage id="checklist-root"></div>
+  <section class="checklist-result reading-column" id="checklist-result" hidden>
+    <h2>Gaps</h2>
+    <p>Every no is a decision you should be able to defend.</p>
+    <ul id="checklist-gaps"></ul>
+    <button type="button" class="btn" id="checklist-copy-md">Copy as Markdown</button>
+  </section>
+  <details class="ax-expander reading-column" hidden="until-found">
+    <summary>Full checklist text from the guide</summary>
+    <div class="guide-body">{{ body_html | safe }}</div>
+  </details>
+  <nav class="prev-next" aria-label="Guide pages">
+    {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><span>Previous</span><strong>{{ prev_page.label }}</strong></a>{% endif %}
+    {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><span>Next</span><strong>{{ next_page.label }}</strong></a>{% endif %}
+  </nav>
+  <aside class="check-drawer" id="check-drawer" hidden aria-label="Show me demo"></aside>
+</article>
+<script type="application/json" id="checklist-data">{{ checklist_json | safe }}</script>
+{% endblock %}
+{% block page_scripts %}
+<script type="module" src="{{ asset_prefix }}js/pages/checklist.js"></script>
+{% endblock %}

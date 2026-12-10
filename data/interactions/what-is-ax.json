@@ -1,0 +1,23 @@
+{
+  "proposed": true,
+  "task": "Prep Q1 renewals",
+  "moments": [
+    { "id": "brief", "label": "Brief", "demo": "d1", "uxStep": 1 },
+    { "id": "plan", "label": "Plan", "demo": "d2", "uxStep": 2 },
+    { "id": "working", "label": "Working", "demo": "d3", "uxStep": 2 },
+    { "id": "needs", "label": "Needs input", "demo": "d4b", "uxStep": 3 },
+    { "id": "review", "label": "Ready for review", "demo": "d5", "uxStep": 3 },
+    { "id": "undo", "label": "Undo", "demo": "d6", "uxStep": 3 }
+  ],
+  "uxLeft": [
+    { "proposed": true, "text": "You open the renewals board and start on Alder and Finch." },
+    { "proposed": true, "text": "You read each account and update the stage yourself." },
+    { "proposed": true, "text": "You draft the renewal email in the composer." }
+  ],
+  "questionMap": [
+    { "q": "What is it doing?", "patterns": ["background-work-and-progress"] },
+    { "q": "What will it touch?", "patterns": ["plan-and-scope", "approval-ladder"] },
+    { "q": "What does it need from me?", "patterns": ["approval-ladder", "review-queue"] },
+    { "q": "How do I take it back?", "patterns": ["undo-and-revert-log"] }
+  ]
+}
