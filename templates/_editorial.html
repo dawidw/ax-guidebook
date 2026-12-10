@@ -17,7 +17,13 @@
 
 {% macro editorial_statement(text, modifier='') -%}
 {% if text %}
-<p class="editorial-statement{% if modifier %} editorial-statement--{{ modifier }}{% endif %}">{{ text }}</p>
+<p class="editorial-statement{% if modifier %} editorial-statement--{{ modifier }}{% endif %}">{{ text | safe }}</p>
+{% endif %}
+{%- endmacro %}
+
+{% macro editorial_statement_render(html, modifiers='', extra_class='') -%}
+{% if html %}
+<p class="editorial-statement {{ modifiers }}{% if extra_class %} {{ extra_class }}{% endif %}">{{ html | safe }}</p>
 {% endif %}
 {%- endmacro %}
 
@@ -35,7 +41,7 @@
 
 {% macro editorial_quote(text) -%}
 {% if text %}
-<blockquote class="editorial-quote">{{ text }}</blockquote>
+<blockquote class="editorial-quote">{{ text | safe }}</blockquote>
 {% endif %}
 {%- endmacro %}
 

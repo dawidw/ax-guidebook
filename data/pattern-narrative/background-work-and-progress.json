@@ -56,7 +56,7 @@
       "id": "pattern",
       "layout": "statement",
       "title": "How to solve it: one status, one place",
-      "statement": "Reading the support macros (3 of 9)",
+      "statement": "**Reading the support macros** (3 of 9)",
       "paragraphs": [
         "The status line names the object and the count. The state badge uses the shared vocabulary from chapter 4. The trace collapses reasoning, tools and sources into one shape.",
         "Kettlewick shows the task beside the pipeline with a Working badge, a live status sentence, and a trace of steps already done."

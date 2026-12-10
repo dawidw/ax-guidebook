@@ -51,7 +51,7 @@
       "id": "pattern",
       "layout": "statement",
       "title": "How to solve it: briefing, not prompting",
-      "statement": "Most products treat this as \"type a prompt\". It is closer to briefing a colleague: what to do, with what, by when, and how far they may go.",
+      "statement": "Most products treat this as \"type a prompt\". It is closer to **briefing a colleague**: what to do, with what, by when, and how far they may go.",
       "paragraphs": [
         "The delegate sheet makes the briefing visible. Ana writes the goal in plain language, attaches context as removable chips, sees which agent takes the task, and reads one scope line before she sends."
       ],
