@@ -70,15 +70,6 @@
 </section>
 {%- endmacro %}
 
-{% macro narrative_principle_break(sec) -%}
-<aside class="pattern-principle-break" aria-label="Related principle">
-  <a class="pattern-principle-break-link landing-pattern-card" href="{{ base_path }}principles/#{{ sec.principle_id }}">
-    <span class="pattern-principle-break-label">{{ sec.label }}</span>
-    <span class="pattern-cover-frame pattern-principle-break-illus">{{ ax_cover(sec.coverBase, 'card', 'hover') }}</span>
-  </a>
-</aside>
-{%- endmacro %}
-
 {% macro narrative_demo_stage(sec, demo_labels) -%}
 <p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>
 <div
