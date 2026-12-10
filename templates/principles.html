@@ -1,25 +1,65 @@
 {% extends "base.html" %}
 {% block content %}
-<article class="principles-page">
+<article class="principles-page v2-page">
   <header class="content-page-header">
     <h1>Principles</h1>
     <p class="page-lead">Eight rules that show up across the patterns.</p>
   </header>
-  <div class="principles-deck stage-band" data-ui-stage data-principles-deck>
-    <div class="principles-list-col" id="principles-rail"></div>
-    <div class="principles-detail-col" id="principles-detail"></div>
+
+  <div class="principles-shell" data-principles-shell>
+    <nav class="principles-rail" aria-label="Principles">
+      {% for p in principles_items %}
+      <button type="button" class="principle-row{% if loop.first %} is-active{% endif %}" data-principle-id="{{ p.id }}">
+        <span class="pattern-num">{{ p.number }}</span>
+        <span>{{ p.title }}</span>
+      </button>
+      {% endfor %}
+    </nav>
+    <div class="principles-detail-col">
+      {% for p in principles_items %}
+      <article class="principle-detail" id="principle-{{ p.id }}" {% if not loop.first %}hidden{% endif %}>
+        <h2 class="principle-detail-title">{{ p.number }} {{ p.title }}</h2>
+        <div class="principle-compare-grid">
+          <div class="principle-compare-block">
+            <h3 class="principle-compare-label">Without the rule</h3>
+            <p>{{ p.without }}</p>
+            <div class="static-demo-frame static-demo-frame-compact">
+              <div class="static-demo-window">
+                <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+                <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="principle-compare-block">
+            <h3 class="principle-compare-label">With the rule</h3>
+            <p>{{ p.with }}</p>
+            <div class="static-demo-frame static-demo-frame-compact">
+              <div class="static-demo-window">
+                <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+                <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
   </div>
-  <details class="ax-expander reading-column" hidden="until-found">
-    <summary>Full chapter text</summary>
-    <div class="guide-body">{{ body_html | safe }}</div>
-  </details>
+
   <nav class="prev-next" aria-label="Guide pages">
-    {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><span>Previous</span><strong>{{ prev_page.label }}</strong></a>{% endif %}
-    {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><span>Next</span><strong>{{ next_page.label }}</strong></a>{% endif %}
+    {% if prev_page %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+      <div class="prev-next-text"><span>Previous</span><strong>{{ prev_page.label }}</strong></div>
+    </a>
+    {% endif %}
+    {% if next_page %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+      <div class="prev-next-text"><span>Next</span><strong>{{ next_page.label }}</strong></div>
+    </a>
+    {% endif %}
   </nav>
 </article>
-<script type="application/json" id="principles-data">{{ principles_json | safe }}</script>
 {% endblock %}
 {% block page_scripts %}
-<script type="module" src="{{ asset_prefix }}js/pages/principles.js"></script>
+<script type="module" src="{{ asset_prefix }}js/pages/principles-static.js?v={{ asset_v }}"></script>
 {% endblock %}

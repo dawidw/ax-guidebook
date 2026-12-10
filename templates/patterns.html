@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="patterns-index-page v2-page">
+  <header class="patterns-index-header">
+    <h1>{{ page.title }}</h1>
+    {% if page_lead %}<p class="page-lead">{{ page_lead }}</p>{% endif %}
+  </header>
+
+  <div class="landing-patterns-grid patterns-index-grid">
+    {% for card in pattern_cards %}
+    <a class="landing-pattern-card" href="{{ base_path }}patterns/{{ card.slug }}/">
+      <span class="card-top">
+        <span class="pattern-num">{{ card.number }}</span>
+        {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
+      </span>
+      <span class="pattern-cover-frame">
+        <img src="{{ asset_prefix }}assets/covers-v2/{{ card.coverBase }}-dark.svg" alt="" width="200" height="160" loading="lazy" class="ax-cover ax-cover--dark" />
+        <img src="{{ asset_prefix }}assets/covers-v2/{{ card.coverBase }}-light.svg" alt="" width="200" height="160" loading="lazy" class="ax-cover ax-cover--light" hidden />
+      </span>
+      <h2>{{ card.title }}</h2>
+      <p>{{ card.oneLine }}</p>
+    </a>
+    {% endfor %}
+  </div>
+
+  <nav class="prev-next patterns-index-nav" aria-label="Guide pages">
+    {% if prev_page %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+      <div class="prev-next-text">
+        <span>Previous</span>
+        <strong>{{ prev_page.label }}</strong>
+      </div>
+      {% if prev_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ prev_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
+    </a>
+    {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
+    {% if next_page %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+      <div class="prev-next-text">
+        <span>Next</span>
+        <strong>{{ next_page.label }}</strong>
+      </div>
+      {% if next_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ next_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
+    </a>
+    {% endif %}
+  </nav>
+</article>
+{% endblock %}

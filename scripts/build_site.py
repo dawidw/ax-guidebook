@@ -90,6 +90,27 @@ DEMO_CAPTION_LABELS = {
     "d12": "Demo D12",
 }
 
+DEMO_PREVIEW_FILES: dict[str, str] = {
+    "d4": "assets/figma-previews/d4-stage-band@2x.png",
+    "d4b": "assets/figma-previews/d4-stage-band@2x.png",
+}
+
+
+def git_asset_version() -> str:
+    try:
+        r = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            cwd=ROOT,
+        )
+        if r.returncode == 0:
+            return r.stdout.strip() or "dev"
+    except OSError:
+        pass
+    return "dev"
+
+
 DEMO_TAB_LABELS = {
     "d1": "Delegate",
     "d2": "Plan",
@@ -179,6 +200,59 @@ def html_for_markdown(md: str) -> str:
     if not wrapped.lstrip().startswith("## How to read"):
         wrapped = "## Section\n\n" + wrapped
     return convert(wrapped)
+
+
+def md_prose_to_html(md: str) -> str:
+    md = (md or "").strip()
+    if not md:
+        return ""
+    return convert(md)
+
+
+def extract_pattern_why_when(md_chunk: str) -> str:
+    if not md_chunk:
+        return ""
+    m = re.search(
+        r"^### [^\n]+\n\n(.*?)(?=\n\*\*Anatomy\*\*|\Z)",
+        md_chunk,
+        re.DOTALL | re.M,
+    )
+    if not m:
+        return ""
+    prose = m.group(1).strip()
+    for marker in ("**Illustration:**", "**Seen in:**", "**Status:**"):
+        idx = prose.find(marker)
+        if idx != -1:
+            prose = prose[:idx].strip()
+    return md_prose_to_html(prose)
+
+
+def extract_contrast_lists(body_html: str) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {"do": [], "dont": []}
+    do_m = re.search(
+        r'<h4 class="guide-label">Do</h4>\s*<ul>(.*?)</ul>',
+        body_html,
+        re.DOTALL | re.I,
+    )
+    dont_m = re.search(
+        r'<h4 class="guide-label">Don\'t</h4>\s*<ul>(.*?)</ul>',
+        body_html,
+        re.DOTALL | re.I,
+    )
+    if do_m:
+        out["do"] = re.findall(r"<li>(.*?)</li>", do_m.group(1), re.DOTALL)
+        out["do"] = [strip_tags(x) for x in out["do"] if strip_tags(x)]
+    if dont_m:
+        out["dont"] = re.findall(r"<li>(.*?)</li>", dont_m.group(1), re.DOTALL)
+        out["dont"] = [strip_tags(x) for x in out["dont"] if strip_tags(x)]
+    return out
+
+
+def demo_preview_path(demo_id: str) -> str | None:
+    rel = DEMO_PREVIEW_FILES.get(demo_id)
+    if rel and (ROOT / rel).is_file():
+        return rel
+    return None
 
 
 def strip_tags(html: str) -> str:
@@ -411,6 +485,7 @@ def main() -> None:
 
     spine = pages_data["spine"]
     nav_links = pages_data["nav"]
+    asset_v = git_asset_version()
 
     def base_ctx(page_id: str, depth: int = 0) -> dict:
         page_title, meta_desc = meta_for_page(page_id, cards, pages_data)
@@ -434,6 +509,7 @@ def main() -> None:
             "nav_links": nav_links,
             "current_nav": page_meta.get("navId"),
             "hash_redirect_script": hash_script if page_id in ("landing", "404") else None,
+            "asset_v": asset_v,
         }
 
     # Landing
@@ -493,17 +569,35 @@ def main() -> None:
         md_chunk = sections.get(page_id, "")
         if page_id == "full":
             ctx["body_html"] = full_body
+        elif page_id == "patterns":
+            ctx["pattern_cards"] = pattern_cards
+            intro = sections.get("patterns", "")
+            lead_m = re.search(r"^## [^\n]+\n\n(.+?)(?:\n\n|\Z)", intro, re.DOTALL | re.M)
+            ctx["page_lead"] = (
+                lead_m.group(1).strip().split("\n\n")[0].strip()
+                if lead_m
+                else "Eleven patterns along the flow of agentic work."
+            )
         elif tpl == "pattern":
             body = html_for_markdown(md_chunk) if md_chunk else ""
             fields = extract_pattern_fields(body)
             ctx.update(fields)
-            ctx["body_html"] = body
+            ctx["why_when_html"] = extract_pattern_why_when(md_chunk)
+            ctx["demo_previews"] = {
+                d: demo_preview_path(d) for d in pinfo.get("demos", []) if demo_preview_path(d)
+            }
             demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
             page_demos = pinfo.get("demos", [])
-            ctx["demo_meta_json"] = json.dumps(
-                {d: demos_interactions[d] for d in page_demos if d in demos_interactions},
-                separators=(",", ":"),
-            )
+            contrast = extract_contrast_lists(body)
+            demo_meta: dict[str, dict] = {}
+            for d in page_demos:
+                if d not in demos_interactions:
+                    continue
+                entry = dict(demos_interactions[d])
+                if contrast["do"] or contrast["dont"]:
+                    entry["contrast"] = contrast
+                demo_meta[d] = entry
+            ctx["demo_meta_json"] = json.dumps(demo_meta, separators=(",", ":"))
             ctx["demo_labels"] = DEMO_TAB_LABELS
             ctx["demo_captions"] = DEMO_CAPTION_LABELS
             ctx["demo_captions_json"] = json.dumps(DEMO_CAPTION_LABELS, separators=(",", ":"))
@@ -521,8 +615,9 @@ def main() -> None:
             ctx["related_cards"] = pattern_related_cards(page_id, pinfo, cards)
             ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
         else:
-            ctx["body_html"] = html_for_markdown(md_chunk) if md_chunk else ""
             ctx["subnav"] = None
+            if page_id not in ("what-is-ax", "principles", "state-vocabulary", "patterns"):
+                ctx["body_html"] = html_for_markdown(md_chunk) if md_chunk else ""
             if page_id == "what-is-ax":
                 wia = load_json(ROOT / "data" / "interactions" / "what-is-ax.json")
                 wia_md = sections.get("what-is-ax", "")
@@ -551,10 +646,13 @@ def main() -> None:
                     plain = re.sub(r"\*\*([^*]+)\*\*", r"\1", para)
                     return first_sentence(plain)
 
+                def _not_body(para: str) -> str:
+                    return re.sub(r"\*\*([^*]+)\*\*", r"\1", para).strip()
+
                 ctx["not_chat_teaser"] = _not_teaser(not_paras[0]) if len(not_paras) >= 1 else ""
                 ctx["not_everywhere_teaser"] = _not_teaser(not_paras[1]) if len(not_paras) >= 2 else ""
-                ctx["not_chat_more"] = convert(not_paras[0]) if len(not_paras) >= 1 else ""
-                ctx["not_everywhere_more"] = convert(not_paras[1]) if len(not_paras) >= 2 else ""
+                ctx["not_chat_body"] = _not_body(not_paras[0]) if len(not_paras) >= 1 else ""
+                ctx["not_everywhere_body"] = _not_body(not_paras[1]) if len(not_paras) >= 2 else ""
                 ctx["opinion_quote"] = (
                     "People do not need agents to feel magical. They need agents to be legible."
                 )
@@ -562,18 +660,62 @@ def main() -> None:
                     slug: {"number": cards["patterns"][slug]["number"], "title": cards["patterns"][slug]["title"]}
                     for slug in cards["patterns"]
                 }
-                ctx["what_is_ax_json"] = json.dumps({**wia, "patternMeta": pattern_meta})
+                opinion_chips = []
+                for qm in wia.get("questionMap", []):
+                    pats = [s for s in qm.get("patterns", []) if s in pattern_meta]
+                    nums = ", ".join(pattern_meta[s]["number"] for s in pats)
+                    href = f"patterns/{pats[0]}/" if pats else "patterns/"
+                    opinion_chips.append({"q": qm["q"], "nums": nums, "href": href})
+                ctx["opinion_chips"] = opinion_chips
+                ctx["what_is_ax_json"] = json.dumps(
+                    {"fourChanges": wia.get("fourChanges", [])},
+                    separators=(",", ":"),
+                )
             if page_id == "principles":
                 pr = load_json(ROOT / "data" / "interactions" / "principles.json")
-                ctx["principles_json"] = json.dumps(pr)
+                by_id = {x["id"]: x for x in pr.get("items", [])}
+                principles_items = []
+                for p in pinfo.get("principles", []):
+                    mini = by_id.get(p["id"], {})
+                    principles_items.append(
+                        {
+                            "id": p["id"],
+                            "number": p["number"],
+                            "title": p["title"],
+                            "without": mini.get("without", ""),
+                            "with": mini.get("with", ""),
+                        }
+                    )
+                ctx["principles_items"] = principles_items
             if page_id == "checklist":
                 cl = load_json(ROOT / "data" / "interactions" / "checklist.json")
                 ctx["checklist_json"] = json.dumps(cl)
             if page_id == "state-vocabulary":
-                ctx["subnav"] = [{"id": "names", "label": "Names"}, {"id": "copy", "label": "Copy"}]
+                sv = sections.get("state-vocabulary", "")
+                names_m = re.search(
+                    r"### 4\.1 Shared state names\s+(.*?)(?=### 4\.2|\Z)",
+                    sv,
+                    re.DOTALL,
+                )
+                copy_m = re.search(
+                    r"### 4\.2 How to write agent copy\s+(.*?)(?=##|\Z)",
+                    sv,
+                    re.DOTALL,
+                )
+                if names_m:
+                    intro = names_m.group(1).strip().split("\n\n")[0].strip()
+                    ctx["names_intro"] = re.sub(r"\*\*([^*]+)\*\*", r"\1", intro)
+                else:
+                    ctx["names_intro"] = ""
+                if copy_m:
+                    intro = copy_m.group(1).strip().split("\n\n")[0].strip()
+                    ctx["copy_intro"] = re.sub(r"\*\*([^*]+)\*\*", r"\1", intro)
+                else:
+                    ctx["copy_intro"] = ""
 
+        page_tpl = "patterns.html" if page_id == "patterns" else f"{tpl}.html"
         out_file = f"{rel}index.html" if not rel.endswith(".html") else rel
-        write_page(env, out_file, f"{tpl}.html", **ctx)
+        write_page(env, out_file, page_tpl, **ctx)
 
         # Optional markdown export
         md_out = OUT / rel / "index.md"

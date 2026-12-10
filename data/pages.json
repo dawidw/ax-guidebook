@@ -69,7 +69,7 @@
     "patterns": {
       "slug": "patterns",
       "path": "/patterns/",
-      "template": "simple",
+      "template": "patterns",
       "title": "Patterns",
       "navId": "patterns",
       "illustrationId": null,

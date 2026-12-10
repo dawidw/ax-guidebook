@@ -1,38 +1,66 @@
 {% extends "base.html" %}
 {% block content %}
-<article class="state-vocab-page">
+<article class="state-vocab-page v2-page">
   <header class="content-page-header">
     <h1>State vocabulary and agent copy</h1>
     <p class="page-lead">Eleven shared state names and how to write agent-facing copy.</p>
   </header>
-  <nav class="page-subnav v2-segmented" aria-label="Page sections" role="tablist">
-    <a href="#names" role="tab">Names</a>
-    <a href="#copy" role="tab">Copy</a>
+
+  <nav class="v2-segmented state-vocab-tabs" aria-label="Page sections" role="tablist">
+    <button type="button" role="tab" data-vocab-tab="names" aria-selected="true">Names</button>
+    <button type="button" role="tab" data-vocab-tab="copy">Copy</button>
   </nav>
-  <section id="names" class="state-vocab-stage stage-band" data-ui-stage>
-    <div class="kw-stage-wrap is-page-stage">
-      <div class="kw-stage demo-stage" id="demo-d12" data-demo="d12"></div>
-      <div class="kw-demo-sr" aria-live="polite"></div>
+
+  <section id="names" class="state-vocab-panel" data-vocab-panel="names">
+    <h2 class="v2-section-title">Shared state names</h2>
+    <p class="state-vocab-intro">{{ names_intro }}</p>
+    <div class="static-demo-frame static-demo-frame-wide">
+      <div class="static-demo-window">
+        <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+        <div class="static-demo-canvas"><p class="static-demo-placeholder">Agents state list — demo in design</p></div>
+      </div>
     </div>
-    <div data-notify-filter></div>
-    <div data-surface-row></div>
-  </section>
-  <section id="copy" class="state-vocab-copy-section">
-    <div class="kw-stage-wrap is-page-stage state-copy-demo">
-      <div class="kw-stage demo-stage" id="demo-d13" data-demo="d13"></div>
-      <div class="kw-demo-sr" aria-live="polite"></div>
+    <div class="static-demo-frame static-demo-frame-wide">
+      <div class="static-demo-window">
+        <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+        <div class="static-demo-canvas"><p class="static-demo-placeholder">Notification stream — demo in design</p></div>
+      </div>
     </div>
-    <details class="ax-expander reading-column" hidden="until-found">
-      <summary>Full chapter text</summary>
-      <div class="guide-body">{{ body_html | safe }}</div>
-    </details>
+    <div class="static-demo-frame static-demo-frame-wide">
+      <div class="static-demo-window">
+        <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+        <div class="static-demo-canvas"><p class="static-demo-placeholder">Same task on three surfaces — demo in design</p></div>
+      </div>
+    </div>
+    <p class="state-vocab-more"><a class="link-arrow" href="{{ base_path }}full/#4-state-vocabulary-and-agent-copy">Read the full state table on one page</a></p>
   </section>
+
+  <section id="copy" class="state-vocab-panel" data-vocab-panel="copy" hidden>
+    <h2 class="v2-section-title">How to write agent copy</h2>
+    <p class="state-vocab-intro">{{ copy_intro }}</p>
+    <div class="static-demo-frame static-demo-frame-wide">
+      <div class="static-demo-window">
+        <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+        <div class="static-demo-canvas"><p class="static-demo-placeholder">Agent copy — demo in design</p></div>
+      </div>
+    </div>
+    <p class="state-vocab-more"><a class="link-arrow" href="{{ base_path }}full/#4-state-vocabulary-and-agent-copy">Read the full copy guidance on one page</a></p>
+  </section>
+
   <nav class="prev-next" aria-label="Guide pages">
-    {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><span>Previous</span><strong>{{ prev_page.label }}</strong></a>{% endif %}
-    {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><span>Next</span><strong>{{ next_page.label }}</strong></a>{% endif %}
+    {% if prev_page %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+      <div class="prev-next-text"><span>Previous</span><strong>{{ prev_page.label }}</strong></div>
+    </a>
+    {% endif %}
+    {% if next_page %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+      <div class="prev-next-text"><span>Next</span><strong>{{ next_page.label }}</strong></div>
+    </a>
+    {% endif %}
   </nav>
 </article>
 {% endblock %}
 {% block page_scripts %}
-<script type="module" src="{{ asset_prefix }}js/pages/state-vocabulary.js"></script>
+<script type="module" src="{{ asset_prefix }}js/pages/state-vocab-static.js?v={{ asset_v }}"></script>
 {% endblock %}
