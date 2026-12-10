@@ -9,14 +9,12 @@ const UX_ROWS = [
 
 const AX_BY_MOMENT = {
   brief: {
-    status: "Queued",
-    goal: "Goal: Prep Q1 renewals — read which accounts are due and flag any missing contacts.",
-    steps: ["1. List renewals due in the next 60 days", "2. Pull contact history per account"],
-    footer: "Will read: renewal dates and contacts. Will change: nothing yet. Will send: nothing.",
-    showStart: true,
+    status: "Draft",
+    briefText: "Prep Q1 renewals: read which accounts are due and flag missing contacts",
+    scope: "24 accounts",
   },
   plan: {
-    status: "Planning",
+    status: "Queued",
     goal:
       "Goal: I'll check 24 accounts, fix their contact data and draft renewal emails. Nothing is sent without your approval.",
     steps: [
@@ -146,6 +144,20 @@ function uxTable(highlightIdx, stepNum) {
 }
 
 function axSession(momentId) {
+  if (momentId === "brief") {
+    const ax = AX_BY_MOMENT.brief;
+    return windowChrome(`
+      <div class="wia-session-top">
+        <p class="wia-pane-screen-title">New task</p>
+        <span class="wia-session-status">${ax.status}</span>
+      </div>
+      <div class="wia-brief-card">
+        <p class="wia-brief-goal">${ax.briefText}</p>
+        <p class="wia-brief-scope"><span class="wia-scope-chip">${ax.scope}</span></p>
+        <button type="button" class="wia-delegate-btn" tabindex="-1">Delegate</button>
+      </div>`);
+  }
+
   const ax = AX_BY_MOMENT[momentId] || AX_BY_MOMENT.plan;
   const steps = ax.steps.map((s) => `<p class="wia-plan-step">${s}</p>`).join("");
   const start = ax.showStart
