@@ -1,14 +1,182 @@
 import { SYSTEMS } from "./systems.js";
-import { PATTERNS } from "./patterns.js";
-import { initReplay } from "./replay.js";
+import { HERO_ACTIVE, HERO_VARIANTS } from "./hero.js";
+
+const FIGURES = {
+  "what-ax": "assets/figures/agentic.svg",
+  principles: "assets/figures/strategy.svg",
+  "pattern-1-delegating-a-task": "assets/figures/mentorship.svg",
+  "pattern-2-plan-and-scope": "assets/figures/process.svg",
+  "pattern-3-background-work-and-progress": "assets/figures/agentic.svg",
+  "pattern-4-asking-for-approval-the-approval-ladde": "assets/figures/audits.svg",
+  "pattern-5-handing-off-the-result-the-review-queu": "assets/figures/product.svg",
+  "pattern-6-undo-and-the-revert-log": "assets/illustrations/undo-log.svg",
+  "pattern-7-errors-and-recovery": "assets/figures/workshop.svg",
+  "pattern-8-identity-presence-and-explainability": "assets/figures/design-systems.svg",
+  "pattern-9-memory-and-context": "assets/figures/strategy.svg",
+  "pattern-10-many-agents-handoffs-and-conflicts": "assets/illustrations/conflict.svg",
+  "pattern-11-your-design-system-read-by-agents": "assets/figures/design-systems.svg",
+  checklist: "assets/figures/audits.svg",
+  market: "assets/figures/design-systems.svg",
+};
+
+const TOC = [
+  { id: "hero", label: "Start" },
+  { id: "how-to-read", label: "How to read" },
+  { id: "what-ax", label: "1. What AX is" },
+  { id: "principles", label: "2. Principles" },
+  { id: "patterns-intro", label: "3. Patterns" },
+  { id: "pattern-1-delegating-a-task", label: "3.1 Delegating", pattern: true },
+  { id: "pattern-2-plan-and-scope", label: "3.2 Plan and scope", pattern: true },
+  { id: "pattern-3-background-work-and-progress", label: "3.3 Background work", pattern: true },
+  { id: "pattern-4-asking-for-approval-the-approval-ladde", label: "3.4 Approval ladder", pattern: true },
+  { id: "pattern-5-handing-off-the-result-the-review-queu", label: "3.5 Review queue", pattern: true },
+  { id: "pattern-6-undo-and-the-revert-log", label: "3.6 Undo", pattern: true },
+  { id: "pattern-7-errors-and-recovery", label: "3.7 Errors", pattern: true },
+  { id: "pattern-8-identity-presence-and-explainability", label: "3.8 Identity", pattern: true },
+  { id: "pattern-9-memory-and-context", label: "3.9 Memory", pattern: true },
+  { id: "pattern-10-many-agents-handoffs-and-conflicts", label: "3.10 Many agents", pattern: true },
+  { id: "pattern-11-your-design-system-read-by-agents", label: "3.11 Design system for agents", pattern: true },
+  { id: "state-vocabulary", label: "4. State and copy" },
+  { id: "checklist", label: "5. Checklist" },
+  { id: "market", label: "6. Market snapshot" },
+  { id: "closing", label: "Closing" },
+  { id: "sources", label: "Sources" },
+];
+
+function applyHero() {
+  const key = HERO_ACTIVE in HERO_VARIANTS ? HERO_ACTIVE : "A";
+  const h = HERO_VARIANTS[key];
+  const title = document.getElementById("hero-title");
+  const sub = document.getElementById("hero-sub");
+  const primary = document.getElementById("hero-primary");
+  const secondary = document.getElementById("hero-secondary");
+  if (title) title.textContent = h.title;
+  if (sub) sub.textContent = h.subhead;
+  if (primary) {
+    primary.textContent = h.primary.label;
+    primary.href = h.primary.href;
+  }
+  if (secondary) {
+    secondary.textContent = h.secondary.label;
+    secondary.href = h.secondary.href;
+  }
+}
+
+function insertIllustrations() {
+  Object.entries(FIGURES).forEach(([id, src]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.querySelector(".chapter-illus")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "chapter-illus";
+    wrap.innerHTML = `<img class="illus" src="${src}" alt="" loading="lazy" width="400" height="280" />`;
+  if (id.startsWith("pattern-")) {
+      const first = el.querySelector(".pattern-title") || el.querySelector("h3");
+      if (first) first.insertAdjacentElement("afterend", wrap);
+      else el.prepend(wrap);
+    } else {
+      const h2 = el.querySelector("h2");
+      if (h2) h2.insertAdjacentElement("afterend", wrap);
+      else el.prepend(wrap);
+    }
+  });
+}
+
+function buildToc() {
+  const list = document.getElementById("toc-list");
+  if (!list) return;
+  list.innerHTML = TOC.map(
+    (item) =>
+      `<li class="${item.pattern ? "toc-pattern" : ""}"><a href="#${item.id}">${item.label}</a></li>`
+  ).join("");
+
+  const links = list.querySelectorAll("a");
+  const sections = TOC.map((t) => document.getElementById(t.id)).filter(Boolean);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        links.forEach((a) => {
+          a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`);
+        });
+      });
+    },
+    { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
+  );
+  sections.forEach((s) => observer.observe(s));
+}
+
+function initProgress() {
+  const bar = document.getElementById("read-progress");
+  if (!bar) return;
+  const update = () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const height = doc.scrollHeight - doc.clientHeight;
+    const pct = height > 0 ? Math.min(100, Math.round((scrollTop / height) * 100)) : 0;
+    bar.style.width = `${pct}%`;
+    bar.setAttribute("aria-valuenow", String(pct));
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+function initTheme() {
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle");
+  const stored = () => {
+    try {
+      return localStorage.getItem("ax-guide-theme");
+    } catch {
+      return null;
+    }
+  };
+
+  const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  const effectiveTheme = () => root.dataset.theme || (systemDark() ? "dark" : "light");
+
+  const syncBtn = () => {
+    if (!btn) return;
+    const t = effectiveTheme();
+    btn.textContent = t === "dark" ? "Light" : "Dark";
+    btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+  };
+
+  syncBtn();
+
+  btn?.addEventListener("click", () => {
+    const next = effectiveTheme() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("ax-guide-theme", next);
+    } catch {}
+    syncBtn();
+  });
+}
+
+function initTocMobile() {
+  const toggle = document.getElementById("toc-toggle");
+  const toc = document.getElementById("site-toc");
+  toggle?.addEventListener("click", () => {
+    const open = toc?.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  toc?.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => {
+      toc.classList.remove("is-open");
+      toggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
 function renderSystemsTable() {
-  const tbody = document.querySelector("#systems-body");
-  const mobile = document.querySelector("#systems-mobile");
+  const tbody = document.getElementById("systems-body");
   if (!tbody) return;
-
   tbody.innerHTML = SYSTEMS.map(
-    (s) => `<tr data-deep="${s.deep}" data-components="${s.hasComponents}" data-mcp="${s.hasMcp}" data-llms="${s.hasLlms}" data-docs="${s.hasMcp || s.hasLlms}">
+    (s) => `<tr data-deep="${s.deep}" data-docs="${s.hasMcp || s.hasLlms}">
       <th scope="row"><a href="${s.url}" rel="noopener noreferrer">${s.name}</a></th>
       <td>${s.owner}</td>
       <td>${s.patterns}</td>
@@ -16,35 +184,11 @@ function renderSystemsTable() {
       <td>${s.docs}</td>
     </tr>`
   ).join("");
-
-  if (mobile) {
-    const layers = [
-      { key: "patterns", label: "Agent patterns", col: 2 },
-      { key: "components", label: "AI components", col: 3 },
-      { key: "docs", label: "Docs for coding agents", col: 4 },
-    ];
-    const fieldFor = (s, key) =>
-      key === "patterns" ? s.patterns : key === "components" ? s.components : s.docs;
-    mobile.innerHTML = layers
-      .map(
-        (layer) => `<div class="systems-mobile-panel" data-layer="${layer.key}" hidden>
-        ${SYSTEMS.map(
-          (s) => `<article style="padding:16px 0;border-bottom:1px solid var(--line)">
-          <h3 style="margin:0 0 6px;font-size:16px"><a href="${s.url}" rel="noopener noreferrer">${s.name}</a></h3>
-          <p style="margin:0 0 4px;font-size:12px;color:var(--text-secondary)">${s.owner}</p>
-          <p style="margin:0;font-size:14px;color:var(--text-muted)">${fieldFor(s, layer.key)}</p>
-        </article>`
-        ).join("")}
-      </div>`
-      )
-      .join("");
-  }
 }
 
 function bindFilters() {
-  const buttons = document.querySelectorAll(".filter-btn");
+  const buttons = document.querySelectorAll(".filters-compact .filter-btn");
   const rows = () => document.querySelectorAll("#systems-body tr");
-
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
       buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
@@ -53,59 +197,77 @@ function bindFilters() {
       rows().forEach((row) => {
         let show = true;
         if (f === "deep") show = row.dataset.deep === "true";
-        else if (f === "components") show = row.dataset.components === "true";
-        else if (f === "mcp") show = row.dataset.mcp === "true";
-        else if (f === "llms") show = row.dataset.llms === "true";
         else if (f === "docs") show = row.dataset.docs === "true";
         row.hidden = !show;
       });
     });
   });
+}
 
-  const tabs = document.querySelectorAll(".mobile-tab");
-  const panels = document.querySelectorAll(".systems-mobile-panel");
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t) => t.setAttribute("aria-pressed", "false"));
-      tab.setAttribute("aria-pressed", "true");
-      const layer = tab.dataset.layer;
-      panels.forEach((p) => {
-        p.hidden = p.dataset.layer !== layer;
+const CHECKLIST_KEY = "ax-guidebook-checklist";
+
+function initChecklist() {
+  const form = document.getElementById("checklist-form");
+  if (!form) return;
+  const boxes = form.querySelectorAll("[data-checklist]");
+  const progressEl = document.createElement("p");
+  progressEl.className = "checklist-progress";
+  form.prepend(progressEl);
+
+  const saved = (() => {
+    try {
+      return JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  })();
+
+  const updateProgress = () => {
+    const total = boxes.length;
+    let done = 0;
+    boxes.forEach((b) => {
+      if (b.checked) done += 1;
+    });
+    progressEl.textContent = `${done} of ${total} checked`;
+  };
+
+  boxes.forEach((box) => {
+    if (saved[box.name]) box.checked = true;
+    box.addEventListener("change", () => {
+      const state = {};
+      boxes.forEach((b) => {
+        state[b.name] = b.checked;
       });
+      try {
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(state));
+      } catch {}
+      updateProgress();
     });
   });
-  if (tabs[0]) tabs[0].click();
+  updateProgress();
 }
 
-function renderPatterns() {
-  const grid = document.getElementById("pattern-grid");
-  if (!grid) return;
-
-  grid.innerHTML = PATTERNS.map((p) => {
-    const badge =
-      p.status === "proposal"
-        ? '<span class="badge proposal">Proposal</span>'
-        : p.status === "partial"
-          ? '<span class="badge">Partial</span>'
-          : '<span class="badge">In systems</span>';
-    const sources = p.systems
-      .map((s) => `<a href="${s.url}" rel="noopener noreferrer">${s.name}</a>`)
-      .join(", ");
-    return `<article class="pattern-card" id="pattern-${p.id}">
-      <img src="${p.figure}" alt="" loading="lazy" width="320" height="160" />
-      ${badge}
-      <h3>${p.name}</h3>
-      <dl>
-        <dt>Definition</dt><dd>${p.definition}</dd>
-        <dt>Do</dt><dd>${p.do}</dd>
-        <dt>Don't</dt><dd>${p.dont}</dd>
-      </dl>
-      <p class="pattern-sources">${sources}</p>
-    </article>`;
-  }).join("");
+function markProposalPatterns() {
+  document.querySelectorAll(".pattern").forEach((article) => {
+    const meta = article.querySelector(".meta-line");
+    const statusLine = meta?.textContent?.includes("Status: Proposal");
+    const title = article.querySelector(".pattern-title");
+    if (statusLine && title && !title.querySelector(".label.proposal")) {
+      const span = document.createElement("span");
+      span.className = "label proposal";
+      span.textContent = "Proposal";
+      title.appendChild(span);
+    }
+  });
 }
 
+applyHero();
+insertIllustrations();
+buildToc();
+initProgress();
+initTheme();
+initTocMobile();
 renderSystemsTable();
-renderPatterns();
 bindFilters();
-initReplay();
+initChecklist();
+markProposalPatterns();
