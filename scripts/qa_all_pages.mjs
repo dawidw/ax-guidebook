@@ -87,6 +87,9 @@ async function run() {
             const isUnstyledButton = new Function(`return (${fnSource})`)();
             const issues = [];
             const text = document.body?.innerText || "";
+            if (/\b&amp;quot;|&quot;/.test(document.body?.innerText || "")) {
+              issues.push("visible &quot; entity in page text");
+            }
             if (/\bundefined\b/i.test(text)) issues.push("body contains 'undefined'");
             if (/\bNaN\b/.test(text)) issues.push("body contains 'NaN'");
             if (/QueuedPlanning|WorkingWorkingNeeds/i.test(text)) {

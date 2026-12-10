@@ -32,18 +32,19 @@
   </header>
 
   <section class="stage-band" data-ui-stage>
-    <div class="pattern-stage-toolbar">
-      {% if page.demos|length > 1 %}
-      <div class="demo-segmented v2-segmented" role="tablist" aria-label="Demo views">
-        {% for demo in page.demos %}
-        <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo_labels.get(demo, demo) }}</button>
-        {% endfor %}
-      </div>
-      {% endif %}
-      <p class="demo-stage-caption" data-demo-caption aria-live="polite">{{ demo_labels.get(page.demos[0], page.demos[0]) }} · Kettlewick</p>
-    </div>
     <div class="stage-band-grid">
-      <div class="stage-demo-wrap">
+      <div class="stage-col">
+        <div class="pattern-stage-toolbar">
+          {% if page.demos|length > 1 %}
+          <div class="demo-segmented v2-segmented" role="tablist" aria-label="Demo views">
+            {% for demo in page.demos %}
+            <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo_labels.get(demo, demo) }}</button>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <p class="demo-stage-caption" data-demo-caption aria-live="polite">{{ demo_captions.get(page.demos[0], page.demos[0]) }} · Kettlewick</p>
+        </div>
+        <div class="stage-demo-wrap">
         {% for demo in page.demos %}
         <div class="stage-demo-host" data-stage-host {% if not loop.first %}hidden{% endif %}>
           <div class="stage-stage-shell">
@@ -55,6 +56,7 @@
           </div>
         </div>
         {% endfor %}
+        </div>
       </div>
       <aside class="inspector-panel" data-inspector>
         <div class="inspector-tabs" role="tablist" aria-label="Pattern inspector">
@@ -85,16 +87,16 @@
       <button type="button" class="link-arrow" data-expand-all>Expand all</button>
     </div>
     <div class="reading-column">
-    <details class="ax-expander" hidden="until-found">
+    <details class="ax-expander pattern-more-expander">
       <summary>Why and when</summary>
       <div class="pattern-more-body">{{ body_html | safe }}</div>
     </details>
-    <details class="ax-expander" hidden="until-found">
+    <details class="ax-expander pattern-more-expander">
       <summary>Sources and where it appears</summary>
       <p class="kw-muted">Patterns draw on the guides cited in <a href="{{ base_path }}sources/">Sources</a>. Kettlewick demos use fictional sample data.</p>
     </details>
     {% if page.illustrationId %}
-    <details class="ax-expander" hidden="until-found">
+    <details class="ax-expander pattern-more-expander">
       <summary>Illustration note</summary>
       <p class="kw-muted">Decorative cover only. The interactive stage above is the main content.</p>
     </details>
@@ -130,6 +132,7 @@
     {% endif %}
   </nav>
   <script type="application/json" id="demo-meta">{{ demo_meta_json | safe }}</script>
+  <script type="application/json" id="demo-captions">{{ demo_captions_json | safe }}</script>
 </article>
 {% endblock %}
 {% block page_scripts %}

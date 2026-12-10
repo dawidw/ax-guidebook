@@ -7,26 +7,25 @@
       <div class="what-is-ax-header-copy">
         <h1>What AX is</h1>
         <p class="page-lead">{{ lead | safe }}</p>
-        <a class="header-more link-muted" href="#how-to-read">More</a>
+        <a class="header-more link-muted" href="{{ base_path }}full/#how-to-read-this-guide">More</a>
       </div>
       <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-dark.svg" alt="" class="pattern-cover-illus ax-cover ax-cover--dark" width="150" height="120" />
-      <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-light.svg" alt="" class="pattern-cover-illus ax-cover ax-cover--light" width="150" height="120" hidden />
+      <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-light.svg" alt="" class="pattern-cover-illus ax-cover ax-cover--light" width="150" height="120" hidden aria-hidden="true" />
     </div>
   </header>
 
-  <section class="two-flows-band stage-band" data-ui-stage data-two-flows>
-    <p class="two-flows-section-label">Same task, two flows</p>
+  <section class="two-flows-band stage-band wia-section" data-ui-stage data-two-flows>
     <p class="two-flows-task"><strong>Task for both:</strong> Prep Q1 renewals</p>
     <div id="two-flows-root"></div>
   </section>
 
-  <section class="change-tabs-section wia-four-changes" data-change-tabs>
+  <section class="change-tabs-section wia-four-changes wia-section" data-change-tabs>
     <h2>Four changes</h2>
     <div class="change-tabs v2-segmented wia-change-tabs"></div>
     <div class="change-tab-panel wia-scene-panel" data-change-panel hidden="until-found"></div>
   </section>
 
-  <section class="wia-not-section">
+  <section class="wia-not-section wia-section">
     <h2>What AX is not</h2>
     <div class="wia-not-grid">
       <article class="wia-not-card">
@@ -48,12 +47,13 @@
     </div>
   </section>
 
-  <section class="reading-column opinion-section">
+  <section class="reading-column opinion-section wia-section">
     <h2 class="opinion-heading">{{ opinion_quote }}</h2>
     <div class="opinion-chips" data-opinion-chips></div>
+    <p class="opinion-footnote">Every pattern in this guide serves one of those four questions.</p>
   </section>
 
-  <section id="how-to-read" class="reading-column guide-legend">
+  <section id="how-to-read" class="reading-column guide-legend wia-section">
     <h2>How to read this guide</h2>
     <div class="wia-read-tabs inspector-tabs" role="tablist" aria-label="Pattern chapter parts">
       <button type="button" role="tab" aria-selected="true" tabindex="-1">Anatomy</button>
@@ -61,16 +61,15 @@
       <button type="button" role="tab" tabindex="-1">Copy</button>
       <button type="button" role="tab" tabindex="-1">Do and Don't</button>
     </div>
-    <p class="wia-proposal-note"><span class="label proposal">Proposal</span> Marked proposals are starting points to test, not settled rules.</p>
-    <div class="how-to-read-body guide-body-muted">{{ how_to_read | safe }}</div>
+    <p class="wia-proposal-note"><span class="label proposal">Proposal</span> A few are my own proposals for gaps I could not find covered. They are marked Proposal and should be read as starting points to test, not settled rules.</p>
   </section>
 
-  <nav class="prev-next" aria-label="Guide pages">
+  <nav class="prev-next wia-section" aria-label="Guide pages">
     {% if prev_page %}
     <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
       {% if prev_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ prev_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
       <span>Previous</span>
-      <strong>{{ prev_page.label }}</strong>
+      <strong>{% if prev_page.href == '' or prev_page.href == '/' %}The AX Guidebook{% else %}{{ prev_page.label }}{% endif %}</strong>
     </a>
     {% endif %}
     {% if next_page %}

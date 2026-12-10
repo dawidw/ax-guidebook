@@ -69,6 +69,27 @@ ENTRY_CARDS = [
     ("market", "State of the market", "17 design systems checked as of 10 Dec 2026."),
 ]
 
+DEMO_CAPTION_LABELS = {
+    "d1": "Demo D1",
+    "d2": "Demo D2",
+    "d2b": "Demo D2b",
+    "d3": "Demo D3",
+    "d3b": "Demo D3b",
+    "d3c": "Demo D3c",
+    "d4": "Demo D4",
+    "d4b": "Demo D4b",
+    "d5": "Demo D5",
+    "d6": "Demo D6",
+    "d7": "Demo D7",
+    "d8": "Demo D8",
+    "d8b": "Demo D8b",
+    "d9": "Demo D9",
+    "d10a": "Demo D10a",
+    "d10b": "Demo D10b",
+    "d11": "Demo D11",
+    "d12": "Demo D12",
+}
+
 DEMO_TAB_LABELS = {
     "d1": "Delegate",
     "d2": "Plan",
@@ -239,6 +260,8 @@ def spine_neighbors(spine: list[str], slug: str) -> tuple[dict | None, dict | No
     next_p = None
     if idx > 0:
         prev_p = neighbor_card(pages_data, spine[idx - 1])
+    elif slug == "what-is-ax":
+        prev_p = neighbor_card(pages_data, "landing")
     if idx < len(spine) - 1:
         next_p = neighbor_card(pages_data, spine[idx + 1])
     return prev_p, next_p
@@ -442,6 +465,8 @@ def main() -> None:
                 separators=(",", ":"),
             )
             ctx["demo_labels"] = DEMO_TAB_LABELS
+            ctx["demo_captions"] = DEMO_CAPTION_LABELS
+            ctx["demo_captions_json"] = json.dumps(DEMO_CAPTION_LABELS, separators=(",", ":"))
             idx = PATTERN_SLUGS.index(page_id) + 1
             ctx["pattern_index"] = idx
             ctx["workflow_ticks"] = [
@@ -475,7 +500,7 @@ def main() -> None:
                 if "## 1. What AX is" in wia_md:
                     how_md = wia_md.split("## 1. What AX is", 1)[0].strip()
                     ax_md = ("## 1. What AX is" + wia_md.split("## 1. What AX is", 1)[1]).strip()
-                ctx["how_to_read"] = html_for_markdown(how_md) if how_md else ""
+                ctx["how_to_read_intro"] = ""
                 ctx["body_html"] = convert(ax_md) if ax_md else ""
                 lead_m = re.search(
                     r"## 1\. What AX is\s*\n+(.+?)(?:\n\n|\Z)",
@@ -492,7 +517,8 @@ def main() -> None:
                 )
 
                 def _not_teaser(para: str) -> str:
-                    return first_sentence(convert(para))
+                    plain = re.sub(r"\*\*([^*]+)\*\*", r"\1", para)
+                    return first_sentence(plain)
 
                 ctx["not_chat_teaser"] = _not_teaser(not_paras[0]) if len(not_paras) >= 1 else ""
                 ctx["not_everywhere_teaser"] = _not_teaser(not_paras[1]) if len(not_paras) >= 2 else ""

@@ -5,6 +5,16 @@ import { initCopyDeck, renderCopyList } from "../components/copy-deck.js";
 import { renderContrastText, wireContrastToInspector } from "../components/contrast.js";
 import { initExpanders } from "../components/expander.js";
 
+function readDemoCaptions() {
+  const el = document.getElementById("demo-captions");
+  if (!el) return {};
+  try {
+    return JSON.parse(el.textContent);
+  } catch {
+    return {};
+  }
+}
+
 function readDemoMeta() {
   const el = document.getElementById("demo-meta");
   if (!el) return {};
@@ -81,6 +91,7 @@ export function initPatternPage() {
   const metaByDemo = readDemoMeta();
   const inspector = document.querySelector("[data-inspector]");
   const captionEl = document.querySelector("[data-demo-caption]");
+  const demoCaptions = readDemoCaptions();
   initExpanders(document);
 
   let disposers = [];
@@ -101,9 +112,8 @@ export function initPatternPage() {
       tab.setAttribute("aria-selected", tab.dataset.demoTab === demoId ? "true" : "false");
     });
     if (captionEl) {
-      const tab = segmented?.querySelector(`[data-demo-tab="${demoId}"]`);
-      const label = tab?.textContent?.trim() || demoId;
-      captionEl.textContent = `${label} · Kettlewick`;
+      const cap = demoCaptions[demoId] || `Demo ${demoId.toUpperCase()}`;
+      captionEl.textContent = `${cap} · Kettlewick`;
     }
     activeId = demoId;
     wireDemo(demoId, metaByDemo[demoId], inspector, disposers);
