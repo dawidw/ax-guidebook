@@ -181,6 +181,10 @@ def html_for_markdown(md: str) -> str:
     return convert(wrapped)
 
 
+def strip_tags(html: str) -> str:
+    return re.sub(r"<[^>]+>", "", html or "").strip()
+
+
 def first_sentence(text: str) -> str:
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -195,7 +199,7 @@ def extract_pattern_fields(body_html: str) -> dict[str, str]:
     # lead: first paragraph after h3
     m = re.search(r"<h3[^>]*>.*?</h3>\s*<p>(.+?)</p>", body_html, re.DOTALL)
     if m:
-        fields["lead"] = m.group(1)
+        fields["lead"] = strip_tags(m.group(1))
     wm = re.search(
         r'<h4 class="guide-label">When to use</h4>\s*<p>(.+?)</p>',
         body_html,

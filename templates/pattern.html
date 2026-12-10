@@ -19,7 +19,7 @@
       <div class="pattern-header-copy">
         <h1>{{ page.title }}</h1>
         {% if page.proposal %}<span class="label proposal">Proposal</span>{% endif %}
-        {% if lead %}<p class="pattern-lead">{{ lead | safe }}</p>{% endif %}
+        {% if lead %}<p class="pattern-lead">{{ lead }}</p>{% endif %}
         {% if use_when %}<p class="pattern-use-when"><span class="use-when-label">Use when</span> <span class="use-when-body">{{ use_when | safe }}</span></p>{% endif %}
       </div>
       {% if page.illustrationId %}
