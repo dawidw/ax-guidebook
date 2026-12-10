@@ -876,6 +876,51 @@ def verify_pattern_narrative_pages(site_dir: Path) -> list[str]:
     return errors
 
 
+def verify_no_placeholder_copy(site_dir: Path) -> list[str]:
+    """Fail the build if shipped pages still contain template placeholder titles."""
+    errors: list[str] = []
+    checks: list[tuple[re.Pattern[str], str]] = [
+        (re.compile(r'<p class="chapter-label">\s*Section\s*</p>', re.I), "chapter-label “Section”"),
+        (re.compile(r'<h1[^>]*>\s*Section\s*</h1>', re.I), "H1 “Section”"),
+        (re.compile(r'<h2[^>]*>\s*Section\s*</h2>', re.I), "H2 “Section”"),
+        (re.compile(r'<p class="chapter-label">[^<]*\bLorem\b', re.I), "chapter-label with Lorem"),
+        (re.compile(r'<h1[^>]*>\s*Lorem\b', re.I), "H1 Lorem placeholder"),
+        (re.compile(r'<title>[^<]*\b(Lorem|TODO)\b', re.I), "<title> placeholder"),
+        (re.compile(r'<h[12][^>]*>[^<]*\bTODO\b', re.I), "heading TODO"),
+    ]
+    for path in sorted(site_dir.rglob("*.html")):
+        html = path.read_text(encoding="utf-8")
+        rel = path.relative_to(site_dir).as_posix()
+        for pat, label in checks:
+            if pat.search(html):
+                errors.append(f"{rel}: {label}")
+    return errors
+
+
+def verify_editorial_landing_pages(site_dir: Path) -> list[str]:
+    errors: list[str] = []
+    landing = site_dir / "index.html"
+    if landing.is_file():
+        html = landing.read_text(encoding="utf-8")
+        if "editorial-split--demo-right" in html:
+            errors.append("landing: editorial-split--demo-right present")
+        if "Meet Ana: Prep Q1 renewals" in html:
+            errors.append("landing: duplicate Meet Ana heading")
+        if "landing-pattern-cover-standalone" in html:
+            errors.append("landing: bordered cover shell present")
+    wia = site_dir / "what-is-ax" / "index.html"
+    if wia.is_file():
+        html = wia.read_text(encoding="utf-8")
+        if "editorial-split--demo-right" in html:
+            errors.append("what-is-ax: editorial-split--demo-right present")
+    full = site_dir / "full" / "index.html"
+    if full.is_file():
+        html = full.read_text(encoding="utf-8")
+        if "editorial-split--demo-right" in html:
+            errors.append("full: editorial-split--demo-right present")
+    return errors
+
+
 def inject_narratives_into_full(
     full_html: str, env: Environment, base_path: str, cards: dict, sections: dict
 ) -> str:
@@ -946,10 +991,11 @@ def guide_sections(guide: str) -> dict[str, str]:
 
 
 def html_for_markdown(md: str) -> str:
-    wrapped = md
-    if not wrapped.lstrip().startswith("## How to read"):
-        wrapped = "## Section\n\n" + wrapped
-    return convert(wrapped)
+    """Convert a guide chunk to HTML without injecting placeholder section headings."""
+    md = (md or "").strip()
+    if not md:
+        return ""
+    return convert(md)
 
 
 def extract_principle_prose(chunk: str) -> dict[str, str]:
@@ -1663,10 +1709,14 @@ def main() -> None:
     emit_robots(config["baseUrl"].rstrip("/"), base_path)
     verify_html_asset_cache_bust(OUT)
 
-    narrative_qa = verify_pattern_narrative_pages(OUT)
-    if narrative_qa:
+    layout_qa = (
+        verify_pattern_narrative_pages(OUT)
+        + verify_editorial_landing_pages(OUT)
+        + verify_no_placeholder_copy(OUT)
+    )
+    if layout_qa:
         raise SystemExit(
-            "Pattern narrative QA failed:\n" + "\n".join(f"  - {e}" for e in narrative_qa)
+            "Editorial layout QA failed:\n" + "\n".join(f"  - {e}" for e in layout_qa)
         )
 
     print(f"Built site to {OUT}")
