@@ -42,7 +42,7 @@
 {% block page_scripts %}
 {% if page.demos %}
 <script type="module">
-  import { mountDemo } from "{{ asset_prefix }}js/demos/registry.js";
+  import { mountDemo } from "{{ asset_prefix }}js/demos/registry.js?v={{ asset_v }}";
   {% for demo in page.demos %}
   mountDemo("{{ demo }}", document.querySelector('[data-demo="{{ demo }}"]'));
   {% endfor %}
