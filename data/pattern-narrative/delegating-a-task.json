@@ -1,6 +1,8 @@
 {
   "slug": "delegating-a-task",
-  "demos": ["d1"],
+  "demos": [
+    "d1"
+  ],
   "form": {
     "sticky": "cover",
     "sticky_demo": null,
@@ -29,7 +31,6 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 10:40",
-      "title": "Where we are in the story",
       "statement": "Prep Q1 renewals: check each account, fix contact data, draft renewal emails.",
       "paragraphs": [
         "It is Thursday, 10:40. Ana Kim, an account manager at Fernlight Software, is in Kettlewick with twenty-four renewal accounts selected. She is not opening each record by hand. She is briefing the Research agent: the goal, the account list, the pricing sheet, and how far the agent may go on CRM data.",
@@ -63,7 +64,7 @@
       "id": "d1",
       "slot": "delegate",
       "layout": "split",
-      "intro_statement": "**In the demo:** Ana sends \"Prep Q1 renewals\" with the account list attached. Kettlewick confirms receipt and links her to Tasks before the plan appears.",
+      "intro_statement": "Ana sends \"Prep Q1 renewals\" with the account list attached. Kettlewick confirms receipt and links her to Tasks before the plan appears.",
       "intro_paragraphs": [
         "Scope line: this agent can read CRM records and draft email. It cannot merge contacts or send without approval."
       ]
@@ -73,11 +74,26 @@
       "title": "Cheat sheet",
       "use_when": "Any time a person starts work the agent will do over more than one step, or out of sight. Not needed for a single answer the person reads right away.",
       "anatomy": [
-        { "part": "Task field", "desc": "Where the goal is written. Plain language, with room for examples." },
-        { "part": "Context chips", "desc": "The files, records, pages or people the agent should use. Visible and removable, never implied." },
-        { "part": "Agent picker", "desc": "Which agent takes the task, shown with its identity mark. Only needed when there is more than one." },
-        { "part": "Scope summary", "desc": "One line on what the agent will be allowed to touch. \"Can edit: docs folder. Can't: merge, publish.\"" },
-        { "part": "Receipt", "desc": "Immediate confirmation that the task was received, with a link to where it now lives." }
+        {
+          "part": "Task field",
+          "desc": "Where the goal is written. Plain language, with room for examples."
+        },
+        {
+          "part": "Context chips",
+          "desc": "The files, records, pages or people the agent should use. Visible and removable, never implied."
+        },
+        {
+          "part": "Agent picker",
+          "desc": "Which agent takes the task, shown with its identity mark. Only needed when there is more than one."
+        },
+        {
+          "part": "Scope summary",
+          "desc": "One line on what the agent will be allowed to touch. \"Can edit: docs folder. Can't: merge, publish.\""
+        },
+        {
+          "part": "Receipt",
+          "desc": "Immediate confirmation that the task was received, with a link to where it now lives."
+        }
       ],
       "states": "Draft: task written, not yet sent. Received: the agent has the task and is building a plan or starting. Rejected: the agent cannot take this task, with the reason and what to change.",
       "copy_examples": [

@@ -1,6 +1,10 @@
 {
   "slug": "background-work-and-progress",
-  "demos": ["d3", "d3b", "d3c"],
+  "demos": [
+    "d3",
+    "d3b",
+    "d3c"
+  ],
   "form": {
     "sticky": "demo",
     "sticky_demo": "d3",
@@ -31,7 +35,6 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 10:45",
-      "title": "Where we are in the story",
       "statement": "Ana approved the plan and opened another tab. Prep Q1 renewals keeps running without her.",
       "paragraphs": [
         "The Research agent is on step two of five, reading account history for twenty-four renewals. Kettlewick shows one status line in Tasks, a trace she can expand, and a link that brings her back to this exact session from a notification later.",
@@ -47,7 +50,8 @@
       "paragraphs": [
         "A spinner tells Ana that something is happening, not what. When she returns after twenty minutes she cannot tell whether the agent is on account three or stuck on billing.",
         "If Stop wipes the trace, she loses the work she already paid for in lookups. If every tool call posts a new chat message, the session becomes unreadable noise."
-      ]
+      ],
+      "quote_style": "lonely_status"
     },
     {
       "type": "beat",
@@ -57,7 +61,7 @@
       "statement": "Reading the support macros (3 of 9)",
       "paragraphs": [
         "The status line names the object and the count. The state badge uses the shared vocabulary from chapter 4. The trace collapses reasoning, tools and sources into one shape.",
-        "**In the demo:** Prep Q1 renewals sits beside the pipeline with a Working badge on Research agent, a live status sentence, and a trace of steps already done."
+        "Kettlewick shows the task beside the pipeline with a Working badge, a live status sentence, and a trace of steps already done."
       ],
       "note": "Pause, Add instruction and Stop stay on the same panel. Stop asks before it throws away completed steps."
     },
@@ -66,10 +70,7 @@
       "id": "d3",
       "slot": "background",
       "layout": "split",
-      "intro_statement": "Persistent status and trace, not a spinner.",
-      "intro_paragraphs": [
-        "The Don't column in the demo still shows \"Processing...\" alone, for comparison."
-      ]
+      "intro_statement": "Persistent status and trace, not a spinner."
     },
     {
       "type": "beat",
@@ -81,7 +82,7 @@
       "statement": "Ana adds an instruction without restarting the task.",
       "paragraphs": [
         "Legal flags three accounts under hold. She types \"skip accounts under legal hold\" while the Research agent is still working. Kettlewick confirms where the instruction applies: from step six onward, noted in the trace.",
-        "**In the demo (Steering tab):** Paused after step five, nothing changed after the pause. Added instruction collapses into a trace line Ana can audit later."
+        "Paused after step five, nothing changed after the pause. Added instruction collapses into a trace line Ana can audit later."
       ]
     },
     {
@@ -116,11 +117,26 @@
       "title": "Cheat sheet",
       "use_when": "Any task that runs longer than a person would stare at a screen, or runs while they do something else.",
       "anatomy": [
-        { "part": "Status line", "desc": "One sentence, present tense, on the object being worked on: \"Updating page 7 of 12\"." },
-        { "part": "State badge", "desc": "One of the shared states from chapter 4." },
-        { "part": "Trace", "desc": "The steps so far, collapsed. Reasoning, tool calls and sources share one shape." },
-        { "part": "Steering controls", "desc": "Pause, Add instruction, Stop." },
-        { "part": "Return point", "desc": "A link that brings the person back to exactly this view from anywhere: a notification, a task list, a comment." }
+        {
+          "part": "Status line",
+          "desc": "One sentence, present tense, on the object being worked on: \"Updating page 7 of 12\"."
+        },
+        {
+          "part": "State badge",
+          "desc": "One of the shared states from chapter 4."
+        },
+        {
+          "part": "Trace",
+          "desc": "The steps so far, collapsed. Reasoning, tool calls and sources share one shape."
+        },
+        {
+          "part": "Steering controls",
+          "desc": "Pause, Add instruction, Stop."
+        },
+        {
+          "part": "Return point",
+          "desc": "A link that brings the person back to exactly this view from anywhere: a notification, a task list, a comment."
+        }
       ],
       "states": "Queued, Working, Needs input, Paused, Completed, Failed, Stopped. Definitions in chapter 4.",
       "copy_examples": [

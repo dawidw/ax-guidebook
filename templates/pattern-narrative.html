@@ -48,6 +48,8 @@
 
     <div class="pattern-narrative-main">
       <div class="pattern-narrative-shell">
+        {% set narrative_sticky_demo_host = narrative_form.sticky == 'demo' and narrative_form.sticky_demo %}
+        {% set narrative_sticky_demo_id = narrative_form.sticky_demo if narrative_sticky_demo_host else none %}
         {% include "_pattern_narrative_body.html" %}
       </div>
 

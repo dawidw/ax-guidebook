@@ -1,6 +1,9 @@
 {
   "slug": "many-agents",
-  "demos": ["d10a", "d10b"],
+  "demos": [
+    "d10a",
+    "d10b"
+  ],
   "form": {
     "sticky": "demo",
     "sticky_demo": "d10a",
@@ -29,7 +32,6 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 11:30",
-      "title": "Where we are in the story",
       "statement": "Research agent finished. Cleanup agent and Outreach agent take the next steps.",
       "paragraphs": [
         "Earlier Thursday, Research agent completed reading and summarizing. It hands 22 account summaries to Cleanup agent and Outreach agent under the parent task Prep Q1 renewals.",
@@ -55,7 +57,7 @@
       "statement": "Research agent finished. Cleanup agent is fixing contact data for 22 accounts.",
       "paragraphs": [
         "Orchestration stays under the parent task. Handoff lines sit in the shared trace. Ownership markers show who holds each account batch.",
-        "**In the demo (Handoff tab):** Completed Research agent nested under Prep Q1 renewals, Working Cleanup agent, handoff line in the thread."
+        "Completed Research agent nested under Prep Q1 renewals, Working Cleanup agent, handoff line in the thread."
       ]
     },
     {
@@ -75,7 +77,7 @@
       "stat_caption": "wins conflicts unless she chooses otherwise",
       "paragraphs": [
         "If Outreach agent and Ana both change the same renewal paragraph, Kettlewick shows both proposals side by side. Ana keeps hers by default, with Compare when she wants detail.",
-        "**In the demo (Conflict tab):** Keep Ana's · Keep agent's · Compare on one card tied to the session."
+        "Keep Ana's · Keep agent's · Compare on one card tied to the session."
       ]
     },
     {
@@ -89,10 +91,22 @@
       "title": "Cheat sheet",
       "use_when": "When agents hand work to other agents, run as subagents of a main agent, or can touch the same object at the same time.",
       "anatomy": [
-        { "part": "Orchestration view", "desc": "The main agent and its subagents, each with state and current step." },
-        { "part": "Handoff line", "desc": "\"Research agent handed 6 sources to Writing agent\", visible in the trace." },
-        { "part": "Ownership marker", "desc": "Which agent currently holds an object. Others wait or ask." },
-        { "part": "Conflict card", "desc": "When two agents, or an agent and a person, want to change the same thing: both proposals, side by side, and who decides." }
+        {
+          "part": "Orchestration view",
+          "desc": "The main agent and its subagents, each with state and current step."
+        },
+        {
+          "part": "Handoff line",
+          "desc": "\"Research agent handed 6 sources to Writing agent\", visible in the trace."
+        },
+        {
+          "part": "Ownership marker",
+          "desc": "Which agent currently holds an object. Others wait or ask."
+        },
+        {
+          "part": "Conflict card",
+          "desc": "When two agents, or an agent and a person, want to change the same thing: both proposals, side by side, and who decides."
+        }
       ],
       "states": "Holding, Waiting for another agent, Conflict, Resolved.",
       "copy_examples": [

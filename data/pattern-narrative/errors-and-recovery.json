@@ -1,6 +1,8 @@
 {
   "slug": "errors-and-recovery",
-  "demos": ["d7"],
+  "demos": [
+    "d7"
+  ],
   "form": {
     "sticky": "cover",
     "sticky_demo": null,
@@ -30,7 +32,6 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 12:40",
-      "title": "Where we are in the story",
       "statement": "Billing sync does not respond on step four. Nine accounts are already updated.",
       "paragraphs": [
         "Prep Q1 renewals is halfway through invoice checks when the billing integration times out. The Research agent retried once, kept the CRM reads it finished, and marks the run Failed with the step name visible.",
@@ -55,7 +56,7 @@
       "title": "How to solve it: name the failure, keep the work, offer the path",
       "paragraphs": [
         "Tool failure names which service and whether the agent retried. Missing access names the permission and who can grant it. Partial completion lists what succeeded and what is left. Wrong result invites correction or full revert.",
-        "**In the demo:** \"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\" Completed steps stay in the trace. Manual finish stays available as the escape hatch."
+        "\"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\" Completed steps stay in the trace. Manual finish stays available as the escape hatch."
       ],
       "cite": "Design the failure states of every pattern above, not only the happy path."
     },
@@ -71,11 +72,26 @@
       "title": "Cheat sheet",
       "use_when": "Always. Design the failure states of every pattern above, not only the happy path.",
       "anatomy": [
-        { "part": "Error line", "desc": "What failed, in plain words." },
-        { "part": "Step reference", "desc": "Which step in the plan or trace broke." },
-        { "part": "What is kept", "desc": "Work completed before the failure." },
-        { "part": "Next actions", "desc": "Retry, Continue without, Revert, Hand to a person." },
-        { "part": "Manual path", "desc": "How to finish without the agent if needed." }
+        {
+          "part": "Error line",
+          "desc": "What failed, in plain words."
+        },
+        {
+          "part": "Step reference",
+          "desc": "Which step in the plan or trace broke."
+        },
+        {
+          "part": "What is kept",
+          "desc": "Work completed before the failure."
+        },
+        {
+          "part": "Next actions",
+          "desc": "Retry, Continue without, Revert, Hand to a person."
+        },
+        {
+          "part": "Manual path",
+          "desc": "How to finish without the agent if needed."
+        }
       ],
       "states": "Failed uses the shared vocabulary from chapter 4. Partial runs may still show Working on unaffected steps.",
       "copy_examples": [

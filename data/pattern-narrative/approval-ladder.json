@@ -1,6 +1,9 @@
 {
   "slug": "approval-ladder",
-  "demos": ["d4", "d4b"],
+  "demos": [
+    "d4",
+    "d4b"
+  ],
   "form": {
     "sticky": "demo",
     "sticky_demo": "d4",
@@ -31,7 +34,6 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 12:10",
-      "title": "Where we are in the story",
       "statement": "The Cleanup agent wants to merge duplicate contacts before Outreach sends anything.",
       "paragraphs": [
         "It is Thursday, 12:10. Ana handed \"Prep Q1 renewals\" to the agents this morning: check each account, fix contact data, draft renewal emails. Since then the Research agent has read the account history, and at 11:30 it handed its 22 account summaries to the Cleanup agent and the Outreach agent.",
@@ -67,7 +69,7 @@
         "**Rung 3, deliberate confirmation.** Irreversible or high impact. Approval plus a second, deliberate step, like typing a name."
       ],
       "prose_after_bullets": [
-        "**In the demo:** The Agents session shows the four rungs side by side. On the left, rung 0 is only a trace line, \"Read 6 emails from Alder & Finch\", with no card at all. Next to it, rung 1 asks \"Allow Cleanup agent to edit contact fields?\" with three scope chips, and \"For this task\" is selected. Rung 2 is a full card: \"Send renewal email to Alder & Finch\", with the real email as a preview, the reason (\"Renewal is on 15 Jan and there was no contact in 60 days.\"), the note \"It goes out immediately. Sent email can't be unsent.\", and the buttons Send email, Edit, Reject. On the right, rung 3, \"Delete 31 old contact records.\", adds a field, \"Type 31 contacts to confirm.\", and the delete button stays disabled until it is typed."
+        "In the Agents session, Kettlewick shows all four rungs on one row so a team can compare trace-only work, scoped tool trust, explicit send approval, and type-to-confirm deletes."
       ]
     },
     {
@@ -97,7 +99,7 @@
       "paragraphs": [
         "Earlier in the day, at 11:20, the Research agent had a different kind of stop. It did not need Ana's permission. It needed information: \"Which price applies to accounts on the legacy plan?\" The pricing sheet has two values, and 4 accounts are still on the 2023 plan.",
         "The risk here is different. A modal that freezes the session with \"The agent needs more information.\" would stop work on every account, including the ones that don't depend on the answer.",
-        "**In the demo (Questions tab):** A question card in the thread offers \"Old price\", \"New price\" and \"Ask me per account\", explains why it is asking, and says what it does meanwhile: \"I'll keep drafting the 18 emails that don't depend on this.\" The status line under the card keeps counting, so Ana can see the work did not stop. After she answers, the card collapses into a record line, \"You chose: Ask me per account\"."
+        "A question card in the thread offers \"Old price\", \"New price\" and \"Ask me per account\", explains why it is asking, and says what it does meanwhile: \"I'll keep drafting the 18 emails that don't depend on this.\" The status line under the card keeps counting, so Ana can see the work did not stop. After she answers, the card collapses into a record line, \"You chose: Ask me per account\"."
       ],
       "note": "In-flow input is not rung 2. It keeps the batch moving."
     },
@@ -114,12 +116,30 @@
       "title": "Cheat sheet",
       "use_when": "Before any action that changes something outside a draft: sending, publishing, paying, deleting, merging, changing permissions, contacting a person.",
       "anatomy": [
-        { "part": "1 Action line", "desc": "Verb, object, destination. \"Send email to 214 customers.\"" },
-        { "part": "2 Preview", "desc": "The actual thing: the email, the diff, the payment. Not a description of it." },
-        { "part": "3 Why", "desc": "One line on why the agent wants to do this, tied to the task." },
-        { "part": "4 Reversibility note", "desc": "\"Can be undone for 30 days\" or \"Can't be undone\". Only state a window your system actually provides." },
-        { "part": "5 Decision", "desc": "Approve, Edit, Reject. Optional scope choice on rung 1." },
-        { "part": "6 Record", "desc": "After the decision, the card collapses into a line in the trace: who decided, when, what." }
+        {
+          "part": "1 Action line",
+          "desc": "Verb, object, destination. \"Send email to 214 customers.\""
+        },
+        {
+          "part": "2 Preview",
+          "desc": "The actual thing: the email, the diff, the payment. Not a description of it."
+        },
+        {
+          "part": "3 Why",
+          "desc": "One line on why the agent wants to do this, tied to the task."
+        },
+        {
+          "part": "4 Reversibility note",
+          "desc": "\"Can be undone for 30 days\" or \"Can't be undone\". Only state a window your system actually provides."
+        },
+        {
+          "part": "5 Decision",
+          "desc": "Approve, Edit, Reject. Optional scope choice on rung 1."
+        },
+        {
+          "part": "6 Record",
+          "desc": "After the decision, the card collapses into a line in the trace: who decided, when, what."
+        }
       ],
       "states": "Pending, Approved, Edited and approved, Rejected, Expired (the agent moved on or the context changed).",
       "copy_examples": [
