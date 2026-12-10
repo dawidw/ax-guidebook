@@ -109,11 +109,19 @@ export async function mountIllustrations() {
     const section = document.getElementById(id);
     if (!section || section.querySelector(".chapter-illus")) return;
     if (multipage && section.closest(".pattern-more-body, .guide-body")) return;
+    const fullGuide = document.body.classList.contains("site-full-guide");
     tasks.push(
       fetchInlineSvg(meta.src).then((svg) => {
         const wrap = document.createElement("div");
         wrap.className = "chapter-illus";
         wrap.innerHTML = svg;
+        if (fullGuide) {
+          const slot = section.querySelector(".pattern-full-cover");
+          if (slot) {
+            slot.appendChild(wrap);
+            return;
+          }
+        }
         const anchor = section.querySelector(".pattern-title") || section.querySelector("h2");
         if (anchor) anchor.insertAdjacentElement("afterend", wrap);
         else section.prepend(wrap);

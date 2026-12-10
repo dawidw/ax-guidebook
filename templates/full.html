@@ -5,8 +5,15 @@
     <h1>The AX Guidebook</h1>
     <p>Everything on one page. Interactive demos live on each pattern chapter.</p>
   </header>
-  <div class="guide-body guide-body-full">
-    {{ body_html | safe }}
+  <div class="full-guide-shell">
+    <nav class="full-guide-toc" id="full-guide-toc" aria-label="On this page">
+      <p class="full-guide-toc-label">On this page</p>
+      <ol class="full-guide-toc-list" data-full-toc></ol>
+    </nav>
+    <div class="guide-body guide-body-full" id="full-guide-content">
+      {{ body_html | safe }}
+    </div>
   </div>
+  <script type="application/json" id="full-demos-meta">{{ demos_meta_json | safe }}</script>
 </article>
 {% endblock %}

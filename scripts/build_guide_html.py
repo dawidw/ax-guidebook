@@ -213,12 +213,14 @@ def convert(guide: str) -> str:
     open_article: str | None = None
     open_subsection = False
     open_chapter = False
+    pattern_lead_pending = False
 
     def close_article() -> None:
-        nonlocal open_article
+        nonlocal open_article, pattern_lead_pending
         if open_article:
             out.append("</article>")
             open_article = None
+            pattern_lead_pending = False
 
     def close_subsection() -> None:
         nonlocal open_subsection
@@ -309,6 +311,7 @@ def convert(guide: str) -> str:
                 num = re.match(r"^(3\.\d+)", title).group(1)
                 name = title.split(" ", 1)[1] if " " in title else title
                 open_article = "pattern"
+                pattern_lead_pending = True
                 out.append(f'<article class="pattern" id="{sid}">')
                 out.append(f'<h3 class="pattern-title"><span class="pattern-num">{num}</span> {md_inline(name)}{badge}</h3>')
             elif title.startswith("2."):
@@ -422,7 +425,12 @@ def convert(guide: str) -> str:
             i += 1
             continue
 
-        out.append(f"<p>{md_inline(line.strip())}</p>")
+        para = line.strip()
+        if open_article == "pattern" and pattern_lead_pending:
+            out.append(f'<p class="pattern-opening">{md_inline(para)}</p>')
+            pattern_lead_pending = False
+        else:
+            out.append(f"<p>{md_inline(para)}</p>")
         i += 1
 
     close_chapter()

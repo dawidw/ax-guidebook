@@ -608,6 +608,10 @@ def main() -> None:
         md_chunk = sections.get(page_id, "")
         if page_id == "full":
             ctx["body_html"] = full_body
+            ctx["demos_meta_json"] = json.dumps(
+                load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {}),
+                separators=(",", ":"),
+            )
         elif page_id == "patterns":
             ctx["pattern_cards"] = pattern_cards
             intro = sections.get("patterns", "")
