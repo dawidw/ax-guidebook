@@ -73,7 +73,7 @@
   padding: 0;
 }
 
-.workflow-ticks a {
+.workflow-ticks a:not(.workflow-step-link) {
   display: flex;
   width: 22px;
   height: 22px;

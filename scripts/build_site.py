@@ -2,6 +2,7 @@
 """Build multi-page static site from content/guide.md and templates/."""
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 import shutil
@@ -295,7 +296,8 @@ def demo_preview_path(demo_id: str) -> str | None:
 
 
 def strip_tags(html: str) -> str:
-    return re.sub(r"<[^>]+>", "", html or "").strip()
+    text = re.sub(r"<[^>]+>", "", html or "").strip()
+    return html_lib.unescape(text)
 
 
 def first_sentence(text: str) -> str:
