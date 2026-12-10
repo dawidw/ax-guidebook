@@ -1,5 +1,5 @@
 /** Swap hero copy: set ACTIVE to A, B, or C (text from guide.md). */
-export const HERO_ACTIVE = "A";
+export const HERO_ACTIVE = "B";
 
 export const HERO_VARIANTS = {
   A: {

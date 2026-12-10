@@ -44,6 +44,13 @@ function applyHero() {
     secondary.textContent = h.secondary.label;
     secondary.href = h.secondary.href;
   }
+  document.title = `${h.title} · AX Guidebook`;
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute("content", h.subhead);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", h.title);
+  document.querySelector('meta[property="og:description"]')?.setAttribute("content", h.subhead);
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", h.title);
+  document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", h.subhead);
 }
 
 function buildToc() {

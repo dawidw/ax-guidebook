@@ -26,6 +26,10 @@ GUIDE_LABELS = frozenset(
     }
 )
 
+COLON_LABELS = GUIDE_LABELS | frozenset({"Rule", "Why it matters", "Example"})
+
+BOLD_TERM_LIST_ITEM = re.compile(r"^\*\*(.+?)\*\*\.?\s+(.+)$", re.DOTALL)
+
 
 def md_inline(text: str) -> str:
     text = html.escape(text)
@@ -100,6 +104,53 @@ def section_id(title: str, level: int) -> str:
     if level == 3 and t.startswith("2."):
         return "principle-" + re.sub(r"^2\.\d+\s*", "", t).replace(" ", "-")[:40]
     return slug[:56] or "section"
+
+
+def render_def_list(items: list[tuple[str, str]]) -> str:
+    parts = ['<div class="guide-def-list">']
+    for term, desc in items:
+        term_clean = term.strip()
+        if term_clean.endswith(":"):
+            term_clean = term_clean[:-1]
+        if not term_clean.endswith("."):
+            term_clean += "."
+        parts.append(
+            f'<div class="guide-def-item"><p class="guide-def-term">{html.escape(term_clean)}</p>'
+            f'<p class="guide-def-desc">{md_inline(desc)}</p></div>'
+        )
+    parts.append("</div>")
+    return "\n".join(parts)
+
+
+def parse_colon_lead(stripped: str) -> tuple[str, str] | None:
+    m = re.match(r"^\*\*(.+?):\*\*\s*(.*)$", stripped)
+    if m:
+        return m.group(1).strip(), m.group(2).strip()
+    return None
+
+
+def parse_bold_term_paragraph(stripped: str) -> tuple[str, str] | None:
+    if re.match(r"^\*\*\d+\.", stripped):
+        return None
+    m = re.match(r"^\*\*(.+?)\*\*\.?\s+(.+)$", stripped)
+    if not m:
+        return None
+    term = m.group(1).strip()
+    if term.endswith(":"):
+        return None
+    return term, m.group(2).strip()
+
+
+def standalone_bold_heading(stripped: str) -> str | None:
+    m = re.match(r"^\*\*(.+?)\*\*:?\s*$", stripped)
+    if not m:
+        return None
+    label = m.group(1).strip()
+    if label in GUIDE_LABELS:
+        return None
+    if re.match(r"^\d+\.", label):
+        return None
+    return label
 
 
 def guide_label_html(line: str) -> str | None:
@@ -255,11 +306,25 @@ def convert(guide: str) -> str:
             continue
 
         if line.strip().startswith("- "):
-            out.append("<ul>")
+            raw_items: list[str] = []
             while i < len(lines) and lines[i].strip().startswith("- "):
-                out.append(f"<li>{md_inline(lines[i].strip()[2:])}</li>")
+                raw_items.append(lines[i].strip()[2:])
                 i += 1
-            out.append("</ul>")
+            def_items: list[tuple[str, str]] = []
+            plain_items: list[str] = []
+            for raw in raw_items:
+                m = BOLD_TERM_LIST_ITEM.match(raw.strip())
+                if m and not m.group(1).strip().endswith(":"):
+                    def_items.append((m.group(1).strip(), m.group(2).strip()))
+                else:
+                    plain_items.append(raw)
+            if def_items:
+                out.append(render_def_list(def_items))
+            if plain_items:
+                out.append("<ul>")
+                for raw in plain_items:
+                    out.append(f"<li>{md_inline(raw)}</li>")
+                out.append("</ul>")
             continue
 
         if re.match(r"^\d+\.\s", line.strip()):
@@ -293,18 +358,27 @@ def convert(guide: str) -> str:
             continue
 
         stripped = line.strip()
-        if stripped.startswith("**When to use:**"):
-            rest = stripped.replace("**When to use:**", "", 1).strip()
-            out.append('<h4 class="guide-label">When to use</h4>')
+
+        colon = parse_colon_lead(stripped)
+        if colon and colon[0] in COLON_LABELS:
+            label, rest = colon
+            out.append(f'<h4 class="guide-label">{md_inline(label)}</h4>')
             if rest:
                 out.append(f"<p>{md_inline(rest)}</p>")
             i += 1
             continue
-        if stripped.startswith("**States:**"):
-            rest = stripped.replace("**States:**", "", 1).strip()
-            out.append('<h4 class="guide-label">States</h4>')
-            if rest:
-                out.append(f"<p>{md_inline(rest)}</p>")
+
+        alone = standalone_bold_heading(stripped)
+        if alone:
+            out.append(f'<h4 class="guide-label">{md_inline(alone)}</h4>')
+            i += 1
+            continue
+
+        bold_para = parse_bold_term_paragraph(stripped)
+        if bold_para:
+            term, rest = bold_para
+            out.append(f'<h4 class="guide-label">{md_inline(term)}</h4>')
+            out.append(f"<p>{md_inline(rest)}</p>")
             i += 1
             continue
 

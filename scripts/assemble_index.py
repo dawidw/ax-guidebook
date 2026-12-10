@@ -10,10 +10,22 @@ TEMPLATE_HEAD = """<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AX Guidebook</title>
+    <title>Your agent can act. Can your interface keep up? · AX Guidebook</title>
     <meta
       name="description"
-      content="How to design agentic experience: patterns, state vocabulary, copy, and a pre-ship checklist. By Dawid Woźniak."
+      content="A practical guide to designing agentic experience: delegating, planning, waiting, approving, reviewing, undoing. Patterns, states, copy and a pre-ship checklist, written by a designer for designers."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Your agent can act. Can your interface keep up?" />
+    <meta
+      property="og:description"
+      content="A practical guide to designing agentic experience: delegating, planning, waiting, approving, reviewing, undoing. Patterns, states, copy and a pre-ship checklist, written by a designer for designers."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Your agent can act. Can your interface keep up?" />
+    <meta
+      name="twitter:description"
+      content="A practical guide to designing agentic experience: delegating, planning, waiting, approving, reviewing, undoing. Patterns, states, copy and a pre-ship checklist, written by a designer for designers."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

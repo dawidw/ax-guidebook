@@ -28,44 +28,68 @@
 <p>Eight rules for designing with and for agents. Each one is short enough to fit in a post and specific enough to argue with.</p>
 <article class="principle" id="principle-show-who-acted,-every-time">
 <h3>2.1 Show who acted, every time</h3>
-<p><strong>Rule:</strong> Every change an agent makes carries its name, the person it acted for, and a way back to the session.</p>
-<p><strong>Why it matters:</strong> Once agents and people edit the same objects, &quot;who did this?&quot; becomes the first question in every review, audit and bug report. If the answer is a service account or nothing at all, trust erodes quietly.</p>
-<p><strong>Example:</strong> In a commit list, show &quot;Docs agent, on behalf of Ana Kim · View session&quot; instead of &quot;bot updated README&quot;. GitLab&#x27;s Agent presence pattern uses exactly this order: the agent first, then &quot;on behalf of&quot; or &quot;triggered by&quot;, then a Session link (<a href="https://design.gitlab.com/patterns/agent-presence" rel="noopener noreferrer">GitLab Pajamas, Agent presence</a>).</p>
+<h4 class="guide-label">Rule</h4>
+<p>Every change an agent makes carries its name, the person it acted for, and a way back to the session.</p>
+<h4 class="guide-label">Why it matters</h4>
+<p>Once agents and people edit the same objects, &quot;who did this?&quot; becomes the first question in every review, audit and bug report. If the answer is a service account or nothing at all, trust erodes quietly.</p>
+<h4 class="guide-label">Example</h4>
+<p>In a commit list, show &quot;Docs agent, on behalf of Ana Kim · View session&quot; instead of &quot;bot updated README&quot;. GitLab&#x27;s Agent presence pattern uses exactly this order: the agent first, then &quot;on behalf of&quot; or &quot;triggered by&quot;, then a Session link (<a href="https://design.gitlab.com/patterns/agent-presence" rel="noopener noreferrer">GitLab Pajamas, Agent presence</a>).</p>
 <article class="principle" id="principle-agents-never-pass-as-people">
 <h3>2.2 Agents never pass as people</h3>
-<p><strong>Rule:</strong> Give agents a visual identity that cannot be confused with a person&#x27;s.</p>
-<p><strong>Why it matters:</strong> When an avatar stack mixes people and agents, people need to tell at a glance who can be asked a question and who will just keep working. Confusing the two also makes accountability vague.</p>
-<p><strong>Example:</strong> Atlassian reserves a hexagon avatar for agents and keeps circles for people, and applies the same hexagon to agents working through CLI and MCP (<a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian, AMP</a>). Primer uses the Copilot icon for agents and a regular Avatar for people (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Primer, Delegate</a>).</p>
+<h4 class="guide-label">Rule</h4>
+<p>Give agents a visual identity that cannot be confused with a person&#x27;s.</p>
+<h4 class="guide-label">Why it matters</h4>
+<p>When an avatar stack mixes people and agents, people need to tell at a glance who can be asked a question and who will just keep working. Confusing the two also makes accountability vague.</p>
+<h4 class="guide-label">Example</h4>
+<p>Atlassian reserves a hexagon avatar for agents and keeps circles for people, and applies the same hexagon to agents working through CLI and MCP (<a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian, AMP</a>). Primer uses the Copilot icon for agents and a regular Avatar for people (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Primer, Delegate</a>).</p>
 <article class="principle" id="principle-match-friction-to-risk">
 <h3>2.3 Match friction to risk</h3>
-<p><strong>Rule:</strong> The harder an action is to undo, the more deliberately the agent should ask.</p>
-<p><strong>Why it matters:</strong> Asking for everything trains people to click &quot;Approve&quot; without reading. Asking for nothing means the first serious mistake is also the last time anyone trusts the agent.</p>
-<p><strong>Example:</strong> Reading files: no prompt, just a line in the trace. Sending one email: an approval card with the draft visible. Deleting a branch: an approval card plus a typed confirmation. Cloudscape describes this kind of ladder: a scope choice for routine tool calls, explicit approve or reject for a consequential action, extra confirmation for irreversible ones (<a href="https://cloudscape.design/gen-ai/patterns/user-authorized-actions/index.html.md" rel="noopener noreferrer">Cloudscape, User authorized actions</a>).</p>
+<h4 class="guide-label">Rule</h4>
+<p>The harder an action is to undo, the more deliberately the agent should ask.</p>
+<h4 class="guide-label">Why it matters</h4>
+<p>Asking for everything trains people to click &quot;Approve&quot; without reading. Asking for nothing means the first serious mistake is also the last time anyone trusts the agent.</p>
+<h4 class="guide-label">Example</h4>
+<p>Reading files: no prompt, just a line in the trace. Sending one email: an approval card with the draft visible. Deleting a branch: an approval card plus a typed confirmation. Cloudscape describes this kind of ladder: a scope choice for routine tool calls, explicit approve or reject for a consequential action, extra confirmation for irreversible ones (<a href="https://cloudscape.design/gen-ai/patterns/user-authorized-actions/index.html.md" rel="noopener noreferrer">Cloudscape, User authorized actions</a>).</p>
 <article class="principle" id="principle-never-make-people-babysit">
 <h3>2.4 Never make people babysit</h3>
-<p><strong>Rule:</strong> Interrupt only when a person has to decide something. Everything else goes to a place they can check when they want.</p>
-<p><strong>Why it matters:</strong> An agent that pings you after every step is a worse version of doing the work yourself. Atlassian names this directly in its guidelines as keeping the flow state (<a href="https://atlassian.design/rovo-ui/ai-interaction-guidelines" rel="noopener noreferrer">Atlassian, AI Interaction Guidelines</a>). GitLab says to notify only when someone needs to act, and to update an existing comment instead of adding new ones (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas, Agents and Flows</a>).</p>
-<p><strong>Example:</strong> A background run updates one status line on the task card while it works. The only notification is &quot;Needs your input: 1 question about the refund policy&quot;.</p>
+<h4 class="guide-label">Rule</h4>
+<p>Interrupt only when a person has to decide something. Everything else goes to a place they can check when they want.</p>
+<h4 class="guide-label">Why it matters</h4>
+<p>An agent that pings you after every step is a worse version of doing the work yourself. Atlassian names this directly in its guidelines as keeping the flow state (<a href="https://atlassian.design/rovo-ui/ai-interaction-guidelines" rel="noopener noreferrer">Atlassian, AI Interaction Guidelines</a>). GitLab says to notify only when someone needs to act, and to update an existing comment instead of adding new ones (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas, Agents and Flows</a>).</p>
+<h4 class="guide-label">Example</h4>
+<p>A background run updates one status line on the task card while it works. The only notification is &quot;Needs your input: 1 question about the refund policy&quot;.</p>
 <article class="principle" id="principle-show-the-work,-at-the-right-depth">
 <h3>2.5 Show the work, at the right depth</h3>
-<p><strong>Rule:</strong> Every agent run leaves a readable trail: a one line summary first, the steps on demand, raw detail behind that.</p>
-<p><strong>Why it matters:</strong> People check agent work in two moments: while it runs (&quot;is it on track?&quot;) and after it finishes (&quot;can I trust this?&quot;). Both need evidence, neither needs a wall of logs. Atlassian calls this popping the hood: show work that can be checked during and after (<a href="https://atlassian.design/rovo-ui/ai-interaction-guidelines" rel="noopener noreferrer">Atlassian, AI Interaction Guidelines</a>).</p>
-<p><strong>Example:</strong> &quot;Updated 4 files, ran tests, 1 failing&quot; collapsed by default. Expand to see each step. Expand a step to see the tool input and output.</p>
+<h4 class="guide-label">Rule</h4>
+<p>Every agent run leaves a readable trail: a one line summary first, the steps on demand, raw detail behind that.</p>
+<h4 class="guide-label">Why it matters</h4>
+<p>People check agent work in two moments: while it runs (&quot;is it on track?&quot;) and after it finishes (&quot;can I trust this?&quot;). Both need evidence, neither needs a wall of logs. Atlassian calls this popping the hood: show work that can be checked during and after (<a href="https://atlassian.design/rovo-ui/ai-interaction-guidelines" rel="noopener noreferrer">Atlassian, AI Interaction Guidelines</a>).</p>
+<h4 class="guide-label">Example</h4>
+<p>&quot;Updated 4 files, ran tests, 1 failing&quot; collapsed by default. Expand to see each step. Expand a step to see the tool input and output.</p>
 <article class="principle" id="principle-delegation-is-not-the-end-of-control">
 <h3>2.6 Delegation is not the end of control</h3>
-<p><strong>Rule:</strong> After handing over a task, people can still pause, redirect, edit or cancel it, without starting over.</p>
-<p><strong>Why it matters:</strong> Plans go stale. A person remembers a constraint ten minutes after delegating. If the only option is &quot;cancel and start again&quot;, people stop delegating anything that matters. Primer&#x27;s Delegate pattern lets people stop, edit and resume the agent after delegation (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Primer, Delegate</a>).</p>
-<p><strong>Example:</strong> A running task shows &quot;Pause&quot;, &quot;Add instruction&quot; and &quot;Stop&quot;. &quot;Add instruction&quot; opens a short field: &quot;Also skip archived customers&quot;. The agent confirms: &quot;Got it. Skipping archived customers from step 3 on.&quot;</p>
+<h4 class="guide-label">Rule</h4>
+<p>After handing over a task, people can still pause, redirect, edit or cancel it, without starting over.</p>
+<h4 class="guide-label">Why it matters</h4>
+<p>Plans go stale. A person remembers a constraint ten minutes after delegating. If the only option is &quot;cancel and start again&quot;, people stop delegating anything that matters. Primer&#x27;s Delegate pattern lets people stop, edit and resume the agent after delegation (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Primer, Delegate</a>).</p>
+<h4 class="guide-label">Example</h4>
+<p>A running task shows &quot;Pause&quot;, &quot;Add instruction&quot; and &quot;Stop&quot;. &quot;Add instruction&quot; opens a short field: &quot;Also skip archived customers&quot;. The agent confirms: &quot;Got it. Skipping archived customers from step 3 on.&quot;</p>
 <article class="principle" id="principle-every-action-has-a-way-back,-or-says-it-">
 <h3>2.7 Every action has a way back, or says it does not</h3>
-<p><strong>Rule:</strong> Pair every agent change with a revert, and say plainly when something cannot be reverted, before it happens.</p>
-<p><strong>Why it matters:</strong> Undo is what makes delegation feel safe. And the worst undo is the one that silently does not work, for example a &quot;Revert&quot; button on an email that was already sent.</p>
-<p><strong>Example:</strong> &quot;Revert this run&quot; restores 3 edited records. Next to the sent email: &quot;Sent emails cannot be unsent. You can send a correction.&quot; Carbon&#x27;s AI label pattern includes a revert to bring back the AI version after a person overrides it (<a href="https://www.carbondesignsystem.com/building-blocks/foundations/carbon-for-ai" rel="noopener noreferrer">Carbon for AI</a>). Apple&#x27;s guidance says not to automate destructive or hard to reverse actions (<a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai" rel="noopener noreferrer">Apple HIG, Generative AI</a>).</p>
+<h4 class="guide-label">Rule</h4>
+<p>Pair every agent change with a revert, and say plainly when something cannot be reverted, before it happens.</p>
+<h4 class="guide-label">Why it matters</h4>
+<p>Undo is what makes delegation feel safe. And the worst undo is the one that silently does not work, for example a &quot;Revert&quot; button on an email that was already sent.</p>
+<h4 class="guide-label">Example</h4>
+<p>&quot;Revert this run&quot; restores 3 edited records. Next to the sent email: &quot;Sent emails cannot be unsent. You can send a correction.&quot; Carbon&#x27;s AI label pattern includes a revert to bring back the AI version after a person overrides it (<a href="https://www.carbondesignsystem.com/building-blocks/foundations/carbon-for-ai" rel="noopener noreferrer">Carbon for AI</a>). Apple&#x27;s guidance says not to automate destructive or hard to reverse actions (<a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai" rel="noopener noreferrer">Apple HIG, Generative AI</a>).</p>
 <article class="principle" id="principle-one-name-per-state,-everywhere">
 <h3>2.8 One name per state, everywhere</h3>
-<p><strong>Rule:</strong> Define your agent states once and use the same words on every surface: the task card, the notification, the log, the API.</p>
-<p><strong>Why it matters:</strong> If the sidebar says &quot;Paused&quot;, the email says &quot;Blocked&quot; and the card says &quot;Waiting&quot;, people cannot tell whether those are three problems or one. GitLab uses one set across surfaces: Running, Needs input, Completed, Failed, Canceled (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas, Agents and Flows</a>).</p>
-<p><strong>Example:</strong> See the state vocabulary in chapter 4.</p>
+<h4 class="guide-label">Rule</h4>
+<p>Define your agent states once and use the same words on every surface: the task card, the notification, the log, the API.</p>
+<h4 class="guide-label">Why it matters</h4>
+<p>If the sidebar says &quot;Paused&quot;, the email says &quot;Blocked&quot; and the card says &quot;Waiting&quot;, people cannot tell whether those are three problems or one. GitLab uses one set across surfaces: Running, Needs input, Completed, Failed, Canceled (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas, Agents and Flows</a>).</p>
+<h4 class="guide-label">Example</h4>
+<p>See the state vocabulary in chapter 4.</p>
 <section class="chapter" id="patterns-intro">
 <p class="chapter-label">3. Patterns along the flow</p>
 <h2 id="patterns-intro-heading">Patterns along the flow</h2>
@@ -93,13 +117,13 @@
 <h4 class="guide-label">When to use</h4>
 <p>Any time a person starts work the agent will do over more than one step, or out of sight. Not needed for a single answer the person reads right away.</p>
 <h4 class="guide-label">Anatomy</h4>
-<ul>
-<li><strong>Task field.</strong> Where the goal is written. Plain language, with room for examples.</li>
-<li><strong>Context chips.</strong> The files, records, pages or people the agent should use. Visible and removable, never implied.</li>
-<li><strong>Agent picker.</strong> Which agent takes the task, shown with its identity mark. Only needed when there is more than one.</li>
-<li><strong>Scope summary.</strong> One line on what the agent will be allowed to touch. &quot;Can edit: docs folder. Can&#x27;t: merge, publish.&quot;</li>
-<li><strong>Receipt.</strong> Immediate confirmation that the task was received, with a link to where it now lives.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Task field.</p><p class="guide-def-desc">Where the goal is written. Plain language, with room for examples.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Context chips.</p><p class="guide-def-desc">The files, records, pages or people the agent should use. Visible and removable, never implied.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Agent picker.</p><p class="guide-def-desc">Which agent takes the task, shown with its identity mark. Only needed when there is more than one.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Scope summary.</p><p class="guide-def-desc">One line on what the agent will be allowed to touch. &quot;Can edit: docs folder. Can&#x27;t: merge, publish.&quot;</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Receipt.</p><p class="guide-def-desc">Immediate confirmation that the task was received, with a link to where it now lives.</p></div>
+</div>
 <h4 class="guide-label">States</h4>
 <ul>
 <li>Draft: task written, not yet sent.</li>
@@ -132,14 +156,14 @@
 <h4 class="guide-label">When to use</h4>
 <p>Multi step tasks, tasks that touch shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work.</p>
 <h4 class="guide-label">Anatomy</h4>
-<ul>
-<li><strong>Goal restatement.</strong> One sentence: what the agent understood.</li>
-<li><strong>Steps.</strong> A short numbered list. Each step names its action and its target.</li>
-<li><strong>Touches list.</strong> What will be read, what will be changed, what will be sent outside.</li>
-<li><strong>Assumptions.</strong> The guesses the agent made, phrased so they can be corrected.</li>
-<li><strong>Plan actions.</strong> &quot;Start&quot;, &quot;Edit plan&quot;, &quot;Cancel&quot;.</li>
-<li><strong>Estimate (optional).</strong> Time, cost or usage, only when the agent can actually estimate it.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Goal restatement.</p><p class="guide-def-desc">One sentence: what the agent understood.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Steps.</p><p class="guide-def-desc">A short numbered list. Each step names its action and its target.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Touches list.</p><p class="guide-def-desc">What will be read, what will be changed, what will be sent outside.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Assumptions.</p><p class="guide-def-desc">The guesses the agent made, phrased so they can be corrected.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Plan actions.</p><p class="guide-def-desc">&quot;Start&quot;, &quot;Edit plan&quot;, &quot;Cancel&quot;.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Estimate (optional).</p><p class="guide-def-desc">Time, cost or usage, only when the agent can actually estimate it.</p></div>
+</div>
 <h4 class="guide-label">States</h4>
 <ul>
 <li>Proposed: waiting for the person.</li>
@@ -183,13 +207,13 @@
 <h4 class="guide-label">When to use</h4>
 <p>Any task that runs longer than a person would stare at a screen, or runs while they do something else.</p>
 <h4 class="guide-label">Anatomy</h4>
-<ul>
-<li><strong>Status line.</strong> One sentence, present tense, on the object being worked on: &quot;Updating page 7 of 12&quot;.</li>
-<li><strong>State badge.</strong> One of the shared states from chapter 4.</li>
-<li><strong>Trace.</strong> The steps so far, collapsed. Reasoning, tool calls and sources share one shape.</li>
-<li><strong>Steering controls.</strong> Pause, Add instruction, Stop.</li>
-<li><strong>Return point.</strong> A link that brings the person back to exactly this view from anywhere: a notification, a task list, a comment.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Status line.</p><p class="guide-def-desc">One sentence, present tense, on the object being worked on: &quot;Updating page 7 of 12&quot;.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">State badge.</p><p class="guide-def-desc">One of the shared states from chapter 4.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Trace.</p><p class="guide-def-desc">The steps so far, collapsed. Reasoning, tool calls and sources share one shape.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Steering controls.</p><p class="guide-def-desc">Pause, Add instruction, Stop.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Return point.</p><p class="guide-def-desc">A link that brings the person back to exactly this view from anywhere: a notification, a task list, a comment.</p></div>
+</div>
 <h4 class="guide-label">States</h4>
 <p>Queued, Working, Needs input, Paused, Completed, Failed, Stopped. Definitions in chapter 4.</p>
 <h4 class="guide-label">Example copy</h4>
@@ -230,7 +254,8 @@
 <p>The agent wants to do something with consequences. This chapter is the heart of AX, because it is where autonomy and control meet.</p>
 <h4 class="guide-label">When to use</h4>
 <p>Before any action that changes something outside a draft: sending, publishing, paying, deleting, merging, changing permissions, contacting a person.</p>
-<p><strong>The ladder.</strong> Pick a rung by asking two questions: how bad is it if this is wrong, and how hard is it to undo?</p>
+<h4 class="guide-label">The ladder.</h4>
+<p>Pick a rung by asking two questions: how bad is it if this is wrong, and how hard is it to undo?</p>
 <ol>
 <li><strong>Rung 0, just do it.</strong> Reads and drafts. Logged in the trace, no prompt.</li>
 <li><strong>Rung 1, scoped trust.</strong> Routine tool calls. Ask once, and let the person choose the scope: this time, this task, or always for this tool.</li>
@@ -239,14 +264,14 @@
 </ol>
 <p>Cloudscape describes these levels of friction for agent actions, including trust that can be granted for a single call, a conversation, or all conversations, and keeps the outcome in the transcript (<a href="https://cloudscape.design/gen-ai/patterns/user-authorized-actions/index.html.md" rel="noopener noreferrer">Cloudscape, User authorized actions</a>). GitLab ties the level of automation to risk, meaning the likelihood of error together with its impact (<a href="https://design.gitlab.com/patterns/ai-human-interaction" rel="noopener noreferrer">GitLab Pajamas, AI-human interaction</a>).</p>
 <h4 class="guide-label">Anatomy of an approval card</h4>
-<ul>
-<li><strong>Action line.</strong> Verb, object, destination. &quot;Send email to 214 customers.&quot;</li>
-<li><strong>Preview.</strong> The actual thing: the email, the diff, the payment. Not a description of it.</li>
-<li><strong>Why.</strong> One line on why the agent wants to do this, tied to the task.</li>
-<li><strong>Reversibility note.</strong> &quot;Can be undone for 30 days&quot; or &quot;Can&#x27;t be undone&quot;. Only state a window your system actually provides.</li>
-<li><strong>Decision.</strong> Approve, Edit, Reject. Optional scope choice on rung 1.</li>
-<li><strong>Record.</strong> After the decision, the card collapses into a line in the trace: who decided, when, what.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Action line.</p><p class="guide-def-desc">Verb, object, destination. &quot;Send email to 214 customers.&quot;</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Preview.</p><p class="guide-def-desc">The actual thing: the email, the diff, the payment. Not a description of it.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Why.</p><p class="guide-def-desc">One line on why the agent wants to do this, tied to the task.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Reversibility note.</p><p class="guide-def-desc">&quot;Can be undone for 30 days&quot; or &quot;Can&#x27;t be undone&quot;. Only state a window your system actually provides.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Decision.</p><p class="guide-def-desc">Approve, Edit, Reject. Optional scope choice on rung 1.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Record.</p><p class="guide-def-desc">After the decision, the card collapses into a line in the trace: who decided, when, what.</p></div>
+</div>
 <h4 class="guide-label">States</h4>
 <p>Pending, Approved, Edited and approved, Rejected, Expired (the agent moved on or the context changed).</p>
 <h4 class="guide-label">Example copy</h4>
@@ -257,7 +282,8 @@
 <li>Rejected, agent reply: &quot;Okay, I won&#x27;t send it. I&#x27;ll keep the draft in Outbox.&quot;</li>
 <li>Record line: &quot;Ana Kim approved: sent email to 214 customers · 14:02&quot;</li>
 </ul>
-<p><strong>Asking questions (in-flow input).</strong> Sometimes the agent does not need permission, it needs information. Ask a specific question, offer options when you can, explain why you are asking, and keep working on everything that does not depend on the answer. Cloudscape describes in-flow user input for when the agent genuinely needs data (<a href="https://cloudscape.design/gen-ai/patterns/in-flow-user-input/index.html.md" rel="noopener noreferrer">Cloudscape, In-flow user input</a>), and shadcn ships a Questionnaire for clarifying questions before the agent continues (<a href="https://ui.shadcn.com/docs/changelog" rel="noopener noreferrer">shadcn/ui changelog</a>).</p>
+<h4 class="guide-label">Asking questions (in-flow input).</h4>
+<p>Sometimes the agent does not need permission, it needs information. Ask a specific question, offer options when you can, explain why you are asking, and keep working on everything that does not depend on the answer. Cloudscape describes in-flow user input for when the agent genuinely needs data (<a href="https://cloudscape.design/gen-ai/patterns/in-flow-user-input/index.html.md" rel="noopener noreferrer">Cloudscape, In-flow user input</a>), and shadcn ships a Questionnaire for clarifying questions before the agent continues (<a href="https://ui.shadcn.com/docs/changelog" rel="noopener noreferrer">shadcn/ui changelog</a>).</p>
 <ul>
 <li>Example: &quot;Which refund policy applies to orders before March? Options: Old policy · New policy · Ask me per order. I&#x27;ll keep drafting the replies that don&#x27;t depend on this.&quot;</li>
 </ul>
@@ -282,15 +308,15 @@
 <h4 class="guide-label">When to use</h4>
 <p>Any run that produces several items for a person to accept: replies, edits, records, pull requests, posts.</p>
 <h4 class="guide-label">Anatomy</h4>
-<ul>
-<li><strong>Summary header.</strong> What came back: &quot;18 drafted replies. 3 flagged for your attention.&quot;</li>
-<li><strong>Queue.</strong> Items one at a time, with the item, its source and the agent&#x27;s note.</li>
-<li><strong>Item actions.</strong> Approve, Edit, Skip. Keyboard shortcuts for each.</li>
-<li><strong>Progress.</strong> &quot;7 of 18 reviewed&quot;.</li>
-<li><strong>Flags.</strong> Items the agent is unsure about, shown first, with the reason.</li>
-<li><strong>Batch actions.</strong> &quot;Approve remaining 9 unflagged&quot;, only after the person has seen some.</li>
-<li><strong>End summary.</strong> What was approved, edited, skipped, and what happens next.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Summary header.</p><p class="guide-def-desc">What came back: &quot;18 drafted replies. 3 flagged for your attention.&quot;</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Queue.</p><p class="guide-def-desc">Items one at a time, with the item, its source and the agent&#x27;s note.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Item actions.</p><p class="guide-def-desc">Approve, Edit, Skip. Keyboard shortcuts for each.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Progress.</p><p class="guide-def-desc">&quot;7 of 18 reviewed&quot;.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Flags.</p><p class="guide-def-desc">Items the agent is unsure about, shown first, with the reason.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Batch actions.</p><p class="guide-def-desc">&quot;Approve remaining 9 unflagged&quot;, only after the person has seen some.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">End summary.</p><p class="guide-def-desc">What was approved, edited, skipped, and what happens next.</p></div>
+</div>
 <p><strong>States per item:</strong> Waiting, Approved, Edited, Skipped, Flagged.</p>
 <h4 class="guide-label">Example copy</h4>
 <ul>
@@ -318,14 +344,14 @@
 <h4 class="guide-label">When to use</h4>
 <p>Any agent that edits, creates or deletes things a person cares about.</p>
 <h4 class="guide-label">Anatomy</h4>
-<ul>
-<li><strong>Run header.</strong> Which agent, which task, who started it, when.</li>
-<li><strong>Change list.</strong> Every change as a line: object, what changed, before and after on demand.</li>
-<li><strong>Revert per change.</strong> For changes that can be reverted.</li>
-<li><strong>Revert run.</strong> Undo everything in this run that can be undone.</li>
-<li><strong>Irreversible marker.</strong> Changes that cannot be reverted, said plainly, with what the person can do instead.</li>
-<li><strong>Conflict note.</strong> When something changed after the agent, so reverting would overwrite a person&#x27;s work.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Run header.</p><p class="guide-def-desc">Which agent, which task, who started it, when.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Change list.</p><p class="guide-def-desc">Every change as a line: object, what changed, before and after on demand.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Revert per change.</p><p class="guide-def-desc">For changes that can be reverted.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Revert run.</p><p class="guide-def-desc">Undo everything in this run that can be undone.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Irreversible marker.</p><p class="guide-def-desc">Changes that cannot be reverted, said plainly, with what the person can do instead.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Conflict note.</p><p class="guide-def-desc">When something changed after the agent, so reverting would overwrite a person&#x27;s work.</p></div>
+</div>
 <p><strong>States per change:</strong> Applied, Reverted, Can&#x27;t revert, Conflict.</p>
 <h4 class="guide-label">Example copy</h4>
 <ul>
@@ -352,15 +378,16 @@
 <p>Agents fail in more interesting ways than buttons. They fail halfway, they succeed at the wrong thing, a tool times out, a permission is missing, the input was ambiguous. Good recovery design keeps the work done so far and gives the person a clear next move.</p>
 <h4 class="guide-label">When to use</h4>
 <p>Always. Design the failure states of every pattern above, not only the happy path.</p>
-<p><strong>Types of failure, and what to show</strong></p>
-<ul>
-<li><strong>Tool failure.</strong> A tool or service did not respond. Show which step, whether the agent retried, and a Retry action.</li>
-<li><strong>Missing access.</strong> The agent lacks a permission. Say which one and who can grant it.</li>
-<li><strong>Partial completion.</strong> Some steps worked. Keep them, list them, offer to continue or revert.</li>
-<li><strong>Wrong result.</strong> The run finished, but the person says it is wrong. Offer &quot;Tell the agent what&#x27;s wrong&quot; and a revert of the run.</li>
-<li><strong>Out of scope.</strong> The agent hit something it is not allowed to do. Stop, say so, suggest who or what can.</li>
-</ul>
-<p><strong>Anatomy:</strong> error line (what failed, in plain words), step reference, what is kept, next actions (Retry, Continue without, Revert, Hand to a person), and the manual path.</p>
+<h4 class="guide-label">Types of failure, and what to show</h4>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Tool failure.</p><p class="guide-def-desc">A tool or service did not respond. Show which step, whether the agent retried, and a Retry action.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Missing access.</p><p class="guide-def-desc">The agent lacks a permission. Say which one and who can grant it.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Partial completion.</p><p class="guide-def-desc">Some steps worked. Keep them, list them, offer to continue or revert.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Wrong result.</p><p class="guide-def-desc">The run finished, but the person says it is wrong. Offer &quot;Tell the agent what&#x27;s wrong&quot; and a revert of the run.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Out of scope.</p><p class="guide-def-desc">The agent hit something it is not allowed to do. Stop, say so, suggest who or what can.</p></div>
+</div>
+<h4 class="guide-label">Anatomy</h4>
+<p>error line (what failed, in plain words), step reference, what is kept, next actions (Retry, Continue without, Revert, Hand to a person), and the manual path.</p>
 <h4 class="guide-label">Example copy</h4>
 <ul>
 <li>Tool failure: &quot;The CRM didn&#x27;t respond on step 4. I retried once. Retry now, or continue without CRM data?&quot;</li>
@@ -389,12 +416,12 @@
 <h4 class="guide-label">When to use</h4>
 <p>Anywhere an agent&#x27;s work shows up next to people&#x27;s work: avatars, comments, commits, edits, assignees, activity feeds.</p>
 <h4 class="guide-label">Anatomy</h4>
-<ul>
-<li><strong>Agent mark.</strong> A shape or icon used only for agents, never for people.</li>
-<li><strong>Attribution line.</strong> Agent name, the person it acted for, and a session link, always in that order.</li>
-<li><strong>Live presence.</strong> While the agent works in a shared space, show where: a cursor, an insertion point, a highlight on the row it is editing.</li>
-<li><strong>Assignee slot.</strong> An agent working on a task can be its assignee, with its state visible.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Agent mark.</p><p class="guide-def-desc">A shape or icon used only for agents, never for people.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Attribution line.</p><p class="guide-def-desc">Agent name, the person it acted for, and a session link, always in that order.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Live presence.</p><p class="guide-def-desc">While the agent works in a shared space, show where: a cursor, an insertion point, a highlight on the row it is editing.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Assignee slot.</p><p class="guide-def-desc">An agent working on a task can be its assignee, with its state visible.</p></div>
+</div>
 <h4 class="guide-label">States</h4>
 <p>Working here, Idle, Waiting for someone, Finished.</p>
 <h4 class="guide-label">Example copy</h4>
@@ -414,11 +441,13 @@
 <li>Give agents human names and faces that read as colleagues.</li>
 <li>Hide who started the agent.</li>
 </ul>
-<p><strong>A real disagreement worth knowing.</strong> Atlassian writes &quot;Agents aren&#x27;t replacing people; they&#x27;re joining teams.&quot; (<a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian, AMP</a>). Fluent says &quot;Avoid referring to agents as human-like or team members.&quot; (<a href="https://fluent2.microsoft.design/responsible-AI" rel="noopener noreferrer">Fluent 2, Responsible AI</a>). Both agree agents should be clearly marked as agents. They differ on whether to frame them as teammates. My view: frame the work as shared, frame the agent as a tool with a name, and let the identity mark do the honest part.</p>
+<h4 class="guide-label">A real disagreement worth knowing.</h4>
+<p>Atlassian writes &quot;Agents aren&#x27;t replacing people; they&#x27;re joining teams.&quot; (<a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian, AMP</a>). Fluent says &quot;Avoid referring to agents as human-like or team members.&quot; (<a href="https://fluent2.microsoft.design/responsible-AI" rel="noopener noreferrer">Fluent 2, Responsible AI</a>). Both agree agents should be clearly marked as agents. They differ on whether to frame them as teammates. My view: frame the work as shared, frame the agent as a tool with a name, and let the identity mark do the honest part.</p>
 <h4>AI presence and explainability</h4>
 <h4 class="guide-label">When to use</h4>
 <p>On any content or value the AI produced or changed, especially where a person might later rely on it.</p>
-<p><strong>Anatomy:</strong> a consistent AI marker, a short explanation on click (what produced this, from which sources), sources or citations where relevant, and a way to revert to the non AI version.</p>
+<h4 class="guide-label">Anatomy</h4>
+<p>a consistent AI marker, a short explanation on click (what produced this, from which sources), sources or citations where relevant, and a way to revert to the non AI version.</p>
 <h4 class="guide-label">Example copy</h4>
 <ul>
 <li>Marker popover: &quot;Written by Docs agent from 3 sources. Check before publishing.&quot;</li>
@@ -443,12 +472,12 @@
 <h4 class="guide-label">When to use</h4>
 <p>Any agent that remembers across sessions, or that uses context the person did not explicitly attach in this task.</p>
 <h4 class="guide-label">Anatomy</h4>
-<ul>
-<li><strong>Context panel.</strong> What the agent is using for this task: attached items, items it found, standing instructions.</li>
-<li><strong>Memory list.</strong> What it remembers across tasks, in plain sentences, each removable.</li>
-<li><strong>Source of memory.</strong> When and from where each memory came.</li>
-<li><strong>Memory moment.</strong> A visible line when the agent saves something new.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Context panel.</p><p class="guide-def-desc">What the agent is using for this task: attached items, items it found, standing instructions.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Memory list.</p><p class="guide-def-desc">What it remembers across tasks, in plain sentences, each removable.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Source of memory.</p><p class="guide-def-desc">When and from where each memory came.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Memory moment.</p><p class="guide-def-desc">A visible line when the agent saves something new.</p></div>
+</div>
 <p><strong>States per memory:</strong> Active, Paused for this task, Forgotten.</p>
 <h4 class="guide-label">Example copy</h4>
 <ul>
@@ -475,12 +504,12 @@
 <h4 class="guide-label">When to use</h4>
 <p>When agents hand work to other agents, run as subagents of a main agent, or can touch the same object at the same time.</p>
 <h4 class="guide-label">Anatomy</h4>
-<ul>
-<li><strong>Orchestration view.</strong> The main agent and its subagents, each with state and current step.</li>
-<li><strong>Handoff line.</strong> &quot;Research agent handed 6 sources to Writing agent&quot;, visible in the trace.</li>
-<li><strong>Ownership marker.</strong> Which agent currently holds an object. Others wait or ask.</li>
-<li><strong>Conflict card.</strong> When two agents, or an agent and a person, want to change the same thing: both proposals, side by side, and who decides.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Orchestration view.</p><p class="guide-def-desc">The main agent and its subagents, each with state and current step.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Handoff line.</p><p class="guide-def-desc">&quot;Research agent handed 6 sources to Writing agent&quot;, visible in the trace.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Ownership marker.</p><p class="guide-def-desc">Which agent currently holds an object. Others wait or ask.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Conflict card.</p><p class="guide-def-desc">When two agents, or an agent and a person, want to change the same thing: both proposals, side by side, and who decides.</p></div>
+</div>
 <h4 class="guide-label">States</h4>
 <p>Holding, Waiting for another agent, Conflict, Resolved.</p>
 <h4 class="guide-label">Example copy</h4>
@@ -507,7 +536,7 @@
 <p>The other half of AX: designing with agents. Coding agents now build interfaces from your design system. If they cannot read it, they guess, and their guesses are trained on last year&#x27;s docs.</p>
 <h4 class="guide-label">When to use</h4>
 <p>If your team, or anyone using your system, builds UI with coding agents.</p>
-<p><strong>Anatomy, three layers</strong></p>
+<h4 class="guide-label">Anatomy, three layers</h4>
 <ul>
 <li><strong>Read:</strong> docs as Markdown pages or an llms.txt index, so an agent can load current guidance.</li>
 <li><strong>Ask:</strong> an MCP server, so an agent can look up components, tokens and usage rules when it needs them.</li>
@@ -619,25 +648,29 @@
 </ul>
 <div class="subsection" id="agent-copy">
 <h3>4.2 How to write agent copy</h3>
-<p><strong>Voice: first person, plainly.</strong> &quot;I updated 12 pages&quot; is clearer than &quot;12 pages have been updated&quot; and more honest than &quot;We&#x27;ve got you covered&quot;. The agent is the actor; say so.</p>
-<p><strong>Tense: present for doing, past for done, future only with a condition.</strong></p>
+<h4 class="guide-label">Voice: first person, plainly.</h4>
+<p>&quot;I updated 12 pages&quot; is clearer than &quot;12 pages have been updated&quot; and more honest than &quot;We&#x27;ve got you covered&quot;. The agent is the actor; say so.</p>
+<h4 class="guide-label">Tense: present for doing, past for done, future only with a condition.</h4>
 <ul>
 <li>Doing: &quot;Updating page 7 of 12&quot;</li>
 <li>Done: &quot;Updated 12 pages&quot;</li>
 <li>Future: &quot;I&#x27;ll publish after you approve&quot;</li>
 </ul>
-<p><strong>Specific over soothing.</strong> Name the object and the number. &quot;Working on it&quot; tells nothing. &quot;Reading 6 support macros&quot; tells the person whether to wait.</p>
-<p><strong>Uncertainty: say what, why, and what you&#x27;d do.</strong></p>
+<h4 class="guide-label">Specific over soothing.</h4>
+<p>Name the object and the number. &quot;Working on it&quot; tells nothing. &quot;Reading 6 support macros&quot; tells the person whether to wait.</p>
+<h4 class="guide-label">Uncertainty: say what, why, and what you&#x27;d do.</h4>
 <ul>
 <li>Weak: &quot;I might be wrong.&quot;</li>
 <li>Better: &quot;Not sure about 2 prices. The sheet has two values for SKU 114. I used the lower one. Check?&quot;</li>
 </ul>
-<p><strong>Asking: one question, with options, and what happens meanwhile.</strong></p>
+<h4 class="guide-label">Asking: one question, with options, and what happens meanwhile.</h4>
 <ul>
 <li>&quot;Which refund policy applies? Old policy · New policy. I&#x27;ll keep drafting the rest.&quot;</li>
 </ul>
-<p><strong>Consequences before buttons.</strong> The sentence above Approve says what happens and whether it can be undone. The button says the action: &quot;Send 214 emails&quot;, not &quot;OK&quot;.</p>
-<p><strong>No fake feelings.</strong> No &quot;I&#x27;d be happy to&quot;, no apologies three times over. One &quot;Sorry, that failed&quot; is fine when it is followed by the next move.</p>
+<h4 class="guide-label">Consequences before buttons.</h4>
+<p>The sentence above Approve says what happens and whether it can be undone. The button says the action: &quot;Send 214 emails&quot;, not &quot;OK&quot;.</p>
+<h4 class="guide-label">No fake feelings.</h4>
+<p>No &quot;I&#x27;d be happy to&quot;, no apologies three times over. One &quot;Sorry, that failed&quot; is fine when it is followed by the next move.</p>
 <p><strong>Words to retire:</strong> &quot;Processing&quot;, &quot;Magic&quot;, &quot;Something went wrong&quot;, &quot;Almost there&quot; (unless it is true and measurable).</p>
 <section class="chapter" id="checklist">
 <p class="chapter-label">5. Pre-ship checklist</p>
@@ -700,10 +733,12 @@
 <p>I checked 17 large design systems on their official sites, as of 10 December 2026, looking for three layers of AX: agent patterns for people, AI components, and docs that coding agents can read. This section summarizes what I found. &quot;Not found&quot; means I did not find it on the pages I checked, not that it cannot exist.</p>
 <div class="subsection" id="market-short">
 <h3>The short version</h3>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">5 of 17 go deep on agent patterns.</p><p class="guide-def-desc">beyond chat: session states, approvals, identity and presence, delegation. They are Cloudscape (<a href="https://cloudscape.design/gen-ai/index.html.md" rel="noopener noreferrer">AWS</a>), Atlassian (<a href="https://atlassian.design/amp" rel="noopener noreferrer">AMP</a>), GitLab Pajamas (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">Agents and Flows</a>), GitHub Primer (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Delegate</a>) and shadcn/ui with AI Elements (<a href="https://ui.shadcn.com/docs/ai-elements" rel="noopener noreferrer">AI Elements</a>).</p></div>
+<div class="guide-def-item"><p class="guide-def-term">12 of 17 give coding agents access to docs.</p><p class="guide-def-desc">through MCP, llms.txt or Markdown pages. Making docs readable for agents is far more common than designing the experience of using an agent.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Partial coverage.</p><p class="guide-def-desc">comes from Fluent 2, Carbon, Ant Design X, SAP Fiori, Salesforce SLDS 2, PatternFly, Elastic EUI, Twilio Paste and Apple HIG: AI principles, AI components, labelling and explainability, or handoff, without a full set of agent patterns.</p></div>
+</div>
 <ul>
-<li><strong>5 of 17 go deep on agent patterns</strong> beyond chat: session states, approvals, identity and presence, delegation. They are Cloudscape (<a href="https://cloudscape.design/gen-ai/index.html.md" rel="noopener noreferrer">AWS</a>), Atlassian (<a href="https://atlassian.design/amp" rel="noopener noreferrer">AMP</a>), GitLab Pajamas (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">Agents and Flows</a>), GitHub Primer (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Delegate</a>) and shadcn/ui with AI Elements (<a href="https://ui.shadcn.com/docs/ai-elements" rel="noopener noreferrer">AI Elements</a>).</li>
-<li><strong>12 of 17 give coding agents access to docs</strong> through MCP, llms.txt or Markdown pages. Making docs readable for agents is far more common than designing the experience of using an agent.</li>
-<li><strong>Partial coverage</strong> comes from Fluent 2, Carbon, Ant Design X, SAP Fiori, Salesforce SLDS 2, PatternFly, Elastic EUI, Twilio Paste and Apple HIG: AI principles, AI components, labelling and explainability, or handoff, without a full set of agent patterns.</li>
 <li><strong>Material 3:</strong> I found no agent guidance and no AI components (<a href="https://m3.material.io/" rel="noopener noreferrer">Material 3</a>).</li>
 </ul>
 <div class="subsection" id="market-repeats">
@@ -718,10 +753,10 @@
 </ul>
 <div class="subsection" id="market-disagree">
 <h3>Where systems disagree</h3>
-<ul>
-<li><strong>Is an agent a teammate?</strong> Atlassian: &quot;Agents aren&#x27;t replacing people; they&#x27;re joining teams.&quot; (<a href="https://atlassian.design/amp" rel="noopener noreferrer">AMP</a>). Fluent: &quot;Avoid referring to agents as human-like or team members.&quot; (<a href="https://fluent2.microsoft.design/responsible-AI" rel="noopener noreferrer">Responsible AI</a>). PatternFly asks AI to be approachable but not human (<a href="https://www.patternfly.org/ai/guidelines/ai-design-principles/" rel="noopener noreferrer">PatternFly, AI principles</a>).</li>
-<li><strong>Is chat the home of the agent?</strong> Atlassian designs agents for interaction outside the chat window too, in comments, mentions and tasks (<a href="https://atlassian.design/amp" rel="noopener noreferrer">AMP</a>). Microsoft&#x27;s guidance for MCP apps in Copilot says to extract capabilities rather than replicate whole interfaces (<a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps-ui-guidelines" rel="noopener noreferrer">Microsoft Learn</a>). Most AI component sets still start from chat.</li>
-</ul>
+<div class="guide-def-list">
+<div class="guide-def-item"><p class="guide-def-term">Is an agent a teammate?.</p><p class="guide-def-desc">Atlassian: &quot;Agents aren&#x27;t replacing people; they&#x27;re joining teams.&quot; (<a href="https://atlassian.design/amp" rel="noopener noreferrer">AMP</a>). Fluent: &quot;Avoid referring to agents as human-like or team members.&quot; (<a href="https://fluent2.microsoft.design/responsible-AI" rel="noopener noreferrer">Responsible AI</a>). PatternFly asks AI to be approachable but not human (<a href="https://www.patternfly.org/ai/guidelines/ai-design-principles/" rel="noopener noreferrer">PatternFly, AI principles</a>).</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Is chat the home of the agent?.</p><p class="guide-def-desc">Atlassian designs agents for interaction outside the chat window too, in comments, mentions and tasks (<a href="https://atlassian.design/amp" rel="noopener noreferrer">AMP</a>). Microsoft&#x27;s guidance for MCP apps in Copilot says to extract capabilities rather than replicate whole interfaces (<a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps-ui-guidelines" rel="noopener noreferrer">Microsoft Learn</a>). Most AI component sets still start from chat.</p></div>
+</div>
 <div class="subsection" id="market-gaps">
 <h3>Gaps I could not find covered</h3>
 <ul>
@@ -740,7 +775,8 @@
 <h2 id="closing-heading">Closing</h2>
 <p>Agents are getting better at doing the work. The interface around them decides whether people let them.</p>
 <p>If this guide helped, or you think a pattern is wrong, tell me. I&#x27;m updating it as systems change.</p>
-<p><strong>Follow <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a></strong> for new patterns and updates. More of my work at <strong><a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a></strong>.</p>
+<h4 class="guide-label">Follow <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a></h4>
+<p>for new patterns and updates. More of my work at <strong><a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a></strong>.</p>
 <p>Dawid Woźniak, Product Designer, AI design.</p>
 <div class="subsection" id="sources">
 <h3>Sources</h3>

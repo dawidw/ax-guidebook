@@ -37,6 +37,14 @@
   margin: 0 0 8px;
 }
 
+.kw-demo-block .kw-stage-wrap {
+  overflow: visible;
+}
+
+.kw-demo-block .kw-window {
+  overflow: visible;
+}
+
 .kw-stage-wrap {
   border: 1px solid var(--line-soft);
   border-radius: 12px;
