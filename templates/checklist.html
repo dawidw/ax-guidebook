@@ -17,7 +17,7 @@
     {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><div class="prev-next-text"><span>Previous</span><strong>{{ prev_page.label }}</strong></div></a>{% endif %}
     {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><div class="prev-next-text"><span>Next</span><strong>{{ next_page.label }}</strong></div></a>{% endif %}
   </nav>
-  <aside class="check-drawer" id="check-drawer" hidden aria-label="Show me demo"></aside>
+  <aside class="check-drawer" id="check-drawer" hidden aria-label="Checklist detail"></aside>
 </article>
 <script type="application/json" id="checklist-data">{{ checklist_json | safe }}</script>
 {% endblock %}

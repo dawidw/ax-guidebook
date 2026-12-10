@@ -239,6 +239,32 @@ def build_state_vocab_rows() -> list[dict]:
     return rows
 
 
+def enrich_checklist(cl: dict) -> dict:
+    pages_file = load_json(ROOT / "data" / "pages.json")
+    pages = pages_file.get("pages", pages_file)
+    drawer = load_json(ROOT / "data" / "checklist-drawer.json")
+    for group in cl.get("groups", []):
+        for item in group.get("items", []):
+            key = item.get("text", "")
+            meta = drawer.get(key, {})
+            item["drawerQuestion"] = meta.get("question", key)
+            item["explanation"] = meta.get("explanation", "")
+            slug = item.get("pattern", "")
+            page = pages.get(slug) if isinstance(pages.get(slug), dict) else {}
+            num = page.get("number")
+            if num:
+                item["patternLinkLabel"] = f"Open pattern {num}"
+            elif slug == "state-vocabulary":
+                item["patternLinkLabel"] = "Open state vocabulary"
+            else:
+                item["patternLinkLabel"] = "Open pattern"
+            path = page.get("path", f"/patterns/{slug}/")
+            item["patternPath"] = path.lstrip("/")
+            ill = page.get("illustrationId")
+            item["coverBase"] = cover_base(ill) if ill else ""
+    return cl
+
+
 ANA_TIMELINE = [
     {
         "time": "Thu 10:40",
@@ -1093,7 +1119,9 @@ def main() -> None:
                     )
                 ctx["principles_items"] = principles_items
             if page_id == "checklist":
-                cl = load_json(ROOT / "data" / "interactions" / "checklist.json")
+                cl = enrich_checklist(
+                    load_json(ROOT / "data" / "interactions" / "checklist.json")
+                )
                 ctx["checklist_json"] = json.dumps(cl)
             if page_id == "state-vocabulary":
                 sv = sections.get("state-vocabulary", "")
