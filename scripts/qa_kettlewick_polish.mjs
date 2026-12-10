@@ -37,22 +37,15 @@ async function run() {
     path: path.join(OUT, "kettlewick-polish-34.png"),
   });
 
-  await page.goto(`${HOST}${BASE}/what-is-ax/`, { waitUntil: "networkidle", timeout: 120000 });
-  await page.waitForSelector(".two-flows-grid", { timeout: 60000 });
-  await page.locator(".two-flows-grid").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(600);
-  await page.locator(".two-flows-grid").screenshot({
-    path: path.join(OUT, "kettlewick-polish-twoflows.png"),
-  });
-
   await page.goto(`${HOST}${BASE}/`, { waitUntil: "networkidle", timeout: 120000 });
-  await page.waitForSelector(".landing-hero-visual", { timeout: 60000 });
-  await page.locator(".landing-hero-visual").screenshot({
-    path: path.join(OUT, "kettlewick-polish-hero.png"),
-  });
+  await page.waitForSelector("#what-changes .four-changes-merged", { timeout: 60000 });
+  const fc = page.locator("#what-changes");
+  await fc.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await fc.screenshot({ path: path.join(OUT, "four-changes-merged.png") });
 
   await browser.close();
-  console.log("Wrote kettlewick-polish-*.png to", OUT);
+  console.log("Wrote kettlewick-polish-34.png and four-changes-merged.png");
 }
 
 run().catch((e) => {

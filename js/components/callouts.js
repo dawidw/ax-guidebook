@@ -60,8 +60,11 @@ export function initCallouts({ stage, overlay, listPanel, parts }) {
 
   const placePins = () => {
     overlay.innerHTML = "";
-    const stageRect = stage.getBoundingClientRect();
+    const shell = overlay.parentElement;
+    const shellRect = shell?.getBoundingClientRect();
+    if (!shellRect) return;
     const pinSize = 20;
+    const pinLeft = 6;
     parts.forEach((p, i) => {
       const target = stage.querySelector(`[data-part="${p.id}"]`);
       if (!target) return;
@@ -72,15 +75,11 @@ export function initCallouts({ stage, overlay, listPanel, parts }) {
       pin.dataset.partId = p.id;
       pin.setAttribute("aria-label", `Part ${i + 1} of ${parts.length}: ${p.label}`);
       pin.textContent = String(i + 1);
-      const left = Math.min(
-        stageRect.width - pinSize - 4,
-        Math.max(4, r.right - stageRect.left + 6)
-      );
       const top = Math.min(
-        stageRect.height - pinSize - 4,
-        Math.max(4, r.top - stageRect.top + Math.max(0, (r.height - pinSize) / 2))
+        shellRect.height - pinSize - 4,
+        Math.max(4, r.top - shellRect.top + Math.max(0, (r.height - pinSize) / 2))
       );
-      pin.style.left = `${left}px`;
+      pin.style.left = `${pinLeft}px`;
       pin.style.top = `${top}px`;
       overlay.appendChild(pin);
     });
@@ -130,6 +129,10 @@ export function initCallouts({ stage, overlay, listPanel, parts }) {
 
   ro = new ResizeObserver(scheduleMeasure);
   ro.observe(stage);
+  const wrap = stage.closest(".kw-stage-wrap");
+  if (wrap) ro.observe(wrap);
+  const canvas = stage.querySelector(".kw-app-canvas");
+  if (canvas) ro.observe(canvas);
   mo = new MutationObserver(() => {
     if (mutating) return;
     scheduleMeasure();

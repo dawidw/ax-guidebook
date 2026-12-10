@@ -1,6 +1,6 @@
 /** Fit fixed-width Kettlewick (and WIA pane) mocks by scaling, not reflowing. */
 
-export const KW_APP_WIDTH = 720;
+export const KW_APP_WIDTH = 1000;
 export const WIA_PANE_WIDTH = 400;
 
 function bindScale(wrap, canvas, designWidth) {

@@ -1,4 +1,5 @@
 import { mountDemo } from "../demos/registry.js";
+import { layoutKwScale } from "../kettlewick/scale.js";
 import { initCallouts, renderPartList } from "../components/callouts.js";
 import { initStateSwitcher, renderStateList } from "../components/state-switcher.js";
 import { initCopyDeck, renderCopyList } from "../components/copy-deck.js";
@@ -54,15 +55,12 @@ function wireInspectorTabs(inspector) {
   });
 }
 
-const STAGE_SCALE = 0.753;
-
 function fitStageShell(host) {
   const shell = host?.querySelector(".stage-stage-shell");
   const wrap = host?.querySelector(".kw-stage-wrap.is-stage-scaled");
   if (!shell || !wrap) return;
   requestAnimationFrame(() => {
-    const h = wrap.offsetHeight * STAGE_SCALE;
-    shell.style.height = `${Math.ceil(h)}px`;
+    shell.style.height = wrap.offsetHeight ? `${Math.ceil(wrap.offsetHeight)}px` : "auto";
   });
 }
 
@@ -107,12 +105,13 @@ function wireDemo(demoId, meta, inspector, disposers) {
   renderPatternContrastLists(contrastPanel, doLines, dontLines);
 
   const scaledWrap = host.querySelector(".kw-stage-wrap.is-stage-scaled");
-  fitStageShell(host);
   if (scaledWrap) {
+    layoutKwScale(scaledWrap);
     const ro = new ResizeObserver(() => fitStageShell(host));
     ro.observe(scaledWrap);
     disposers.push(() => ro.disconnect());
   }
+  fitStageShell(host);
 
   return api;
 }

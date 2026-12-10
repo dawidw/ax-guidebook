@@ -8,14 +8,23 @@
 
 {% macro four_changes_merged_block(items) %}
 <div class="four-changes-merged">
+  {% set block_ns = namespace(need_legend=false) %}
   {% for item in items %}
-  {% set ns = namespace(need_legend=false) %}
-  {% for s in item.bars_reg %}
-    {% if s.k in ['agent', 'person'] %}{% set ns.need_legend = true %}{% endif %}
+    {% for s in item.bars_reg %}
+      {% if s.k in ['agent', 'person'] %}{% set block_ns.need_legend = true %}{% endif %}
+    {% endfor %}
+    {% for s in item.bars_ax %}
+      {% if s.k in ['agent', 'person'] %}{% set block_ns.need_legend = true %}{% endif %}
+    {% endfor %}
   {% endfor %}
-  {% for s in item.bars_ax %}
-    {% if s.k in ['agent', 'person'] %}{% set ns.need_legend = true %}{% endif %}
-  {% endfor %}
+  {% if block_ns.need_legend %}
+  <div class="tl-legend-chips four-changes-legend four-changes-legend-global" aria-label="Timeline legend">
+    <span class="tl-chip tl-chip-you">you are working</span>
+    <span class="tl-chip tl-chip-agent">the agent works</span>
+    <span class="tl-chip tl-chip-person">a person is needed</span>
+  </div>
+  {% endif %}
+  {% for item in items %}
   <article class="four-changes-row" id="four-change-{{ item.id }}">
     <div class="four-changes-copy">
       <h3 class="four-changes-title">{{ item.title }}</h3>
@@ -36,13 +45,6 @@
       <div class="wia-scene-markers four-changes-markers">
         <span class="wia-scene-marker-left">{{ item.markers.left }}</span>
         <span class="wia-scene-marker-right">{{ item.markers.right }}</span>
-      </div>
-      {% endif %}
-      {% if ns.need_legend %}
-      <div class="tl-legend-chips four-changes-legend" aria-label="Timeline legend">
-        <span class="tl-chip tl-chip-you">you are working</span>
-        <span class="tl-chip tl-chip-agent">the agent works</span>
-        <span class="tl-chip tl-chip-person">a person is needed</span>
       </div>
       {% endif %}
     </div>

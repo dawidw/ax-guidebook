@@ -60,7 +60,7 @@
 }
 
 .kw-stage {
-  --kw-app-width: 720px;
+  --kw-app-width: 1000px;
   --kw-ground: #000000;
   --kw-surface: #16181c;
   --kw-hover: #202327;
@@ -818,20 +818,34 @@
 
 .kw-ladder {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 12px;
   align-items: stretch;
 }
 
-@media (max-width: 900px) {
-  .kw-ladder {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.kw-ladder.kw-ladder-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kw-ladder.kw-ladder-rows .kw-ladder-rung {
+  min-width: 220px;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
 }
 
 .kw-ladder-rung {
-  min-height: 200px;
+  min-height: 160px;
   min-width: 0;
+}
+
+.kw-ladder-rung p,
+.kw-ladder-rung .kw-email-preview {
+  line-height: 1.4;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .kw-ladder-rung.kw-card {
