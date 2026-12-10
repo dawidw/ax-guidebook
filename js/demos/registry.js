@@ -1042,13 +1042,16 @@ export function mountDemo(demoId, stageEl, options = {}) {
 
   stageEl.classList.add("kw-stage", "kw-size-wide");
   const wrap = stageEl.closest(".kw-stage-wrap") || stageEl.parentElement;
+  const multipage = document.body.classList.contains("site-multipage");
+  const wrapClass = multipage ? "kw-stage-wrap is-page-stage" : "kw-stage-wrap is-compact";
   if (wrap && !wrap.classList.contains("kw-stage-wrap")) {
-    const shell = document.createElement("div");
-    shell.className = "kw-stage-wrap is-compact";
-    stageEl.replaceWith(shell);
-    shell.appendChild(stageEl);
+    const shellEl = document.createElement("div");
+    shellEl.className = wrapClass;
+    stageEl.replaceWith(shellEl);
+    shellEl.appendChild(stageEl);
   } else if (wrap) {
-    wrap.classList.add("is-compact");
+    wrap.classList.remove("is-compact");
+    wrap.classList.add(multipage ? "is-page-stage" : "is-compact");
   }
 
   const live =
@@ -1065,7 +1068,7 @@ export function mountDemo(demoId, stageEl, options = {}) {
     syncStageTheme(stageEl);
     const raw = entry.mount(stageEl, {
       live,
-      compact: true,
+      compact: !multipage,
       rerender,
       meta: pageMeta,
       getState: () => api.getState?.(),

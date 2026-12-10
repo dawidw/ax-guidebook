@@ -447,9 +447,14 @@ def main() -> None:
                 ctx["what_is_ax_json"] = json.dumps(wia)
                 body = ctx["body_html"]
                 ctx["lead"] = first_sentence(body)
-                ctx["not_chat"] = ""
-                ctx["not_everywhere"] = ""
-                ctx["opinion_quote"] = "What is it doing? What will it touch? What does it need from me? How do I take it back?"
+                wia_md = sections.get("what-is-ax", "")
+                not_m = re.search(r"### What AX is not\s+(.*?)(?=###|\Z)", wia_md, re.DOTALL)
+                not_paras = (
+                    [p.strip() for p in not_m.group(1).strip().split("\n\n") if p.strip()] if not_m else []
+                )
+                ctx["not_chat"] = html_for_markdown(not_paras[0]) if len(not_paras) >= 1 else ""
+                ctx["not_everywhere"] = html_for_markdown(not_paras[1]) if len(not_paras) >= 2 else ""
+                ctx["opinion_quote"] = "People do not need agents to feel magical. They need agents to be legible."
                 ctx["how_to_read"] = ""
             if page_id == "principles":
                 pr = load_json(ROOT / "data" / "interactions" / "principles.json")

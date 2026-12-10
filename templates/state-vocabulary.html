@@ -1,25 +1,31 @@
 {% extends "base.html" %}
 {% block content %}
 <article class="state-vocab-page">
-  <header class="reading-column content-page-header">
+  <header class="content-page-header">
     <h1>State vocabulary and agent copy</h1>
     <p class="page-lead">Eleven shared state names and how to write agent-facing copy.</p>
   </header>
-  <nav class="page-subnav" aria-label="Page sections">
-    <a href="#names">Names</a>
-    <a href="#copy">Copy</a>
+  <nav class="page-subnav v2-segmented" aria-label="Page sections" role="tablist">
+    <a href="#names" role="tab">Names</a>
+    <a href="#copy" role="tab">Copy</a>
   </nav>
   <section id="names" class="state-vocab-stage stage-band" data-ui-stage>
-    <div class="kw-stage-wrap is-compact">
+    <div class="kw-stage-wrap is-page-stage">
       <div class="kw-stage demo-stage" id="demo-d12" data-demo="d12"></div>
       <div class="kw-demo-sr" aria-live="polite"></div>
     </div>
     <div data-notify-filter></div>
     <div data-surface-row></div>
   </section>
-  <section id="copy" class="reading-column">
-    <div class="kw-stage-wrap is-compact"><div class="kw-stage demo-stage" id="demo-d13" data-demo="d13"></div></div>
-    <div class="guide-body">{{ body_html | safe }}</div>
+  <section id="copy" class="state-vocab-copy-section">
+    <div class="kw-stage-wrap is-page-stage state-copy-demo">
+      <div class="kw-stage demo-stage" id="demo-d13" data-demo="d13"></div>
+      <div class="kw-demo-sr" aria-live="polite"></div>
+    </div>
+    <details class="ax-expander reading-column" hidden="until-found">
+      <summary>Full chapter text</summary>
+      <div class="guide-body">{{ body_html | safe }}</div>
+    </details>
   </section>
   <nav class="prev-next" aria-label="Guide pages">
     {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><span>Previous</span><strong>{{ prev_page.label }}</strong></a>{% endif %}

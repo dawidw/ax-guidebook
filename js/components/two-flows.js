@@ -1,4 +1,36 @@
 import { mountDemo } from "../demos/registry.js";
+import { shell, syncStageTheme } from "../kettlewick/shared.js";
+import { RENEWAL_PIPELINE } from "../kettlewick/pipeline-fixture.js";
+
+/** Timeline segments per moment index (flex weights). */
+const TIMELINE = [
+  { reg: [{ k: "you", w: 1 }], ax: [{ k: "you", w: 0.35 }, { k: "agent", w: 0.65 }] },
+  { reg: [{ k: "you", w: 1 }], ax: [{ k: "you", w: 0.2 }, { k: "agent", w: 0.8 }] },
+  { reg: [{ k: "you", w: 1 }], ax: [{ k: "agent", w: 1 }] },
+  { reg: [{ k: "you", w: 1 }], ax: [{ k: "agent", w: 0.6 }, { k: "person", w: 0.4 }] },
+  { reg: [{ k: "you", w: 1 }], ax: [{ k: "agent", w: 0.5 }, { k: "person", w: 0.5 }] },
+  { reg: [{ k: "you", w: 1 }], ax: [{ k: "agent", w: 0.7 }, { k: "person", w: 0.3 }] },
+];
+
+function segBar(segments) {
+  return `<div class="tl-track" role="img" aria-hidden="true">${segments
+    .map((s) => `<span class="tl-seg tl-${s.k}" style="flex:${s.w}"></span>`)
+    .join("")}</div>`;
+}
+
+function mountUxPipeline(host) {
+  host.innerHTML = `<div class="kw-stage-wrap is-page-stage"><div class="kw-stage kw-size-wide" data-ux-inner></div></div>`;
+  const stage = host.querySelector("[data-ux-inner]");
+  syncStageTheme(stage);
+  stage.innerHTML = shell(RENEWAL_PIPELINE, { title: "Pipeline" });
+}
+
+function mountAxDemo(host, demoId) {
+  host.innerHTML = `<div class="kw-stage-wrap is-page-stage"><div class="kw-stage kw-size-wide" data-ax-inner></div><div class="kw-demo-sr" aria-live="polite"></div></div>`;
+  const stage = host.querySelector("[data-ax-inner]");
+  const live = host.querySelector(".kw-demo-sr");
+  mountDemo(demoId, stage, { live });
+}
 
 export function initTwoFlows(root, data) {
   if (!root || !data) return;
@@ -6,28 +38,34 @@ export function initTwoFlows(root, data) {
   let idx = 0;
   root.innerHTML = `
     <div class="two-flows-controls">
-      <div class="moment-pills" role="tablist"></div>
-      <div class="two-flows-buttons">
-        <button type="button" class="kw-btn" data-back>Back</button>
-        <button type="button" class="kw-btn kw-btn-person" data-next>Next moment</button>
-        <button type="button" class="kw-btn" data-restart>Restart</button>
-        <button type="button" class="kw-btn" data-play>Play</button>
+      <div class="moment-pills v2-segmented" role="tablist" aria-label="Moments"></div>
+      <div class="two-flows-buttons v2-toolbar">
+        <button type="button" class="v2-btn" data-back>Back</button>
+        <button type="button" class="v2-btn v2-btn-primary" data-next>Next moment</button>
+        <button type="button" class="v2-btn" data-restart>Restart</button>
+        <button type="button" class="v2-btn" data-play>Play</button>
       </div>
     </div>
     <div class="two-flows-grid">
-      <div class="two-flows-pane"><h3>Regular UX: you steer</h3><p class="ux-left-text"></p><div class="ux-table" data-ux-left></div><p class="two-flows-step">You: step <span data-ux-step>1</span></p></div>
-      <div class="two-flows-pane"><h3>AX: you delegate</h3><div class="ax-stage kw-stage-wrap is-compact" data-ax-stage></div></div>
+      <div class="two-flows-pane">
+        <h3>Regular UX: you steer</h3>
+        <p class="ux-left-text"></p>
+        <div class="two-flows-stage-host" data-ux-host></div>
+        <p class="two-flows-step">You: step <span data-ux-step>1</span></p>
+      </div>
+      <div class="two-flows-pane">
+        <h3>AX: you delegate</h3>
+        <div class="two-flows-stage-host" data-ax-host></div>
+      </div>
     </div>
-    <div class="two-flows-timeline">
-      <p><span class="tl-label">Regular UX</span><span class="tl-bar tl-you" style="width:100%"></span></p>
-      <p><span class="tl-label">AX</span><span class="tl-bar tl-mix" data-ax-bar></span></p>
-      <p class="tl-legend">White: you are working. Gray: the agent works. Blue: a person is needed.</p>
-    </div>`;
+    <div class="two-flows-timeline" data-timeline></div>
+    <p class="tl-legend">White: you are working. Gray: the agent works. Blue: a person is needed.</p>`;
 
   const pills = root.querySelector(".moment-pills");
   moments.forEach((m, i) => {
     const b = document.createElement("button");
     b.type = "button";
+    b.role = "tab";
     b.textContent = m.label;
     b.dataset.i = String(i);
     pills.appendChild(b);
@@ -35,8 +73,17 @@ export function initTwoFlows(root, data) {
 
   const uxText = root.querySelector(".ux-left-text");
   const uxStep = root.querySelector("[data-ux-step]");
-  const axStage = root.querySelector("[data-ax-stage]");
+  const uxHost = root.querySelector("[data-ux-host]");
+  const axHost = root.querySelector("[data-ax-host]");
+  const timelineEl = root.querySelector("[data-timeline]");
   let playTimer = null;
+
+  const renderTimeline = () => {
+    const t = TIMELINE[Math.min(idx, TIMELINE.length - 1)] || TIMELINE[0];
+    timelineEl.innerHTML = `
+      <div class="tl-row"><span class="tl-label">Regular UX</span>${segBar(t.reg)}</div>
+      <div class="tl-row"><span class="tl-label">AX</span>${segBar(t.ax)}</div>`;
+  };
 
   const render = () => {
     const m = moments[idx];
@@ -46,14 +93,9 @@ export function initTwoFlows(root, data) {
     const ux = data.uxLeft?.[Math.min(idx, (data.uxLeft?.length || 1) - 1)];
     uxText.textContent = ux?.text || "You work through the renewals board yourself.";
     uxStep.textContent = String(m.uxStep || idx + 1);
-    axStage.innerHTML = `<div class="kw-stage" data-demo-stage></div><div class="kw-demo-sr" aria-live="polite"></div>`;
-    const stage = axStage.querySelector("[data-demo-stage]");
-    mountDemo(m.demo, stage);
-    const person = ["needs", "review"].includes(m.id);
-    const bar = root.querySelector("[data-ax-bar]");
-    const pct = ((idx + 1) / moments.length) * 100;
-    bar.style.width = `${pct}%`;
-    bar.classList.toggle("has-person", person);
+    mountUxPipeline(uxHost);
+    mountAxDemo(axHost, m.demo);
+    renderTimeline();
   };
 
   root.querySelector("[data-next]")?.addEventListener("click", () => {

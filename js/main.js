@@ -252,17 +252,21 @@ function initLandingTicker() {
   const el = document.querySelector("[data-hero-ticker]");
   if (!el) return;
   const states = [
+    { t: "Queued", tail: "Prep Q1 renewals · Research agent", person: false },
+    { t: "Planning", tail: "Prep Q1 renewals · Research agent", person: false },
     { t: "Working", tail: "Prep Q1 renewals · Research agent · 1/3", person: false },
     { t: "Needs input", tail: "Prep Q1 renewals · Research agent · 2/3", person: true },
     { t: "Ready for review", tail: "Prep Q1 renewals · Research agent", person: true },
-    { t: "Completed", tail: "Prep Q1 renewals · Research agent", person: false },
+    { t: "Completed", tail: "Prep Q1 renewals · Research agent", person: false, done: true },
   ];
   const render = (s) => {
-    el.className = `hero-status-pill${s.person ? " kw-person" : ""}`;
+    const cls = ["hero-status-pill", s.person && "kw-person", s.done && "is-done"].filter(Boolean).join(" ");
+    el.className = cls;
     el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span><span class="${s.person ? "kw-person" : ""}">${s.t}</span> · ${s.tail}</span>`;
   };
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    render(states[1]);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    render(states[3]);
     return;
   }
   let i = 0;
@@ -271,7 +275,7 @@ function initLandingTicker() {
     render(states[i % states.length]);
     i += 1;
     if (i % states.length === 0) loops += 1;
-    if (loops < 1) setTimeout(tick, 3000);
+    if (loops < 2) setTimeout(tick, 2800);
   };
   tick();
 }

@@ -28,8 +28,8 @@ const MINI = {
     with: `<p>Can't be unsent · <button class="kw-btn">Revert run</button></p>`,
   },
   "one-name-per-state": {
-    without: `<p>Working · In progress · Almost done</p>`,
-    with: `<p>Needs input · Needs input · Needs input</p>`,
+    without: `<div class="kw-row" style="gap:8px;flex-wrap:wrap"><span class="kw-chip">Working</span><span class="kw-chip">In progress</span><span class="kw-chip">Almost done</span></div>`,
+    with: `<div class="kw-row" style="gap:8px;flex-wrap:wrap"><span class="kw-chip">Needs input</span><span class="kw-chip">Needs input</span><span class="kw-chip">Needs input</span></div>`,
   },
 };
 
@@ -51,16 +51,19 @@ export function initPrincipleDeck(rail, detail, items, basePath) {
       .join("");
     const mini = MINI[item.id] || { without: "", with: "" };
     detail.innerHTML = `
-      <div class="principle-mini-ui kw-card" data-ui-stage>
-        <div class="contrast-toggle" role="tablist">
+      <motion.div class="principle-mini-ui v2-card" data-ui-stage>
+        <motion.div class="v2-segmented principle-toggle" role="tablist">
           <button type="button" role="tab" data-mode="without" aria-selected="true">Without the rule</button>
           <button type="button" role="tab" data-mode="with" aria-selected="false">With the rule</button>
-        </div>
-        <div class="principle-mini-stage" data-stage>${mini.without}</div>
-        <p class="label proposal">Without side: proposed UI only</p>
-      </div>
-      <p>${item.with || item.withText || ""}</p>
-      <a href="${basePath}patterns/${item.pattern || "delegating-a-task"}/">See the full pattern</a>`;
+        </motion.div>
+        <motion.div class="principle-mini-stage kw-stage-wrap is-page-stage"><motion.div class="kw-stage principle-mini-kw" data-stage>${mini.without}</motion.div></motion.div>
+        <p class="label proposal">Proposed mini UI only</p>
+      </motion.div>
+      <p class="principle-with-line">${item.with || item.withText || ""}</p>
+      <a class="link-arrow" href="${basePath}patterns/${item.pattern || "delegating-a-task"}/">See the full pattern →</a>`.replace(
+      /motion\./g,
+      ""
+    );
     const stage = detail.querySelector("[data-stage]");
     detail.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {

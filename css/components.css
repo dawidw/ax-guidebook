@@ -105,6 +105,10 @@
     grid-template-columns: minmax(0, 640px) minmax(280px, 360px);
     align-items: start;
   }
+
+  .site-multipage .stage-band-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  }
 }
 
 .demo-stage {
@@ -359,11 +363,11 @@
 }
 
 @media (min-width: 700px) {
-  .landing-principles-grid {
-    grid-template-columns: repeat(4, 1fr);
+  body:not(.site-multipage) .landing-principles-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .landing-patterns-grid {
-    grid-template-columns: repeat(4, 1fr);
+  body:not(.site-multipage) .landing-patterns-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

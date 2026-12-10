@@ -10,42 +10,49 @@
     },
     {
       "id": "agents-never-pass-as-people",
+      "title": "Agents never pass as people",
       "without": "An agent uses a round avatar beside people.",
       "with": "Hexagon agent mark beside round people avatars.",
       "demo": "d8"
     },
     {
       "id": "match-friction-to-risk",
+      "title": "Match friction to risk",
       "without": "One modal style for every action.",
       "with": "Four rungs from silent trace to typed confirmation.",
       "demo": "d4"
     },
     {
       "id": "never-make-people-babysit",
+      "title": "Never make people babysit",
       "without": "Five separate notifications stack up.",
       "with": "One status line updates in place.",
       "demo": "d3"
     },
     {
       "id": "show-the-work",
+      "title": "Show the work, at the right depth",
       "without": "A single Done label with no steps.",
       "with": "A trace you can expand to its steps.",
       "demo": "d3"
     },
     {
       "id": "delegation-is-not-the-end-of-control",
+      "title": "Delegation is not the end of control",
       "without": "A running task with no controls.",
       "with": "Pause, Add instruction, and Stop on the session.",
       "demo": "d3b"
     },
     {
       "id": "every-action-has-a-way-back",
+      "title": "Every action has a way back, or says it does not",
       "without": "A sent email shows only a green tick.",
       "with": "Revert rows plus Can't be unsent where honest.",
       "demo": "d6"
     },
     {
       "id": "one-name-per-state",
+      "title": "One name per state, everywhere",
       "without": "Working, In progress, and Almost done on one task.",
       "with": "The same state name on card, notification, and log.",
       "demo": "d12"
