@@ -46,13 +46,12 @@
 }
 
 .kw-stage-wrap {
+  width: 100%;
   border: 1px solid var(--line-soft);
   border-radius: 12px;
   background: var(--bg-elevated);
   padding: 12px;
   overflow: hidden;
-  container-type: inline-size;
-  container-name: kw-stage;
 }
 
 .kw-stage-wrap.is-compact {
@@ -61,6 +60,7 @@
 }
 
 .kw-stage {
+  --kw-app-width: 720px;
   --kw-ground: #000000;
   --kw-surface: #16181c;
   --kw-hover: #202327;
@@ -72,12 +72,18 @@
   --kw-radius-sm: 8px;
   font-family: "Host Grotesk", system-ui, sans-serif;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--kw-text);
   background: var(--kw-ground);
   border-radius: var(--kw-radius);
   overflow: visible;
   max-width: 100%;
+}
+
+.kw-app-canvas {
+  width: var(--kw-app-width);
+  min-width: var(--kw-app-width);
+  max-width: var(--kw-app-width);
 }
 
 :root[data-theme="light"] .kw-stage,
@@ -147,32 +153,59 @@
 
 .kw-topbar-left {
   min-width: 0;
+  flex: 1 1 auto;
+}
+
+.kw-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .kw-screen-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .kw-topbar-sub {
-  margin: 2px 0 0;
-  font-size: 11px;
+  margin: 4px 0 0;
+  font-size: 13px;
   color: var(--kw-muted);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.kw-topbar-meta {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .kw-presence {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--kw-border);
   background: var(--kw-surface);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.kw-working-pill span {
+  color: var(--kw-text);
 }
 
 .kw-main-body {
@@ -201,14 +234,15 @@
 
 .kw-deal-card {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
-  gap: 8px;
-  align-items: start;
-  padding: 8px;
+  grid-template-columns: 28px minmax(0, 1fr) 22px;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
   border-radius: var(--kw-radius-sm);
   border: 1px solid var(--kw-border);
   background: var(--kw-ground);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  min-width: 0;
 }
 
 .kw-deal-monogram {
@@ -226,8 +260,12 @@
 
 .kw-deal-name {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .kw-deal-meta {
@@ -253,9 +291,9 @@
 
 .kw-pipeline {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 10px;
+  grid-template-columns: repeat(3, minmax(152px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
   opacity: 0.85;
 }
 
@@ -525,31 +563,7 @@
   border-radius: var(--kw-radius-sm);
 }
 
-@container kw-stage (max-width: 400px) {
-  .kw-ladder {
-    grid-template-columns: 1fr;
-  }
-  .kw-compare {
-    grid-template-columns: 1fr;
-  }
-  .kw-delegate-layout,
-  .kw-board-panel,
-  .kw-queue-layout,
-  .kw-glossary,
-  .kw-recovery-grid,
-  .kw-device-pair {
-    grid-template-columns: 1fr;
-  }
-  .kw-shell {
-    grid-template-columns: 1fr;
-  }
-  .kw-side {
-    display: none;
-  }
-  .kw-pipeline {
-    grid-template-columns: 1fr;
-  }
-}
+/* Narrow hosts scale via js/kettlewick/scale.js — do not collapse the app chrome here. */
 
 .kw-stage-wrap.is-compact .kw-ladder {
   grid-template-columns: 1fr;
@@ -557,8 +571,8 @@
 
 .kw-shell {
   display: grid;
-  grid-template-columns: 148px 1fr;
-  min-height: 260px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 280px;
 }
 
 .kw-shell-nosidebar {
@@ -568,8 +582,9 @@
 
 .kw-side {
   border-right: 1px solid var(--kw-border);
-  padding: 12px 10px;
+  padding: 16px 12px;
   background: var(--kw-ground);
+  min-width: 200px;
 }
 
 .kw-wordmark {
@@ -593,28 +608,34 @@
 }
 
 .kw-main {
-  padding: 10px 12px 14px;
+  padding: 16px 24px 20px;
   background: var(--kw-ground);
+  min-width: 0;
 }
 
 .kw-topbar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .kw-btn {
   font-family: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 999px;
+  line-height: 1.2;
+  padding: 8px 14px;
+  border-radius: 8px;
   border: 1px solid var(--kw-border);
   background: var(--kw-surface);
   color: var(--kw-text);
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .kw-btn:hover {
@@ -666,7 +687,8 @@
   background: var(--kw-surface);
   border: 1px solid var(--kw-border);
   border-radius: var(--kw-radius);
-  padding: 12px;
+  padding: 14px 16px;
+  box-shadow: none;
 }
 
 .kw-field {
@@ -706,8 +728,16 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.kw-state > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .kw-state.is-person {
@@ -757,8 +787,9 @@
   border-radius: var(--kw-radius);
   border: 1px solid var(--kw-border);
   background: var(--kw-surface);
-  font-size: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: none;
 }
 
 .kw-trace {

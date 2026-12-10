@@ -13,6 +13,7 @@ import {
   syncStageTheme,
   mountDemoBlock,
 } from "../kettlewick/shared.js";
+import { layoutKwScale } from "../kettlewick/scale.js";
 
 function paint(stage, html) {
   stage.className = "kw-stage kw-size-wide";
@@ -1115,5 +1116,7 @@ export function mountDemo(demoId, stageEl, options = {}) {
     api = enrichApi(raw, pageMeta, stageEl, rerender);
   };
   rerender();
+  const scaledWrap = stageEl.closest(".kw-stage-wrap");
+  if (scaledWrap) layoutKwScale(scaledWrap);
   return api;
 }

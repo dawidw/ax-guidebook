@@ -128,7 +128,7 @@ export function pipelineKanban(cards) {
 export function shell(inner, opts = {}) {
   const screenTitle = opts.screen || opts.title || "Pipeline";
   if (opts.compact) {
-    return `<div class="kw-window">
+    return `<div class="kw-app-canvas"><div class="kw-window">
     <div class="kw-window-bar" aria-hidden="true"><span></span><span></span><span></span><span class="kw-window-title">Kettlewick</span></div>
     <div class="kw-shell kw-shell-compact">
       <div class="kw-main kw-main-only">
@@ -138,7 +138,7 @@ export function shell(inner, opts = {}) {
         <div class="kw-main-body">${inner}</div>
       </div>
     </div>
-  </div>`;
+  </div></div>`;
   }
   const agentsActive = opts.screen === "Agents" || opts.screen === "Session" || opts.screen === "Agents session";
   const nav = [
@@ -151,7 +151,7 @@ export function shell(inner, opts = {}) {
   const navHtml = nav
     .map(([label, on]) => `<span class="kw-nav-item${on ? " is-active" : ""}">${label}</span>`)
     .join("");
-  return `<div class="kw-window">
+  return `<div class="kw-app-canvas"><div class="kw-window">
     <div class="kw-window-bar" aria-hidden="true"><span></span><span></span><span></span><span class="kw-window-title">Kettlewick</span></div>
     <div class="kw-shell">
       <aside class="kw-side">
@@ -163,17 +163,17 @@ export function shell(inner, opts = {}) {
         <header class="kw-topbar">
           <div class="kw-topbar-left">
             <h3 class="kw-screen-title">${screenTitle}</h3>
-            <p class="kw-topbar-sub">Thu 10 Dec · 14:02 ${avatarPerson("Ana Kim", "sm")}</p>
+            <p class="kw-topbar-sub"><span class="kw-topbar-meta">Thu 10 Dec · 14:02</span> ${avatarPerson("Ana Kim", "sm")}</p>
           </div>
           <div class="kw-topbar-actions">
-            <span class="kw-presence">${agentHex()}<span class="kw-muted">3 working</span></span>
+            <span class="kw-presence kw-working-pill">${agentHex()}<span>3 working</span></span>
             <button type="button" class="kw-btn kw-btn-primary">Delegate</button>
           </div>
         </header>
         <div class="kw-main-body">${inner}</div>
       </div>
     </div>
-  </div>`;
+  </div></div>`;
 }
 
 export function docsShell(inner) {
