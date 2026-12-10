@@ -15,17 +15,17 @@ async function pillMetrics(page) {
     const r = pill.getBoundingClientRect();
     const dot = pill.querySelector(".status-dot")?.getBoundingClientRect();
     const visible = pill.querySelector(".hero-pill-label.is-visible");
-    const tail = pill.querySelector("[data-pill-tail]");
+    const meta = document.querySelector("[data-hero-status-meta]");
     const pr = visible?.getBoundingClientRect();
-    const tr = tail?.getBoundingClientRect();
-    const text = pill.textContent?.replace(/\s+/g, " ").trim() || "";
+    const pillText = pill.textContent?.replace(/\s+/g, " ").trim() || "";
+    const metaText = meta?.textContent?.replace(/\s+/g, " ").trim() || "";
     return {
       height: r.height,
       width: r.width,
-      singleLine: r.height <= 48,
+      singleLine: r.height <= 40,
       dotBaselineDelta: dot && pr ? Math.abs(dot.top + dot.height / 2 - (pr.top + pr.height / 2)) : null,
-      labelTailGap: pr && tr ? tr.left - pr.right : null,
-      text,
+      pillHasNoTaskMeta: !pillText.includes("Prep Q1") && metaText.includes("Prep Q1"),
+      text: `${pillText} | ${metaText}`,
       overlayGone: !overlay,
     };
   });
@@ -71,8 +71,8 @@ async function run() {
     planning?.singleLine &&
     (queued?.dotBaselineDelta ?? 99) < 4 &&
     (planning?.dotBaselineDelta ?? 99) < 4 &&
-    (queued?.labelTailGap ?? 99) < 24 &&
-    (planning?.labelTailGap ?? 99) < 24;
+    queued?.pillHasNoTaskMeta &&
+    planning?.pillHasNoTaskMeta;
 
   const report = { ok, queued, planning };
   await writeFile(`${OUT}/hero-pill-audit.json`, JSON.stringify(report, null, 2));

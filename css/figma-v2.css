@@ -581,7 +581,7 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
 .hero-status-pill {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 10px;
   box-sizing: border-box;
@@ -593,6 +593,7 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-secondary);
+  width: max-content;
 }
 
 @media (max-width: 767px) {

@@ -2,16 +2,16 @@
  * Landing hero: agent card motion synced to status pill (one timer).
  */
 
-const TAIL = "Prep Q1 renewals · Research agent";
-const TAIL_WORKING = `${TAIL} · 1/3`;
+const META_TASK_AGENT = "Prep Q1 renewals · Research agent";
+const META_PROGRESS = "1/3";
 
 export const HERO_SCENE_STATES = [
-  { id: "queued", label: "Queued", tail: TAIL, person: false, done: false, dwell: 2600 },
-  { id: "planning", label: "Planning", tail: TAIL, person: false, done: false, dwell: 2600 },
-  { id: "working", label: "Working", tail: TAIL_WORKING, person: false, done: false, dwell: 2800 },
-  { id: "needs-input", label: "Needs input", tail: TAIL_WORKING, person: true, done: false, dwell: 2600 },
-  { id: "ready-for-review", label: "Ready for review", tail: TAIL, person: true, done: false, dwell: 2600 },
-  { id: "completed", label: "Completed", tail: TAIL, person: false, done: true, dwell: 2600 },
+  { id: "queued", label: "Queued", progress: false, person: false, done: false, dwell: 2600 },
+  { id: "planning", label: "Planning", progress: false, person: false, done: false, dwell: 2600 },
+  { id: "working", label: "Working", progress: true, person: false, done: false, dwell: 2800 },
+  { id: "needs-input", label: "Needs input", progress: true, person: true, done: false, dwell: 2600 },
+  { id: "ready-for-review", label: "Ready for review", progress: false, person: true, done: false, dwell: 2600 },
+  { id: "completed", label: "Completed", progress: false, person: false, done: true, dwell: 2600 },
 ];
 
 const ACTIVE_IDS = ["Vector_46", "Vector_47", "Vector_48", "Vector_49", "Vector_50", "Vector_51"];
@@ -113,13 +113,25 @@ export function prepareHeroSvg(svg) {
 function ensurePillStructure(pill) {
   if (pill.querySelector("[data-pill-label-a]")) return;
   const first = HERO_SCENE_STATES[0];
+  let stack = pill.closest(".hero-status-stack");
+  if (!stack && pill.parentElement) {
+    stack = document.createElement("div");
+    stack.className = "hero-status-stack";
+    stack.setAttribute("aria-live", "polite");
+    pill.parentElement.insertBefore(stack, pill);
+    stack.appendChild(pill);
+  }
+  if (stack && !stack.querySelector("[data-hero-status-meta]")) {
+    const meta = document.createElement("p");
+    meta.className = "hero-status-meta";
+    meta.dataset.heroStatusMeta = "";
+    meta.innerHTML = `<span data-pill-meta-static>${META_TASK_AGENT}</span><span data-pill-meta-progress hidden></span>`;
+    stack.appendChild(meta);
+  }
   pill.innerHTML = `<span class="status-dot" aria-hidden="true"></span>
-    <span class="hero-pill-inner">
-      <span class="hero-pill-label-stack">
-        <span class="hero-pill-label is-visible" data-pill-label-a>${first.label}</span>
-        <span class="hero-pill-label" data-pill-label-b></span>
-      </span>
-      <span class="hero-pill-tail" data-pill-tail> · ${first.tail}</span>
+    <span class="hero-pill-label-stack">
+      <span class="hero-pill-label is-visible" data-pill-label-a>${first.label}</span>
+      <span class="hero-pill-label" data-pill-label-b></span>
     </span>`;
 }
 
@@ -157,8 +169,19 @@ function applyPill(pill, state) {
     .join(" ");
   pill.className = cls;
   crossfadeLabel(pill, "[data-pill-label-a]", "[data-pill-label-b]", state.label);
-  const tail = pill.querySelector("[data-pill-tail]");
-  if (tail) tail.textContent = ` · ${state.tail}`;
+  const stack = pill.closest(".hero-status-stack");
+  const progressEl = stack?.querySelector("[data-pill-meta-progress]");
+  if (progressEl) {
+    if (state.progress) {
+      progressEl.textContent = ` · ${META_PROGRESS}`;
+      progressEl.hidden = false;
+    } else {
+      progressEl.textContent = "";
+      progressEl.hidden = true;
+    }
+  }
+  const metaSuffix = state.progress ? ` · ${META_PROGRESS}` : "";
+  pill.setAttribute("aria-label", `${state.label}. ${META_TASK_AGENT}${metaSuffix}`);
 }
 
 function sceneVisuals(stateId) {
