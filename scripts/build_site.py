@@ -2,6 +2,7 @@
 """Build multi-page static site from content/guide.md and templates/."""
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 import shutil
@@ -57,10 +58,119 @@ PATTERN_SLUGS = [
 ]
 
 AX_CHANGES = [
-    ("Time stretches.", "A click used to produce a result in a moment."),
-    ("Authorship splits.", "Something changed in your document, your repo or your calendar."),
-    ("You supervise instead of steer.", "People do not operate an agent click by click."),
-    ("Errors get ambiguous.", "A button either works or it does not."),
+    (
+        "Time stretches.",
+        "A click used to produce a result in a moment. A delegated task can take minutes or hours, and the person leaves. Ana hands off at 10:40 and goes to another tab.",
+    ),
+    (
+        "Authorship splits.",
+        "Something changed in your document, your repo or your calendar. Who did it, on whose behalf, and why? In Ana's CRM the answer can be an agent she started this morning, or her colleague Tom.",
+    ),
+    (
+        "You supervise instead of steer.",
+        "People do not operate an agent click by click. They set the goal, check the plan, approve the risky parts and review the result.",
+    ),
+    (
+        "Errors get ambiguous.",
+        "A button either works or it does not. An agent can succeed at the wrong thing, fail halfway, or finish with side effects nobody asked for.",
+    ),
+]
+
+ANA_TIMELINE = [
+    {
+        "time": "Thu 10:40",
+        "slug": "delegating-a-task",
+        "line": "Ana selects 24 accounts and hands the task to the Research agent. A receipt appears.",
+    },
+    {
+        "time": "Thu 10:41",
+        "slug": "plan-and-scope",
+        "line": "The agent answers with a plan of 5 steps. Ana edits one assumption and sets a stop at 60 lookups.",
+    },
+    {
+        "time": "Thu 10:45",
+        "slug": "background-work-and-progress",
+        "line": "The work runs in the background while Ana is in another tab. At 11:05 she adds an instruction: skip accounts under legal hold.",
+    },
+    {
+        "time": "Thu 11:30",
+        "slug": "many-agents",
+        "line": "The Research agent hands its 22 account summaries to the Cleanup agent and the Outreach agent.",
+    },
+    {
+        "time": "Thu 12:10",
+        "slug": "approval-ladder",
+        "line": "The Cleanup agent asks to merge 31 duplicate contacts. Earlier, at 11:20, the Research agent had a question about legacy plan accounts.",
+    },
+    {
+        "time": "Thu 12:40",
+        "slug": "errors-and-recovery",
+        "line": "The billing sync does not respond. The agent retries once, keeps the work done, and offers Retry or Continue without.",
+    },
+    {
+        "time": "Thu 14:02",
+        "slug": "review-queue",
+        "line": "The Outreach agent has 18 drafted renewal emails, 3 flagged. Ana reviews them, edits 3, skips 1, sends 17.",
+    },
+    {
+        "time": "Thu 14:20",
+        "slug": "identity-and-explainability",
+        "line": "On the Quarry Bay Foods page, the health summary carries the AI marker. Ana checks its sources and edits a sentence.",
+    },
+    {
+        "time": "Thu 14:25",
+        "slug": "memory-and-context",
+        "line": 'The Cleanup agent saves "invoices go to finance@ first" to memory. Ana excludes one memory for this task.',
+    },
+    {
+        "time": "Fri 09:00",
+        "slug": "undo-and-revert-log",
+        "line": "Tom changed a contact after the Cleanup run. Ana reverts 30 of 31 merges and skips 1 conflict.",
+    },
+    {
+        "time": "Not a moment in Ana's day",
+        "slug": "design-system-for-agents",
+        "line": "This one lives on Kettlewick's own docs site: docs that agents can read, query and check against.",
+        "aside": True,
+    },
+]
+
+LANDING_PRINCIPLE_COPY = {
+    "show-who-acted": {
+        "rule": "Every change an agent makes carries its name, the person it acted for, and a way back to the session.",
+        "moment": "Thu 14:20, the AI marker on the health summary.",
+    },
+    "agents-never-pass-as-people": {
+        "rule": "Give agents a visual identity that cannot be confused with a person's.",
+    },
+    "match-friction-to-risk": {
+        "rule": "The harder an action is to undo, the more deliberately the agent should ask.",
+        "moment": "Thu 12:10, the approval ladder.",
+    },
+    "never-make-people-babysit": {
+        "rule": "Interrupt only when a person has to decide something. Everything else goes to a place they can check when they want.",
+        "moment": "Thu 10:45, background work; 11:20, one notification when the agent needs her.",
+    },
+    "show-the-work": {
+        "rule": "Every agent run leaves a readable trail: a one line summary first, the steps on demand, raw detail behind that.",
+    },
+    "delegation-is-not-the-end-of-control": {
+        "rule": "After handing over a task, people can still pause, redirect, edit or cancel it, without starting over.",
+        "moment": "Thu 11:05, Ana adds an instruction.",
+    },
+    "every-action-has-a-way-back": {
+        "rule": "Pair every agent change with a revert, and say plainly when something cannot be reverted, before it happens.",
+        "moment": 'Fri 09:00, the revert log, 17 sent emails marked "can\'t revert".',
+    },
+    "one-name-per-state": {
+        "rule": "Define your agent states once and use the same words on every surface: the task card, the notification, the log, the API.",
+        "moment": "Any time: the sessions panel and every notification use the same 11 state names.",
+    },
+}
+
+ALSO_IN_GUIDE = [
+    ("state-vocabulary", "State vocabulary and agent copy", "Eleven shared state names and how to write them."),
+    ("market", "State of the market", "17 design systems checked as of 10 Dec 2026."),
 ]
 
 ENTRY_CARDS = [
@@ -274,7 +384,7 @@ def extract_contrast_lists(body_html: str) -> dict[str, list[str]]:
         re.DOTALL | re.I,
     )
     dont_m = re.search(
-        r'<h4 class="guide-label">Don\'t</h4>\s*<ul>(.*?)</ul>',
+        r'<h4 class="guide-label">Don(?:&#x27;|&#39;|\')t</h4>\s*<ul>(.*?)</ul>',
         body_html,
         re.DOTALL | re.I,
     )
@@ -295,7 +405,8 @@ def demo_preview_path(demo_id: str) -> str | None:
 
 
 def strip_tags(html: str) -> str:
-    return re.sub(r"<[^>]+>", "", html or "").strip()
+    text = re.sub(r"<[^>]+>", "", html or "").strip()
+    return html_lib.unescape(text)
 
 
 def first_sentence(text: str) -> str:
@@ -568,12 +679,25 @@ def main() -> None:
             }
         )
     principles = pages_data["pages"]["principles"]["principles"]
+    cards_by_slug = {c["slug"]: c for c in pattern_cards}
+    ana_timeline = []
+    for row in ANA_TIMELINE:
+        card = cards_by_slug[row["slug"]]
+        ana_timeline.append({**row, **card})
+    landing_principles = []
+    for p in principles:
+        extra = LANDING_PRINCIPLE_COPY.get(p["id"], {})
+        landing_principles.append({**p, "rule": extra.get("rule", ""), "moment": extra.get("moment")})
+    meet_ana_cover = cards_by_slug["delegating-a-task"]["coverBase"]
     ctx = base_ctx("landing", 0)
     ctx.update(
         {
             "pattern_cards": pattern_cards,
-            "principles": principles,
+            "principles": landing_principles,
             "ax_changes": AX_CHANGES,
+            "ana_timeline": ana_timeline,
+            "meet_ana_cover": meet_ana_cover,
+            "also_in_guide": [{"slug": s, "title": t, "description": d} for s, t, d in ALSO_IN_GUIDE],
             "entry_cards": [{"slug": s, "title": t, "description": d} for s, t, d in ENTRY_CARDS],
             "hash_redirect_script": hash_script,
         }
@@ -651,6 +775,7 @@ def main() -> None:
             ctx["workflow_ticks"] = [
                 {
                     "index": n + 1,
+                    "number": cards["patterns"][PATTERN_SLUGS[n]]["number"],
                     "slug": PATTERN_SLUGS[n],
                     "title": cards["patterns"][PATTERN_SLUGS[n]]["title"],
                     "current": PATTERN_SLUGS[n] == page_id,

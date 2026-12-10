@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
 {% block workflow_rail %}
-<nav class="workflow-rail" aria-label="Pattern workflow" data-workflow-rail style="height: 36px">
+<nav class="workflow-rail" aria-label="Pattern workflow" data-workflow-rail>
   <div class="workflow-rail-inner">
     <ol class="workflow-ticks">
       {% for tick in workflow_ticks %}
-      <li><a href="{{ base_path }}patterns/{{ tick.slug }}/" {% if tick.current %}aria-current="step"{% endif %} title="{{ tick.title }}"><span>{{ tick.index }}</span></a></li>
+      <li><a class="workflow-step-link" href="{{ base_path }}patterns/{{ tick.slug }}/" {% if tick.current %}aria-current="step"{% endif %} title="{{ tick.number }} {{ tick.title }}"><span class="workflow-step-num">{{ tick.number }}</span><span class="workflow-step-name">{{ tick.title }}</span></a></li>
       {% endfor %}
     </ol>
     <span class="workflow-label">{{ pattern_index }} of 11</span>
