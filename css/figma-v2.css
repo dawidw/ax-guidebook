@@ -216,6 +216,60 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
 .site-multipage .workflow-rail-inner {
   max-width: none;
   padding: 0 max(20px, calc((100% - var(--container)) / 2));
+  justify-content: space-between;
+}
+
+.site-multipage .workflow-ticks {
+  gap: 0;
+  align-items: center;
+}
+
+.site-multipage .workflow-ticks li {
+  display: flex;
+  align-items: center;
+}
+
+.site-multipage .workflow-ticks li:not(:last-child)::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+.site-multipage .workflow-ticks a {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 50%;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-secondary);
+  background: transparent;
+  text-decoration: none;
+}
+
+.site-multipage .workflow-ticks a[aria-current="step"] {
+  background: var(--active);
+  color: var(--on-active);
+  border-color: var(--active);
+}
+
+.site-multipage .workflow-ticks a.is-visited:not([aria-current="step"]) {
+  background: var(--text-secondary);
+  color: var(--on-active);
+  border-color: var(--text-secondary);
+}
+
+.site-multipage .workflow-label {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-secondary);
 }
 
 .site-multipage .site-footer-multipage {
@@ -781,6 +835,43 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   color: var(--text);
 }
 
+.site-multipage .pattern-page-header {
+  box-sizing: border-box;
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 48px;
+}
+
+.site-multipage .pattern-page-header h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 767px) {
+  .site-multipage .pattern-page-header h1 {
+    font-size: 28px;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+  }
+}
+
+.site-multipage .pattern-page .pattern-demo-switcher {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--container);
+  margin: 40px auto 0;
+}
+
+.site-multipage .pattern-page .pattern-demo-switcher .demo-stage-caption {
+  margin: 0;
+}
+
 .site-multipage .page-lead,
 .site-multipage .pattern-page-header .pattern-header-copy {
   color: var(--text);
@@ -865,14 +956,18 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   }
 }
 
+.site-multipage .pattern-page .prev-next {
+  margin: 40px auto 0;
+}
+
 .site-multipage .prev-next-card {
   box-sizing: border-box;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
   min-height: 98px;
-  padding: 16px 20px;
+  padding: 16px 16px 16px 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--bg);
@@ -880,18 +975,33 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   color: inherit;
 }
 
-.site-multipage .prev-next-card > span {
-  font-size: 14px;
+.site-multipage .prev-next-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.site-multipage .prev-next-card .prev-next-text > span {
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   color: var(--text-secondary);
 }
 
-.site-multipage .prev-next-card > strong {
+.site-multipage .prev-next-card .prev-next-text > strong {
   font-size: 17px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--text);
+}
+
+.site-multipage .prev-next-card .ax-cover {
+  flex-shrink: 0;
+  width: 80px;
+  height: 64px;
+  object-fit: contain;
 }
 
 .site-multipage .footer-links {
@@ -963,12 +1073,95 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   font-weight: 600;
 }
 
+.site-multipage .pattern-page .inspector-panel {
+  border: none;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  min-width: 0;
+}
+
+.site-multipage .pattern-page .inspector-tabs {
+  margin-bottom: 16px;
+  max-width: 360px;
+}
+
+.site-multipage .pattern-page .inspector-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+}
+
+.site-multipage .pattern-page .inspector-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  margin: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.site-multipage .pattern-page .inspector-item.is-active {
+  background: var(--surface);
+}
+
+.site-multipage .pattern-page .inspector-item .pin-num {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.site-multipage .pattern-page .inspector-item.is-active .pin-num {
+  background: var(--active);
+  color: var(--on-active);
+  border-color: var(--active);
+}
+
+.site-multipage .pattern-page .inspector-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.site-multipage .pattern-page .inspector-item .inspector-term {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.site-multipage .pattern-page .inspector-item.is-active .inspector-term {
+  text-decoration: none;
+}
+
+.site-multipage .pattern-page .inspector-item .inspector-sentence {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-page .stage-band {
+  margin: 40px auto 0;
+}
+
 /* --- Pattern demo stage: fixed 640 shell + scaled Kettlewick --- */
 .site-multipage .pattern-page .stage-stage-shell {
   box-sizing: border-box;
   width: 640px;
   max-width: 100%;
-  height: 647px;
+  height: auto;
+  min-height: 0;
   overflow: hidden;
   position: relative;
   border: 1px solid var(--line);
@@ -1061,13 +1254,41 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   transform: rotate(180deg);
 }
 
-.site-multipage .pattern-related {
+.site-multipage .pattern-page .pattern-more {
   margin-top: 40px;
   max-width: var(--read-col);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.site-multipage .pattern-page .pattern-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+.site-multipage .pattern-page .pattern-detail-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.site-multipage .pattern-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .site-multipage .pattern-related .related-label {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;

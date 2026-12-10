@@ -42,6 +42,18 @@ function parseContrastLines(panel) {
   return { do: lists, dont: [] };
 }
 
+const STAGE_SCALE = 0.753;
+
+function fitStageShell(host) {
+  const shell = host?.querySelector(".stage-stage-shell");
+  const wrap = host?.querySelector(".kw-stage-wrap.is-stage-scaled");
+  if (!shell || !wrap) return;
+  requestAnimationFrame(() => {
+    const h = wrap.offsetHeight * STAGE_SCALE;
+    shell.style.height = `${Math.ceil(h)}px`;
+  });
+}
+
 function teardown(disposers) {
   disposers.forEach((fn) => {
     try {
@@ -80,6 +92,14 @@ function wireDemo(demoId, meta, inspector, disposers) {
   }
 
   disposers.push(wireContrastToInspector(contrastPanel, host, api));
+
+  const scaledWrap = host.querySelector(".kw-stage-wrap.is-stage-scaled");
+  fitStageShell(host);
+  if (scaledWrap) {
+    const ro = new ResizeObserver(() => fitStageShell(host));
+    ro.observe(scaledWrap);
+    disposers.push(() => ro.disconnect());
+  }
 
   return api;
 }
