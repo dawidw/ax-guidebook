@@ -32,19 +32,44 @@ async function run() {
   await page.locator(".wia-two-flows-mount, [data-two-flows]").first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
 
-  const row = page.locator(".two-flows-controls").first();
+  const row = page.locator(".two-flows-stepper-row").first();
   await row.screenshot({ path: `${OUT}/two-flows-controls.png` });
 
-  const removed = await row.locator("[data-back], [data-next], [data-restart]").count();
+  const firstStep = page.locator('.two-flows-stepper .two-flows-step[aria-selected="true"]').first();
+  const firstLabel = await firstStep.locator(".two-flows-step-text").textContent();
+  const uxHasDelegate = await page.locator("[data-ux-pane] .wia-delegate-btn").count();
+  const uxHasWorking = await page.locator("[data-ux-pane] .wia-kw-working-pill").count();
+  const uxTools = await page.locator("[data-ux-pane] .wia-ux-tool-btn").count();
   const media = await row.locator("[data-play-pause]").count();
-  const filled = await row.locator('.moment-pills button[aria-selected="true"]').evaluate((el) => {
+  const filled = await firstStep.evaluate((el) => {
     const s = getComputedStyle(el);
     return s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.backgroundColor !== "transparent";
   });
 
+  const ok =
+    firstLabel?.trim() === "Brief" &&
+    uxHasDelegate === 0 &&
+    uxHasWorking === 0 &&
+    uxTools >= 2 &&
+    media === 1 &&
+    filled;
+
   console.log(
-    JSON.stringify({ ok: removed === 0 && media === 1 && filled, removed, media, filled }, null, 2)
+    JSON.stringify(
+      {
+        ok,
+        firstLabel: firstLabel?.trim(),
+        uxHasDelegate,
+        uxHasWorking,
+        uxTools,
+        media,
+        filled,
+      },
+      null,
+      2
+    )
   );
+  if (!ok) process.exit(1);
   await browser.close();
 }
 

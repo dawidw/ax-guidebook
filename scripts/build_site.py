@@ -34,6 +34,7 @@ def cover_base(illustration_id: str | None) -> str | None:
     return ILLUSTRATION_TO_COVER.get(illustration_id, f"cover-{illustration_id}")
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "content" / "guide.md"
@@ -42,7 +43,12 @@ TEMPLATES = ROOT / "templates"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_guide_html import convert, md_inline  # noqa: E402
-from editorial_rhythm import enrich_sections_editorial  # noqa: E402
+from editorial_rhythm import (  # noqa: E402
+    enrich_sections_editorial,
+    selfcheck_two_tone_renderer,
+    statement_two_tone_html,
+    two_tone_spacing_errors,
+)
 
 PATTERN_SLUGS = [
     "delegating-a-task",
@@ -325,6 +331,115 @@ ANA_TIMELINE = [
     },
 ]
 
+PRINCIPLE_COVER_BY_ID: dict[str, str] = {
+    "show-who-acted": "cover-2-1-show-who-acted",
+    "agents-never-pass-as-people": "cover-2-2-agents-never-pass-as-people",
+    "match-friction-to-risk": "cover-2-3-match-friction-to-risk",
+    "never-make-people-babysit": "cover-2-4-never-make-people-babysit",
+    "show-the-work": "cover-2-5-show-the-work",
+    "delegation-is-not-the-end-of-control": "cover-2-6-delegation-is-not-the-end-of-control",
+    "every-action-has-a-way-back": "cover-2-7-every-action-has-a-way-back",
+    "one-name-per-state": "cover-2-8-one-name-per-state",
+}
+
+
+def principle_cover_base(principle_id: str) -> str:
+    return PRINCIPLE_COVER_BY_ID.get(principle_id, "cover-2-1-show-who-acted")
+
+
+def principle_one_line(principle_id: str) -> str:
+    rule = LANDING_PRINCIPLE_COPY.get(principle_id, {}).get("rule", "")
+    return rule.strip() if rule else ""
+
+
+_PRINCIPLES_BY_ID: dict[str, dict] | None = None
+
+
+def principles_by_id() -> dict[str, dict]:
+    global _PRINCIPLES_BY_ID
+    if _PRINCIPLES_BY_ID is None:
+        pages = load_json(ROOT / "data" / "pages.json")
+        _PRINCIPLES_BY_ID = {
+            p["id"]: p for p in pages["pages"]["principles"]["principles"]
+        }
+    return _PRINCIPLES_BY_ID
+
+
+# After which narrative beat id to insert a principle illustration break.
+PATTERN_PRINCIPLE_BREAKS: dict[str, list[tuple[str, str]]] = {
+    "delegating-a-task": [("wrong", "delegation-is-not-the-end-of-control")],
+    "plan-and-scope": [
+        ("wrong", "show-the-work"),
+        ("budget", "delegation-is-not-the-end-of-control"),
+    ],
+    "background-work-and-progress": [
+        ("open", "never-make-people-babysit"),
+        ("steer", "delegation-is-not-the-end-of-control"),
+    ],
+    "approval-ladder": [
+        ("open", "match-friction-to-risk"),
+        ("antipattern", "never-make-people-babysit"),
+    ],
+    "review-queue": [("wrong", "show-the-work")],
+    "undo-and-revert-log": [("open", "every-action-has-a-way-back")],
+    "errors-and-recovery": [("wrong", "every-action-has-a-way-back")],
+    "identity-and-explainability": [
+        ("wrong", "show-who-acted"),
+        ("open", "agents-never-pass-as-people"),
+    ],
+    "memory-and-context": [("wrong", "show-the-work")],
+    "many-agents": [("open", "show-who-acted"), ("conflict", "agents-never-pass-as-people")],
+    "design-system-for-agents": [("wrong", "show-the-work")],
+}
+
+
+def inject_principle_breaks(slug: str, sections: list[dict]) -> list[dict]:
+    spec = PATTERN_PRINCIPLE_BREAKS.get(slug)
+    if not spec:
+        return sections
+    after_to_pid = dict(spec)
+    pmap = principles_by_id()
+    out: list[dict] = []
+    used: set[str] = set()
+    for i, sec in enumerate(sections):
+        out.append(sec)
+        if sec.get("type") != "beat":
+            continue
+        beat_id = sec.get("id")
+        if beat_id not in after_to_pid:
+            continue
+        pid = after_to_pid[beat_id]
+        if pid in used:
+            continue
+        if sec.get("layout") == "statement":
+            continue
+        if not (sec.get("paragraphs") or sec.get("bullets")):
+            continue
+        nxt = sections[i + 1] if i + 1 < len(sections) else None
+        if nxt and nxt.get("type") == "demo":
+            continue
+        if (
+            nxt
+            and nxt.get("type") == "beat"
+            and nxt.get("layout") == "statement"
+            and nxt.get("statement_is_display")
+        ):
+            continue
+        meta = pmap.get(pid, {})
+        label = f'{meta.get("number", "")} {meta.get("title", "")}'.strip()
+        out.append(
+            {
+                "type": "principle_break",
+                "id": f"principle-{pid}",
+                "principle_id": pid,
+                "label": label,
+                "coverBase": principle_cover_base(pid),
+            }
+        )
+        used.add(pid)
+    return out
+
+
 LANDING_PRINCIPLE_COPY = {
     "show-who-acted": {
         "rule": "Every change an agent makes carries its name, the person it acted for, and a way back to the session.",
@@ -535,7 +650,7 @@ def enrich_pattern_narrative_demos(data: dict, demos_meta: dict) -> dict:
     return out
 
 
-def prepare_pattern_narrative(data: dict) -> dict:
+def prepare_pattern_narrative(data: dict, slug: str | None = None) -> dict:
     """Render markdown bullets/paragraphs in narrative sections for templates."""
     out = dict(data)
     sections: list[dict] = []
@@ -589,6 +704,8 @@ def prepare_pattern_narrative(data: dict) -> dict:
                 sec["note"] = narrative_rich_inline(str(sec["note"]))
         sections.append(sec)
     enrich_sections_editorial(sections, md_inline)
+    if slug:
+        sections = inject_principle_breaks(slug, sections)
     out["sections"] = sections
     out["timeline"] = timeline
     out["form"] = dict(out.get("form") or {})
@@ -768,7 +885,7 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
         return "pattern"
     demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
     narrative = enrich_pattern_narrative_demos(load_json(nar_path), demos_interactions)
-    narrative = prepare_pattern_narrative(narrative)
+    narrative = prepare_pattern_narrative(narrative, slug=page_id)
     ctx["pattern_narrative"] = narrative
     ctx["narrative_form"] = narrative["form"]
     ctx["narrative_timeline"] = narrative.get("timeline") or []
@@ -819,7 +936,8 @@ def inject_pattern_narratives_into_full(full_html: str, env: Environment, base_p
         article_id = PATTERN_ARTICLE_IDS[slug]
         demos_meta = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
         narrative = prepare_pattern_narrative(
-            enrich_pattern_narrative_demos(load_json(nar_path), demos_meta)
+            enrich_pattern_narrative_demos(load_json(nar_path), demos_meta),
+            slug=slug,
         )
         fragment = env.get_template("_pattern_narrative_full_embed.html").render(
             pattern_narrative=narrative,
@@ -908,6 +1026,18 @@ def verify_no_placeholder_copy(site_dir: Path) -> list[str]:
         for pat, label in checks:
             if pat.search(html):
                 errors.append(f"{rel}: {label}")
+    return errors
+
+
+def verify_two_tone_statements(site_dir: Path) -> list[str]:
+    errors: list[str] = []
+    errors.extend(selfcheck_two_tone_renderer())
+    for path in sorted(site_dir.rglob("*.html")):
+        html = path.read_text(encoding="utf-8")
+        if "editorial-tone-rest" not in html and "editorial-tone-em" not in html:
+            continue
+        rel = path.relative_to(site_dir).as_posix()
+        errors.extend(two_tone_spacing_errors(html, source=rel))
     return errors
 
 
@@ -1468,6 +1598,9 @@ def main() -> None:
         loader=FileSystemLoader(str(TEMPLATES)),
         autoescape=select_autoescape(["html", "xml"]),
     )
+    env.filters["editorial_tone"] = lambda text: Markup(
+        statement_two_tone_html(str(text), md_inline)
+    )
 
     spine = pages_data["spine"]
     nav_links = pages_data["nav"]
@@ -1520,15 +1653,35 @@ def main() -> None:
         card = cards_by_slug[row["slug"]]
         ana_timeline.append({**row, **card})
     landing_principles = []
+    principle_cards = []
     for p in principles:
         extra = LANDING_PRINCIPLE_COPY.get(p["id"], {})
-        landing_principles.append({**p, "rule": extra.get("rule", ""), "moment": extra.get("moment")})
+        one = principle_one_line(p["id"]) or p["title"]
+        landing_principles.append(
+            {
+                **p,
+                "rule": extra.get("rule", ""),
+                "moment": extra.get("moment"),
+                "oneLine": one,
+                "coverBase": principle_cover_base(p["id"]),
+            }
+        )
+        principle_cards.append(
+            {
+                "id": p["id"],
+                "number": p["number"],
+                "title": p["title"],
+                "oneLine": one,
+                "coverBase": principle_cover_base(p["id"]),
+            }
+        )
     meet_ana_cover = cards_by_slug["delegating-a-task"]["coverBase"]
     ctx = base_ctx("landing", 0)
     ctx.update(
         {
             "pattern_cards": pattern_cards,
             "principles": landing_principles,
+            "principle_cards": principle_cards,
             "ax_changes": AX_CHANGES,
             "four_changes_merged": build_four_changes_merged(),
             "ana_timeline": ana_timeline,
@@ -1665,6 +1818,16 @@ def main() -> None:
                         }
                     )
                 ctx["principles_items"] = principles_items
+                ctx["principle_cards"] = [
+                    {
+                        "id": p["id"],
+                        "number": p["number"],
+                        "title": p["title"],
+                        "oneLine": principle_one_line(p["id"]) or p["title"],
+                        "coverBase": principle_cover_base(p["id"]),
+                    }
+                    for p in principles_items
+                ]
             if page_id == "checklist":
                 cl = enrich_checklist(
                     load_json(ROOT / "data" / "interactions" / "checklist.json")
@@ -1726,6 +1889,7 @@ def main() -> None:
     layout_qa = (
         verify_pattern_narrative_pages(OUT)
         + verify_editorial_landing_pages(OUT)
+        + verify_two_tone_statements(OUT)
         + verify_no_placeholder_copy(OUT)
         + verify_no_literal_entity_leaks(OUT)
     )

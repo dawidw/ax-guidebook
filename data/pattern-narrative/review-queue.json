@@ -107,13 +107,6 @@
         "End summary: \"Sent 14 replies. Edited 3. Skipped 1, kept as draft in Inbox.\"",
         "Batch confirm: \"Approve the 9 remaining unflagged replies? You've reviewed 9 so far.\""
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d5",
-      "slot": "queue",
-      "panel": "anatomy",
-      "heading": "Anatomy in the review queue"
     }
   ]
 }

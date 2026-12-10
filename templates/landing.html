@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
 {% from "_four_changes_merged.html" import four_changes_merged_block %}
-{% from "_editorial.html" import editorial_scene_rule, editorial_term_callout, editorial_statement, editorial_note, editorial_cite, editorial_quote, landing_bridge %}
+{% from "_editorial.html" import editorial_scene_rule, editorial_term_callout, editorial_statement, editorial_statement_tone, editorial_note, editorial_cite, editorial_quote, landing_bridge %}
+{% from "_ax_cover.html" import ax_cover %}
 {% block content %}
 <div class="landing-page landing-page--editorial">
 <section class="landing-hero landing-block landing-editorial-beat" id="hero">
@@ -26,7 +27,7 @@
       </p>
     </div>
   </div>
-  {{ landing_bridge("To answer that question, let's follow one person through one task.", "hero") }}
+  {{ landing_bridge("To answer that question, let's follow one person through **one task**.", "hero") }}
 </section>
 
 <section class="landing-block landing-meet-ana landing-editorial-beat landing-editorial-beat--scene" id="meet-ana">
@@ -48,7 +49,7 @@
       </div>
     </div>
     <div class="landing-meet-ana-visual" aria-hidden="true">
-      <div class="landing-meet-ana-illus">{{ ax_cover(meet_ana_cover, 'card', true) }}</div>
+      <div class="landing-meet-ana-illus">{{ ax_cover(meet_ana_cover, 'card', false) }}</div>
     </div>
   </div>
   {{ landing_bridge("Before we follow Ana, it helps to see why a task like this is harder to design for than a button.") }}
@@ -56,7 +57,7 @@
 
 <section class="landing-block landing-editorial-beat" id="what-changes">
   <h2 class="editorial-heading">What changes when the agent acts</h2>
-  {{ editorial_statement('Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in four ways.', 'landing-lead') }}
+  {{ editorial_statement_tone('Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in **four ways**.', 'landing-lead') }}
   {{ four_changes_merged_block(four_changes_merged) }}
   <p class="landing-changes-foot"><a class="link-arrow" href="{{ base_path }}what-is-ax/">Read what AX is →</a></p>
   {{ landing_bridge("So let's see how those four changes play out in Ana's day.") }}
@@ -97,13 +98,15 @@
     <a class="link-arrow" href="{{ base_path }}principles/">All eight principles →</a>
   </div>
   <p class="landing-section-lead reading-column">Eight rules for designing with and for agents. Each one is short enough to fit in a post and specific enough to argue with.</p>
-  <div class="landing-principles-narrative">
+  <div class="landing-patterns-grid landing-principles-grid">
     {% for p in principles %}
-    <a class="landing-principle-narrative" href="{{ base_path }}principles/#{{ p.id }}">
-      <span class="pattern-num">{{ p.number }}</span>
-      <h3>{{ p.title }}</h3>
-      <p class="landing-principle-rule">{{ p.rule }}</p>
-      {% if p.moment %}<p class="landing-principle-moment">{{ p.moment }}</p>{% endif %}
+    <a class="landing-pattern-card" href="{{ base_path }}principles/#{{ p.id }}">
+      <span class="card-top">
+        <span class="pattern-num">{{ p.number }}</span>
+      </span>
+      <span class="pattern-cover-frame">{{ ax_cover(p.coverBase, 'card', 'hover') }}</span>
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.oneLine }}</p>
     </a>
     {% endfor %}
   </div>
@@ -128,7 +131,7 @@
 </section>
 
 <section class="landing-block landing-closing-block landing-editorial-beat" id="landing-closing">
-  <p class="landing-closing-statement editorial-statement editorial-statement--bridge editorial-statement--closing">Agents are getting better at doing the work. The interface around them decides whether people let them.</p>
+  <p class="landing-closing-statement editorial-statement editorial-statement--tone editorial-statement--bridge editorial-statement--closing">{{ 'Agents are getting better at doing the work. The interface around them decides whether people **let them**.' | editorial_tone }}</p>
   <p class="landing-closing-follow">Follow <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a> for new patterns and updates. More of my work at <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a>.</p>
   {{ landing_bridge('If you want the shared state names or the market overview, they are just below.') }}
 </section>

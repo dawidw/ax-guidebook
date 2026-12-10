@@ -91,13 +91,6 @@
         "Using: \"Using your note from 3 Dec: invoices go to finance@ first.\"",
         "Panel header: \"What I'm using for this task\""
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d9",
-      "slot": "memory",
-      "panel": "anatomy",
-      "heading": "Anatomy in the context panel"
     }
   ]
 }

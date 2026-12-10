@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_ax_cover.html" import ax_cover %}
 {% block content %}
 <article class="principles-page v2-page">
   <header class="content-page-header">
@@ -6,59 +7,62 @@
     <p class="page-lead">Eight rules that show up across the patterns.</p>
   </header>
 
-  <div class="principles-shell" data-principles-shell>
-    <nav class="principles-rail" aria-label="Principles">
-      {% for p in principles_items %}
-      <button type="button" class="principle-row{% if loop.first %} is-active{% endif %}" data-principle-id="{{ p.id }}">
-        <span class="pattern-num">{{ p.number }}</span>
-        <span>{{ p.title }}</span>
-      </button>
-      {% endfor %}
-    </nav>
-    <div class="principles-detail-col">
-      {% for p in principles_items %}
-      <article class="principle-detail" id="principle-{{ p.id }}" {% if not loop.first %}hidden{% endif %}>
-        <h2 class="principle-detail-title">{{ p.number }} {{ p.title }}</h2>
-        {% if p.rule_html or p.why_html %}
-        <div class="principle-body prose-compact">
-          {{ p.rule_html | safe }}
-          {{ p.why_html | safe }}
-        </div>
-        {% endif %}
-        <div class="principle-compare-grid">
-          <div class="principle-compare-block">
-            <h3 class="principle-compare-label">Without the rule</h3>
-            <p>{{ p.without }}</p>
-            <div class="static-demo-frame static-demo-frame-compact">
-              <div class="static-demo-window">
-                <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
-                <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
-              </div>
-            </div>
-          </div>
-          <div class="principle-compare-block">
-            <h3 class="principle-compare-label">With the rule</h3>
-            <p>{{ p.with }}</p>
-            <div class="static-demo-frame static-demo-frame-compact">
-              <div class="static-demo-window">
-                <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
-                <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
-              </div>
+  <div class="landing-patterns-grid patterns-index-grid principles-index-grid">
+    {% for card in principle_cards %}
+    <a class="landing-pattern-card" href="#{{ card.id }}">
+      <span class="card-top">
+        <span class="pattern-num">{{ card.number }}</span>
+      </span>
+      <span class="pattern-cover-frame">{{ ax_cover(card.coverBase, 'card', 'hover') }}</span>
+      <h2>{{ card.title }}</h2>
+      <p>{{ card.oneLine }}</p>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="principles-detail-stack">
+    {% for p in principles_items %}
+    <article class="principle-detail" id="{{ p.id }}">
+      <h2 class="principle-detail-title">{{ p.number }} {{ p.title }}</h2>
+      {% if p.rule_html or p.why_html %}
+      <div class="principle-body prose-compact">
+        {{ p.rule_html | safe }}
+        {{ p.why_html | safe }}
+      </div>
+      {% endif %}
+      <div class="principle-compare-grid">
+        <div class="principle-compare-block">
+          <h3 class="principle-compare-label">Without the rule</h3>
+          <p>{{ p.without }}</p>
+          <div class="static-demo-frame static-demo-frame-compact">
+            <div class="static-demo-window">
+              <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+              <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
             </div>
           </div>
         </div>
-        {% if p.pattern_label %}
-        <div class="principle-used-in">
-          <p class="principle-used-label">Used in</p>
-          <ul class="related-chips">
-            <li><a href="{{ base_path }}{{ p.pattern_href }}">{{ p.pattern_label }}</a></li>
-          </ul>
+        <div class="principle-compare-block">
+          <h3 class="principle-compare-label">With the rule</h3>
+          <p>{{ p.with }}</p>
+          <div class="static-demo-frame static-demo-frame-compact">
+            <div class="static-demo-window">
+              <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+              <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
+            </div>
+          </div>
         </div>
-        {% endif %}
-        <p class="principle-pattern-link"><a class="link-arrow" href="{{ base_path }}{{ p.pattern_href }}">See the full pattern</a></p>
-      </article>
-      {% endfor %}
-    </div>
+      </div>
+      {% if p.pattern_label %}
+      <div class="principle-used-in">
+        <p class="principle-used-label">Used in</p>
+        <ul class="related-chips">
+          <li><a href="{{ base_path }}{{ p.pattern_href }}">{{ p.pattern_label }}</a></li>
+        </ul>
+      </div>
+      {% endif %}
+      <p class="principle-pattern-link"><a class="link-arrow" href="{{ base_path }}{{ p.pattern_href }}">See the full pattern</a></p>
+    </article>
+    {% endfor %}
   </div>
 
   <nav class="prev-next" aria-label="Guide pages">

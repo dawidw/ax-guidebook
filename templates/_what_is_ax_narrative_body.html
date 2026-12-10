@@ -10,9 +10,6 @@
       {{ narrative_beat(sec) }}
     {% elif sec.type == "two_flows" %}
     <section class="wia-section wia-two-flows wia-contained wia-narrative-two-flows" id="same-task-two-flows">
-      <p class="wia-section-label">Same task, two flows</p>
-      <p class="two-flows-task">Task for both: <strong>{{ wia_task }}</strong></p>
-      <p class="editorial-note wia-two-flows-note">Regular UX: you steer every change. AX: you delegate, supervise, and review.</p>
       <div class="wia-two-flows-mount" data-two-flows id="two-flows-root"></div>
     </section>
     {% elif sec.type == "opinion_chips" %}

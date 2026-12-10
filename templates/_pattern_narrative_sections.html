@@ -1,4 +1,5 @@
 {% from "_editorial.html" import editorial_scene_rule, editorial_statement, editorial_statement_render, editorial_quote, editorial_prose_main, editorial_prose_gutter, editorial_note, editorial_cite %}
+{% from "_ax_cover.html" import ax_cover %}
 
 {% macro narrative_beat(sec) -%}
 {% set layout = sec.layout or 'prose' %}
@@ -69,6 +70,15 @@
 </section>
 {%- endmacro %}
 
+{% macro narrative_principle_break(sec) -%}
+<aside class="pattern-principle-break" aria-label="Related principle">
+  <a class="pattern-principle-break-link landing-pattern-card" href="{{ base_path }}principles/#{{ sec.principle_id }}">
+    <span class="pattern-principle-break-label">{{ sec.label }}</span>
+    <span class="pattern-cover-frame pattern-principle-break-illus">{{ ax_cover(sec.coverBase, 'card', 'hover') }}</span>
+  </a>
+</aside>
+{%- endmacro %}
+
 {% macro narrative_demo_stage(sec, demo_labels) -%}
 <p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>
 <div
@@ -87,6 +97,13 @@
 </div>
 {%- endmacro %}
 
+{% macro narrative_pin_legend(sec) -%}
+<div class="pattern-narrative-pin-legend-wrap" data-pin-legend-wrap data-pin-demo="{{ sec.id }}" hidden>
+  <p class="pattern-narrative-pin-legend-label">Anatomy in the demo</p>
+  <div class="pattern-narrative-pin-legend" data-pin-legend></div>
+</div>
+{%- endmacro %}
+
 {% macro narrative_demo(sec, demo_labels) -%}
 <section class="pattern-narrative-demo-block pattern-narrative-demo-block--{{ sec.frame or 'statement' }}" data-demo-block="{{ sec.id }}">
   {% if sec.frame == 'statement' %}
@@ -95,11 +112,13 @@
     <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
       {{ narrative_demo_stage(sec, demo_labels) }}
     </div>
+    {{ narrative_pin_legend(sec) }}
     {{ editorial_note(sec.note) }}
   {% elif sec.frame == 'captions' %}
     <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
       {{ narrative_demo_stage(sec, demo_labels) }}
     </div>
+    {{ narrative_pin_legend(sec) }}
     {% if sec.captions %}
     <div class="pattern-narrative-demo-captions" role="group" aria-label="Demo notes">
       {% for cap in sec.captions %}
@@ -111,14 +130,12 @@
     <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
       {{ narrative_demo_stage(sec, demo_labels) }}
     </div>
-  <div class="pattern-narrative-pin-legend-wrap">
-    <p class="pattern-narrative-pin-legend-label">Anatomy</p>
-    <div class="pattern-narrative-pin-legend" data-pin-legend></div>
-  </div>
+    {{ narrative_pin_legend(sec) }}
   {% else %}
     <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
       {{ narrative_demo_stage(sec, demo_labels) }}
     </div>
+    {{ narrative_pin_legend(sec) }}
   {% endif %}
 </section>
 {%- endmacro %}

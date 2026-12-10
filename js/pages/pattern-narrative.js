@@ -43,14 +43,15 @@ function wireNarrativeDemo(host, metaByDemo, apis, disposers) {
   fitNaturalStageShell(host);
   disposers.push(() => ro.disconnect());
 
-  if (host.dataset.narrativeFrame === "pins" && meta?.parts?.length) {
-    const legend = block?.querySelector("[data-pin-legend]");
+  const legendWrap = block?.querySelector(`[data-pin-legend-wrap][data-pin-demo="${demoId}"]`);
+  const legend = legendWrap?.querySelector("[data-pin-legend]");
+  const parts = meta?.parts || api?.parts || [];
+  if (parts.length && legend && legendWrap) {
+    legendWrap.hidden = false;
     const overlay = host.querySelector("[data-pin-overlay]");
-    if (legend && overlay) {
-      renderPartList(legend, meta.parts);
-      disposers.push(
-        initCallouts({ stage, overlay, listPanel: legend, parts: meta.parts || api?.parts || [] })
-      );
+    renderPartList(legend, parts);
+    if (overlay) {
+      disposers.push(initCallouts({ stage, overlay, listPanel: legend, parts }));
     }
   }
 }
@@ -114,10 +115,6 @@ export function initPatternNarrativePage(root = document) {
 
   page.querySelectorAll("[data-narrative-demo]").forEach((host) => {
     wireNarrativeDemo(host, metaByDemo, apis, disposers);
-  });
-
-  page.querySelectorAll("[data-narrative-inspector]").forEach((block) => {
-    wireInspectorBlock(block, metaByDemo, apis, disposers);
   });
 
   wireDayRail(page);

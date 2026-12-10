@@ -97,13 +97,6 @@
         "Partial: \"Updated 9 of 12 pages. 3 failed because they're locked. Unlock them and continue?\"",
         "Wrong result: \"Tell me what's off and I'll redo it. Or revert all 12 changes.\""
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d7",
-      "slot": "recovery",
-      "panel": "anatomy",
-      "heading": "Anatomy on the error card"
     }
   ]
 }

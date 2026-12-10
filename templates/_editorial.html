@@ -21,6 +21,12 @@
 {% endif %}
 {%- endmacro %}
 
+{% macro editorial_statement_tone(text, modifier='') -%}
+{% if text %}
+<p class="editorial-statement editorial-statement--tone editorial-statement--display editorial-statement--weight-medium{% if modifier %} editorial-statement--{{ modifier }}{% endif %}">{{ text | editorial_tone }}</p>
+{% endif %}
+{%- endmacro %}
+
 {% macro editorial_statement_render(html, modifiers='', extra_class='') -%}
 {% if html %}
 <p class="editorial-statement {{ modifiers }}{% if extra_class %} {{ extra_class }}{% endif %}">{{ html | safe }}</p>
@@ -64,6 +70,6 @@
 
 {% macro landing_bridge(text, modifier='') -%}
 <div class="landing-editorial-bridge{% if modifier %} landing-editorial-bridge--{{ modifier }}{% endif %}">
-  <p class="editorial-statement editorial-statement--bridge">{{ text }}</p>
+  <p class="editorial-statement editorial-statement--bridge{% if '**' in text %} editorial-statement--tone editorial-statement--display editorial-statement--weight-medium{% endif %}">{% if '**' in text %}{{ text | editorial_tone }}{% else %}{{ text }}{% endif %}</p>
 </div>
 {%- endmacro %}

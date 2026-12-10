@@ -64,7 +64,6 @@ export function initCallouts({ stage, overlay, listPanel, parts }) {
     const shellRect = shell?.getBoundingClientRect();
     if (!shellRect) return;
     const pinSize = 20;
-    const pinLeft = 6;
     parts.forEach((p, i) => {
       const target = stage.querySelector(`[data-part="${p.id}"]`);
       if (!target) return;
@@ -79,7 +78,11 @@ export function initCallouts({ stage, overlay, listPanel, parts }) {
         shellRect.height - pinSize - 4,
         Math.max(4, r.top - shellRect.top + Math.max(0, (r.height - pinSize) / 2))
       );
-      pin.style.left = `${pinLeft}px`;
+      const left = Math.max(
+        4,
+        Math.min(shellRect.width - pinSize - 4, r.left - shellRect.left - pinSize - 6)
+      );
+      pin.style.left = `${left}px`;
       pin.style.top = `${top}px`;
       overlay.appendChild(pin);
     });

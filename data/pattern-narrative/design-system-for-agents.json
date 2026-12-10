@@ -87,13 +87,6 @@
         "\"Every page is available as Markdown. Add .md to the URL.\"",
         "\"Use Banner for page level messages, not Toast\""
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d11",
-      "slot": "docs",
-      "panel": "anatomy",
-      "heading": "Anatomy on the docs site"
     }
   ]
 }
