@@ -1,0 +1,89 @@
+/* Single-page /full/ — same 1040 shell and 640 read column as V2 chapters */
+
+.site-full-guide .site-nav-inner {
+  max-width: none;
+  padding: 0 max(20px, calc((100% - var(--container)) / 2));
+}
+
+.site-full-guide .full-page-article {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.site-full-guide .full-page-article .content-page-header,
+.site-full-guide .full-page-article .guide-body-full {
+  max-width: var(--read-col);
+}
+
+.site-full-guide .content-page-header {
+  padding-top: 48px;
+  margin-bottom: 8px;
+}
+
+.site-full-guide .content-page-header h1 {
+  margin: 0 0 12px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.site-full-guide .content-page-header p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.site-full-guide .guide-body-full {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.site-full-guide .guide-body-full .chapter-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-full-guide .guide-body-full h2 {
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.site-full-guide .guide-body-full h3,
+.site-full-guide .guide-body-full .pattern-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.site-full-guide .guide-body-full ol,
+.site-full-guide .guide-body-full ul {
+  margin: 0 0 20px;
+  padding-left: 1.35em;
+}
+
+.site-full-guide .guide-body-full li {
+  margin: 0 0 8px;
+}
+
+@media (max-width: 767px) {
+  .site-full-guide .content-page-header {
+    padding-top: 32px;
+  }
+
+  .site-full-guide .content-page-header h1 {
+    font-size: 28px;
+    line-height: 1.16;
+  }
+}
