@@ -932,6 +932,37 @@ export function mountD11(stage, { live } = {}) {
 }
 
 export function mountD13(stage, { live } = {}) {
+  const onStateVocabPage = Boolean(stage.closest(".state-vocab-page"));
+  if (onStateVocabPage) {
+    const beforeCard =
+      "<p>We've got you covered! Processing your renewals... Almost there. Something went wrong.</p>" +
+      '<button type="button" class="kw-btn kw-btn-person">OK</button>';
+    const afterCard =
+      "<p>Updated 9 of 12 deals. 3 are locked by finance. Unlock them and continue?</p>" +
+      '<button type="button" class="kw-btn kw-btn-person">Unlock 3 deals</button>';
+    paint(
+      stage,
+      shell(
+        `<div class="kw-copy-compare">
+          <div class="kw-copy-column">
+            <p class="kw-copy-column-label">Before</p>
+            <div class="kw-card kw-copy-card">${beforeCard}</div>
+          </div>
+          <div class="kw-copy-column">
+            <p class="kw-copy-column-label">After</p>
+            <div class="kw-card kw-copy-card">${afterCard}</div>
+          </div>
+        </div>`,
+        { title: "Copy" }
+      )
+    );
+    return {
+      describe: "Before and after agent copy on one screen.",
+      getState: () => "both",
+      setState: () => {},
+      variants: {},
+    };
+  }
   let after = true;
   const render = () => {
     paint(
