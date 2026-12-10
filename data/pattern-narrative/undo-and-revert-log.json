@@ -51,7 +51,7 @@
       "id": "pattern",
       "layout": "statement",
       "title": "How to solve it: run, list, revert with receipts",
-      "statement": "Cleanup agent · Prep Q1 renewals · started by Ana Kim",
+      "statement": "Cleanup agent \u00b7 Prep Q1 renewals \u00b7 started by Ana Kim",
       "paragraphs": [
         "The run header names agent, task and who started it. Each change is one line with before and after on demand. Revert per change or revert run, with conflict checks first.",
         "Ana reverts 30 of 31 merges and skips the conflict on Tom's contact. The log records her revert as its own action with her name."
@@ -98,18 +98,11 @@
       ],
       "states": "Applied, Reverted, Can't revert, Conflict.",
       "copy_examples": [
-        "Run header: \"Pricing agent · Update 12 pages · started by Ana Kim · Today 14:02\"",
+        "Run header: \"Pricing agent \u00b7 Update 12 pages \u00b7 started by Ana Kim \u00b7 Today 14:02\"",
         "Irreversible: \"Notification email sent. Can't be unsent. Send a correction?\"",
         "Conflict: \"Page 7 was edited by Tom after this run. Reverting would remove his changes. Revert anyway, or skip page 7?\"",
         "After revert: \"Reverted 11 of 12 changes. 1 skipped because of a newer edit.\""
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d6",
-      "slot": "log",
-      "panel": "anatomy",
-      "heading": "Anatomy in the revert log"
     }
   ]
 }

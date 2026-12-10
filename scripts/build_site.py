@@ -34,6 +34,7 @@ def cover_base(illustration_id: str | None) -> str | None:
     return ILLUSTRATION_TO_COVER.get(illustration_id, f"cover-{illustration_id}")
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "content" / "guide.md"
@@ -42,7 +43,12 @@ TEMPLATES = ROOT / "templates"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_guide_html import convert, md_inline  # noqa: E402
-from editorial_rhythm import enrich_sections_editorial  # noqa: E402
+from editorial_rhythm import (  # noqa: E402
+    enrich_sections_editorial,
+    selfcheck_two_tone_renderer,
+    statement_two_tone_html,
+    two_tone_spacing_errors,
+)
 
 PATTERN_SLUGS = [
     "delegating-a-task",
@@ -911,6 +917,18 @@ def verify_no_placeholder_copy(site_dir: Path) -> list[str]:
     return errors
 
 
+def verify_two_tone_statements(site_dir: Path) -> list[str]:
+    errors: list[str] = []
+    errors.extend(selfcheck_two_tone_renderer())
+    for path in sorted(site_dir.rglob("*.html")):
+        html = path.read_text(encoding="utf-8")
+        if "editorial-tone-rest" not in html and "editorial-tone-em" not in html:
+            continue
+        rel = path.relative_to(site_dir).as_posix()
+        errors.extend(two_tone_spacing_errors(html, source=rel))
+    return errors
+
+
 def verify_editorial_landing_pages(site_dir: Path) -> list[str]:
     errors: list[str] = []
     landing = site_dir / "index.html"
@@ -1468,6 +1486,9 @@ def main() -> None:
         loader=FileSystemLoader(str(TEMPLATES)),
         autoescape=select_autoescape(["html", "xml"]),
     )
+    env.filters["editorial_tone"] = lambda text: Markup(
+        statement_two_tone_html(str(text), md_inline)
+    )
 
     spine = pages_data["spine"]
     nav_links = pages_data["nav"]
@@ -1726,6 +1747,7 @@ def main() -> None:
     layout_qa = (
         verify_pattern_narrative_pages(OUT)
         + verify_editorial_landing_pages(OUT)
+        + verify_two_tone_statements(OUT)
         + verify_no_placeholder_copy(OUT)
         + verify_no_literal_entity_leaks(OUT)
     )

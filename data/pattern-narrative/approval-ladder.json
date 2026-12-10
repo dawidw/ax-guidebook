@@ -139,27 +139,13 @@
       ],
       "states": "Pending, Approved, Edited and approved, Rejected, Expired (the agent moved on or the context changed).",
       "copy_examples": [
-        "Rung 1: \"Allow Docs agent to search your Drive?\" Options: \"Just this time\" · \"For this task\" · \"Always\"",
+        "Rung 1: \"Allow Docs agent to search your Drive?\" Options: \"Just this time\" \u00b7 \"For this task\" \u00b7 \"Always\"",
         "Rung 2: \"Send this email to 214 customers? It goes out immediately. Sent email can't be unsent.\"",
         "Rung 3: \"Delete the staging database. This can't be undone. Type staging-db to confirm.\"",
         "Rejected, agent reply: \"Okay, I won't send it. I'll keep the draft in Outbox.\"",
-        "Record line: \"Ana Kim approved: sent email to 214 customers · 14:02\"",
-        "Question: \"Which price applies to accounts on the legacy plan?\" Options: \"Old price\" · \"New price\" · \"Ask me per account\". \"I'll keep drafting the 18 emails that don't depend on this.\""
+        "Record line: \"Ana Kim approved: sent email to 214 customers \u00b7 14:02\"",
+        "Question: \"Which price applies to accounts on the legacy plan?\" Options: \"Old price\" \u00b7 \"New price\" \u00b7 \"Ask me per account\". \"I'll keep drafting the 18 emails that don't depend on this.\""
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d4",
-      "slot": "ladder",
-      "panel": "anatomy",
-      "heading": "Anatomy on the approval card"
-    },
-    {
-      "type": "inspector",
-      "demo": "d4",
-      "slot": "ladder",
-      "panel": "states",
-      "heading": "States in the session"
     }
   ]
 }

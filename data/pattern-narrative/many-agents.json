@@ -74,7 +74,7 @@
       "stat_caption": "wins conflicts unless she chooses otherwise",
       "paragraphs": [
         "If Outreach agent and Ana both change the same renewal paragraph, Kettlewick shows both proposals side by side. Ana keeps hers by default, with Compare when she wants detail.",
-        "Keep Ana's · Keep agent's · Compare on one card tied to the session."
+        "Keep Ana's \u00b7 Keep agent's \u00b7 Compare on one card tied to the session."
       ]
     },
     {
@@ -108,15 +108,8 @@
       "copy_examples": [
         "Handoff: \"Research agent finished. Writing agent is drafting from 6 sources.\"",
         "Waiting: \"Waiting for Pricing agent to finish page 7.\"",
-        "Conflict: \"Pricing agent and Ana Kim both changed the price on page 7. Keep Ana's · Keep agent's · Compare\""
+        "Conflict: \"Pricing agent and Ana Kim both changed the price on page 7. Keep Ana's \u00b7 Keep agent's \u00b7 Compare\""
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d10a",
-      "slot": "handoff",
-      "panel": "anatomy",
-      "heading": "Anatomy in the orchestration view"
     }
   ]
 }

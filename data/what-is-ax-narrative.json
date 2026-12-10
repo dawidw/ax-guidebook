@@ -8,7 +8,6 @@
       "title": "Step back from the story",
       "statement": "The home page follows Ana through one task. This page names what you were watching.",
       "paragraphs": [
-        "AX, agentic experience, is the experience of working with an AI that does things, not only says things. It plans, calls tools, works in the background, asks for permission and hands work back to a person.",
         "That is a working definition, not an industry standard. It is useful because it draws a line most interfaces still blur: the line between an assistant that answers and an agent that acts."
       ]
     },
@@ -17,8 +16,9 @@
       "id": "define",
       "layout": "scene",
       "title": "Working definition",
-      "statement": "An agent that acts, not only answers.",
+      "statement": "An agent that **acts**, not only answers.",
       "paragraphs": [
+        "AX, agentic experience, is the experience of working with an AI that does things, not only says things. It plans, calls tools, works in the background, asks for permission and hands work back to a person.",
         "The person is no longer the only actor on the screen. Someone sets a goal, checks a plan, approves what is risky, and reviews what comes back. The product has to support that supervisor, not only the driver."
       ]
     },
@@ -33,7 +33,6 @@
       "title": "Who is the user now",
       "quote": "People do not operate an agent click by click.",
       "paragraphs": [
-        "They set the goal, check the plan, approve the risky parts and review the result. Your interface needs places for those four moments, not a better form.",
         "At 10:40 on Thursday, Ana hands off Prep Q1 renewals. From that point the product has to make clear who is driving each minute."
       ]
     },
@@ -79,7 +78,7 @@
       "title": "The opinion behind this guide",
       "statement": "People do not need agents to feel magical. They need agents to be **legible**.",
       "paragraphs": [
-        "What is it doing, what will it touch, what does it need from me, and how do I take it back. Every pattern in this guide serves one of those four questions."
+        "What is it doing, what will it touch, what does it need from me, and how do I take it back."
       ],
       "note": "Remember Thu 12:10, when the Cleanup agent asked to merge 31 duplicate contacts? That is what legibility looks like when risk rises."
     },

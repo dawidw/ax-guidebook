@@ -30,7 +30,7 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 10:41",
-      "statement": "The Research agent answers with a plan before it touches CRM data.",
+      "statement": "The Research agent answers with a **plan** before it touches CRM data.",
       "paragraphs": [
         "One minute after the handoff, Kettlewick opens a proposed plan for Prep Q1 renewals. Five numbered steps name what will be read, what will change in contact fields, and what will stay in draft until review.",
         "Ana is not approving work yet. She is correcting the agent's understanding while mistakes are still cheap."
@@ -124,13 +124,6 @@
         "Estimated: about 40 searches. Stop if it goes over 60?",
         "Paused at your limit of 60 searches. Continue, or finish with what I have?"
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d2",
-      "slot": "plan",
-      "panel": "anatomy",
-      "heading": "Anatomy on the plan card"
     }
   ]
 }

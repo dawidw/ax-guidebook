@@ -2120,6 +2120,130 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
 }
 
 /* Two flows */
+.site-multipage .two-flows-kicker {
+  margin: 0 0 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-multipage .two-flows-task-hero {
+  margin: 0 0 28px;
+}
+
+.site-multipage .two-flows-task-eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.site-multipage .two-flows-task-title {
+  margin: 0;
+  font-size: clamp(22px, 2.8vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.site-multipage .two-flows-rule {
+  margin: 0 0 20px;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+.site-multipage .two-flows-pane-labels {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 900px) {
+  .site-multipage .two-flows-pane-labels {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+.site-multipage .two-flows-pane-label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.site-multipage .two-flows-stepper-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-multipage .two-flows-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.site-multipage .two-flows-stepper .two-flows-step {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.site-multipage .two-flows-stepper .two-flows-step[aria-selected="true"] {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.site-multipage .two-flows-step-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.site-multipage .two-flows-stepper .two-flows-step[aria-selected="true"] .two-flows-step-num {
+  color: var(--text);
+}
+
+.site-multipage .wia-ux-tool-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: default;
+}
+
+.site-multipage .wia-ux-tool-btn--primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
 .two-flows-controls {
   display: flex;
   flex-wrap: wrap;
@@ -3283,13 +3407,13 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   color: var(--text-secondary);
 }
 
-.site-multipage .two-flows-pane-card {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--bg);
-  min-height: 280px;
+.site-multipage .two-flows-pane-card.wia-pane-card {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  min-height: 360px;
   width: 100%;
+  overflow: visible;
 }
 
 .site-multipage .two-flows-stage-host {

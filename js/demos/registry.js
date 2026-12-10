@@ -18,7 +18,29 @@ import { layoutKwScale } from "../kettlewick/scale.js";
 function paint(stage, html) {
   stage.className = "kw-stage kw-size-wide";
   syncStageTheme(stage);
-  stage.innerHTML = html;
+  const frag = document.createElement("div");
+  frag.innerHTML = html.trim();
+  const appRoot =
+    frag.querySelector(".kw-app-canvas") ||
+    frag.querySelector(".kw-window") ||
+    frag.firstElementChild;
+  if (!appRoot) {
+    stage.innerHTML = html;
+    return;
+  }
+  const stack = document.createElement("div");
+  stack.className = "kw-demo-stack";
+  const compare = appRoot.querySelector(".kw-compare");
+  if (compare) {
+    const out = document.createElement("div");
+    out.className = "kw-compare-outside";
+    out.appendChild(compare);
+    stack.appendChild(appRoot);
+    stack.appendChild(out);
+  } else {
+    stack.appendChild(appRoot);
+  }
+  stage.replaceChildren(stack);
 }
 
 function contrastVariants(stage, render) {
@@ -1141,6 +1163,8 @@ export function mountDemo(demoId, stageEl, options = {}) {
   };
   rerender();
   const scaledWrap = stageEl.closest(".kw-stage-wrap");
-  if (scaledWrap) layoutKwScale(scaledWrap);
+  if (scaledWrap && !scaledWrap.classList.contains("is-stage-natural")) {
+    layoutKwScale(scaledWrap);
+  }
   return api;
 }

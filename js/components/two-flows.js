@@ -60,7 +60,6 @@ const AX_BY_MOMENT = {
   },
 };
 
-/** Figma segmented AX bars (flex weights ≈ segment widths at plan moment). */
 const TIMELINE = [
   {
     reg: [{ k: "you", w: 1 }],
@@ -114,12 +113,33 @@ const TIMELINE = [
 const UX_STEP = [1, 2, 2, 3, 3, 3];
 const UX_HIGHLIGHT = [0, 1, 1, 2, 2, 2];
 
-function windowChrome(body, { screen = "Pipeline", statusPill = "" } = {}) {
-  const pill = statusPill
-    ? `<span class="wia-kw-working-pill">${statusPill}</span>`
-    : `<span class="wia-kw-working-pill">3 working</span>`;
+function uxWindowChrome(body, { screen = "Pipeline" } = {}) {
   return `<div class="wia-kw-scale-inner" style="width:${WIA_PANE_WIDTH}px">
-  <div class="wia-kw-window" role="group">
+  <div class="wia-kw-window wia-kw-window--ux" role="group">
+    <div class="wia-kw-bar" aria-hidden="true">
+      <span class="wia-kw-dot"></span><span class="wia-kw-dot"></span><span class="wia-kw-dot"></span>
+      <span class="wia-kw-bar-title">Kettlewick</span>
+    </div>
+    <div class="wia-kw-body">
+      <header class="wia-kw-topbar">
+        <div class="wia-kw-topbar-left">
+          <p class="wia-pane-screen-title">${screen}</p>
+          <p class="wia-kw-meta">Thu 10 Dec · 14:02</p>
+        </div>
+        <div class="wia-kw-topbar-actions wia-kw-topbar-actions--ux">
+          <button type="button" class="wia-ux-tool-btn" tabindex="-1">Filter</button>
+          <button type="button" class="wia-ux-tool-btn wia-ux-tool-btn--primary" tabindex="-1">New email</button>
+        </div>
+      </header>
+      ${body}
+    </div>
+  </div></div>`;
+}
+
+function axWindowChrome(body, { screen = "Pipeline", statusPill = "" } = {}) {
+  const pill = statusPill ? `<span class="wia-kw-working-pill">${statusPill}</span>` : "";
+  return `<div class="wia-kw-scale-inner" style="width:${WIA_PANE_WIDTH}px">
+  <div class="wia-kw-window wia-kw-window--ax" role="group">
     <div class="wia-kw-bar" aria-hidden="true">
       <span class="wia-kw-dot"></span><span class="wia-kw-dot"></span><span class="wia-kw-dot"></span>
       <span class="wia-kw-bar-title">Kettlewick</span>
@@ -151,8 +171,8 @@ function uxTable(highlightIdx, stepNum) {
       <span>${r.value}</span><span>${r.renewal}</span><span>${r.stage}</span>
     </div>`;
   }).join("");
-  const step = stepNum ?? 2;
-  return windowChrome(
+  const step = stepNum ?? 1;
+  return uxWindowChrome(
     `<div class="wia-table">${head}${rows}</div>
     <div class="wia-step-counter">
       <span>You: step ${step}</span>
@@ -165,7 +185,7 @@ function uxTable(highlightIdx, stepNum) {
 function axSession(momentId) {
   if (momentId === "brief") {
     const ax = AX_BY_MOMENT.brief;
-    return windowChrome(
+    return axWindowChrome(
       `<div class="wia-brief-card">
         <p class="wia-brief-goal">${ax.briefText}</p>
         <p class="wia-brief-scope"><span class="wia-scope-chip">${ax.scope}</span></p>
@@ -180,7 +200,7 @@ function axSession(momentId) {
   const start = ax.showStart
     ? `<button type="button" class="wia-start-btn" tabindex="-1">Start</button>`
     : "";
-  return windowChrome(
+  return axWindowChrome(
     `<div class="wia-plan-card">
       <p class="wia-plan-goal">${ax.goal}</p>
       ${steps}
@@ -203,47 +223,60 @@ const MEDIA_ICONS = {
   replay: `<svg class="v2-media-svg" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M7 2.2a4.8 4.8 0 1 1-4.1 2.3H3.5L6 7.2 8.5 4.7H6.7A3.2 3.2 0 1 0 7 10.2a3.2 3.2 0 0 0 2.2-.9l1.1 1.1A4.8 4.8 0 0 1 7 13a4.8 4.8 0 0 1 0-9.6V2.2z"/></svg>`,
 };
 
+function stepNum(i) {
+  return String(i + 1).padStart(2, "0");
+}
+
 export function initTwoFlows(root, data) {
   if (!root || !data) return;
   const moments = data.moments || [];
-  let idx = Math.max(0, moments.findIndex((m) => m.id === "plan"));
-  if (idx === -1) idx = 0;
+  let idx = 0;
+  const taskTitle = (data.task || "Prep Q1 renewals").trim();
 
   root.innerHTML = `
-    <div class="two-flows-controls">
-      <div class="moment-pills v2-segmented" role="tablist" aria-label="Moments"></div>
-      <button type="button" class="v2-btn v2-btn-primary v2-btn-media" data-play-pause aria-label="Play">
-        <span class="v2-media-icon" data-media-icon>${MEDIA_ICONS.play}</span>
-        <span data-media-label>Play</span>
-      </button>
-    </div>
-    <div class="two-flows-grid">
-      <div class="two-flows-pane">
-        <h3>Regular UX: you steer</h3>
-        <p class="pane-caption">Every change on screen follows something the person just did.</p>
-        <div class="two-flows-pane-card wia-pane-card" data-ux-pane></div>
+    <motion.div class="two-flows-block">
+      <p class="two-flows-kicker">Same task, two flows</p>
+      <div class="two-flows-task-hero">
+        <p class="two-flows-task-eyebrow">Task for both</p>
+        <p class="two-flows-task-title">${taskTitle}</p>
+      </motion.div>
+      <hr class="two-flows-rule" />
+      <div class="two-flows-pane-labels">
+        <p class="two-flows-pane-label">Regular UX: you steer every change</p>
+        <p class="two-flows-pane-label">AX: you delegate, supervise, and review</p>
       </div>
-      <div class="two-flows-pane">
-        <h3>AX: you delegate</h3>
-        <p class="pane-caption">They set the goal, check the plan, approve the risky parts and review the result.</p>
-        <div class="two-flows-pane-card wia-pane-card" data-ax-pane></div>
+      <motion.div class="two-flows-stepper-row">
+        <div class="two-flows-stepper" data-stepper role="tablist" aria-label="Moments"></div>
+        <button type="button" class="v2-btn v2-btn-primary v2-btn-media" data-play-pause aria-label="Play">
+          <span class="v2-media-icon" data-media-icon>${MEDIA_ICONS.play}</span>
+          <span data-media-label>Play</span>
+        </button>
+      </motion.div>
+      <div class="two-flows-grid">
+        <motion.div class="two-flows-pane">
+          <div class="two-flows-pane-card wia-pane-card" data-ux-pane></div>
+        </motion.div>
+        <motion.div class="two-flows-pane">
+          <div class="two-flows-pane-card wia-pane-card" data-ax-pane></div>
+        </motion.div>
+      </motion.div>
+      <div class="two-flows-timeline" data-timeline></div>
+      <div class="tl-legend-chips" aria-label="Timeline legend">
+        <span class="tl-chip tl-chip-you">you are working</span>
+        <span class="tl-chip tl-chip-agent">the agent works</span>
+        <span class="tl-chip tl-chip-person">a person is needed</span>
       </div>
-    </div>
-    <div class="two-flows-timeline" data-timeline></div>
-    <div class="tl-legend-chips" aria-label="Timeline legend">
-      <span class="tl-chip tl-chip-you">you are working</span>
-      <span class="tl-chip tl-chip-agent">the agent works</span>
-      <span class="tl-chip tl-chip-person">a person is needed</span>
-    </div>`;
+    </motion.div>`.replace(/motion\.div/g, "div");
 
-  const pills = root.querySelector(".moment-pills");
+  const stepper = root.querySelector("[data-stepper]");
   moments.forEach((m, i) => {
     const b = document.createElement("button");
     b.type = "button";
     b.role = "tab";
-    b.textContent = m.label;
+    b.className = "two-flows-step";
     b.dataset.i = String(i);
-    pills.appendChild(b);
+    b.innerHTML = `<span class="two-flows-step-num">${stepNum(i)}</span><span class="two-flows-step-text">${m.label}</span>`;
+    stepper.appendChild(b);
   });
 
   const uxPane = root.querySelector("[data-ux-pane]");
@@ -274,11 +307,11 @@ export function initTwoFlows(root, data) {
 
   const render = () => {
     const m = moments[idx] || moments[0];
-    pills.querySelectorAll("button").forEach((b, i) => {
+    stepper.querySelectorAll(".two-flows-step").forEach((b, i) => {
       b.setAttribute("aria-selected", i === idx ? "true" : "false");
     });
-    const hi = UX_HIGHLIGHT[Math.min(idx, UX_HIGHLIGHT.length - 1)] ?? 1;
-    const step = UX_STEP[Math.min(idx, UX_STEP.length - 1)] ?? 2;
+    const hi = UX_HIGHLIGHT[Math.min(idx, UX_HIGHLIGHT.length - 1)] ?? 0;
+    const step = UX_STEP[Math.min(idx, UX_STEP.length - 1)] ?? 1;
     uxPane.innerHTML = uxTable(hi, step);
     axPane.innerHTML = axSession(m.id);
     layoutWiaPaneScale(uxPane);
@@ -294,8 +327,8 @@ export function initTwoFlows(root, data) {
     }
   };
 
-  pills.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-i]");
+  stepper.addEventListener("click", (e) => {
+    const b = e.target.closest(".two-flows-step");
     if (!b) return;
     stopPlay();
     idx = Number(b.dataset.i);
@@ -332,7 +365,7 @@ export function initTwoFlows(root, data) {
   });
 
   root.addEventListener("focusin", (e) => {
-    if (e.target.closest(".moment-pills")) stopPlay();
+    if (e.target.closest("[data-stepper]")) stopPlay();
   });
 
   render();

@@ -51,7 +51,7 @@
       "id": "identity",
       "layout": "statement",
       "title": "Who is this agent, where is it working",
-      "statement": "Edited by Research agent, on behalf of Ana Kim · View session",
+      "statement": "Edited by Research agent, on behalf of Ana Kim \u00b7 View session",
       "paragraphs": [
         "The hexagon mark appears only on agents. Attribution stays in order on the assignee line and in live presence while the agent works the row.",
         "Quarry Bay shows Research agent as assignee with Needs input, distinct from Ana's avatar on the deal owner slot."
@@ -109,19 +109,12 @@
       ],
       "states": "Working here, Idle, Waiting for someone, Finished.",
       "copy_examples": [
-        "Attribution: \"Edited by Docs agent, on behalf of Ana Kim · View session\"",
+        "Attribution: \"Edited by Docs agent, on behalf of Ana Kim \u00b7 View session\"",
         "Presence tooltip: \"Docs agent is editing this section\"",
-        "Assignee: \"Docs agent · Needs input\"",
+        "Assignee: \"Docs agent \u00b7 Needs input\"",
         "Marker popover: \"Written by Docs agent from 3 sources. Check before publishing.\"",
         "Source line: \"Based on: Pricing sheet (Dec 2026), Support macro #12\""
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d8",
-      "slot": "identity",
-      "panel": "anatomy",
-      "heading": "Anatomy on the account page"
     }
   ]
 }

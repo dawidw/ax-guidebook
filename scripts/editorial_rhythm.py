@@ -1,6 +1,7 @@
 """Editorial spacing + typography helpers for narrative pages."""
 from __future__ import annotations
 
+import html as html_lib
 import re
 from typing import Any
 
@@ -38,21 +39,77 @@ def statement_size_class(text: str) -> str:
 
 
 def statement_two_tone_html(text: str, md_inline_fn) -> str:
+    """Grey lead-in + white emphasis; keep spaces before/after **markers**."""
     if "**" not in text:
         return md_inline_fn(text.strip())
     parts = re.split(r"\*\*([^*]+)\*\*", text)
     out: list[str] = []
+    last_ix = len(parts) - 1
     for i, part in enumerate(parts):
-        if not part:
+        if not part and i not in (0, last_ix):
             continue
-        chunk = md_inline_fn(part.strip()) if part.strip() else ""
-        if not chunk:
-            continue
+        if i == 0:
+            part = part.lstrip("\n\r\t ")
+        if i == last_ix:
+            part = part.rstrip("\n\r\t ")
         if i % 2 == 1:
+            inner = part.strip()
+            if not inner:
+                continue
+            chunk = md_inline_fn(inner)
             out.append(f'<span class="editorial-tone-em">{chunk}</span>')
         else:
+            if not part:
+                continue
+            chunk = md_inline_fn(part)
+            if not chunk:
+                continue
             out.append(f'<span class="editorial-tone-rest">{chunk}</span>')
     return "".join(out)
+
+
+_WORD_GLUE_RE = re.compile(
+    r'<span class="editorial-tone-rest">([^<]*)</span><span class="editorial-tone-em">',
+)
+
+
+def two_tone_spacing_errors(html: str, *, source: str = "") -> list[str]:
+    """Detect missing space between tone-rest and tone-em (e.g. belegible)."""
+    errors: list[str] = []
+    prefix = f"{source}: " if source else ""
+    for m in _WORD_GLUE_RE.finditer(html):
+        tail = html_lib.unescape(m.group(1))
+        if tail and tail[-1].isalnum():
+            errors.append(f"{prefix}two-tone missing space before emphasis ({tail[-12:]!r}…)")
+    em_rest = re.compile(
+        r'<span class="editorial-tone-em">([^<]*)</span><span class="editorial-tone-rest">([^<]*)',
+    )
+    for m in em_rest.finditer(html):
+        em_tail = html_lib.unescape(m.group(1))
+        rest_head = html_lib.unescape(m.group(2))
+        if em_tail and rest_head and em_tail[-1].isalnum() and rest_head[0].isalnum():
+            errors.append(f"{prefix}two-tone missing space after emphasis")
+    return errors
+
+
+def selfcheck_two_tone_renderer() -> list[str]:
+    errors: list[str] = []
+
+    def plain(html: str) -> str:
+        t = re.sub(r"<[^>]+>", "", html)
+        return html_lib.unescape(t)
+
+    cases = [
+        ("People need agents to be **legible**.", "be legible"),
+        ('Closer to **briefing** a colleague', "to briefing a"),
+    ]
+    for raw, needle in cases:
+        html = statement_two_tone_html(raw, lambda s: s)
+        flat = plain(html)
+        if needle not in flat:
+            errors.append(f"two-tone selfcheck: {needle!r} not in {flat!r}")
+        errors.extend(two_tone_spacing_errors(html, source="selfcheck"))
+    return errors
 
 
 FIGURE_RE = re.compile(

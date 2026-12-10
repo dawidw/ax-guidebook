@@ -99,13 +99,6 @@
         "Receipt: \"Task received. Docs agent is reading 6 files. Follow along in Tasks.\"",
         "Rejected: \"This agent can't send email. Pick an agent with email access, or remove that step.\""
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d1",
-      "slot": "delegate",
-      "panel": "anatomy",
-      "heading": "Anatomy in the demo"
     }
   ]
 }

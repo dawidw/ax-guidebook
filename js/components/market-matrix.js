@@ -2,9 +2,25 @@ import { SYSTEMS } from "../systems.js";
 
 export function initMarketMatrix(root) {
   if (!root) return;
-  const deepCount = SYSTEMS.filter((s) => s.deep).length;
+  const total = SYSTEMS.length;
+  const deep = SYSTEMS.filter((s) => s.deep);
+  const docs = SYSTEMS.filter((s) => s.hasMcp || s.hasLlms);
+  const deepCount = deep.length;
+  const docsCount = docs.length;
+
   root.innerHTML = `
-    <div class="market-dots" aria-label="17 systems">${SYSTEMS.map((s, i) => `<button type="button" class="market-dot" data-i="${i}" title="${s.name}"></button>`).join("")}</div>
+    <div class="market-summary" aria-label="Summary of ${total} design systems checked">
+      <motion.div class="market-summary-row">
+        <p class="market-summary-metric"><span class="market-summary-num">${deepCount}</span><span class="market-summary-of">of ${total}</span></p>
+        <p class="market-summary-label">go deep on agent patterns</p>
+        <ul class="market-summary-names">${deep.map((s) => `<li>${s.name}</li>`).join("")}</ul>
+      </motion.div>
+      <motion.div class="market-summary-row">
+        <p class="market-summary-metric"><span class="market-summary-num">${docsCount}</span><span class="market-summary-of">of ${total}</span></p>
+        <p class="market-summary-label">give coding agents access to docs</p>
+        <p class="market-summary-hint">MCP, llms.txt, or Markdown on the official site</p>
+      </motion.div>
+    </div>
     <div class="market-filters">
       <input type="search" class="kw-field" placeholder="Search systems" data-search />
       <button type="button" class="filter-btn" data-f="all" aria-pressed="true">All</button>
@@ -14,7 +30,10 @@ export function initMarketMatrix(root) {
     <div class="table-wrap"><table class="data-table market-table" data-sortable><thead><tr>
       <th scope="col" data-sort="name">System</th><th scope="col" data-sort="owner">Owner</th><th scope="col" data-sort="deep">Agent patterns</th><th scope="col" data-sort="docs">Docs for agents</th>
     </tr></thead><tbody data-rows></tbody></table></div>
-    <p class="kw-muted">${deepCount} deep on agent patterns in this sample. Checked 10 December 2026.</p>`;
+    <p class="kw-muted">Checked ${total} systems on official sites, 10 December 2026.</p>`.replace(
+    /motion\.div/g,
+    "div"
+  );
 
   const tbody = root.querySelector("[data-rows]");
   let sortKey = "name";

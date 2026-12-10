@@ -143,13 +143,6 @@
         "Docs agent needs you: 1 question",
         "3 agents working. None need you."
       ]
-    },
-    {
-      "type": "inspector",
-      "demo": "d3",
-      "slot": "background",
-      "panel": "anatomy",
-      "heading": "Anatomy in the session panel"
     }
   ]
 }
