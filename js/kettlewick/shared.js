@@ -44,8 +44,25 @@ export function el(tag, className, html) {
   return n;
 }
 
+export function initials(name) {
+  return name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
 export function agentHex(size = 16) {
-  return `<span class="kw-agent-hex" style="width:${size}px;height:${size}px" aria-hidden="true"><svg viewBox="0 0 16 16" width="${size}" height="${size}"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>`;
+  return `<span class="kw-agent-hex" aria-hidden="true"><svg viewBox="0 0 16 16" width="${size}" height="${size}"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>`;
+}
+
+export function avatarPerson(name, size = "md") {
+  return `<span class="kw-avatar kw-avatar-${size}" title="${name}">${initials(name)}</span>`;
+}
+
+export function avatarAgent(size = "md") {
+  return `<span class="kw-avatar kw-avatar-agent kw-avatar-${size}" aria-hidden="true">${agentHex(14)}</span>`;
 }
 
 const GLYPHS = {
@@ -71,35 +88,92 @@ const GLYPHS = {
 };
 
 export function stateBadge(stateId, label) {
-  const meta = STATES.find((s) => s.id === stateId) || { person: false };
+  const meta = STATES.find((s) => s.id === stateId) || { person: false, label: stateId };
   const person = meta.person;
-  const text = label || meta.label || stateId;
+  const text = label || meta.label;
   const g = GLYPHS[stateId] || GLYPHS.working;
   return `<span class="kw-state${person ? " is-person" : ""}"><svg viewBox="0 0 14 14" aria-hidden="true">${g}</svg><span>${text}</span></span>`;
 }
 
-export function shell(inner, { wide = true, sidebar = true, title = "Pipeline" } = {}) {
-  if (!sidebar) {
-    return `<div class="kw-shell-nosidebar kw-main">${inner}</div>`;
-  }
-  return `<div class="kw-shell${wide ? " kw-wide" : ""}">
-    <aside class="kw-side" aria-hidden="true">
-      <div class="kw-wordmark">Kettlewick</div>
-      <span class="kw-nav-item is-active">Pipeline</span>
-      <span class="kw-nav-item">Contacts</span>
-      <span class="kw-nav-item">Inbox</span>
-      <span class="kw-nav-item">Agents</span>
-    </aside>
-    <div class="kw-main">
-      <div class="kw-topbar">
-        <strong>${title}</strong>
-        <div class="kw-row">
-          ${agentHex()}<span class="kw-muted">3 working</span>
-          <button type="button" class="kw-btn kw-btn-primary" data-kw-delegate>Delegate</button>
-        </div>
-      </div>
-      ${inner}
+export function stageChip(label) {
+  return `<span class="kw-stage-chip">${label}</span>`;
+}
+
+export function dealCard({ company, value, stage, status, mono, agentNote }) {
+  return `<article class="kw-deal-card">
+    <span class="kw-deal-monogram">${mono}</span>
+    <div class="kw-deal-body">
+      <p class="kw-deal-name">${company}</p>
+      <p class="kw-deal-meta"><span class="kw-deal-value">${value}</span> · Ren 15 Jan · ${stageChip(stage)}</p>
+      ${agentNote ? `<p class="kw-deal-agent">${agentHex(12)} ${agentNote}</p>` : ""}
+      ${status ? `<p class="kw-deal-status">${status}</p>` : ""}
     </div>
+    <span class="kw-deal-owner">${avatarPerson("Ana Kim", "sm")}</span>
+  </article>`;
+}
+
+export function pipelineKanban(cards) {
+  const cols = [
+    { name: "Upcoming", items: cards?.upcoming || [] },
+    { name: "Contacted", items: cards?.contacted || [] },
+    { name: "Negotiating", items: cards?.negotiating || [] },
+  ];
+  return `<div class="kw-pipeline" aria-hidden="true">${cols
+    .map(
+      (c) => `<div class="kw-pipeline-col"><span class="kw-pipeline-label">${c.name}</span>${c.items.join("")}</div>`
+    )
+    .join("")}</div>`;
+}
+
+export function shell(inner, opts = {}) {
+  const screenTitle = opts.screen || opts.title || "Pipeline";
+  const agentsActive = opts.screen === "Agents" || opts.screen === "Session" || opts.screen === "Agents session";
+  const nav = [
+    ["Home", false],
+    ["Pipeline", screenTitle === "Pipeline"],
+    ["Contacts", screenTitle.includes("Quarry") || screenTitle === "Deal detail"],
+    ["Inbox", screenTitle === "Review" || screenTitle === "Activity"],
+    ["Agents", agentsActive],
+  ];
+  const navHtml = nav
+    .map(([label, on]) => `<span class="kw-nav-item${on ? " is-active" : ""}">${label}</span>`)
+    .join("");
+  return `<div class="kw-window">
+    <div class="kw-window-bar" aria-hidden="true"><span></span><span></span><span></span><span class="kw-window-title">Kettlewick</span></div>
+    <div class="kw-shell">
+      <aside class="kw-side">
+        <div class="kw-wordmark">Kettlewick</div>
+        <nav class="kw-nav">${navHtml}</nav>
+        <p class="kw-side-foot">Fernlight · 380 accounts</p>
+      </aside>
+      <div class="kw-main">
+        <header class="kw-topbar">
+          <div class="kw-topbar-left">
+            <h3 class="kw-screen-title">${screenTitle}</h3>
+            <p class="kw-topbar-sub">Thu 10 Dec · 14:02 ${avatarPerson("Ana Kim", "sm")}</p>
+          </div>
+          <div class="kw-topbar-actions">
+            <span class="kw-presence">${agentHex()}<span class="kw-muted">3 working</span></span>
+            <button type="button" class="kw-btn kw-btn-primary">Delegate</button>
+          </div>
+        </header>
+        <div class="kw-main-body">${inner}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+export function docsShell(inner) {
+  return `<div class="kw-window kw-window-docs">
+    <div class="kw-window-bar" aria-hidden="true"><span></span><span></span><span></span><span class="kw-window-title">Kettlewick DS</span></div>
+    <div class="kw-docs-shell">${inner}</div>
+  </div>`;
+}
+
+export function doDont(dontHtml, doHtml) {
+  return `<div class="kw-compare" role="group" aria-label="Do and don't comparison">
+    <div class="kw-compare-col kw-dont"><p class="kw-compare-label">Don't</p><div class="kw-compare-inner">${dontHtml}</div></div>
+    <div class="kw-compare-col kw-do"><p class="kw-compare-label">Do</p><div class="kw-compare-inner">${doHtml}</div></div>
   </div>`;
 }
 
@@ -110,32 +184,51 @@ export function mountDemoBlock(article, demoId, title, note, mountFn, { proposal
   h.id = `demo-${demoId}-title`;
   block.appendChild(h);
   if (proposal) {
-    const lab = el("span", "label proposal", "Proposal");
+    const badge = el("span", "kw-label-proposal", "Proposal");
     h.appendChild(document.createTextNode(" "));
-    h.appendChild(lab);
+    h.appendChild(badge);
   }
-  if (note) {
-    const p = el("p", "kw-demo-note", note);
-    block.appendChild(p);
-  }
+  if (note) block.appendChild(el("p", "kw-demo-note", note));
+
+  const controls = el("div", "kw-demo-controls");
+  const compactBtn = el("button", "kw-btn kw-btn-ghost", "Compact 358px");
+  compactBtn.type = "button";
+  compactBtn.setAttribute("aria-pressed", "false");
+  controls.appendChild(compactBtn);
+  block.appendChild(controls);
+
   const sr = el("p", "kw-demo-sr");
   block.appendChild(sr);
   const wrap = el("div", "kw-stage-wrap");
-  const stage = el("div", `kw-stage kw-wide`);
-  stage.dataset.demoPoster = demoId;
+  const stage = el("div", "kw-stage kw-size-wide");
+  stage.dataset.demoId = demoId;
   wrap.appendChild(stage);
   block.appendChild(wrap);
   const live = el("div", "kw-demo-sr");
   live.setAttribute("aria-live", "polite");
   block.appendChild(live);
-  article.appendChild(block);
-  syncStageTheme(stage);
-  const api = mountFn(stage, { live, sr });
-  if (api?.describe) sr.textContent = api.describe;
-  return block;
-}
 
-export function posterOnly(stage, html) {
-  stage.innerHTML = html;
-  stage.dataset.poster = "1";
+  syncStageTheme(stage);
+
+  let mountApi = null;
+  const rerender = () => {
+    syncStageTheme(stage);
+    mountApi = mountFn(stage, {
+      live,
+      sr,
+      compact: wrap.classList.contains("is-compact"),
+      rerender,
+    });
+    if (mountApi?.describe) sr.textContent = mountApi.describe;
+  };
+
+  compactBtn.addEventListener("click", () => {
+    const on = wrap.classList.toggle("is-compact");
+    compactBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    rerender();
+  });
+
+  article.appendChild(block);
+  rerender();
+  return block;
 }

@@ -1,55 +1,97 @@
 import {
   agentHex,
-  el,
-  mountDemoBlock,
-  pageTheme,
-  posterOnly,
+  avatarAgent,
+  avatarPerson,
+  dealCard,
+  doDont,
+  docsShell,
+  pipelineKanban,
   reducedMotion,
   shell,
   stateBadge,
   STATES,
   syncStageTheme,
+  mountDemoBlock,
 } from "../kettlewick/shared.js";
 
-function toolbar(stage, states, onPick, current) {
-  const bar = el("div", "kw-demo-toolbar");
-  states.forEach((s) => {
-    const b = el("button", "kw-btn kw-btn-ghost", s.label);
-    b.type = "button";
-    b.dataset.state = s.id;
-    b.setAttribute("aria-pressed", s.id === current ? "true" : "false");
-    b.addEventListener("click", () => onPick(s.id));
-    bar.appendChild(b);
-  });
-  return bar;
-}
-
-function wrapStage(stage, inner, classes = "") {
-  stage.className = `kw-stage kw-wide ${classes}`.trim();
+function paint(stage, html) {
+  stage.className = "kw-stage kw-size-wide";
   syncStageTheme(stage);
-  stage.innerHTML = inner;
-  return stage;
+  stage.innerHTML = html;
 }
 
-/* D4 Approval ladder */
+const PIPE_CARDS = pipelineKanban({
+  upcoming: [
+    dealCard({
+      company: "Alder & Finch",
+      value: "$42k",
+      stage: "Upcoming",
+      mono: "AF",
+      agentNote: "Reading history (3 of 24)",
+    }),
+    dealCard({ company: "Marlow Row", value: "$31k", stage: "Upcoming", mono: "MR", status: "Waiting for billing." }),
+  ],
+  contacted: [dealCard({ company: "Quarry Bay Foods", value: "$56k", stage: "Contacted", mono: "QB" })],
+  negotiating: [dealCard({ company: "Pellam Studio", value: "$28k", stage: "Negotiating", mono: "PS" })],
+});
+
 export function mountD4(stage, { live } = {}) {
-  let rung = "2";
   const render = () => {
-    const r0 = `<motion style="padding:12px;color:var(--kw-muted);font-size:12px"><h5 style="margin:0 0 8px;font-size:11px;color:var(--kw-muted)">Rung 0</h5><ul class="kw-trace" style="margin:0"><li>Read 6 emails from Alder & Finch</li></ul><p class="kw-muted" style="margin:8px 0 0">No card. Logged in the trace only.</p></div>`;
-    const r1 = `<div class="kw-card kw-ladder-rung"><h5>Rung 1</h5><p><strong>Allow Cleanup agent to edit contact fields?</strong></p><p class="kw-muted">It needs to fill 14 empty job titles.</p><div class="kw-row" style="margin-top:10px"><button type="button" class="kw-btn" data-r1="once">Just this time</button><button type="button" class="kw-btn kw-btn-person" data-r1="task">For this task</button><button type="button" class="kw-btn" data-r1="always">Always</button></div><p class="kw-trace" data-record hidden></p></span>`;
-    const r2 = `<div class="kw-card kw-ladder-rung"><h5>Rung 2</h5><p><strong>Send renewal email to Alder & Finch</strong></p><div class="kw-email-preview"><motion>Subject: Renewal on 15 Jan</motion><br/>Hi team, Fernlight renewal is coming up...</div><p class="kw-muted">Renewal is on 15 Jan and there was no contact in 60 days.</p><p class="kw-muted">It goes out immediately. Sent email can't be unsent.</p><motion class="kw-row"><button type="button" class="kw-btn kw-btn-person" data-send>Send email</button><button type="button" class="kw-btn" data-edit>Edit</button><button type="button" class="kw-btn" data-reject>Reject</button></div><p class="kw-trace" data-record hidden></p></div>`;
-    const r3 = `<header class="kw-card kw-ladder-rung"><h5>Rung 3</h5><p><strong>Delete 31 old contact records</strong></p><motion class="kw-muted">3 rows shown, +28 more. Can't be undone.</motion><label class="kw-muted">Type 31 contacts to confirm</label><input class="kw-field" type="text" data-confirm placeholder="31 contacts" style="margin:8px 0"/><button type="button" class="kw-btn kw-btn-person" data-delete disabled>Delete 31 contacts</button></div>`;
-    wrapStage(
-      stage,
-      shell(
-        `<p class="kw-muted" style="margin-bottom:8px">How bad if wrong? How hard to undo?</p><div class="kw-ladder">${r0}${r1}${r2}${r3}</motion>`,
-        { title: "Agents session" }
-      )
-    );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
+    const ladder = `
+      <div class="kw-session-block">
+        <div class="kw-session-meta">${stateBadge("waiting")}<span class="kw-muted">Cleanup agent · Merge duplicate contacts</span></div>
+        <p class="kw-ladder-axis">How bad if wrong? How hard to undo?</p>
+        <div class="kw-ladder">
+          <article class="kw-ladder-rung kw-rung-0 kw-card kw-card-flat">
+            <h5>Rung 0</h5>
+            <div class="kw-rung-silent">
+              <p class="kw-muted">Just do it. No card.</p>
+              <ul class="kw-trace"><li>Read 6 emails from Alder & Finch</li></ul>
+            </div>
+          </article>
+          <article class="kw-ladder-rung kw-rung-1 kw-card">
+            <h5>Rung 1</h5>
+            <p><strong>Allow Cleanup agent to edit contact fields?</strong></p>
+            <p class="kw-muted">It needs to fill 14 empty job titles.</p>
+            <div class="kw-row" style="margin-top:auto;padding-top:10px">
+              <button type="button" class="kw-btn" data-r1="once">Just this time</button>
+              <button type="button" class="kw-btn kw-btn-person" data-r1="task">For this task</button>
+              <button type="button" class="kw-btn" data-r1="always">Always</button>
+            </div>
+            <p class="kw-trace" data-record-r1 hidden></p>
+          </article>
+          <article class="kw-ladder-rung kw-rung-2 kw-card">
+            <h5>Rung 2</h5>
+            <p><strong>Send renewal email to Alder & Finch</strong></p>
+            <div class="kw-email-preview"><strong>Subject:</strong> Renewal on 15 Jan<br/>Hi team, Fernlight renewal is coming up...</div>
+            <p class="kw-muted">Renewal is on 15 Jan and there was no contact in 60 days.</p>
+            <p class="kw-muted">It goes out immediately. Sent email can't be unsent.</p>
+            <div class="kw-row" style="margin-top:auto">
+              <button type="button" class="kw-btn kw-btn-person" data-send>Send email</button>
+              <button type="button" class="kw-btn" data-edit>Edit</button>
+              <button type="button" class="kw-btn" data-reject>Reject</button>
+            </div>
+            <p class="kw-trace" data-record-r2 hidden></p>
+          </article>
+          <article class="kw-ladder-rung kw-rung-3 kw-card">
+            <h5>Rung 3</h5>
+            <p><strong>Delete 31 old contact records</strong></p>
+            <ul class="kw-diff-list"><li>Dana Whitlock (merged)</li><li>Jordan Lee (merged)</li><li>Priya Nair (merged)</li></ul>
+            <p class="kw-muted">+28 more. Can't be undone.</p>
+            <label class="kw-field-label">Type 31 contacts to confirm</label>
+            <input class="kw-field" type="text" data-confirm placeholder="31 contacts" />
+            <button type="button" class="kw-btn kw-btn-person" data-delete disabled style="margin-top:8px">Delete 31 contacts</button>
+          </article>
+        </div>
+        ${doDont(
+          `<div class="kw-card kw-card-flat"><p><strong>Delete 31 contacts?</strong></p><p class="kw-muted">Same OK / Cancel on every action.</p><div class="kw-row"><button type="button" class="kw-btn" disabled>OK</button><button type="button" class="kw-btn" disabled>Cancel</button></div></div>`,
+          `<p class="kw-muted">Four friction levels: trace only, scoped trust chips, preview card, typed confirmation.</p>`
+        )}
+      </div>`;
+    paint(stage, shell(ladder, { title: "Agents session" }));
 
     stage.querySelector("[data-r1=task]")?.addEventListener("click", () => {
-      const rec = stage.querySelector("[data-r1=task]")?.closest(".kw-card")?.querySelector("[data-record]");
+      const rec = stage.querySelector("[data-record-r1]");
       if (rec) {
         rec.hidden = false;
         rec.textContent = "Ana Kim allowed: edit contact fields for this task.";
@@ -57,7 +99,7 @@ export function mountD4(stage, { live } = {}) {
       live.textContent = "Rung 1: scoped trust granted for this task.";
     });
     stage.querySelector("[data-send]")?.addEventListener("click", () => {
-      const rec = stage.querySelector("[data-send]")?.closest(".kw-card")?.querySelector("[data-record]");
+      const rec = stage.querySelector("[data-record-r2]");
       if (rec) {
         rec.hidden = false;
         rec.textContent = "Ana Kim approved: sent email to Alder & Finch · 14:02";
@@ -77,10 +119,11 @@ export function mountD4(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Four approval rungs from silent trace to typed confirmation, all in Kettlewick gray with blue only when you must act." };
+  return {
+    describe: "Four approval rungs side by side: silent trace, scoped trust, preview, typed confirmation.",
+  };
 }
 
-/* D12 State vocabulary */
 export function mountD12(stage, { live } = {}) {
   let idx = 4;
   const order = ["queued", "planning", "waiting", "working", "needs", "working", "review", "completed"];
@@ -91,25 +134,24 @@ export function mountD12(stage, { live } = {}) {
       (s) =>
         `<button type="button" class="${s.id === sid ? "is-active" : ""}${s.person ? " is-person" : ""}" data-state="${s.id}">${stateBadge(s.id, s.label)}</button>`
     ).join("");
-    wrapStage(
+    paint(
       stage,
       shell(
         `<div class="kw-glossary">
           <aside class="kw-glossary-rail">${rail}</aside>
           <div class="kw-card">
-            <p><strong>Prep Q1 renewals</strong> · Research agent</p>
+            <p><strong>Prep Q1 renewals</strong> · Research agent ${avatarAgent("sm")}</p>
             <p>${stateBadge(sid)}</p>
-            <p>Who acts next: <strong style="color:var(--kw-person)">${st.person ? "You" : "Agent"}</strong> ${st.person ? "🔔" : ""}</p>
-            <motion class="kw-row" style="margin-top:10px">
+            <p>Who acts next: <strong class="${st.person ? "kw-person-em" : ""}">${st.person ? "You" : "Agent"}</strong></p>
+            <div class="kw-row" style="margin-top:12px">
               <button type="button" class="kw-btn" data-prev>Previous state</button>
               <button type="button" class="kw-btn kw-btn-person" data-next>Next state</button>
-            </motion>
+            </div>
           </div>
         </div>`,
         { title: "Agents" }
       )
     );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
     stage.querySelectorAll(".kw-glossary-rail button").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.state;
@@ -137,10 +179,9 @@ export function mountD12(stage, { live } = {}) {
     }, 3500);
     stage.addEventListener("focusin", () => clearInterval(timer), { once: true });
   }
-  return { describe: "Eleven shared state names; blue and the bell appear only when a person acts next." };
+  return { describe: "Eleven shared state names; blue appears only when a person acts next." };
 }
 
-/* D5 Review queue */
 export function mountD5(stage, { live } = {}) {
   const items = [
     { flag: true, note: "Not sure: the contact left the company in October.", account: "Hollin Dental" },
@@ -149,7 +190,7 @@ export function mountD5(stage, { live } = {}) {
     { flag: false, account: "Pellam Studio" },
   ];
   let i = 0;
-  let reviewed = 0;
+  let reviewed = 2;
   const render = () => {
     const cur = items[i % items.length];
     const rail = items
@@ -158,42 +199,43 @@ export function mountD5(stage, { live } = {}) {
           `<div class="${it.flag ? "flagged" : ""}">${j + 1}. ${it.account}${it.flag ? " · flagged" : ""}</div>`
       )
       .join("");
-    const batchDisabled = reviewed < 2;
-    wrapStage(
+    const batchDisabled = reviewed < 9;
+    paint(
       stage,
       shell(
-        `<motion style="margin-bottom:8px"><strong>18 drafted renewal emails. 3 flagged for your attention.</strong></motion>
+        `<p style="margin:0 0 10px;font-weight:600">18 drafted renewal emails. 3 flagged for your attention.</p>
         <div class="kw-queue-layout">
           <div class="kw-queue-rail">${rail}</div>
           <div class="kw-card">
-            ${cur.flag ? `<p style="color:var(--kw-person)">${cur.note}</p>` : ""}
+            ${cur.flag ? `<p style="color:var(--kw-person);font-weight:600">${cur.note}</p>` : ""}
             <p class="kw-muted">Based on: renewal terms, last 3 emails, health summary</p>
-            <motion class="kw-email-preview">Draft to ${cur.account}...</motion>
+            <div class="kw-email-preview"><strong>Draft to ${cur.account}</strong><br/>Hi, your Fernlight renewal is coming up on 15 Jan...</div>
             <p>Progress: <strong>${reviewed} of 18 reviewed</strong></p>
             <p class="kw-row">Approve <span class="kw-kbd" data-k="ret">Return</span> Edit <span class="kw-kbd" data-k="e">E</span> Skip <span class="kw-kbd" data-k="s">S</span></p>
             <button type="button" class="kw-btn" data-batch ${batchDisabled ? "disabled" : ""}>Approve remaining 9 unflagged</button>
           </div>
-        </div>`,
+        </div>
+        ${doDont(
+          `<div class="kw-card"><p class="kw-muted">Modal per email. Approve all enabled at 0 reviewed.</p><button type="button" class="kw-btn" disabled>Approve all</button></div>`,
+          `<p class="kw-muted">One queue, flagged first, keyboard flow, batch after review.</p>`
+        )}`,
         { title: "Review" }
       )
     );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
   };
   render();
   const onKey = (e) => {
-    if (!stage.closest(".kw-demo-block")?.contains(document.activeElement) && document.activeElement !== document.body) return;
-    const key = e.key.toLowerCase();
-    if (key === "enter") {
+    if (e.key.toLowerCase() === "enter") {
       e.preventDefault();
       stage.querySelector('[data-k="ret"]')?.classList.add("is-lit");
       reviewed += 1;
       i += 1;
       live.textContent = `Approved item. ${reviewed} of 18 reviewed.`;
       render();
-    } else if (key === "e") {
+    } else if (e.key.toLowerCase() === "e") {
       live.textContent = "Edit mode for current draft.";
       stage.querySelector('[data-k="e"]')?.classList.add("is-lit");
-    } else if (key === "s") {
+    } else if (e.key.toLowerCase() === "s") {
       reviewed += 1;
       i += 1;
       live.textContent = "Skipped item, kept as draft.";
@@ -203,33 +245,35 @@ export function mountD5(stage, { live } = {}) {
   window.addEventListener("keydown", onKey);
   stage.tabIndex = 0;
   return {
-    describe: "Review queue with flagged items first, keyboard shortcuts, and batch approve locked until you have reviewed enough.",
+    describe: "Review queue with flagged items first, keyboard shortcuts, batch approve locked until enough review.",
     destroy: () => window.removeEventListener("keydown", onKey),
   };
 }
 
-/* D6 Revert log */
 export function mountD6(stage, { live } = {}) {
   let reverted = false;
   const render = () => {
-    wrapStage(
+    paint(
       stage,
       shell(
-        `<motion class="kw-card">
-          <p><strong>Cleanup agent · Merge duplicate contacts</strong> · started by Ana Kim · Today 14:02</p>
-          <ul style="padding-left:18px;font-size:12px">
+        `<div class="kw-card">
+          <p><strong>Cleanup agent</strong> ${agentHex()} · Merge duplicate contacts · started by Ana Kim · Today 14:02</p>
+          <ul style="padding-left:18px;font-size:12px;margin:12px 0">
             <li>Merged Dana Whitlock into Dana Whitlock-Ames · Alder & Finch ${reverted ? "· Reverted" : ""}</li>
             <li>Filled job title: Head of Ops · Pellam Studio ${reverted ? "· Reverted" : ""}</li>
             <li style="color:var(--kw-person)">Quarry Bay Foods: edited by Tom Reyes after this run. Conflict.</li>
             <li class="kw-muted">Renewal email sent to Orchard Line. Can't be unsent.</li>
           </ul>
           <button type="button" class="kw-btn kw-btn-person" data-revert>${reverted ? "Reverted 30 of 31" : "Revert 30 of 31 changes"}</button>
-          ${reverted ? '<p class="kw-muted">Ana Kim reverted 30 changes · Fri 09:02. 1 skipped because of a newer edit.</p>' : ""}
-        </div>`,
+          ${reverted ? '<p class="kw-muted" style="margin-top:10px">Ana Kim reverted 30 changes · Fri 09:02. 1 skipped because of a newer edit.</p>' : ""}
+        </div>
+        ${doDont(
+          `<button type="button" class="kw-btn" disabled>Undo all</button><p class="kw-muted">Claims to restore sent emails.</p>`,
+          `<p class="kw-muted">Honest irreversible rows and conflict skip.</p>`
+        )}`,
         { title: "Activity" }
       )
     );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
     stage.querySelector("[data-revert]")?.addEventListener("click", () => {
       if (!reverted) {
         reverted = true;
@@ -239,29 +283,31 @@ export function mountD6(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Revert log with conflict row and irreversible sent email; revert run keeps honest limits." };
+  return { describe: "Revert log with conflict row and irreversible sent email." };
 }
 
-/* D10b Conflict */
 export function mountD10b(stage, { live } = {}) {
   let resolved = false;
   const render = () => {
-    wrapStage(
+    paint(
       stage,
       shell(
         `<div class="kw-card">
           <p><strong>Cleanup agent and Tom Reyes both changed the primary contact on Quarry Bay Foods.</strong></p>
-          <motion class="kw-row" style="align-items:stretch;margin:10px 0">
-            <motion class="kw-card" style="flex:1"><p class="kw-muted">Tom Reyes · 14:31</p><p>Priya Nair</p></div>
-            <div class="kw-card" style="flex:1"><p class="kw-muted">Cleanup agent · 14:32</p><p>Dana Whitlock-Ames</p></span>
-          </motion>
-          ${resolved ? "<p class=\"kw-muted\">Kept Tom Reyes version.</p>" : '<div class="kw-row"><button type="button" class="kw-btn kw-btn-person" data-keep-tom>Keep Tom\'s</button><button type="button" class="kw-btn" data-keep-agent>Keep agent\'s</button><button type="button" class="kw-btn">Compare</button></div>'}
-          <p class="kw-muted" style="margin-top:8px">People win by default.</p>
-        </motion>`,
-        { title: "Quarry Bay Foods", sidebar: true }
+          <div class="kw-row" style="align-items:stretch;margin:12px 0">
+            <div class="kw-card" style="flex:1;margin:0"><p class="kw-muted">${avatarPerson("Tom Reyes", "sm")} Tom Reyes · 14:31</p><p>Priya Nair</p></div>
+            <div class="kw-card" style="flex:1;margin:0"><p class="kw-muted">${avatarAgent("sm")} Cleanup agent · 14:32</p><p>Dana Whitlock-Ames</p></div>
+          </div>
+          ${resolved ? '<p class="kw-muted">Kept Tom Reyes version.</p>' : '<div class="kw-row"><button type="button" class="kw-btn kw-btn-person" data-keep-tom>Keep Tom\'s</button><button type="button" class="kw-btn" data-keep-agent>Keep agent\'s</button><button type="button" class="kw-btn">Compare</button></div>'}
+          <p class="kw-muted" style="margin-top:8px">People win by default. I'll keep Tom's unless you choose otherwise.</p>
+        </div>
+        ${doDont(
+          `<p class="kw-muted">Last write wins with no trace.</p>`,
+          `<p class="kw-muted">Both proposals visible before resolve.</p>`
+        )}`,
+        { title: "Quarry Bay Foods" }
       )
     );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/span>/g, "</div>").replace(/<\/motion>/g, "</div>");
     stage.querySelector("[data-keep-tom]")?.addEventListener("click", () => {
       resolved = true;
       live.textContent = "Kept Tom's contact. People win by default.";
@@ -269,31 +315,34 @@ export function mountD10b(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Conflict card with two proposals side by side; people win by default." };
+  return { describe: "Conflict card with two proposals side by side." };
 }
 
-/* Stub-style but interactive smaller demos */
 export function mountD1(stage, { live } = {}) {
   let sent = false;
   const render = () => {
-    wrapStage(
-      stage,
-      shell(
-        `<div class="kw-row" style="align-items:flex-start">
-          <div class="kw-card" style="flex:1;max-width:420px">
-            <label class="kw-muted">Task</label>
-            <textarea class="kw-field" rows="3">Prep Q1 renewals: check each account, fix contact data, draft renewal emails.</textarea>
-            <div class="kw-row" style="margin:8px 0">${['<span class="kw-chip">24 accounts, renewing Jan to Mar <button type="button" aria-label="Remove">×</button></span>', '<span class="kw-chip">Pricing sheet Dec 2026 <button type="button">×</button></span>'].join("")}</div>
-            <p class="kw-muted">Research agent can read all accounts and edit contact fields. It can't send email or change deal values.</p>
-            <button type="button" class="kw-btn kw-btn-primary" data-send ${sent ? "disabled" : ""}>Delegate</button>
-          </motion>
-          <div style="flex:1">
-            ${sent ? `<div class="kw-toast">Task received. Research agent is reading 24 accounts. Follow along in Agents.</motion>${stateBadge("planning", "Planning")}` : '<p class="kw-muted">Sessions panel</p>'}
-          </div>
-        </div>`
-      )
-    );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
+    const body = `${PIPE_CARDS}<div class="kw-delegate-layout">
+      <div class="kw-sheet kw-card">
+        <label class="kw-field-label">Task</label>
+        <textarea class="kw-field" rows="3">Prep Q1 renewals: check each account, fix contact data, draft renewal emails.</textarea>
+        <div class="kw-row" style="margin:10px 0 8px">
+          <span class="kw-chip">24 accounts, renewing Jan to Mar <button type="button" aria-label="Remove">×</button></span>
+          <span class="kw-chip">Pricing sheet Dec 2026 <button type="button" aria-label="Remove">×</button></span>
+        </div>
+        <p class="kw-row" style="margin-bottom:10px">${agentHex()} Research agent selected</p>
+        <p class="kw-muted">Research agent can read all accounts and edit contact fields. It can't send email or change deal values.</p>
+        <button type="button" class="kw-btn kw-btn-primary" data-send ${sent ? "disabled" : ""}>Delegate</button>
+      </div>
+      <div class="kw-sessions-panel">
+        <h5>Agents</h5>
+        ${sent ? `<div class="kw-toast">Task received. Research agent is reading 24 accounts. Follow along in Agents.</div><div class="kw-session-row"><span>Prep Q1 renewals</span>${stateBadge("planning")}</div>` : '<p class="kw-muted">No open sessions</p>'}
+      </div>
+    </div>
+    ${doDont(
+      `<div class="kw-chat-dont">Thread with no receipt or scope line.</div>`,
+      `<p class="kw-muted">Delegate sheet with context and scope summary.</p>`
+    )}`;
+    paint(stage, shell(body, { title: "Pipeline" }));
     stage.querySelector("[data-send]")?.addEventListener("click", () => {
       sent = true;
       live.textContent = "Task received with scope summary and receipt toast.";
@@ -308,14 +357,20 @@ export function mountD2(stage, { live } = {}) {
   let approved = false;
   const render = () => {
     const body = approved
-      ? `<p>${stateBadge("working")} I'll check 24 accounts...</p><ul class="kw-trace"><li>Read the history of 24 accounts</li></ul>`
-      : `<p><strong>Goal:</strong> I'll check 24 accounts, fix their contact data and draft renewal emails.</p>
-      <ol style="font-size:12px;padding-left:18px"><li>Read the history of 24 accounts</li><li>Write a health summary for each</li><li>Find duplicate contacts</li><li>Check invoice status in billing</li><li>Draft one renewal email per account</li></ol>
-      <p class="kw-muted">Will read: 24 accounts. Will change: contact fields. Will send: nothing.</p>
-      <p>Assumption: I'm assuming Renewal date means contract end date. <button type="button" class="kw-btn kw-btn-ghost" data-edit>Edit</button></p>
-      <button type="button" class="kw-btn kw-btn-person" data-start>Start</button>`;
-    wrapStage(stage, shell(`<div class="kw-card">${body}</motion>`, { title: "Session" }));
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
+      ? `<div class="kw-plan-bar">${stateBadge("working")} I'll check 24 accounts, fix contact data, draft renewal emails.</div><ul class="kw-trace"><li>Read the history of 24 accounts</li></ul>`
+      : `<div class="kw-card">
+      <p><strong>Goal:</strong> I'll check 24 accounts, fix their contact data and draft renewal emails. Nothing is sent without your approval.</p>
+      <ol style="font-size:12px;padding-left:18px;margin:10px 0"><li>Read the history of 24 accounts</li><li>Write a health summary for each</li><li>Find duplicate contacts and fix empty fields</li><li>Check invoice status in billing</li><li>Draft one renewal email per account</li></ol>
+      <p class="kw-muted">Will read: 24 accounts, billing. Will change: contact fields on up to 24 accounts. Will send: nothing.</p>
+      <p>Assumption: I'm assuming Renewal date means contract end date, not invoice date. <button type="button" class="kw-btn kw-btn-ghost" data-edit>Edit</button></p>
+      <p class="kw-muted" style="text-align:right">Estimated: about 40 web lookups.</p>
+      <button type="button" class="kw-btn kw-btn-person" data-start>Start</button>
+    </div>
+    ${doDont(
+      `<p class="kw-muted">Paragraph of reassurance, no steps, no touches list.</p>`,
+      `<p class="kw-muted">Numbered steps, touches, editable assumptions.</p>`
+    )}`;
+    paint(stage, shell(body, { title: "Session" }));
     stage.querySelector("[data-start]")?.addEventListener("click", () => {
       approved = true;
       live.textContent = "Plan approved; work begins.";
@@ -329,19 +384,19 @@ export function mountD2(stage, { live } = {}) {
 export function mountD2b(stage, { live } = {}) {
   let paused = true;
   const render = () => {
-    wrapStage(
+    paint(
       stage,
       shell(
         `<div class="kw-card">
           <p>Estimated: about 40 web lookups. Stop if it goes over 60?</p>
-          <motion style="height:6px;background:var(--kw-border);border-radius:99px;margin:8px 0"><motion style="height:100%;width:100%;background:var(--kw-person);border-radius:99px"></div>
-          <p>${paused ? stateBadge("paused", "Paused") : stateBadge("working")} ${paused ? "Paused at your limit of 60 lookups." : "52 of 60 lookups used"}</p>
-          ${paused ? '<div class="kw-row"><button type="button" class="kw-btn" data-cont>Continue</button><button type="button" class="kw-btn kw-btn-person" data-finish>Finish with what I have</button></div>' : ""}
-        </motion>`,
+          <div class="kw-meter"><div class="kw-meter-fill" style="width:100%"></div></div>
+          <p>${paused ? stateBadge("paused", "Paused") : stateBadge("working")} ${paused ? "Paused at your limit of 60 lookups. Continue, or finish with what I have?" : "52 of 60 lookups used"}</p>
+          ${paused ? '<div class="kw-row"><button type="button" class="kw-btn" data-cont>Add 20 lookups</button><button type="button" class="kw-btn kw-btn-person" data-finish>Finish with what I have</button></div>' : ""}
+        </div>
+        ${doDont(`<p class="kw-muted">Used 47 lookups. (after the fact only)</p>`, `<p class="kw-muted">Meter and pause before the limit.</p>`)}`,
         { title: "Session" }
       )
     );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
     stage.querySelector("[data-finish]")?.addEventListener("click", () => {
       paused = false;
       live.textContent = "Finished with partial lookups; session moves to review.";
@@ -353,17 +408,25 @@ export function mountD2b(stage, { live } = {}) {
 }
 
 export function mountD3(stage, { live } = {}) {
-  wrapStage(
+  paint(
     stage,
     shell(
-      `<p>${stateBadge("working")} Prep Q1 renewals · Research agent</p>
-      <div class="kw-row"><span class="kw-card">Alder & Finch<br/><span class="kw-muted">Reading history (3 of 24)</span></span>
-      <span class="kw-card">Marlow Row<br/><span class="kw-muted">Waiting for billing.</span></span></div>
-      <ul class="kw-trace"><li>Read 6 emails from Alder & Finch</li><li>Found 2 duplicate contacts</li></ul>`,
+      `<div class="kw-board-panel">
+        <div>${PIPE_CARDS}</div>
+        <div class="kw-session-panel">
+          <p style="margin:0 0 8px"><strong>Prep Q1 renewals</strong></p>
+          <p>${stateBadge("working")} Research agent</p>
+          <ul class="kw-trace"><li>Read 6 emails from Alder & Finch</li><li>Found 2 duplicate contacts</li><li>Checked invoice status</li></ul>
+        </div>
+      </div>
+      ${doDont(
+        `<div class="kw-spinner-dont">Processing...</div>`,
+        `<p class="kw-muted">Per-card status lines and trace, no spinner.</p>`
+      )}`,
       { title: "Pipeline" }
     )
   );
-  return { describe: "Background work with per-card status lines and trace, not a spinner." };
+  return { describe: "Background work with per-card status lines and trace." };
 }
 
 export function mountD3b(stage, { live } = {}) {
@@ -371,15 +434,22 @@ export function mountD3b(stage, { live } = {}) {
   const render = () => {
     const msg =
       mode === "work"
-        ? "Working on step 5"
+        ? "Working on step 5 of 5"
         : mode === "pause"
           ? "Paused after step 5. Nothing was changed after your pause."
-          : "Stopped by Ana Kim at step 6. Steps 1 to 5 are kept.";
-    wrapStage(
+          : "Stopped by Ana Kim at step 6. Steps 1 to 5 are kept. Revert them?";
+    paint(
       stage,
       shell(
         `<p>${stateBadge(mode === "pause" ? "paused" : mode === "stop" ? "stopped" : "working")} ${msg}</p>
-        <div class="kw-row"><button type="button" class="kw-btn" data-pause>Pause</button><button type="button" class="kw-btn" data-inst>Add instruction</button><button type="button" class="kw-btn" data-stop>Stop</button></div>`,
+        <ul class="kw-trace"><li>Read 24 accounts</li><li>2 accounts left out: legal hold</li></ul>
+        <div class="kw-steering-bar">
+          <button type="button" class="kw-btn" data-pause>Pause</button>
+          <button type="button" class="kw-btn" data-inst>Add instruction</button>
+          <button type="button" class="kw-btn" data-stop>Stop</button>
+        </div>
+        ${mode === "stop" ? '<div class="kw-row"><button type="button" class="kw-btn">Keep</button><button type="button" class="kw-btn kw-btn-person">Revert steps 1 to 5</button></div>' : ""}
+        ${doDont(`<p class="kw-muted">Stop clears the run. Empty session.</p>`, `<p class="kw-muted">Stop keeps completed steps and offers revert.</p>`)}`,
         { title: "Session" }
       )
     );
@@ -399,35 +469,41 @@ export function mountD3b(stage, { live } = {}) {
 }
 
 export function mountD3c(stage, { live } = {}) {
-  let open = true;
+  let needs = true;
   const render = () => {
-    wrapStage(
+    paint(
       stage,
-      `<div class="kw-device-pair">
-        <div><div class="kw-menubar">${agentHex()}<button type="button" class="kw-btn kw-btn-ghost" data-pop>3 agents</button></div>
-        ${open ? '<motion class="kw-card" style="margin:12px">Research agent needs you: 1 question<p class="kw-muted">Which price applies to legacy plan accounts?</p><button type="button" class="kw-btn kw-btn-person">Answer in Kettlewick</button></div>' : '<p class="kw-muted" style="padding:12px">3 agents working. None need you.</p>'}
+      `<div class="kw-window">
+        <div class="kw-device-pair">
+          <div>
+            <div class="kw-menubar">${agentHex()}<span class="kw-muted">Kettlewick</span>
+              <button type="button" class="kw-btn kw-btn-ghost" data-pop>Agents</button>
+            </div>
+            ${needs ? `<div class="kw-card" style="margin:12px">${stateBadge("needs")} Research agent needs you: 1 question<p class="kw-muted" style="margin:8px 0">Which price applies to legacy plan accounts?</p><button type="button" class="kw-btn kw-btn-person">Answer in Kettlewick</button></div>` : '<p class="kw-muted" style="padding:12px">3 agents working. None need you.</p>'}
+          </div>
+          <div class="kw-phone"><p style="font-size:11px;margin:0 0 8px" class="kw-muted">Lock screen · Fri 11:20</p><div class="kw-card">${stateBadge("needs")} Research agent needs you<p class="kw-muted">1 question about legacy pricing</p></div></div>
         </div>
-        <motion class="kw-phone"><p style="font-size:11px" class="kw-muted">Lock screen</p><motion class="kw-card">${stateBadge("needs")} Research agent needs you</motion></motion>`,
-      false
+      </div>
+      ${doDont(`<p class="kw-muted" style="padding:12px">Three status pings for routine updates.</p>`, `<p class="kw-muted" style="padding:12px">One attention state, same summary on Mac and phone.</p>`)}`
     );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
     stage.querySelector("[data-pop]")?.addEventListener("click", () => {
-      open = !open;
+      needs = !needs;
       render();
     });
   };
   render();
-  return { describe: "Menu bar and lock screen surface one attention state, not three pings." };
+  return { describe: "Menu bar and lock screen surface one attention state." };
 }
 
 export function mountD4b(stage, { live } = {}) {
   let answered = false;
   const render = () => {
-    wrapStage(
+    paint(
       stage,
       shell(
         `<p>${stateBadge("working")} Drafting 14 of 18 emails...</p>
-        ${answered ? '<p class="kw-muted">You chose: Ask me per account</p>' : `<div class="kw-card"><p><strong>Which price applies to accounts on the legacy plan?</strong></p><p class="kw-muted">4 accounts on the 2023 plan; sheet has two values.</p><div class="kw-row"><button type="button" class="kw-btn kw-btn-person" data-ans>Ask me per account</button><button type="button" class="kw-btn">Old price</button><button type="button" class="kw-btn">New price</button></div><p class="kw-muted">I'll keep drafting the 18 emails that don't depend on this.</p></div>`}`,
+        ${answered ? '<p class="kw-trace">You chose: Ask me per account</p>' : `<div class="kw-card"><p><strong>Which price applies to accounts on the legacy plan?</strong></p><p class="kw-muted">4 accounts are still on the 2023 plan and the pricing sheet has two values.</p><div class="kw-row"><button type="button" class="kw-btn kw-btn-person" data-ans>Ask me per account</button><button type="button" class="kw-btn">Old price</button><button type="button" class="kw-btn">New price</button></div><p class="kw-muted">I'll keep drafting the 18 emails that don't depend on this.</p></div>`}
+        ${doDont(`<p class="kw-muted">Blocking modal: agent needs more information.</p>`, `<p class="kw-muted">In-flow question while status keeps counting.</p>`)}`,
         { title: "Session" }
       )
     );
@@ -438,31 +514,40 @@ export function mountD4b(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "In-flow question with options while progress continues underneath." };
+  return { describe: "In-flow question with options while progress continues." };
 }
 
 export function mountD7(stage, { live } = {}) {
-  wrapStage(
+  paint(
     stage,
     shell(
-      `<motion class="kw-row" style="align-items:stretch">
-        <motion class="kw-card" style="flex:1"><p>The billing sync didn't respond on step 4.</p><button type="button" class="kw-btn">Retry</button><button type="button" class="kw-btn kw-btn-person">Continue without</button></div>
-        <div class="kw-card" style="flex:1"><p>Updated 9 of 12 deals. 3 locked by finance.</p><button type="button" class="kw-btn kw-btn-person">Unlock and continue</button></div>
-      </motion>`,
+      `<div class="kw-recovery-grid">
+        <div class="kw-card"><p><strong>Tool failure</strong></p><p class="kw-muted">The billing sync didn't respond on step 4. I retried once.</p><div class="kw-row"><button type="button" class="kw-btn">Retry</button><button type="button" class="kw-btn kw-btn-person">Continue without</button></div></div>
+        <div class="kw-card"><p><strong>Missing access</strong></p><p class="kw-muted">Can't edit deals in the Enterprise pipeline. Ask an admin.</p></div>
+        <div class="kw-card" style="grid-column:span 2"><p><strong>Partial completion</strong></p><p>Updated 9 of 12 deals. 3 are locked by finance.</p><div class="kw-row"><button type="button" class="kw-btn kw-btn-person">Unlock and continue</button><button type="button" class="kw-btn">Revert 9 changes</button><button type="button" class="kw-btn">Finish these 3 myself</button></div></div>
+      </div>
+      ${doDont(`<p class="kw-muted">Something went wrong. Try again.</p>`, `<p class="kw-muted">Specific recovery paths per failure type.</p>`)}`,
       { title: "Session" }
     )
   );
-  stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
-  return { describe: "Recovery cards for tool failure and partial completion without red error banners." };
+  return { describe: "Recovery cards for tool failure and partial completion." };
 }
 
 export function mountD8(stage, { live } = {}) {
-  wrapStage(
+  paint(
     stage,
     shell(
-      `<p><span class="kw-avatar">TR</span> Tom Reyes edited primary contact</p>
-      <p>${agentHex()} <span class="kw-muted">Cleanup agent is editing Job title</span></p>
-      <p class="kw-muted">Edited by Cleanup agent, on behalf of Ana Kim · View session</p>`,
+      `<div class="kw-card">
+        <p class="kw-deal-meta"><strong>Quarry Bay Foods</strong> · $56k · Ren 15 Jan</p>
+        <div class="kw-activity-row">${avatarPerson("Tom Reyes")}<div><strong>Tom Reyes</strong> edited primary contact<p class="kw-muted">14:28</p></div></div>
+        <div class="kw-field-highlight">Job title ${agentHex(12)}<span class="kw-field-flag">${agentHex(10)}</span><p style="margin:8px 0 0">Head of Operations</p></div>
+        <p class="kw-attribution">Edited by Cleanup agent, on behalf of Ana Kim · View session</p>
+        <p class="kw-assignee">${stateBadge("needs")} Research agent · Needs input</p>
+      </div>
+      ${doDont(
+        `<p class="kw-muted">Maya, your AI teammate ${avatarPerson("Maya")} with no on behalf of line.</p>`,
+        `<p class="kw-muted">Hexagon mark, round people, fixed attribution order.</p>`
+      )}`,
       { title: "Deal detail" }
     )
   );
@@ -470,22 +555,25 @@ export function mountD8(stage, { live } = {}) {
 }
 
 export function mountD8b(stage, { live } = {}) {
-  let open = false;
+  let open = true;
   let edited = false;
   const render = () => {
-    wrapStage(
+    paint(
       stage,
       shell(
-        `<motion class="kw-card"><p>${agentHex()} Health summary ${edited ? "(edited by you)" : ""}</p>
-        <p>Account engagement is steady; renewal risk low.</p>
-        ${open ? '<div class="kw-card">Written by Research agent from 3 sources.<br/>Based on: Support emails (Nov 2026), Renewal terms, Usage notes</div>' : ""}
-        <button type="button" class="kw-btn" data-pop>${open ? "Hide" : "Explain"}</button>
-        ${edited ? '<button type="button" class="kw-btn" data-restore>Restore AI version</button>' : '<button type="button" class="kw-btn" data-edit>Edit</button>'}
-        </div>`,
+        `<div class="kw-card">
+          <p>${agentHex()} <strong>Health summary</strong> ${edited ? '<span class="kw-muted">(edited by you)</span>' : ""}</p>
+          <p>Account engagement is steady; renewal risk low for Q1.</p>
+          ${open ? '<div class="kw-card kw-card-flat" style="margin-top:10px">Written by Research agent from 3 sources. Check before relying on it.<br/><span class="kw-muted">Based on: Support emails (Nov 2026), Renewal terms, Usage notes</span></div>' : ""}
+          <div class="kw-row" style="margin-top:10px">
+            <button type="button" class="kw-btn" data-pop>${open ? "Hide" : "Explain"}</button>
+            ${edited ? '<button type="button" class="kw-btn" data-restore>Restore AI version</button>' : '<button type="button" class="kw-btn" data-edit>Edit sentence</button>'}
+          </div>
+        </div>
+        ${doDont(`<p class="kw-muted">Sparkle icons on unrelated buttons.</p>`, `<p class="kw-muted">Hexagon marker tied to this field with sources.</p>`)}`,
         { title: "Health" }
       )
     );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
     stage.querySelector("[data-pop]")?.addEventListener("click", () => {
       open = !open;
       render();
@@ -507,16 +595,18 @@ export function mountD8b(stage, { live } = {}) {
 export function mountD9(stage, { live } = {}) {
   let paused = false;
   const render = () => {
-    wrapStage(
+    paint(
       stage,
       shell(
         `<p class="kw-muted">I'll remember that invoices go to finance@ first. <button type="button" class="kw-btn kw-btn-ghost">Undo</button></p>
         <div class="kw-card"><p><strong>What I'm using for this task</strong></p>
-        <p class="${paused ? "kw-muted" : ""}">Pellam Studio contact is Priya · <button type="button" class="kw-btn kw-btn-ghost" data-pause>${paused ? "Resume" : "Pause for this task"}</button></p></motion>`,
+        <p class="${paused ? "kw-muted" : ""}">Pellam Studio contact is Priya, not Mateo · from your edit, 1 Dec
+        <button type="button" class="kw-btn kw-btn-ghost" data-pause>${paused ? "Resume for this task" : "Pause for this task"}</button></p>
+        <p class="kw-muted">Invoices go to finance@ first · saved today</p></div>
+        ${doDont(`<p class="kw-muted">As I remember from March... (no source, no off switch)</p>`, `<p class="kw-muted">Visible source and pause for one task.</p>`)}`,
         { title: "Context" }
       )
     );
-    stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
     stage.querySelector("[data-pause]")?.addEventListener("click", () => {
       paused = !paused;
       live.textContent = paused ? "Memory paused for this task." : "Memory active again.";
@@ -528,15 +618,16 @@ export function mountD9(stage, { live } = {}) {
 }
 
 export function mountD10a(stage, { live } = {}) {
-  wrapStage(
+  paint(
     stage,
     shell(
-      `<ul style="font-size:12px;padding-left:16px">
-        <li><strong>Prep Q1 renewals</strong> (parent)</li>
-        <li style="margin-left:12px">${stateBadge("completed", "Completed")} Research agent</li>
-        <li style="margin-left:12px">${stateBadge("working")} Cleanup agent · Handoff: 22 summaries received</li>
-        <li style="margin-left:12px">${stateBadge("queued", "Queued")} Outreach agent · Waiting for Cleanup</li>
-      </ul>`,
+      `<ul class="kw-orchestration-list">
+        <li><strong>Prep Q1 renewals</strong> (parent task)</li>
+        <li class="kw-nested">${stateBadge("completed", "Completed")} Research agent</li>
+        <li class="kw-nested"><p class="kw-handoff">Research agent finished. Cleanup agent is fixing contact data for 22 accounts.</p>${stateBadge("working")} Cleanup agent</li>
+        <li class="kw-nested">${stateBadge("queued", "Queued")} Outreach agent · Waiting for Cleanup agent to finish Pellam Studio</li>
+      </ul>
+      ${doDont(`<p class="kw-muted">Three separate sessions, three notifications, no parent.</p>`, `<p class="kw-muted">One parent, nested agents, visible handoff line.</p>`)}`,
       { title: "Orchestration" }
     )
   );
@@ -544,34 +635,34 @@ export function mountD10a(stage, { live } = {}) {
 }
 
 export function mountD11(stage, { live } = {}) {
-  wrapStage(
+  paint(
     stage,
-    `<motion class="kw-shell-nosidebar kw-main" style="background:var(--kw-ground)">
-      <p class="kw-wordmark">Kettlewick design system</p>
-      <div class="kw-card"><p>Use with AI: point your agent to /llms.txt, or connect our MCP server.</p>
-      <p class="kw-code">1 issue: Toast used for a page level message. Use Banner.</p>
-      <p class="kw-muted">Use Banner for page level messages, not Toast.</p></div>
-    </motion>`,
-    false
+    docsShell(`<p class="kw-wordmark">Kettlewick design system</p>
+      <div class="kw-card">
+        <p><strong>Use with AI</strong></p>
+        <p class="kw-muted">Point your agent to /llms.txt, or connect our MCP server for read, ask, and check.</p>
+        <p class="kw-code">1 issue: Toast used for a page level message on Pipeline.</p>
+        <p><strong>Do:</strong> Use Banner for page level messages, not Toast.</p>
+      </div>`)
   );
-  stage.innerHTML = stage.innerHTML.replace(/<motion/g, "<div").replace(/<\/motion>/g, "</div>");
   return { describe: "Docs page with read, ask, check layers and audit output." };
 }
 
 export function mountD13(stage, { live } = {}) {
   let after = true;
   const render = () => {
-    const before =
-      "We've got you covered! Processing your renewals... Almost there. Something went wrong. [OK]";
-    const text = after
-      ? "Updated 9 of 12 deals. 3 are locked by finance. Unlock them and continue?"
-      : before;
-    const btn = after ? "Unlock 3 deals" : "OK";
-    wrapStage(
+    paint(
       stage,
       shell(
-        `<div class="kw-row" style="margin-bottom:8px"><button type="button" class="kw-btn" data-toggle>${after ? "Before" : "After"}</button></div>
-        <div class="kw-card"><p>${text}</p><button type="button" class="kw-btn kw-btn-person">${btn}</button></div>`,
+        `<div class="kw-row" style="margin-bottom:10px"><button type="button" class="kw-btn" data-toggle>${after ? "Show before" : "Show after"}</button></div>
+        <div class="kw-card">
+          <p>${after ? "Updated 9 of 12 deals. 3 are locked by finance. Unlock them and continue?" : "We've got you covered! Processing your renewals... Almost there. Something went wrong."}</p>
+          <button type="button" class="kw-btn kw-btn-person">${after ? "Unlock 3 deals" : "OK"}</button>
+        </div>
+        ${doDont(
+          `<p class="kw-muted">Vague reassurance, OK with no consequence named.</p>`,
+          `<p class="kw-muted">Specific counts, named consequence before the button.</p>`
+        )}`,
         { title: "Copy" }
       )
     );
