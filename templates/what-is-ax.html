@@ -14,36 +14,19 @@
     </div>
   </header>
 
-  <section class="wia-section wia-two-flows">
+  <section class="wia-section wia-two-flows wia-contained">
     <p class="wia-section-label">Same task, two flows</p>
-    <p class="wia-section-caption">Task for both: Prep Q1 renewals</p>
-    <div class="static-demo-frame static-demo-frame-wide">
-      <div class="static-demo-window">
-        <div class="static-demo-titlebar" aria-hidden="true">
-          <span class="static-demo-dots"></span>
-          <span class="static-demo-wordmark">Kettlewick</span>
-        </div>
-        <div class="static-demo-canvas">
-          <img class="static-demo-shot" src="{{ asset_prefix }}assets/figma-previews/what-is-ax-main-ui@2x.png" alt="" width="2080" decoding="async" />
-        </div>
-      </div>
-    </div>
+    <p class="two-flows-task">Task for both: <strong>{{ wia_task }}</strong></p>
+    <div class="wia-two-flows-mount" data-two-flows id="two-flows-root"></div>
   </section>
 
-  <section class="wia-section wia-four-changes" data-wia-changes>
+  <section class="wia-section wia-four-changes wia-contained" data-change-tabs>
     <h2>Four changes</h2>
     <div class="change-tabs v2-segmented wia-change-tabs" role="tablist" aria-label="Four changes"></div>
-    <div class="change-tab-panel wia-scene-panel">
-      <img class="wia-four-changes-shot" src="{{ asset_prefix }}assets/figma-previews/what-is-ax-four-changes@2x.png" alt="" width="2080" decoding="async" hidden />
-      <p class="wia-scene-body" data-wia-change-body></p>
-      <details class="wia-read-more" data-wia-change-more hidden>
-        <summary>Read more</summary>
-        <p data-wia-change-readmore></p>
-      </details>
-    </div>
+    <div class="wia-scene-panel" data-change-panel hidden></div>
   </section>
 
-  <section class="wia-section wia-not-section">
+  <section class="wia-section wia-not-section wia-contained">
     <h2>What AX is not</h2>
     <div class="wia-not-grid">
       <article class="wia-not-card">
@@ -65,7 +48,7 @@
     </div>
   </section>
 
-  <section class="wia-section opinion-section">
+  <section class="wia-section opinion-section wia-contained">
     <h2 class="opinion-heading">{{ opinion_quote }}</h2>
     <ul class="related-chips wia-opinion-chips">
       {% for chip in opinion_chips %}
@@ -75,7 +58,7 @@
     <p class="opinion-footnote">Every pattern in this guide serves one of those four questions.</p>
   </section>
 
-  <section id="how-to-read" class="wia-section guide-legend">
+  <section id="how-to-read" class="wia-section guide-legend wia-contained">
     <h2>How to read this guide</h2>
     <div class="v2-segmented wia-read-tabs" role="tablist" aria-label="Pattern chapter parts">
       <button type="button" role="tab" aria-selected="true">Anatomy</button>
@@ -86,7 +69,7 @@
     <p class="wia-proposal-note"><span class="label proposal">Proposal</span> A few patterns are my own proposals for gaps I could not find covered. They are marked Proposal and should be read as starting points to test, not settled rules.</p>
   </section>
 
-  <nav class="prev-next wia-section" aria-label="Guide pages">
+  <nav class="prev-next wia-section wia-contained" aria-label="Guide pages">
     {% if prev_page %}
     <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
       <div class="prev-next-text">
@@ -110,5 +93,5 @@
 </article>
 {% endblock %}
 {% block page_scripts %}
-<script type="module" src="{{ asset_prefix }}js/pages/wia-static.js?v={{ asset_v }}"></script>
+<script type="module" src="{{ asset_prefix }}js/pages/what-is-ax.js?v={{ asset_v }}"></script>
 {% endblock %}

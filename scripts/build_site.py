@@ -202,6 +202,13 @@ def html_for_markdown(md: str) -> str:
     return convert(wrapped)
 
 
+def intro_paragraph_html(text: str) -> str:
+    text = (text or "").strip()
+    if not text:
+        return ""
+    return f"<p>{md_inline(text)}</p>"
+
+
 def md_prose_to_html(md: str) -> str:
     md = (md or "").strip()
     if not md:
@@ -582,7 +589,9 @@ def main() -> None:
             body = html_for_markdown(md_chunk) if md_chunk else ""
             fields = extract_pattern_fields(body)
             ctx.update(fields)
-            ctx["why_when_html"] = extract_pattern_why_when(md_chunk)
+            explainer = extract_pattern_why_when(md_chunk)
+            ctx["why_when_html"] = explainer
+            ctx["pattern_explainer_html"] = explainer
             ctx["demo_previews"] = {
                 d: demo_preview_path(d) for d in pinfo.get("demos", []) if demo_preview_path(d)
             }
@@ -667,8 +676,9 @@ def main() -> None:
                     href = f"patterns/{pats[0]}/" if pats else "patterns/"
                     opinion_chips.append({"q": qm["q"], "nums": nums, "href": href})
                 ctx["opinion_chips"] = opinion_chips
+                ctx["wia_task"] = wia.get("task", "Prep Q1 renewals")
                 ctx["what_is_ax_json"] = json.dumps(
-                    {"fourChanges": wia.get("fourChanges", [])},
+                    {**wia, "patternMeta": pattern_meta},
                     separators=(",", ":"),
                 )
             if page_id == "principles":
@@ -704,14 +714,14 @@ def main() -> None:
                 )
                 if names_m:
                     intro = names_m.group(1).strip().split("\n\n")[0].strip()
-                    ctx["names_intro"] = re.sub(r"\*\*([^*]+)\*\*", r"\1", intro)
+                    ctx["names_intro_html"] = intro_paragraph_html(intro)
                 else:
-                    ctx["names_intro"] = ""
+                    ctx["names_intro_html"] = ""
                 if copy_m:
                     intro = copy_m.group(1).strip().split("\n\n")[0].strip()
-                    ctx["copy_intro"] = re.sub(r"\*\*([^*]+)\*\*", r"\1", intro)
+                    ctx["copy_intro_html"] = intro_paragraph_html(intro)
                 else:
-                    ctx["copy_intro"] = ""
+                    ctx["copy_intro_html"] = ""
 
         page_tpl = "patterns.html" if page_id == "patterns" else f"{tpl}.html"
         out_file = f"{rel}index.html" if not rel.endswith(".html") else rel

@@ -2389,3 +2389,46 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   line-height: 1.55;
   color: var(--text-secondary);
 }
+
+.site-multipage .pattern-page .inspector-panel-body[hidden] {
+  display: none !important;
+}
+
+.site-multipage .pattern-explainer {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.site-multipage .pattern-explainer .guide-label {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-explainer p {
+  margin: 0 0 12px;
+}
+
+.site-multipage .pattern-page .stage-col-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  margin-bottom: 12px;
+}
+
+.site-multipage .pattern-page .stage-col-toolbar .demo-stage-caption {
+  margin: 0;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.site-multipage .pattern-page .stage-col-toolbar-spacer {
+  flex: 1 1 auto;
+  min-width: 0;
+}

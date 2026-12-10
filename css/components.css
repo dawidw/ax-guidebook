@@ -530,7 +530,11 @@
   gap: 8px;
 }
 
-.check-drawer {
+.check-drawer[hidden] {
+  display: none !important;
+}
+
+.check-drawer:not([hidden]) {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.6);

@@ -22,6 +22,9 @@
           {% if page.proposal %}<span class="label proposal pattern-proposal-badge">Proposal</span>{% endif %}
         </div>
         {% if lead %}<p class="pattern-lead">{{ lead }}</p>{% endif %}
+        {% if pattern_explainer_html %}
+        <div class="pattern-explainer prose-compact">{{ pattern_explainer_html | safe }}</div>
+        {% endif %}
         {% if use_when %}<p class="pattern-use-when"><span class="use-when-label">Use when</span> <span class="use-when-body">{{ use_when }}</span></p>{% endif %}
       </div>
       {% if cover_base %}
@@ -31,42 +34,30 @@
     </div>
   </header>
 
-  <div class="pattern-demo-switcher pattern-demo-switcher-grid">
-    <div class="switcher-col-stage">
-      {% if page.demos|length > 1 %}
-      <div class="demo-segmented v2-segmented" role="tablist" aria-label="Demo views">
-        {% for demo in page.demos %}
-        <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo_labels.get(demo, demo) }}</button>
-        {% endfor %}
-      </div>
-      {% endif %}
-    </div>
-    <div class="switcher-col-cap">
-      <p class="demo-stage-caption" data-demo-caption aria-live="polite">{{ demo_captions.get(page.demos[0], page.demos[0]) }} · Kettlewick</p>
-    </div>
-  </div>
-
-  <section class="stage-band" data-pattern-stage>
+  <section class="stage-band" data-ui-stage>
     <div class="stage-band-grid">
       <div class="stage-col">
+        <div class="stage-col-toolbar">
+          {% if page.demos|length > 1 %}
+          <div class="demo-segmented v2-segmented" role="tablist" aria-label="Demo views">
+            {% for demo in page.demos %}
+            <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo_labels.get(demo, demo) }}</button>
+            {% endfor %}
+          </div>
+          {% else %}
+          <span class="stage-col-toolbar-spacer" aria-hidden="true"></span>
+          {% endif %}
+          <p class="demo-stage-caption" data-demo-caption aria-live="polite">{{ demo_captions.get(page.demos[0], page.demos[0]) }} · Kettlewick</p>
+        </div>
         <div class="stage-demo-wrap">
         {% for demo in page.demos %}
-        {% set preview = demo_previews.get(demo) %}
-        <div class="stage-demo-host" data-stage-host data-demo-id="{{ demo }}" {% if not loop.first %}hidden{% endif %}>
-          <div class="static-demo-frame" aria-label="Demo preview">
-            <div class="static-demo-window">
-              <div class="static-demo-titlebar" aria-hidden="true">
-                <span class="static-demo-dots"></span>
-                <span class="static-demo-wordmark">Kettlewick</span>
-              </div>
-              <div class="static-demo-canvas">
-                {% if preview %}
-                <img class="static-demo-shot" src="{{ asset_prefix }}{{ preview }}" alt="" width="1280" height="auto" decoding="async" />
-                {% else %}
-                <p class="static-demo-placeholder">Demo in design</p>
-                {% endif %}
-              </div>
+        <div class="stage-demo-host" data-stage-host {% if not loop.first %}hidden{% endif %}>
+          <div class="stage-stage-shell">
+            <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
+            <div class="kw-stage-wrap is-stage-scaled">
+              <div class="demo-stage kw-stage" id="demo-{{ demo }}" data-demo="{{ demo }}"></div>
             </div>
+            <div class="kw-demo-sr" aria-live="polite"></div>
           </div>
         </div>
         {% endfor %}
@@ -82,7 +73,7 @@
         <div id="panel-anatomy" role="tabpanel" aria-labelledby="tab-anatomy" class="inspector-panel-body" data-part-list></div>
         <div id="panel-states" role="tabpanel" aria-labelledby="tab-states" class="inspector-panel-body" hidden></div>
         <div id="panel-copy" role="tabpanel" aria-labelledby="tab-copy" class="inspector-panel-body" hidden></div>
-        <div id="panel-contrast" role="tabpanel" aria-labelledby="tab-contrast" class="inspector-panel-body" hidden></div>
+        <div id="panel-contrast" role="tabpanel" aria-labelledby="tab-contrast" class="inspector-panel-body" hidden>{{ contrast_html | safe }}</div>
       </aside>
     </div>
   </section>
@@ -93,17 +84,13 @@
       <button type="button" class="link-arrow" data-expand-all>Expand all</button>
     </div>
     <details class="ax-expander pattern-more-expander">
-      <summary>Why and when</summary>
-      <div class="pattern-more-body prose-compact">{{ why_when_html | safe }}</div>
-    </details>
-    <details class="ax-expander pattern-more-expander">
       <summary>Sources and where it appears</summary>
       <p class="pattern-more-note">Patterns draw on the guides cited in <a href="{{ base_path }}sources/">Sources</a>. Kettlewick demos use fictional sample data.</p>
     </details>
     {% if page.illustrationId %}
     <details class="ax-expander pattern-more-expander">
       <summary>Illustration note</summary>
-      <p class="pattern-more-note">Decorative cover only. The frame above is a design preview until interactive demos ship.</p>
+      <p class="pattern-more-note">Decorative cover only. Kettlewick shows a working preview of the pattern.</p>
     </details>
     {% endif %}
   </section>
@@ -144,5 +131,5 @@
 </article>
 {% endblock %}
 {% block page_scripts %}
-<script type="module" src="{{ asset_prefix }}js/pages/pattern-inspector.js?v={{ asset_v }}"></script>
+<script type="module" src="{{ asset_prefix }}js/pages/pattern.js?v={{ asset_v }}"></script>
 {% endblock %}

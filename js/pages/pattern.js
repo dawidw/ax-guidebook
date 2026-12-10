@@ -42,6 +42,26 @@ function parseContrastLines(panel) {
   return { do: lists, dont: [] };
 }
 
+function setInspectorTab(inspector, activeTab) {
+  const tabs = [...inspector.querySelectorAll(".inspector-tabs [role=tab]")];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  tabs.forEach((tab, i) => {
+    const on = tab === activeTab;
+    tab.setAttribute("aria-selected", on ? "true" : "false");
+    tab.tabIndex = on ? 0 : -1;
+    if (panels[i]) panels[i].hidden = !on;
+  });
+}
+
+function wireInspectorTabs(inspector) {
+  const tabs = [...inspector.querySelectorAll(".inspector-tabs [role=tab]")];
+  if (!tabs.length) return;
+  setInspectorTab(inspector, tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0]);
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => setInspectorTab(inspector, tab));
+  });
+}
+
 const STAGE_SCALE = 0.753;
 
 function fitStageShell(host) {
@@ -71,6 +91,9 @@ function wireDemo(demoId, meta, inspector, disposers) {
 
   const live = host.querySelector(".kw-demo-sr");
   const api = mountDemo(demoId, stage, { live, meta });
+  if (!api && !stage.querySelector(".kw-app, .static-demo-placeholder")) {
+    stage.innerHTML = '<p class="static-demo-placeholder">Demo in design</p>';
+  }
 
   const anatomyPanel = inspector.querySelector("#panel-anatomy");
   const statesPanel = inspector.querySelector("#panel-states");
@@ -113,6 +136,7 @@ export function initPatternPage() {
   const captionEl = document.querySelector("[data-demo-caption]");
   const demoCaptions = readDemoCaptions();
   initExpanders(document);
+  if (inspector) wireInspectorTabs(inspector);
 
   let disposers = [];
   let activeId = null;
@@ -145,24 +169,6 @@ export function initPatternPage() {
     panels[0]?.dataset.demo;
 
   if (initial) selectDemo(initial);
-
-  try {
-    const slug = location.pathname.split("/").filter(Boolean).pop();
-    if (slug) {
-      const key = "ax-workflow-visited";
-      const visited = JSON.parse(localStorage.getItem(key) || "[]");
-      if (!visited.includes(slug)) {
-        visited.push(slug);
-        localStorage.setItem(key, JSON.stringify(visited));
-      }
-      document.querySelectorAll(".workflow-ticks a").forEach((a) => {
-        const href = a.getAttribute("href") || "";
-        if (visited.some((s) => href.includes(s))) a.classList.add("is-visited");
-      });
-    }
-  } catch {
-    /* ignore */
-  }
 
   segmented?.addEventListener("click", (e) => {
     const tab = e.target.closest("[data-demo-tab]");
