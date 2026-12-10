@@ -1,4 +1,4 @@
-import { openCheckDrawer, initCheckDrawerHost } from "../components/check-drawer.js";
+import { openCheckDrawer, closeCheckDrawer, initCheckDrawerHost } from "../components/check-drawer.js";
 
 const data = JSON.parse(document.getElementById("checklist-data")?.textContent || "{}");
 const root = document.getElementById("checklist-root");
@@ -13,7 +13,11 @@ try {
 } catch {}
 
 const flat = [];
-(data.groups || []).forEach((g) => g.items.forEach((item) => flat.push({ ...item, group: g.title })));
+(data.groups || []).forEach((g) =>
+  g.items.forEach((item) => flat.push({ ...item, group: g.title }))
+);
+
+let openIndex = null;
 
 function setAnswer(item, value, row) {
   answers[item.text] = value;
@@ -40,6 +44,21 @@ function updateSummary() {
   }
 }
 
+function openDrawerAt(i) {
+  const item = flat[i];
+  if (!item) return;
+  openIndex = i;
+  openCheckDrawer(drawer, item, base, {
+    getAnswer: () => answers[item.text],
+    onAnswer: (val) => {
+      const row = root.querySelector(`[data-i="${i}"]`)?.closest(".checklist-row");
+      setAnswer(item, val, row);
+    },
+    hasNext: i < flat.length - 1,
+    onNext: () => openDrawerAt(i + 1),
+  });
+}
+
 let idx = 0;
 root.innerHTML = (data.groups || [])
   .map((g) => {
@@ -47,31 +66,30 @@ root.innerHTML = (data.groups || [])
       .map((item) => {
         const i = idx++;
         const cur = answers[item.text];
-        return `<motion.div class="checklist-row">
+        return `<div class="checklist-row">
           <p class="checklist-q">${item.text}</p>
-          <motion.div class="checklist-row-actions">
+          <div class="checklist-row-actions">
             <div class="checklist-yesno v2-segmented" role="group" aria-label="Answer">
               <button type="button" data-answer="yes" data-i="${i}" aria-pressed="${cur === "yes" ? "true" : "false"}">Yes</button>
               <button type="button" data-answer="no" data-i="${i}" aria-pressed="${cur === "no" ? "true" : "false"}">No</button>
-            </motion.div>
+            </div>
             <button type="button" class="checklist-show link-arrow" data-show="${i}">Show me</button>
-          </motion.div>
-        </motion.div>`;
+          </div>
+        </div>`;
       })
       .join("");
     return `<details class="checklist-group" open>
       <summary class="checklist-group-summary">${g.title}</summary>
-      <motion.div class="checklist-group-body">${items}</motion.div>
+      <div class="checklist-group-body">${items}</div>
     </details>`;
   })
-  .join("")
-  .replace(/motion\.div/g, "div");
+  .join("");
 
 flat.forEach((item, i) => {
   const row = root.querySelector(`[data-i="${i}"]`)?.closest(".checklist-row");
   root.querySelector(`[data-answer="yes"][data-i="${i}"]`)?.addEventListener("click", () => setAnswer(item, "yes", row));
   root.querySelector(`[data-answer="no"][data-i="${i}"]`)?.addEventListener("click", () => setAnswer(item, "no", row));
-  root.querySelector(`[data-show="${i}"]`)?.addEventListener("click", () => openCheckDrawer(drawer, item, base));
+  root.querySelector(`[data-show="${i}"]`)?.addEventListener("click", () => openDrawerAt(i));
 });
 
 initCheckDrawerHost(drawer);

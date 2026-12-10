@@ -295,6 +295,9 @@
   gap: 12px;
   margin-bottom: 12px;
   opacity: 0.85;
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 4px;
 }
 
 .kw-pipeline-label {
@@ -344,6 +347,28 @@
   background: var(--kw-ground);
 }
 
+.kw-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+.kw-compare-outside {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--kw-border);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.kw-compare-outside .kw-compare {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
 .kw-compare {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -379,9 +404,15 @@
 
 .kw-delegate-layout {
   display: grid;
-  grid-template-columns: minmax(0, 420px) 1fr;
+  grid-template-columns: minmax(0, min(480px, 52%)) minmax(0, 1fr);
   gap: 12px;
   align-items: start;
+}
+
+.kw-delegate-layout .kw-field {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .kw-sheet {

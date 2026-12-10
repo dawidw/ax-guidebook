@@ -250,6 +250,8 @@ def enrich_checklist(cl: dict) -> dict:
     pages_file = load_json(ROOT / "data" / "pages.json")
     pages = pages_file.get("pages", pages_file)
     drawer = load_json(ROOT / "data" / "checklist-drawer.json")
+    demos = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
+    cards = load_json(ROOT / "data" / "cards.json").get("patterns", {})
     for group in cl.get("groups", []):
         for item in group.get("items", []):
             key = item.get("text", "")
@@ -258,7 +260,15 @@ def enrich_checklist(cl: dict) -> dict:
             item["explanation"] = meta.get("explanation", "")
             slug = item.get("pattern", "")
             page = pages.get(slug) if isinstance(pages.get(slug), dict) else {}
-            num = page.get("number")
+            card = cards.get(slug, {})
+            num = page.get("number") or card.get("number")
+            title = page.get("title") or card.get("title") or ""
+            if num and title:
+                item["patternTitle"] = f"{num} {title}"
+            elif slug == "state-vocabulary":
+                item["patternTitle"] = "State vocabulary"
+            else:
+                item["patternTitle"] = title or "Open pattern"
             if num:
                 item["patternLinkLabel"] = f"Open pattern {num}"
             elif slug == "state-vocabulary":
@@ -269,6 +279,13 @@ def enrich_checklist(cl: dict) -> dict:
             item["patternPath"] = path.lstrip("/")
             ill = page.get("illustrationId")
             item["coverBase"] = cover_base(ill) if ill else ""
+            demo_id = item.get("demo", "")
+            demo_def = demos.get(demo_id, {})
+            item["demoMeta"] = {
+                "parts": demo_def.get("parts", []),
+                "states": demo_def.get("states", []),
+                "defaultState": item.get("state"),
+            }
     return cl
 
 
