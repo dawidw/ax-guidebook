@@ -39,9 +39,18 @@
     <div class="stage-band-grid">
       <div class="stage-demo-wrap">
         {% for demo in page.demos %}
-        <div class="kw-stage-wrap is-compact">
-          <div class="demo-stage kw-stage" id="demo-{{ demo }}" data-demo="{{ demo }}" {% if not loop.first %}hidden{% endif %}></div>
-          <div class="kw-demo-sr" aria-live="polite"></div>
+        <div class="stage-demo-host" data-stage-host {% if not loop.first %}hidden{% endif %}>
+          <div class="stage-stage-shell">
+            <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
+            <div class="kw-stage-wrap is-compact">
+              <div class="demo-stage kw-stage" id="demo-{{ demo }}" data-demo="{{ demo }}"></div>
+              <div class="kw-demo-sr" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="contrast-bar" data-contrast-bar role="tablist" aria-label="Do and don't comparison">
+            <button type="button" role="tab" data-contrast-mode="dont" aria-selected="false">Don't</button>
+            <button type="button" role="tab" data-contrast-mode="do" aria-selected="true">Do</button>
+          </div>
         </div>
         {% endfor %}
       </div>
@@ -101,12 +110,8 @@
     {% endif %}
   </nav>
 </article>
+<script type="application/json" id="demo-meta">{{ demo_meta_json | safe }}</script>
 {% endblock %}
 {% block page_scripts %}
-<script type="module">
-  import { mountDemo } from "{{ asset_prefix }}js/demos/registry.js";
-  {% for demo in page.demos %}
-  mountDemo("{{ demo }}", document.querySelector('[data-demo="{{ demo }}"]'));
-  {% endfor %}
-</script>
+<script type="module" src="{{ asset_prefix }}js/pages/pattern.js"></script>
 {% endblock %}

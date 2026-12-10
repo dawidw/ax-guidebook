@@ -47,6 +47,28 @@ ENTRY_CARDS = [
     ("market", "State of the market", "17 design systems checked as of 10 Dec 2026."),
 ]
 
+DEMO_TAB_LABELS = {
+    "d1": "Delegate",
+    "d2": "Plan",
+    "d2b": "Cost",
+    "d3": "Background",
+    "d3b": "Steering",
+    "d3c": "Outside window",
+    "d4": "Ladder",
+    "d4b": "Question",
+    "d5": "Review queue",
+    "d6": "Revert log",
+    "d7": "Recovery",
+    "d8": "Identity",
+    "d8b": "AI marker",
+    "d9": "Memory",
+    "d10a": "Handoff",
+    "d10b": "Conflict",
+    "d11": "Design system",
+    "d12": "States",
+    "d13": "Copy",
+}
+
 
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -174,6 +196,16 @@ def redirect_script(redirects: dict[str, str], base_path: str) -> str:
 </script>"""
 
 
+def neighbor_card(pages_map: dict, slug: str) -> dict:
+    p = pages_map[slug]
+    ill = p.get("illustrationId")
+    return {
+        "href": p["path"].lstrip("/"),
+        "label": p["title"],
+        "illustration": ill,
+    }
+
+
 def spine_neighbors(spine: list[str], slug: str) -> tuple[dict | None, dict | None]:
     pages_data = load_json(ROOT / "data" / "pages.json")["pages"]
     try:
@@ -183,11 +215,9 @@ def spine_neighbors(spine: list[str], slug: str) -> tuple[dict | None, dict | No
     prev_p = None
     next_p = None
     if idx > 0:
-        ps = spine[idx - 1]
-        prev_p = {"href": pages_data[ps]["path"].lstrip("/"), "label": pages_data[ps]["title"]}
+        prev_p = neighbor_card(pages_data, spine[idx - 1])
     if idx < len(spine) - 1:
-        ns = spine[idx + 1]
-        next_p = {"href": pages_data[ns]["path"].lstrip("/"), "label": pages_data[ns]["title"]}
+        next_p = neighbor_card(pages_data, spine[idx + 1])
     return prev_p, next_p
 
 
@@ -381,6 +411,12 @@ def main() -> None:
             fields = extract_pattern_fields(body)
             ctx.update(fields)
             ctx["body_html"] = body
+            demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
+            page_demos = pinfo.get("demos", [])
+            ctx["demo_meta_json"] = json.dumps(
+                {d: demos_interactions[d] for d in page_demos if d in demos_interactions},
+                separators=(",", ":"),
+            )
             idx = PATTERN_SLUGS.index(page_id) + 1
             ctx["pattern_index"] = idx
             ctx["workflow_ticks"] = [
@@ -405,6 +441,21 @@ def main() -> None:
         else:
             ctx["body_html"] = html_for_markdown(md_chunk) if md_chunk else ""
             ctx["subnav"] = None
+            if page_id == "what-is-ax":
+                wia = load_json(ROOT / "data" / "interactions" / "what-is-ax.json")
+                ctx["what_is_ax_json"] = json.dumps(wia)
+                body = ctx["body_html"]
+                ctx["lead"] = first_sentence(body)
+                ctx["not_chat"] = ""
+                ctx["not_everywhere"] = ""
+                ctx["opinion_quote"] = "What is it doing? What will it touch? What does it need from me? How do I take it back?"
+                ctx["how_to_read"] = ""
+            if page_id == "principles":
+                pr = load_json(ROOT / "data" / "interactions" / "principles.json")
+                ctx["principles_json"] = json.dumps(pr)
+            if page_id == "checklist":
+                cl = load_json(ROOT / "data" / "interactions" / "checklist.json")
+                ctx["checklist_json"] = json.dumps(cl)
             if page_id == "state-vocabulary":
                 ctx["subnav"] = [{"id": "names", "label": "Names"}, {"id": "copy", "label": "Copy"}]
 

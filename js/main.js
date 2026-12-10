@@ -1,7 +1,7 @@
 import { SYSTEMS } from "./systems.js";
 import { HERO_ACTIVE, HERO_VARIANTS } from "./hero.js";
 import { mountAllDemos, mountDemo } from "./demos/registry.js";
-import { initInspector, initDemoSegments } from "./components/inspector.js";
+import { initInspector } from "./components/inspector.js";
 import { mountIllustrations } from "./illustrations.js";
 
 const TOC = [
@@ -265,11 +265,61 @@ function initLandingTicker() {
   tick();
 }
 
+function initMobileMenu() {
+  const btn = document.getElementById("mobile-menu");
+  const sheet = document.getElementById("mobile-sheet");
+  const overlay = document.getElementById("mobile-overlay");
+  const close = () => {
+    sheet?.setAttribute("hidden", "");
+    overlay?.setAttribute("hidden", "");
+    btn?.setAttribute("aria-expanded", "false");
+  };
+  btn?.addEventListener("click", () => {
+    const open = sheet?.hasAttribute("hidden");
+    if (open) {
+      sheet.removeAttribute("hidden");
+      overlay?.removeAttribute("hidden");
+      btn.setAttribute("aria-expanded", "true");
+    } else close();
+  });
+  overlay?.addEventListener("click", (e) => {
+    e.preventDefault();
+    close();
+  });
+  sheet?.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+}
+
+function initExpandAll() {
+  document.querySelectorAll("[data-expand-all]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".ax-expander").forEach((d) => {
+        d.open = true;
+      });
+    });
+  });
+  const ft = document.getElementById("full-text-toggle");
+  if (ft) {
+    try {
+      ft.checked = localStorage.getItem("ax-fulltext") === "1";
+      if (ft.checked) document.querySelectorAll(".ax-expander").forEach((d) => (d.open = true));
+    } catch {}
+    ft.addEventListener("change", () => {
+      try {
+        localStorage.setItem("ax-fulltext", ft.checked ? "1" : "0");
+      } catch {}
+      document.querySelectorAll(".ax-expander").forEach((d) => (d.open = ft.checked));
+    });
+  }
+}
+
 async function bootMultipage() {
   initMultipageTheme();
-  initInspector();
-  initDemoSegments();
+  initMobileMenu();
+  if (!document.getElementById("demo-meta")) {
+    initInspector();
+  }
   initLandingTicker();
+  initExpandAll();
   await mountIllustrations();
 }
 

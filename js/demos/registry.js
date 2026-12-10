@@ -20,6 +20,19 @@ function paint(stage, html) {
   stage.innerHTML = html;
 }
 
+function contrastVariants(stage, render) {
+  return {
+    dont: () => {
+      stage.dataset.contrast = "dont";
+      render();
+    },
+    do: () => {
+      stage.dataset.contrast = "do";
+      render();
+    },
+  };
+}
+
 const PIPE_CARDS = pipelineKanban({
   upcoming: [
     dealCard({
@@ -36,7 +49,28 @@ const PIPE_CARDS = pipelineKanban({
 });
 
 export function mountD4(stage, { live } = {}) {
+  const states = [
+    { id: "pending", label: "Pending", person: true },
+    { id: "approved", label: "Approved", person: false },
+    { id: "edited", label: "Edited and approved", person: false },
+    { id: "rejected", label: "Rejected", person: false },
+    { id: "expired", label: "Expired", person: false },
+  ];
+  const parts = [
+    { id: "action", label: "Action line" },
+    { id: "preview", label: "Preview" },
+    { id: "why", label: "Why" },
+    { id: "reversibility", label: "Reversibility note" },
+    { id: "decision", label: "Decision" },
+    { id: "record", label: "Record" },
+  ];
+  let stateId = "pending";
+  let showDont = stage.dataset.contrast === "dont";
+
   const render = () => {
+    const approved = stateId === "approved" || stateId === "edited";
+    const rejected = stateId === "rejected";
+    const expired = stateId === "expired";
     const ladder = `
       <div class="kw-session-block">
         <div class="kw-session-meta">${stateBadge("waiting")}<span class="kw-muted">Cleanup agent · Merge duplicate contacts</span></div>
@@ -62,16 +96,18 @@ export function mountD4(stage, { live } = {}) {
           </article>
           <article class="kw-ladder-rung kw-rung-2 kw-card">
             <h5>Rung 2</h5>
-            <p><strong>Send renewal email to Alder & Finch</strong></p>
-            <div class="kw-email-preview"><strong>Subject:</strong> Renewal on 15 Jan<br/>Hi team, Fernlight renewal is coming up...</div>
-            <p class="kw-muted">Renewal is on 15 Jan and there was no contact in 60 days.</p>
-            <p class="kw-muted">It goes out immediately. Sent email can't be unsent.</p>
-            <div class="kw-row" style="margin-top:auto">
-              <button type="button" class="kw-btn kw-btn-person" data-send>Send email</button>
-              <button type="button" class="kw-btn" data-edit>Edit</button>
-              <button type="button" class="kw-btn" data-reject>Reject</button>
+            <p data-part="action"><strong>Send renewal email to Alder & Finch</strong></p>
+            <div class="kw-email-preview" data-part="preview"><strong>Subject:</strong> Renewal on 15 Jan<br/>Hi team, Fernlight renewal is coming up...</div>
+            <p class="kw-muted" data-part="why">Renewal is on 15 Jan and there was no contact in 60 days.</p>
+            <p class="kw-muted" data-part="reversibility">It goes out immediately. Sent email can't be unsent.</p>
+            <div class="kw-row" style="margin-top:auto" data-part="decision">
+              <button type="button" class="kw-btn kw-btn-person" data-send ${approved || expired ? "disabled" : ""}>Send email</button>
+              <button type="button" class="kw-btn" data-edit ${approved || expired ? "disabled" : ""}>Edit</button>
+              <button type="button" class="kw-btn" data-reject ${approved || expired ? "disabled" : ""}>Reject</button>
             </div>
-            <p class="kw-trace" data-record-r2 hidden></p>
+            <p class="kw-trace" data-part="record" data-record-r2 ${approved || rejected ? "" : "hidden"}>
+              ${approved ? "Ana Kim approved: sent email to Alder & Finch · 14:02" : rejected ? "Okay, I won't send it. I'll keep the draft in Drafts." : expired ? "Expired: context changed before approval." : ""}
+            </p>
           </article>
           <article class="kw-ladder-rung kw-rung-3 kw-card">
             <h5>Rung 3</h5>
@@ -83,10 +119,14 @@ export function mountD4(stage, { live } = {}) {
             <button type="button" class="kw-btn kw-btn-person" data-delete disabled style="margin-top:8px">Delete 31 contacts</button>
           </article>
         </div>
-        ${doDont(
-          `<div class="kw-card kw-card-flat"><p><strong>Delete 31 contacts?</strong></p><p class="kw-muted">Same OK / Cancel on every action.</p><div class="kw-row"><button type="button" class="kw-btn" disabled>OK</button><button type="button" class="kw-btn" disabled>Cancel</button></div></div>`,
-          `<p class="kw-muted">Four friction levels: trace only, scoped trust chips, preview card, typed confirmation.</p>`
-        )}
+        ${
+          showDont
+            ? `<div class="kw-compare kw-compare-only"><div class="kw-compare-col kw-dont"><p class="kw-compare-label">Don't</p><div class="kw-card kw-card-flat"><p><strong>Delete 31 contacts?</strong></p><p class="kw-muted">Same OK / Cancel on every action.</p><div class="kw-row"><button type="button" class="kw-btn">OK</button><button type="button" class="kw-btn">Cancel</button></div></div></div></div>`
+            : doDont(
+                `<div class="kw-card kw-card-flat"><p><strong>Delete 31 contacts?</strong></p><p class="kw-muted">Same OK / Cancel on every action.</p><div class="kw-row"><button type="button" class="kw-btn" disabled>OK</button><button type="button" class="kw-btn" disabled>Cancel</button></div></div>`,
+                `<p class="kw-muted">Four friction levels: trace only, scoped trust chips, preview card, typed confirmation.</p>`
+              )
+        }
       </div>`;
     paint(stage, shell(ladder, { title: "Agents session" }));
 
@@ -99,15 +139,14 @@ export function mountD4(stage, { live } = {}) {
       live.textContent = "Rung 1: scoped trust granted for this task.";
     });
     stage.querySelector("[data-send]")?.addEventListener("click", () => {
-      const rec = stage.querySelector("[data-record-r2]");
-      if (rec) {
-        rec.hidden = false;
-        rec.textContent = "Ana Kim approved: sent email to Alder & Finch · 14:02";
-      }
+      stateId = "approved";
       live.textContent = "Rung 2: email approved.";
+      render();
     });
     stage.querySelector("[data-reject]")?.addEventListener("click", () => {
+      stateId = "rejected";
       live.textContent = "Okay, I won't send it. I'll keep the draft in Drafts.";
+      render();
     });
     const inp = stage.querySelector("[data-confirm]");
     const del = stage.querySelector("[data-delete]");
@@ -121,6 +160,27 @@ export function mountD4(stage, { live } = {}) {
   render();
   return {
     describe: "Four approval rungs side by side: silent trace, scoped trust, preview, typed confirmation.",
+    states,
+    parts,
+    getState: () => stateId,
+    setState: (id) => {
+      if (states.some((s) => s.id === id)) {
+        stateId = id;
+        render();
+      }
+    },
+    variants: {
+      dont: () => {
+        showDont = true;
+        stage.dataset.contrast = "dont";
+        render();
+      },
+      do: () => {
+        showDont = false;
+        stage.dataset.contrast = "do";
+        render();
+      },
+    },
   };
 }
 
@@ -179,7 +239,18 @@ export function mountD12(stage, { live } = {}) {
     }, 3500);
     stage.addEventListener("focusin", () => clearInterval(timer), { once: true });
   }
-  return { describe: "Eleven shared state names; blue appears only when a person acts next." };
+  return {
+    describe: "Eleven shared state names; blue appears only when a person acts next.",
+    getState: () => order[idx],
+    setState: (id) => {
+      const next = order.indexOf(id);
+      if (next >= 0) {
+        idx = next;
+        render();
+      }
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD5(stage, { live } = {}) {
@@ -242,11 +313,18 @@ export function mountD5(stage, { live } = {}) {
       render();
     }
   };
-  window.addEventListener("keydown", onKey);
+  stage.addEventListener("keydown", onKey);
   stage.tabIndex = 0;
+  stage.setAttribute("role", "region");
+  stage.setAttribute("aria-label", "Review queue demo. Click here to use keyboard shortcuts.");
   return {
     describe: "Review queue with flagged items first, keyboard shortcuts, batch approve locked until enough review.",
-    destroy: () => window.removeEventListener("keydown", onKey),
+    getState: () => "flagged",
+    setState: () => {
+      render();
+    },
+    variants: contrastVariants(stage, render),
+    destroy: () => stage.removeEventListener("keydown", onKey),
   };
 }
 
@@ -283,7 +361,17 @@ export function mountD6(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Revert log with conflict row and irreversible sent email." };
+  return {
+    describe: "Revert log with conflict row and irreversible sent email.",
+    getState: () => (reverted ? "reverted" : "applied"),
+    setState: (id) => {
+      if (id === "reverted" && !reverted) {
+        reverted = true;
+        render();
+      }
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD10b(stage, { live } = {}) {
@@ -315,42 +403,88 @@ export function mountD10b(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Conflict card with two proposals side by side." };
+  return {
+    describe: "Conflict card with two proposals side by side.",
+    getState: () => (resolved ? "resolved-tom" : "conflict"),
+    setState: (id) => {
+      if (id === "resolved-tom") {
+        resolved = true;
+        render();
+      } else if (id === "conflict") {
+        resolved = false;
+        render();
+      }
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD1(stage, { live } = {}) {
-  let sent = false;
+  let stateId = "draft";
+  let showDont = stage.dataset.contrast === "dont";
   const render = () => {
+    const sent = stateId === "received";
+    const rejected = stateId === "rejected";
     const body = `${PIPE_CARDS}<div class="kw-delegate-layout">
       <div class="kw-sheet kw-card">
         <label class="kw-field-label">Task</label>
-        <textarea class="kw-field" rows="3">Prep Q1 renewals: check each account, fix contact data, draft renewal emails.</textarea>
-        <div class="kw-row" style="margin:10px 0 8px">
+        <textarea class="kw-field" data-part="task" rows="3" ${sent || rejected ? "readonly" : ""}>Prep Q1 renewals: check each account, fix contact data, draft renewal emails.</textarea>
+        <div class="kw-row" style="margin:10px 0 8px" data-part="chips">
           <span class="kw-chip">24 accounts, renewing Jan to Mar <button type="button" aria-label="Remove">×</button></span>
           <span class="kw-chip">Pricing sheet Dec 2026 <button type="button" aria-label="Remove">×</button></span>
         </div>
-        <p class="kw-row" style="margin-bottom:10px">${agentHex()} Research agent selected</p>
-        <p class="kw-muted">Research agent can read all accounts and edit contact fields. It can't send email or change deal values.</p>
-        <button type="button" class="kw-btn kw-btn-primary" data-send ${sent ? "disabled" : ""}>Delegate</button>
+        <p class="kw-row" style="margin-bottom:10px" data-part="picker">${agentHex()} Research agent selected</p>
+        <p class="kw-muted" data-part="scope" data-copy="scope-line">Research agent can read all accounts and edit contact fields. It can't send email or change deal values.</p>
+        ${rejected ? '<p class="kw-muted" data-copy="rejected">This agent can\'t send email. Pick an agent with email access, or remove that step.</p>' : ""}
+        <button type="button" class="kw-btn kw-btn-primary" data-send ${sent || rejected ? "disabled" : ""}>Delegate</button>
       </div>
       <div class="kw-sessions-panel">
         <h5>Agents</h5>
-        ${sent ? `<div class="kw-toast">Task received. Research agent is reading 24 accounts. Follow along in Agents.</div><div class="kw-session-row"><span>Prep Q1 renewals</span>${stateBadge("planning")}</div>` : '<p class="kw-muted">No open sessions</p>'}
+        ${
+          sent
+            ? `<div class="kw-toast" data-part="receipt" data-copy="receipt">Task received. Research agent is reading 24 accounts. Follow along in Agents.</div><div class="kw-session-row"><span>Prep Q1 renewals</span>${stateBadge("planning")}</div>`
+            : '<p class="kw-muted">No open sessions</p>'
+        }
       </div>
     </div>
-    ${doDont(
-      `<div class="kw-chat-dont">Thread with no receipt or scope line.</div>`,
-      `<p class="kw-muted">Delegate sheet with context and scope summary.</p>`
-    )}`;
+    ${
+      showDont
+        ? `<div class="kw-compare kw-compare-only"><div class="kw-compare-col kw-dont"><p class="kw-compare-label">Don't</p><div class="kw-chat-dont">Thread with no receipt or scope line.</div></div></div>`
+        : doDont(
+            `<div class="kw-chat-dont">Thread with no receipt or scope line.</div>`,
+            `<p class="kw-muted">Delegate sheet with context and scope summary.</p>`
+          )
+    }`;
     paint(stage, shell(body, { title: "Pipeline" }));
     stage.querySelector("[data-send]")?.addEventListener("click", () => {
-      sent = true;
+      stateId = "received";
       live.textContent = "Task received with scope summary and receipt toast.";
       render();
     });
   };
   render();
-  return { describe: "Delegate sheet with context chips, scope line, and receipt." };
+  return {
+    describe: "Delegate sheet with context chips, scope line, and receipt.",
+    getState: () => stateId,
+    setState: (id) => {
+      if (["draft", "received", "rejected"].includes(id)) {
+        stateId = id;
+        render();
+      }
+    },
+    variants: {
+      dont: () => {
+        showDont = true;
+        stage.dataset.contrast = "dont";
+        render();
+      },
+      do: () => {
+        showDont = false;
+        stage.dataset.contrast = "do";
+        render();
+      },
+    },
+  };
 }
 
 export function mountD2(stage, { live } = {}) {
@@ -378,7 +512,20 @@ export function mountD2(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Plan card with steps, touches, and editable assumptions." };
+  return {
+    describe: "Plan card with steps, touches, and editable assumptions.",
+    getState: () => (approved ? "approved" : "proposed"),
+    setState: (id) => {
+      if (id === "approved") {
+        approved = true;
+        render();
+      } else if (id === "proposed") {
+        approved = false;
+        render();
+      }
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD2b(stage, { live } = {}) {
@@ -404,29 +551,89 @@ export function mountD2b(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Budget meter pauses at limit with continue or finish choices." };
+  return {
+    describe: "Budget meter pauses at limit with continue or finish choices.",
+    getState: () => (paused ? "paused" : "within"),
+    setState: (id) => {
+      if (id === "paused") paused = true;
+      else if (id === "within") paused = false;
+      render();
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD3(stage, { live } = {}) {
-  paint(
-    stage,
-    shell(
-      `<div class="kw-board-panel">
+  let stateId = "working";
+  let showDont = stage.dataset.contrast === "dont";
+  const badgeFor = {
+    queued: "queued",
+    working: "working",
+    "needs-input": "needs",
+    paused: "paused",
+    completed: "completed",
+    failed: "failed",
+    stopped: "stopped",
+  };
+  const statusCopy = {
+    queued: "Queued: Prep Q1 renewals",
+    working: "Reading the support macros (3 of 9)",
+    "needs-input": "Needs input: which macro applies to legacy accounts?",
+    paused: "Paused after step 5. Nothing was changed after your pause.",
+    completed: "Completed: 24 accounts reviewed",
+    failed: "Failed on step 4. Work so far is kept.",
+    stopped: "Stopped by Ana Kim. Steps 1 to 5 are kept.",
+  };
+  const render = () => {
+    const badge = badgeFor[stateId] || "working";
+    paint(
+      stage,
+      shell(
+        `<div class="kw-board-panel">
         <div>${PIPE_CARDS}</div>
         <div class="kw-session-panel">
           <p style="margin:0 0 8px"><strong>Prep Q1 renewals</strong></p>
-          <p>${stateBadge("working")} Research agent</p>
-          <ul class="kw-trace"><li>Read 6 emails from Alder & Finch</li><li>Found 2 duplicate contacts</li><li>Checked invoice status</li></ul>
+          <p data-part="status-line" data-copy="status">${statusCopy[stateId] || statusCopy.working}</p>
+          <p data-part="badge">${stateBadge(badge)} Research agent</p>
+          <ul class="kw-trace" data-part="trace"><li>Read 6 emails from Alder & Finch</li><li>Found 2 duplicate contacts</li><li>Checked invoice status</li></ul>
         </div>
       </div>
-      ${doDont(
-        `<div class="kw-spinner-dont">Processing...</div>`,
-        `<p class="kw-muted">Per-card status lines and trace, no spinner.</p>`
-      )}`,
-      { title: "Pipeline" }
-    )
-  );
-  return { describe: "Background work with per-card status lines and trace." };
+      ${
+        showDont
+          ? `<div class="kw-compare kw-compare-only"><div class="kw-compare-col kw-dont"><p class="kw-compare-label">Don't</p><div class="kw-spinner-dont">Processing...</div></div></div>`
+          : doDont(
+              `<div class="kw-spinner-dont">Processing...</div>`,
+              `<p class="kw-muted">Per-card status lines and trace, no spinner.</p>`
+            )
+      }`,
+        { title: "Pipeline" }
+      )
+    );
+  };
+  render();
+  return {
+    describe: "Background work with per-card status lines and trace.",
+    getState: () => stateId,
+    setState: (id) => {
+      if (statusCopy[id]) {
+        stateId = id;
+        live.textContent = `State: ${id}.`;
+        render();
+      }
+    },
+    variants: {
+      dont: () => {
+        showDont = true;
+        stage.dataset.contrast = "dont";
+        render();
+      },
+      do: () => {
+        showDont = false;
+        stage.dataset.contrast = "do";
+        render();
+      },
+    },
+  };
 }
 
 export function mountD3b(stage, { live } = {}) {
@@ -465,7 +672,17 @@ export function mountD3b(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Steering bar: pause, add instruction, stop without silent discard." };
+  return {
+    describe: "Steering bar: pause, add instruction, stop without silent discard.",
+    getState: () => mode,
+    setState: (id) => {
+      if (["work", "pause", "stop"].includes(id) || ["working", "paused", "stopped"].includes(id)) {
+        mode = id === "working" ? "work" : id === "paused" ? "pause" : id === "stopped" ? "stop" : id;
+        render();
+      }
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD3c(stage, { live } = {}) {
@@ -492,7 +709,17 @@ export function mountD3c(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Menu bar and lock screen surface one attention state." };
+  return {
+    describe: "Menu bar and lock screen surface one attention state.",
+    getState: () => (needs ? "one" : "quiet"),
+    setState: (id) => {
+      if (id === "one") needs = true;
+      if (id === "quiet") needs = false;
+      if (id === "several") needs = true;
+      render();
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD4b(stage, { live } = {}) {
@@ -514,7 +741,15 @@ export function mountD4b(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "In-flow question with options while progress continues." };
+  return {
+    describe: "In-flow question with options while progress continues.",
+    getState: () => (answered ? "answered" : "asked"),
+    setState: (id) => {
+      answered = id === "answered";
+      render();
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD7(stage, { live } = {}) {
@@ -530,7 +765,12 @@ export function mountD7(stage, { live } = {}) {
       { title: "Session" }
     )
   );
-  return { describe: "Recovery cards for tool failure and partial completion." };
+  return {
+    describe: "Recovery cards for tool failure and partial completion.",
+    getState: () => "failed",
+    setState: () => {},
+    variants: contrastVariants(stage, () => {}),
+  };
 }
 
 export function mountD8(stage, { live } = {}) {
@@ -551,7 +791,12 @@ export function mountD8(stage, { live } = {}) {
       { title: "Deal detail" }
     )
   );
-  return { describe: "Hexagon agent mark, round people avatars, fixed attribution order." };
+  return {
+    describe: "Hexagon agent mark, round people avatars, fixed attribution order.",
+    getState: () => "working-here",
+    setState: () => {},
+    variants: contrastVariants(stage, () => {}),
+  };
 }
 
 export function mountD8b(stage, { live } = {}) {
@@ -589,7 +834,23 @@ export function mountD8b(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "AI marker popover with sources and restore after human edit." };
+  return {
+    describe: "AI marker popover with sources and restore after human edit.",
+    getState: () => (edited ? "edited" : open ? "open" : "ai"),
+    setState: (id) => {
+      if (id === "edited") edited = true;
+      else if (id === "open") open = true;
+      else if (id === "ai") {
+        edited = false;
+        open = false;
+      } else if (id === "restored") {
+        edited = false;
+        open = false;
+      }
+      render();
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD9(stage, { live } = {}) {
@@ -614,7 +875,15 @@ export function mountD9(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Memory moment and context panel with pause for one task." };
+  return {
+    describe: "Memory moment and context panel with pause for one task.",
+    getState: () => (paused ? "paused-task" : "active"),
+    setState: (id) => {
+      paused = id === "paused-task";
+      render();
+    },
+    variants: contrastVariants(stage, render),
+  };
 }
 
 export function mountD10a(stage, { live } = {}) {
@@ -631,7 +900,12 @@ export function mountD10a(stage, { live } = {}) {
       { title: "Orchestration" }
     )
   );
-  return { describe: "Parent task with subagents and visible handoff line." };
+  return {
+    describe: "Parent task with subagents and visible handoff line.",
+    getState: () => "waiting-agent",
+    setState: () => {},
+    variants: contrastVariants(stage, () => {}),
+  };
 }
 
 export function mountD11(stage, { live } = {}) {
@@ -645,7 +919,16 @@ export function mountD11(stage, { live } = {}) {
         <p><strong>Do:</strong> Use Banner for page level messages, not Toast.</p>
       </div>`)
   );
-  return { describe: "Docs page with read, ask, check layers and audit output." };
+  return {
+    describe: "Docs page with read, ask, check layers and audit output.",
+    getState: () => "check",
+    setState: (id) => {
+      if (["read", "ask", "check"].includes(id)) {
+        live.textContent = `Design system layer: ${id}.`;
+      }
+    },
+    variants: contrastVariants(stage, () => {}),
+  };
 }
 
 export function mountD13(stage, { live } = {}) {
@@ -672,7 +955,24 @@ export function mountD13(stage, { live } = {}) {
     });
   };
   render();
-  return { describe: "Before and after agent copy: specific tense, consequences before buttons." };
+  return {
+    describe: "Before and after agent copy: specific tense, consequences before buttons.",
+    getState: () => (after ? "after" : "before"),
+    setState: (id) => {
+      after = id !== "before";
+      render();
+    },
+    variants: {
+      dont: () => {
+        after = false;
+        render();
+      },
+      do: () => {
+        after = true;
+        render();
+      },
+    },
+  };
 }
 
 export const DEMOS = {
@@ -697,11 +997,31 @@ export const DEMOS = {
   d13: { mount: mountD13, pattern: "agent-copy", title: "Demo D13 · Agent copy", slug: "agent-copy" },
 };
 
-export function mountDemo(id, stageEl, options = {}) {
-  if (!stageEl) return null;
-  const meta = DEMOS[id];
-  if (!meta) return null;
-  return meta.mount(stageEl, { live: true, ...options });
+function enrichApi(raw, pageMeta, stageEl, rerender) {
+  const states = raw?.states?.length ? raw.states : pageMeta.states || [];
+  const parts = raw?.parts?.length ? raw.parts : pageMeta.parts || [];
+  const fallbackState = pageMeta.defaultState || states[0]?.id || "default";
+  return {
+    describe: raw?.describe || "",
+    states,
+    parts,
+    getState: raw?.getState || (() => fallbackState),
+    setState: (id) => {
+      if (raw?.setState) raw.setState(id);
+      else rerender();
+    },
+    variants: raw?.variants || {
+      dont: () => {
+        stageEl.dataset.contrast = "dont";
+        rerender();
+      },
+      do: () => {
+        stageEl.dataset.contrast = "do";
+        rerender();
+      },
+    },
+    destroy: raw?.destroy,
+  };
 }
 
 export function mountAllDemos() {
@@ -714,11 +1034,12 @@ export function mountAllDemos() {
   });
 }
 
-/** Mount one demo into a bare stage element (multi-page pattern pages). */
-export function mountDemo(demoId, stageEl) {
+/** Mount one demo into a bare stage element (pattern and simple pages). */
+export function mountDemo(demoId, stageEl, options = {}) {
   if (!stageEl) return null;
-  const meta = DEMOS[demoId];
-  if (!meta) return null;
+  const entry = DEMOS[demoId];
+  if (!entry) return null;
+
   stageEl.classList.add("kw-stage", "kw-size-wide");
   const wrap = stageEl.closest(".kw-stage-wrap") || stageEl.parentElement;
   if (wrap && !wrap.classList.contains("kw-stage-wrap")) {
@@ -729,17 +1050,28 @@ export function mountDemo(demoId, stageEl) {
   } else if (wrap) {
     wrap.classList.add("is-compact");
   }
-  const live = stageEl.parentElement?.querySelector("[aria-live]") || document.createElement("div");
-  if (!live.parentElement) {
-    live.className = "kw-demo-sr";
+
+  const live =
+    options.live ||
+    stageEl.parentElement?.querySelector(".kw-demo-sr") ||
+    stageEl.parentElement?.querySelector("[aria-live]");
+  if (live && !live.getAttribute("aria-live")) {
     live.setAttribute("aria-live", "polite");
-    stageEl.parentElement?.appendChild(live);
   }
-  const rerender = () =>
-    meta.mount(stageEl, {
+
+  const pageMeta = options.meta || {};
+  let api = {};
+  const rerender = () => {
+    syncStageTheme(stageEl);
+    const raw = entry.mount(stageEl, {
       live,
       compact: true,
       rerender,
+      meta: pageMeta,
+      getState: () => api.getState?.(),
     });
-  return rerender();
+    api = enrichApi(raw, pageMeta, stageEl, rerender);
+  };
+  rerender();
+  return api;
 }

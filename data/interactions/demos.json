@@ -1,0 +1,388 @@
+{
+  "demos": {
+    "d1": {
+      "defaultState": "draft",
+      "parts": [
+        { "id": "task", "label": "Task field", "hint": "Where the goal is written, plain language, with room for examples." },
+        { "id": "chips", "label": "Context chips", "hint": "The files, records, pages or people the agent should use." },
+        { "id": "picker", "label": "Agent picker", "hint": "Which agent takes the task, shown with its identity mark." },
+        { "id": "scope", "label": "Scope summary", "hint": "One line on what the agent will be allowed to touch." },
+        { "id": "receipt", "label": "Receipt", "hint": "Immediate confirmation that the task was received, with a link." }
+      ],
+      "states": [
+        { "id": "draft", "label": "Draft", "person": false, "hint": "Task written, not yet sent." },
+        { "id": "received", "label": "Received", "person": false, "hint": "The agent has the task and is building a plan or starting." },
+        { "id": "rejected", "label": "Rejected", "person": true, "hint": "The agent cannot take this task, with the reason and what to change." }
+      ],
+      "copy": [
+        { "id": "placeholder", "text": "Describe the task. Add files or links the agent should use." },
+        { "id": "scope-line", "text": "This agent can edit files in /docs. It can't merge or publish." },
+        { "id": "receipt", "text": "Task received. Docs agent is reading 6 files. Follow along in Tasks." },
+        { "id": "rejected", "text": "This agent can't send email. Pick an agent with email access, or remove that step." }
+      ]
+    },
+    "d2": {
+      "defaultState": "proposed",
+      "parts": [
+        { "id": "goal", "label": "Goal restatement", "hint": "One sentence: what the agent understood." },
+        { "id": "steps", "label": "Steps", "hint": "A short numbered list naming action and target." },
+        { "id": "touches", "label": "Touches list", "hint": "What will be read, changed, and sent outside." },
+        { "id": "assumptions", "label": "Assumptions", "hint": "Guesses the agent made, phrased so they can be corrected." },
+        { "id": "actions", "label": "Plan actions", "hint": "Start, Edit plan, and Cancel." },
+        { "id": "estimate", "label": "Estimate", "hint": "Time, cost or usage, only when the agent can estimate it." }
+      ],
+      "states": [
+        { "id": "proposed", "label": "Proposed", "person": true, "hint": "Waiting for the person." },
+        { "id": "edited", "label": "Edited", "person": true, "hint": "The person changed steps; the agent confirms the new version." },
+        { "id": "approved", "label": "Approved", "person": false, "hint": "Work starts; the plan becomes the backbone of progress." },
+        { "id": "superseded", "label": "Superseded", "person": false, "hint": "The agent changed course; the old plan stays visible with the reason." }
+      ],
+      "copy": [
+        { "id": "goal", "text": "I'll update pricing on 12 product pages to match the new sheet." },
+        { "id": "assumption", "text": "I'm assuming prices in the sheet include VAT. Change this if they don't." },
+        { "id": "touches", "text": "Will change: 12 pages. Will not publish. Nothing leaves your workspace." },
+        { "id": "superseded", "text": "Skipped step 4. Two pages were archived, so I left them unchanged." }
+      ]
+    },
+    "d2b": {
+      "proposed": true,
+      "defaultState": "within",
+      "parts": [
+        { "id": "estimate", "label": "Estimate", "hint": "Likely cost on the plan before the run starts." },
+        { "id": "budget", "label": "Budget", "hint": "Stop at field the person can cap." },
+        { "id": "meter", "label": "Meter", "hint": "Running meter during the run." },
+        { "id": "summary", "label": "Summary", "hint": "Final cost in the summary after the run." }
+      ],
+      "states": [
+        { "id": "within", "label": "Within budget", "person": false, "hint": "Usage is below the cap you set." },
+        { "id": "near", "label": "Near limit", "person": false, "hint": "Usage is approaching the cap you set." },
+        { "id": "paused", "label": "Paused at limit", "person": true, "hint": "Paused at your limit; continue or finish with what you have." }
+      ],
+      "copy": [
+        { "id": "estimate", "text": "Estimated: about 40 searches. Stop if it goes over 60?" },
+        { "id": "paused", "text": "Paused at your limit of 60 searches. Continue, or finish with what I have?" }
+      ]
+    },
+    "d3": {
+      "defaultState": "working",
+      "parts": [
+        { "id": "status-line", "label": "Status line", "hint": "One sentence, present tense, on the object being worked on." },
+        { "id": "badge", "label": "State badge", "hint": "One of the shared states from chapter 4." },
+        { "id": "trace", "label": "Trace", "hint": "Steps so far, collapsed, one shape for reasoning and tools." },
+        { "id": "steering", "label": "Steering controls", "hint": "Pause, Add instruction, and Stop." },
+        { "id": "return", "label": "Return point", "hint": "Link back to this view from a notification or task list." }
+      ],
+      "states": [
+        { "id": "queued", "label": "Queued", "person": false, "hint": "Task received, not started yet." },
+        { "id": "working", "label": "Working", "person": false, "hint": "Executing steps." },
+        { "id": "needs-input", "label": "Needs input", "person": true, "hint": "Blocked on a question only a person can answer." },
+        { "id": "paused", "label": "Paused", "person": true, "hint": "Stopped on purpose; resumes where it left off." },
+        { "id": "completed", "label": "Completed", "person": false, "hint": "Done and accepted, or done with nothing to review." },
+        { "id": "failed", "label": "Failed", "person": true, "hint": "Could not finish; work so far is kept." },
+        { "id": "stopped", "label": "Stopped", "person": false, "hint": "Ended early by a person." }
+      ],
+      "copy": [
+        { "id": "status", "text": "Reading the support macros (3 of 9)" },
+        { "id": "waiting", "text": "Waiting for the CRM. This usually takes a moment." },
+        { "id": "pause", "text": "Paused after step 5. Nothing was changed after your pause." },
+        { "id": "instruction", "text": "Noted: skip archived customers. Applies from step 6." },
+        { "id": "stopped", "text": "Stopped by Ana Kim at step 6. Steps 1 to 5 are kept. Revert them?" }
+      ]
+    },
+    "d3b": {
+      "defaultState": "working",
+      "parts": [
+        { "id": "pause", "label": "Pause", "hint": "Stop on purpose without losing completed steps." },
+        { "id": "instruction", "label": "Add instruction", "hint": "Short field for a new constraint mid run." },
+        { "id": "stop", "label": "Stop", "hint": "End the run and keep or revert completed steps." },
+        { "id": "confirmation", "label": "Confirmation", "hint": "Summary of what is kept after pause or stop." }
+      ],
+      "states": [
+        { "id": "working", "label": "Working", "person": false, "hint": "Executing steps." },
+        { "id": "paused", "label": "Paused", "person": true, "hint": "Paused on purpose; nothing new after the pause." },
+        { "id": "instruction", "label": "Instruction added", "person": false, "hint": "New instruction applied from the next step." },
+        { "id": "stopped", "label": "Stopped", "person": true, "hint": "Ended early; choose to keep or revert steps." }
+      ],
+      "copy": [
+        { "id": "pause", "text": "Paused after step 5. Nothing was changed after your pause." },
+        { "id": "stopped", "text": "Stopped by Ana Kim at step 6. Steps 1 to 5 are kept. Revert them?" }
+      ]
+    },
+    "d3c": {
+      "proposed": true,
+      "defaultState": "one",
+      "parts": [
+        { "id": "mark", "label": "Presence mark", "hint": "One quiet mark for all agents outside the window." },
+        { "id": "attention", "label": "Attention state", "hint": "Lights up only when an agent needs the person." },
+        { "id": "summary", "label": "Summary", "hint": "Short summary on click or tap." },
+        { "id": "deeplink", "label": "Deep link", "hint": "Opens exactly where the agent stopped." }
+      ],
+      "states": [
+        { "id": "quiet", "label": "All quiet", "person": false, "hint": "Agents working; none need you." },
+        { "id": "one", "label": "One needs you", "person": true, "hint": "One agent blocked on a person." },
+        { "id": "several", "label": "Several need you", "person": true, "hint": "More than one agent needs input." }
+      ],
+      "copy": [
+        { "id": "needs", "text": "Docs agent needs you: 1 question" },
+        { "id": "quiet", "text": "3 agents working. None need you." }
+      ]
+    },
+    "d4": {
+      "defaultState": "pending",
+      "parts": [
+        { "id": "action", "label": "Action line", "hint": "Verb, object, destination for the consequential step." },
+        { "id": "preview", "label": "Preview", "hint": "The actual email, diff, or payment, not a description." },
+        { "id": "why", "label": "Why", "hint": "One line on why the agent wants to do this." },
+        { "id": "reversibility", "label": "Reversibility note", "hint": "Whether the action can be undone, stated honestly." },
+        { "id": "decision", "label": "Decision", "hint": "Approve, Edit, and Reject." },
+        { "id": "record", "label": "Record", "hint": "After the decision, a line in the trace." }
+      ],
+      "states": [
+        { "id": "pending", "label": "Pending", "person": true, "hint": "Waiting for a person to decide." },
+        { "id": "approved", "label": "Approved", "person": false, "hint": "Action approved; record kept." },
+        { "id": "edited", "label": "Edited and approved", "person": false, "hint": "Edited then approved; record kept." },
+        { "id": "rejected", "label": "Rejected", "person": false, "hint": "Person declined; draft or plan kept." },
+        { "id": "expired", "label": "Expired", "person": false, "hint": "Agent moved on or context changed." }
+      ],
+      "copy": [
+        { "id": "rung1", "text": "Allow Docs agent to search your Drive?" },
+        { "id": "rung2", "text": "Send this email to 214 customers? It goes out immediately. Sent email can't be unsent." },
+        { "id": "rung3", "text": "Delete the staging database. This can't be undone. Type staging-db to confirm." },
+        { "id": "rejected", "text": "Okay, I won't send it. I'll keep the draft in Outbox." },
+        { "id": "record", "text": "Ana Kim approved: sent email to 214 customers · 14:02" }
+      ]
+    },
+    "d4b": {
+      "defaultState": "asked",
+      "parts": [
+        { "id": "question", "label": "Question", "hint": "Specific question the agent needs answered." },
+        { "id": "options", "label": "Options", "hint": "Choices when the answer is known." },
+        { "id": "why", "label": "Why", "hint": "Why the agent is asking now." },
+        { "id": "meanwhile", "label": "Meanwhile", "hint": "Work that continues while waiting." }
+      ],
+      "states": [
+        { "id": "asked", "label": "Asked", "person": true, "hint": "Question is open; person has not answered." },
+        { "id": "answered", "label": "Answered", "person": false, "hint": "Answer recorded; dependent work continues." }
+      ],
+      "copy": [
+        { "id": "question", "text": "Which refund policy applies to orders before March? Options: Old policy · New policy · Ask me per order. I'll keep drafting the replies that don't depend on this." }
+      ]
+    },
+    "d5": {
+      "defaultState": "flagged",
+      "parts": [
+        { "id": "summary", "label": "Summary header", "hint": "What came back and how many need attention." },
+        { "id": "queue", "label": "Queue", "hint": "Items one at a time with source and note." },
+        { "id": "actions", "label": "Item actions", "hint": "Approve, Edit, Skip with keyboard shortcuts." },
+        { "id": "progress", "label": "Progress", "hint": "How many items reviewed so far." },
+        { "id": "flags", "label": "Flags", "hint": "Uncertain items shown first with a reason." },
+        { "id": "batch", "label": "Batch actions", "hint": "Approve remaining unflagged after enough review." },
+        { "id": "end-summary", "label": "End summary", "hint": "What was approved, edited, skipped, and next." }
+      ],
+      "states": [
+        { "id": "waiting", "label": "Waiting", "person": true, "hint": "Item not yet reviewed." },
+        { "id": "approved", "label": "Approved", "person": false, "hint": "Item accepted as drafted." },
+        { "id": "edited", "label": "Edited", "person": false, "hint": "Item changed then accepted." },
+        { "id": "skipped", "label": "Skipped", "person": false, "hint": "Left as draft for later." },
+        { "id": "flagged", "label": "Flagged", "person": true, "hint": "Agent is unsure; person should look first." }
+      ],
+      "copy": [
+        { "id": "flag", "text": "Not sure: the customer mentions a refund over the limit." },
+        { "id": "end", "text": "Sent 14 replies. Edited 3. Skipped 1, kept as draft in Inbox." },
+        { "id": "batch", "text": "Approve the 9 remaining unflagged replies? You've reviewed 9 so far." }
+      ]
+    },
+    "d6": {
+      "defaultState": "applied",
+      "parts": [
+        { "id": "run-header", "label": "Run header", "hint": "Which agent, task, who started it, when." },
+        { "id": "change-list", "label": "Change list", "hint": "Every change as a line with before and after on demand." },
+        { "id": "revert-one", "label": "Revert per change", "hint": "Undo one change that can be reverted." },
+        { "id": "revert-run", "label": "Revert run", "hint": "Undo everything in this run that can be undone." },
+        { "id": "irreversible", "label": "Irreversible marker", "hint": "Changes that cannot be reverted, said plainly." },
+        { "id": "conflict-note", "label": "Conflict note", "hint": "When a person edited after the agent." }
+      ],
+      "states": [
+        { "id": "applied", "label": "Applied", "person": false, "hint": "Change is in effect from this run." },
+        { "id": "reverted", "label": "Reverted", "person": false, "hint": "Change was undone from the log." },
+        { "id": "cant-revert", "label": "Can't revert", "person": false, "hint": "Honest limit on undo." },
+        { "id": "conflict", "label": "Conflict", "person": true, "hint": "Newer human edit blocks blind revert." }
+      ],
+      "copy": [
+        { "id": "header", "text": "Pricing agent · Update 12 pages · started by Ana Kim · Today 14:02" },
+        { "id": "irreversible", "text": "Notification email sent. Can't be unsent. Send a correction?" },
+        { "id": "conflict", "text": "Page 7 was edited by Tom after this run. Reverting would remove his changes. Revert anyway, or skip page 7?" },
+        { "id": "after-revert", "text": "Reverted 11 of 12 changes. 1 skipped because of a newer edit." }
+      ]
+    },
+    "d7": {
+      "defaultState": "failed",
+      "parts": [
+        { "id": "error-line", "label": "Error line", "hint": "What failed, in plain words." },
+        { "id": "step-ref", "label": "Step reference", "hint": "Which step failed." },
+        { "id": "kept", "label": "What is kept", "hint": "Work completed before the failure." },
+        { "id": "next-actions", "label": "Next actions", "hint": "Retry, Continue without, Revert, Hand to a person." },
+        { "id": "manual-path", "label": "Manual path", "hint": "How to finish without the agent." }
+      ],
+      "states": [
+        { "id": "failed", "label": "Failed", "person": true, "hint": "Could not finish; reason is available." }
+      ],
+      "copy": [
+        { "id": "tool", "text": "The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?" },
+        { "id": "access", "text": "I can't edit the Billing page. You or an admin can give the Docs agent edit access." },
+        { "id": "partial", "text": "Updated 9 of 12 pages. 3 failed because they're locked. Unlock them and continue?" },
+        { "id": "wrong", "text": "Tell me what's off and I'll redo it. Or revert all 12 changes." }
+      ]
+    },
+    "d8": {
+      "defaultState": "working-here",
+      "parts": [
+        { "id": "agent-mark", "label": "Agent mark", "hint": "Shape or icon used only for agents, never for people." },
+        { "id": "attribution", "label": "Attribution line", "hint": "Agent name, person it acted for, session link." },
+        { "id": "presence", "label": "Live presence", "hint": "Where the agent works in a shared space." },
+        { "id": "assignee", "label": "Assignee slot", "hint": "Agent on a task with state visible." }
+      ],
+      "states": [
+        { "id": "working-here", "label": "Working here", "person": false, "hint": "Agent is active in this surface." },
+        { "id": "idle", "label": "Idle", "person": false, "hint": "Agent is available but not acting here." },
+        { "id": "waiting", "label": "Waiting for someone", "person": true, "hint": "Blocked until a person acts." },
+        { "id": "finished", "label": "Finished", "person": false, "hint": "Agent completed its work here." }
+      ],
+      "copy": [
+        { "id": "attribution", "text": "Edited by Docs agent, on behalf of Ana Kim · View session" },
+        { "id": "presence", "text": "Docs agent is editing this section" },
+        { "id": "assignee", "text": "Docs agent · Needs input" }
+      ]
+    },
+    "d8b": {
+      "defaultState": "ai",
+      "parts": [
+        { "id": "marker", "label": "AI marker", "hint": "Consistent mark on AI produced content." },
+        { "id": "explanation", "label": "Explanation", "hint": "Short note on click about what produced this." },
+        { "id": "sources", "label": "Sources", "hint": "Citations or source list where relevant." },
+        { "id": "restore", "label": "Restore", "hint": "Way to revert to the non AI version." }
+      ],
+      "states": [
+        { "id": "ai", "label": "AI version", "person": false, "hint": "Content as the agent wrote it." },
+        { "id": "open", "label": "Explanation open", "person": false, "hint": "Sources and caution are visible." },
+        { "id": "edited", "label": "Edited", "person": true, "hint": "Person changed the AI text." },
+        { "id": "restored", "label": "Restored", "person": false, "hint": "AI version brought back after edit." }
+      ],
+      "copy": [
+        { "id": "popover", "text": "Written by Docs agent from 3 sources. Check before publishing." },
+        { "id": "sources", "text": "Based on: Pricing sheet (Dec 2026), Support macro #12" },
+        { "id": "edited", "text": "You edited this. Restore AI version" }
+      ]
+    },
+    "d9": {
+      "proposed": true,
+      "defaultState": "active",
+      "parts": [
+        { "id": "context-panel", "label": "Context panel", "hint": "What the agent uses for this task." },
+        { "id": "memory-list", "label": "Memory list", "hint": "What it remembers across tasks, removable." },
+        { "id": "source", "label": "Source of memory", "hint": "When and from where each memory came." },
+        { "id": "moment", "label": "Memory moment", "hint": "Visible line when the agent saves something new." }
+      ],
+      "states": [
+        { "id": "active", "label": "Active", "person": false, "hint": "Memory is in use for this task." },
+        { "id": "paused-task", "label": "Paused for this task", "person": true, "hint": "Excluded for this run only." },
+        { "id": "forgotten", "label": "Forgotten", "person": false, "hint": "Removed from what the agent uses." }
+      ],
+      "copy": [
+        { "id": "saving", "text": "I'll remember that invoices go to finance@ first. Undo" },
+        { "id": "using", "text": "Using your note from 3 Dec: invoices go to finance@ first." },
+        { "id": "panel", "text": "What I'm using for this task" }
+      ]
+    },
+    "d10a": {
+      "defaultState": "waiting-agent",
+      "parts": [
+        { "id": "orchestration", "label": "Orchestration view", "hint": "Main agent and subagents with state and step." },
+        { "id": "handoff-line", "label": "Handoff line", "hint": "Visible line when one agent passes work." },
+        { "id": "ownership", "label": "Ownership marker", "hint": "Which agent holds the object now." },
+        { "id": "shared-trace", "label": "Shared trace", "hint": "One trace for the whole task." }
+      ],
+      "states": [
+        { "id": "holding", "label": "Holding", "person": false, "hint": "This agent owns the object." },
+        { "id": "waiting-agent", "label": "Waiting for another agent", "person": false, "hint": "Blocked on another agent's step." },
+        { "id": "conflict", "label": "Conflict", "person": true, "hint": "Two writers want the same field." },
+        { "id": "resolved", "label": "Resolved", "person": false, "hint": "Conflict settled with a record." }
+      ],
+      "copy": [
+        { "id": "handoff", "text": "Research agent finished. Writing agent is drafting from 6 sources." },
+        { "id": "waiting", "text": "Waiting for Pricing agent to finish page 7." }
+      ]
+    },
+    "d10b": {
+      "defaultState": "conflict",
+      "parts": [
+        { "id": "proposals", "label": "Proposals", "hint": "Both versions side by side before resolve." },
+        { "id": "decider", "label": "Decider", "hint": "Person chooses which version wins." },
+        { "id": "default-rule", "label": "Default rule", "hint": "People win by default, stated plainly." }
+      ],
+      "states": [
+        { "id": "conflict", "label": "Conflict", "person": true, "hint": "Two proposals; person must decide." },
+        { "id": "resolved-tom", "label": "Resolved (person)", "person": false, "hint": "Person's version kept." },
+        { "id": "resolved-agent", "label": "Resolved (agent)", "person": false, "hint": "Agent's version kept." }
+      ],
+      "copy": [
+        { "id": "conflict", "text": "Pricing agent and Ana Kim both changed the price on page 7. Keep Ana's · Keep agent's · Compare" }
+      ]
+    },
+    "d11": {
+      "defaultState": "check",
+      "parts": [
+        { "id": "markdown", "label": "Read layer", "hint": "Docs as Markdown or llms.txt index." },
+        { "id": "mcp", "label": "Ask layer", "hint": "MCP server for components and usage rules." },
+        { "id": "audit", "label": "Check layer", "hint": "Rules or audits that verify the result." },
+        { "id": "fix", "label": "Fix hint", "hint": "Named fix when the check fails." }
+      ],
+      "states": [
+        { "id": "read", "label": "Read", "person": false, "hint": "Agent loads static guidance." },
+        { "id": "ask", "label": "Ask", "person": false, "hint": "Agent queries live docs." },
+        { "id": "check", "label": "Check", "person": false, "hint": "Agent validates output against rules." }
+      ],
+      "copy": [
+        { "id": "use", "text": "Use with AI: point your agent to /llms.txt, or connect our MCP server." },
+        { "id": "md", "text": "Every page is available as Markdown. Add .md to the URL." }
+      ]
+    },
+    "d12": {
+      "defaultState": "working",
+      "parts": [
+        { "id": "rail", "label": "State rail", "hint": "All eleven names in one list." },
+        { "id": "session", "label": "Session row", "hint": "Example task showing the active state." },
+        { "id": "who-acts", "label": "Who acts next", "hint": "Person or agent, from the state definition." }
+      ],
+      "states": [
+        { "id": "queued", "label": "Queued", "person": false, "hint": "Task received, not started yet." },
+        { "id": "planning", "label": "Planning", "person": false, "hint": "Building or revising a plan." },
+        { "id": "waiting", "label": "Waiting for approval", "person": true, "hint": "Nothing done until a person decides." },
+        { "id": "working", "label": "Working", "person": false, "hint": "Executing steps." },
+        { "id": "needs", "label": "Needs input", "person": true, "hint": "Blocked on a person only question." },
+        { "id": "paused", "label": "Paused", "person": true, "hint": "Stopped on purpose or at a limit." },
+        { "id": "review", "label": "Ready for review", "person": true, "hint": "Output waiting to be accepted." },
+        { "id": "completed", "label": "Completed", "person": false, "hint": "Done and accepted, or nothing to review." },
+        { "id": "failed", "label": "Failed", "person": true, "hint": "Could not finish; reason available." },
+        { "id": "stopped", "label": "Stopped", "person": false, "hint": "Ended early by a person." },
+        { "id": "reverted", "label": "Reverted", "person": false, "hint": "Changes from this run were undone." }
+      ],
+      "copy": []
+    },
+    "d13": {
+      "defaultState": "after",
+      "parts": [
+        { "id": "message", "label": "Message", "hint": "Agent copy with specific counts and consequences." },
+        { "id": "action", "label": "Action button", "hint": "Button names the action, not OK." }
+      ],
+      "states": [
+        { "id": "before", "label": "Before", "person": false, "hint": "Vague reassurance without consequences.", "hintProposed": true },
+        { "id": "after", "label": "After", "person": true, "hint": "Specific counts and consequence before the button." }
+      ],
+      "copy": [
+        { "id": "before", "text": "We've got you covered! Processing your renewals... Almost there. Something went wrong." },
+        { "id": "after", "text": "Updated 9 of 12 deals. 3 are locked by finance. Unlock them and continue?" }
+      ]
+    }
+  }
+}
