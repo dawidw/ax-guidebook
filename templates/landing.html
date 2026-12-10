@@ -66,11 +66,11 @@
     <li class="landing-timeline-row{% if row.aside %} is-aside{% endif %}">
       <span class="landing-timeline-time">{{ row.time }}</span>
       <a class="landing-timeline-card" href="{{ base_path }}patterns/{{ row.slug }}/">
-        <div class="landing-timeline-cover pattern-cover-frame">{{ ax_cover(row.coverBase, 'card', true) }}</div>
         <div class="landing-timeline-copy">
           <p class="landing-timeline-heading"><span class="pattern-num">{{ row.number }}</span> {{ row.title }}</p>
           <p class="landing-timeline-line">{{ row.line }}</p>
         </div>
+        <div class="landing-timeline-cover pattern-cover-frame">{{ ax_cover(row.coverBase, 'card', true) }}</div>
       </a>
     </li>
     {% endfor %}
@@ -105,9 +105,12 @@
     <p>On Friday at 09:00, Ana opens the revert log. It shows 31 merges, 1 conflict, and 17 sent emails marked "can't revert". She reverts 30 of 31 and skips 1.</p>
     <p>Now it is your turn. The pre-ship checklist asks 31 yes or no questions about the same moments: delegating, progress, approval, results and undo, errors, identity, vocabulary. Every no is a decision you should be able to defend.</p>
     <p class="landing-friday-cta"><a class="btn primary" href="{{ base_path }}checklist/">Open the checklist</a></p>
-    <p class="landing-closing-statement">Agents are getting better at doing the work. The interface around them decides whether people let them.</p>
-    <p class="landing-closing-follow">Follow <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a> for new patterns and updates. More of my work at <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a>.</p>
   </div>
+</section>
+
+<section class="landing-block landing-closing-block" id="landing-closing">
+  <p class="landing-closing-statement">Agents are getting better at doing the work. The interface around them decides whether people let them.</p>
+  <p class="landing-closing-follow">Follow <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a> for new patterns and updates. More of my work at <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a>.</p>
   <p class="landing-section-bridge">If you want the shared state names or the market overview, they are just below.</p>
 </section>
 
