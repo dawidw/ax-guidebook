@@ -15,10 +15,30 @@
     { "proposed": true, "text": "You draft the renewal email in the composer." }
   ],
   "fourChanges": [
-    { "id": "time", "title": "Time stretches.", "body": "A click used to produce a result in a moment." },
-    { "id": "authorship", "title": "Authorship splits.", "body": "Something changed in your document, your repo or your calendar." },
-    { "id": "supervise", "title": "You supervise instead of steer.", "body": "People do not operate an agent click by click." },
-    { "id": "errors", "title": "Errors get ambiguous.", "body": "A button either works or it does not." }
+    {
+      "id": "time",
+      "title": "Time stretches.",
+      "body": "A click used to produce a result in a moment.",
+      "readMore": "A delegated task can take minutes or hours, and the person leaves. The interface has to work when nobody is looking, and catch the person up when they return."
+    },
+    {
+      "id": "authorship",
+      "title": "Authorship splits.",
+      "body": "Something changed in your document, your repo or your calendar.",
+      "readMore": "Who did it, on whose behalf, and why? In regular UX the answer is \"you\". In AX it can be an agent you started yesterday, or one somebody else started."
+    },
+    {
+      "id": "supervise",
+      "title": "You supervise instead of steer.",
+      "body": "People do not operate an agent click by click.",
+      "readMore": "They set the goal, check the plan, approve the risky parts and review the result. Your interface needs places for those four moments, not a better form."
+    },
+    {
+      "id": "errors",
+      "title": "Errors get ambiguous.",
+      "body": "A button either works or it does not.",
+      "readMore": "An agent can succeed at the wrong thing, fail halfway, or finish with side effects nobody asked for. Designing recovery is part of the job, not an edge case."
+    }
   ],
   "questionMap": [
     { "q": "What is it doing?", "patterns": ["background-work-and-progress"] },

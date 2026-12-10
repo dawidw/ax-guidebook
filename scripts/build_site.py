@@ -225,6 +225,7 @@ def neighbor_card(pages_map: dict, slug: str) -> dict:
         "href": p["path"].lstrip("/"),
         "label": p["title"],
         "illustration": ill,
+        "coverBase": cover_base(ill),
     }
 
 
@@ -462,23 +463,49 @@ def main() -> None:
                 for s in rel_slugs
                 if s in cards["patterns"]
             ]
+            ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
         else:
             ctx["body_html"] = html_for_markdown(md_chunk) if md_chunk else ""
             ctx["subnav"] = None
             if page_id == "what-is-ax":
                 wia = load_json(ROOT / "data" / "interactions" / "what-is-ax.json")
-                ctx["what_is_ax_json"] = json.dumps(wia)
-                body = ctx["body_html"]
-                ctx["lead"] = first_sentence(body)
                 wia_md = sections.get("what-is-ax", "")
-                not_m = re.search(r"### What AX is not\s+(.*?)(?=###|\Z)", wia_md, re.DOTALL)
+                how_md = ""
+                ax_md = wia_md
+                if "## 1. What AX is" in wia_md:
+                    how_md = wia_md.split("## 1. What AX is", 1)[0].strip()
+                    ax_md = ("## 1. What AX is" + wia_md.split("## 1. What AX is", 1)[1]).strip()
+                ctx["how_to_read"] = html_for_markdown(how_md) if how_md else ""
+                ctx["body_html"] = convert(ax_md) if ax_md else ""
+                lead_m = re.search(
+                    r"## 1\. What AX is\s*\n+(.+?)(?:\n\n|\Z)",
+                    ax_md,
+                    re.DOTALL,
+                )
+                if lead_m:
+                    ctx["lead"] = lead_m.group(1).strip().split("\n\n")[0].strip()
+                else:
+                    ctx["lead"] = first_sentence(ctx["body_html"])
+                not_m = re.search(r"### What AX is not\s+(.*?)(?=###|\Z)", ax_md, re.DOTALL)
                 not_paras = (
                     [p.strip() for p in not_m.group(1).strip().split("\n\n") if p.strip()] if not_m else []
                 )
-                ctx["not_chat"] = html_for_markdown(not_paras[0]) if len(not_paras) >= 1 else ""
-                ctx["not_everywhere"] = html_for_markdown(not_paras[1]) if len(not_paras) >= 2 else ""
-                ctx["opinion_quote"] = "People do not need agents to feel magical. They need agents to be legible."
-                ctx["how_to_read"] = ""
+
+                def _not_teaser(para: str) -> str:
+                    return first_sentence(convert(para))
+
+                ctx["not_chat_teaser"] = _not_teaser(not_paras[0]) if len(not_paras) >= 1 else ""
+                ctx["not_everywhere_teaser"] = _not_teaser(not_paras[1]) if len(not_paras) >= 2 else ""
+                ctx["not_chat_more"] = convert(not_paras[0]) if len(not_paras) >= 1 else ""
+                ctx["not_everywhere_more"] = convert(not_paras[1]) if len(not_paras) >= 2 else ""
+                ctx["opinion_quote"] = (
+                    "People do not need agents to feel magical. They need agents to be legible."
+                )
+                pattern_meta = {
+                    slug: {"number": cards["patterns"][slug]["number"], "title": cards["patterns"][slug]["title"]}
+                    for slug in cards["patterns"]
+                }
+                ctx["what_is_ax_json"] = json.dumps({**wia, "patternMeta": pattern_meta})
             if page_id == "principles":
                 pr = load_json(ROOT / "data" / "interactions" / "principles.json")
                 ctx["principles_json"] = json.dumps(pr)

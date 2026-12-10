@@ -19,14 +19,14 @@ function segBar(segments) {
 }
 
 function mountUxPipeline(host) {
-  host.innerHTML = `<div class="kw-stage-wrap is-page-stage"><div class="kw-stage kw-size-wide" data-ux-inner></div></div>`;
+  host.innerHTML = `<div class="kw-stage-wrap is-flow-scaled"><div class="kw-stage kw-size-wide" data-ux-inner></div></div>`;
   const stage = host.querySelector("[data-ux-inner]");
   syncStageTheme(stage);
-  stage.innerHTML = shell(RENEWAL_PIPELINE, { title: "Pipeline" });
+  stage.innerHTML = shell(RENEWAL_PIPELINE, { title: "Pipeline", compact: true });
 }
 
 function mountAxDemo(host, demoId) {
-  host.innerHTML = `<div class="kw-stage-wrap is-page-stage"><div class="kw-stage kw-size-wide" data-ax-inner></div><div class="kw-demo-sr" aria-live="polite"></div></div>`;
+  host.innerHTML = `<div class="kw-stage-wrap is-flow-scaled"><div class="kw-stage kw-size-wide" data-ax-inner></div><div class="kw-demo-sr" aria-live="polite"></div></div>`;
   const stage = host.querySelector("[data-ax-inner]");
   const live = host.querySelector(".kw-demo-sr");
   mountDemo(demoId, stage, { live });
@@ -48,18 +48,28 @@ export function initTwoFlows(root, data) {
     </div>
     <div class="two-flows-grid">
       <div class="two-flows-pane">
-        <h3>Regular UX: you steer</h3>
-        <p class="ux-left-text"></p>
-        <div class="two-flows-stage-host" data-ux-host></div>
-        <p class="two-flows-step">You: step <span data-ux-step>1</span></p>
+        <h3>Regular UX</h3>
+        <p class="pane-caption">You steer every step yourself.</p>
+        <div class="two-flows-pane-card">
+          <div class="two-flows-stage-host" data-ux-host></div>
+          <p class="two-flows-step">You: step <span data-ux-step>1</span><span class="two-flows-step-sep"> / </span><span class="two-flows-step-total">1 2 3</span></p>
+        </div>
+        <p class="ux-left-text visually-hidden"></p>
       </div>
       <div class="two-flows-pane">
-        <h3>AX: you delegate</h3>
-        <div class="two-flows-stage-host" data-ax-host></div>
+        <h3>AX</h3>
+        <p class="pane-caption">You set the goal and supervise.</p>
+        <div class="two-flows-pane-card">
+          <div class="two-flows-stage-host" data-ax-host></div>
+        </div>
       </div>
     </div>
     <div class="two-flows-timeline" data-timeline></div>
-    <p class="tl-legend">White: you are working. Gray: the agent works. Blue: a person is needed.</p>`;
+    <div class="tl-legend-chips" aria-label="Timeline legend">
+      <span class="tl-chip tl-chip-you">You working</span>
+      <span class="tl-chip tl-chip-agent">Agent working</span>
+      <span class="tl-chip tl-chip-person">Person needed</span>
+    </div>`;
 
   const pills = root.querySelector(".moment-pills");
   moments.forEach((m, i) => {

@@ -127,6 +127,19 @@ export function pipelineKanban(cards) {
 
 export function shell(inner, opts = {}) {
   const screenTitle = opts.screen || opts.title || "Pipeline";
+  if (opts.compact) {
+    return `<div class="kw-window">
+    <div class="kw-window-bar" aria-hidden="true"><span></span><span></span><span></span><span class="kw-window-title">Kettlewick</span></div>
+    <div class="kw-shell kw-shell-compact">
+      <div class="kw-main kw-main-only">
+        <header class="kw-topbar kw-topbar-compact">
+          <h3 class="kw-screen-title">${screenTitle}</h3>
+        </header>
+        <div class="kw-main-body">${inner}</div>
+      </div>
+    </div>
+  </div>`;
+  }
   const agentsActive = opts.screen === "Agents" || opts.screen === "Session" || opts.screen === "Agents session";
   const nav = [
     ["Home", false],

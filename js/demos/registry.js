@@ -1043,15 +1043,23 @@ export function mountDemo(demoId, stageEl, options = {}) {
   stageEl.classList.add("kw-stage", "kw-size-wide");
   const wrap = stageEl.closest(".kw-stage-wrap") || stageEl.parentElement;
   const multipage = document.body.classList.contains("site-multipage");
-  const wrapClass = multipage ? "kw-stage-wrap is-page-stage" : "kw-stage-wrap is-compact";
+  const patternStage = Boolean(stageEl.closest(".pattern-page"));
+  const flowStage = Boolean(stageEl.closest(".two-flows-stage-host"));
+  const multipageWrapClass = patternStage
+    ? "is-stage-scaled"
+    : flowStage
+      ? "is-flow-scaled"
+      : "is-page-stage";
+  const wrapClass = multipage ? `kw-stage-wrap ${multipageWrapClass}` : "kw-stage-wrap is-compact";
   if (wrap && !wrap.classList.contains("kw-stage-wrap")) {
     const shellEl = document.createElement("div");
     shellEl.className = wrapClass;
     stageEl.replaceWith(shellEl);
     shellEl.appendChild(stageEl);
   } else if (wrap) {
-    wrap.classList.remove("is-compact");
-    wrap.classList.add(multipage ? "is-page-stage" : "is-compact");
+    wrap.classList.remove("is-compact", "is-page-stage", "is-stage-scaled", "is-flow-scaled");
+    if (multipage) wrap.classList.add(multipageWrapClass);
+    else wrap.classList.add("is-compact");
   }
 
   const live =

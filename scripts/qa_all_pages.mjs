@@ -98,8 +98,15 @@ async function run() {
               );
             }
 
+            document.querySelectorAll(".stage-stage-shell").forEach((el) => {
+              const r = el.getBoundingClientRect();
+              if (r.width > 0 && r.width < 320) {
+                issues.push(`pattern stage shell too narrow: ${Math.round(r.width)}px`);
+              }
+            });
+
             document
-              .querySelectorAll(".kw-stage-wrap, [data-stage-host], .two-flows-stage-host, .state-vocab-stage")
+              .querySelectorAll(".two-flows-stage-host, .state-vocab-stage")
               .forEach((el) => {
                 const r = el.getBoundingClientRect();
                 const hasKw = el.querySelector(".kw-window, .kw-stage, .kw-shell");
@@ -107,6 +114,49 @@ async function run() {
                   issues.push(`demo host too narrow: ${Math.round(r.width)}px on ${el.className}`);
                 }
               });
+
+            const skipGlued = [
+              ".kw-stage",
+              ".kw-stage-wrap",
+              ".two-flows-stage-host",
+              ".stage-stage-shell",
+              ".inspector-panel",
+              ".footer-links",
+              ".hero-ctas",
+              ".landing-pattern-card",
+              ".landing-principle-card",
+              ".tl-legend-chips",
+              ".moment-pills",
+              ".hero-byline",
+              ".two-flows-step",
+              ".market-filters",
+            ].join(",");
+
+            const isInline = (el) => {
+              if (!el || el.nodeType !== 1) return false;
+              const d = getComputedStyle(el).display;
+              return d === "inline" || d === "inline-block";
+            };
+            const glued = [];
+            const walk = (parent) => {
+              for (const el of parent.children) {
+                if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.hidden) continue;
+                if (el.matches(skipGlued) || el.closest(skipGlued)) {
+                  continue;
+                }
+                const next = el.nextElementSibling;
+                if (next && isInline(el) && isInline(next)) {
+                  const a = (el.textContent || "").replace(/\s+$/, "");
+                  const b = (next.textContent || "").replace(/^\s+/, "");
+                  if (a && b && !/\s$/.test(el.textContent || "") && !/^\s/.test(next.textContent || "")) {
+                    glued.push(`${a.slice(-24)}|${b.slice(0, 24)}`);
+                  }
+                }
+                walk(el);
+              }
+            };
+            walk(document.querySelector("main") || document.body);
+            if (glued.length) issues.push(`glued inline text (${glued.slice(0, 3).join("; ")})`);
 
             document.querySelectorAll("main button, main [role='tablist'] button").forEach((btn) => {
               if (isUnstyledButton(btn)) {

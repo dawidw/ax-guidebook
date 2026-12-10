@@ -2,7 +2,7 @@ import { mountDemo } from "../demos/registry.js";
 import { initCallouts, renderPartList } from "../components/callouts.js";
 import { initStateSwitcher, renderStateList } from "../components/state-switcher.js";
 import { initCopyDeck, renderCopyList } from "../components/copy-deck.js";
-import { initContrastBar, renderContrastText } from "../components/contrast.js";
+import { renderContrastText, wireContrastToInspector } from "../components/contrast.js";
 import { initExpanders } from "../components/expander.js";
 
 function readDemoMeta() {
@@ -64,13 +64,12 @@ function wireDemo(demoId, meta, inspector, disposers) {
   disposers.push(initStateSwitcher({ panel: statesPanel, api }));
   disposers.push(initCopyDeck({ panel: copyPanel, stage }));
 
-  const contrastBar = host.querySelector("[data-contrast-bar]");
-  disposers.push(initContrastBar(contrastBar, api));
-
   if (contrastPanel && !contrastPanel.querySelector(".contrast-text")) {
     const { do: doLines, dont: dontLines } = parseContrastLines(contrastPanel);
     renderContrastText(contrastPanel, doLines, dontLines);
   }
+
+  disposers.push(wireContrastToInspector(contrastPanel, host, api));
 
   return api;
 }
@@ -81,6 +80,7 @@ export function initPatternPage() {
 
   const metaByDemo = readDemoMeta();
   const inspector = document.querySelector("[data-inspector]");
+  const captionEl = document.querySelector("[data-demo-caption]");
   initExpanders(document);
 
   let disposers = [];
@@ -100,6 +100,11 @@ export function initPatternPage() {
     segmented?.querySelectorAll("[data-demo-tab]").forEach((tab) => {
       tab.setAttribute("aria-selected", tab.dataset.demoTab === demoId ? "true" : "false");
     });
+    if (captionEl) {
+      const tab = segmented?.querySelector(`[data-demo-tab="${demoId}"]`);
+      const label = tab?.textContent?.trim() || demoId;
+      captionEl.textContent = `${label} · Kettlewick`;
+    }
     activeId = demoId;
     wireDemo(demoId, metaByDemo[demoId], inspector, disposers);
   };

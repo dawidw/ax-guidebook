@@ -4,52 +4,82 @@
   <header class="content-page-header">
     <p class="chapter-label">What is AX</p>
     <div class="pattern-header-row what-is-ax-hero-row">
-      <div>
+      <div class="what-is-ax-header-copy">
         <h1>What AX is</h1>
         <p class="page-lead">{{ lead | safe }}</p>
+        <a class="header-more link-muted" href="#how-to-read">More</a>
       </div>
-      <img src="{{ asset_prefix }}assets/illustrations-v2/hero-shared-workbench.svg" alt="" class="pattern-cover-illus" width="120" height="90" />
+      <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-dark.svg" alt="" class="pattern-cover-illus ax-cover ax-cover--dark" width="150" height="120" />
+      <img src="{{ asset_prefix }}assets/covers-v2/cover-hero-light.svg" alt="" class="pattern-cover-illus ax-cover ax-cover--light" width="150" height="120" hidden />
     </div>
   </header>
 
   <section class="two-flows-band stage-band" data-ui-stage data-two-flows>
+    <p class="two-flows-section-label">Same task, two flows</p>
     <p class="two-flows-task"><strong>Task for both:</strong> Prep Q1 renewals</p>
     <div id="two-flows-root"></div>
   </section>
 
   <section class="change-tabs-section wia-four-changes" data-change-tabs>
     <h2>Four changes</h2>
-    <div class="change-tabs"></div>
-    <div class="change-tab-panel" data-change-panel></div>
+    <div class="change-tabs v2-segmented wia-change-tabs"></div>
+    <div class="change-tab-panel wia-scene-panel" data-change-panel hidden="until-found"></div>
   </section>
 
   <section class="wia-not-section">
     <h2>What AX is not</h2>
     <div class="wia-not-grid">
-    <details class="ax-expander surface-card" hidden="until-found"><summary>Not a chat window</summary><div class="expander-body">{{ not_chat | safe }}</div></details>
-    <details class="ax-expander surface-card" hidden="until-found"><summary>Not AI everywhere</summary><div class="expander-body">{{ not_everywhere | safe }}</div></details>
+      <article class="wia-not-card">
+        <h3>Not a chat window</h3>
+        <p class="wia-not-line">{{ not_chat_teaser }}</p>
+        <details class="wia-not-more">
+          <summary>Read more</summary>
+          <div class="wia-not-more-body">{{ not_chat_more | safe }}</div>
+        </details>
+      </article>
+      <article class="wia-not-card">
+        <h3>Not AI everywhere</h3>
+        <p class="wia-not-line">{{ not_everywhere_teaser }}</p>
+        <details class="wia-not-more">
+          <summary>Read more</summary>
+          <div class="wia-not-more-body">{{ not_everywhere_more | safe }}</div>
+        </details>
+      </article>
     </div>
   </section>
 
   <section class="reading-column opinion-section">
-    <blockquote class="opinion-pull">{{ opinion_quote | safe }}</blockquote>
-    <p class="opinion-map-note"><span class="label proposal">Proposal</span> Links below map each question to patterns Dawid may adjust.</p>
+    <h2 class="opinion-heading">{{ opinion_quote }}</h2>
     <div class="opinion-chips" data-opinion-chips></div>
   </section>
 
-  <section class="reading-column guide-legend">
+  <section id="how-to-read" class="reading-column guide-legend">
     <h2>How to read this guide</h2>
-    {{ how_to_read | safe }}
+    <div class="wia-read-tabs inspector-tabs" role="tablist" aria-label="Pattern chapter parts">
+      <button type="button" role="tab" aria-selected="true" tabindex="-1">Anatomy</button>
+      <button type="button" role="tab" tabindex="-1">States</button>
+      <button type="button" role="tab" tabindex="-1">Copy</button>
+      <button type="button" role="tab" tabindex="-1">Do and Don't</button>
+    </div>
+    <p class="wia-proposal-note"><span class="label proposal">Proposal</span> Marked proposals are starting points to test, not settled rules.</p>
+    <div class="how-to-read-body guide-body-muted">{{ how_to_read | safe }}</div>
   </section>
 
-  <details class="ax-expander reading-column" hidden="until-found">
-    <summary>Full chapter text</summary>
-    <div class="guide-body">{{ body_html | safe }}</div>
-  </details>
-
   <nav class="prev-next" aria-label="Guide pages">
-    {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><img src="{{ asset_prefix }}assets/illustrations-v2/hero-shared-workbench.svg" alt="" width="80" height="60" /><span>Previous</span><strong>{{ prev_page.label }}</strong></a>{% endif %}
-    {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><img src="{{ asset_prefix }}assets/illustrations-v2/hero-shared-workbench.svg" alt="" width="80" height="60" /><span>Next</span><strong>{{ next_page.label }}</strong></a>{% endif %}
+    {% if prev_page %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+      {% if prev_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ prev_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
+      <span>Previous</span>
+      <strong>{{ prev_page.label }}</strong>
+    </a>
+    {% endif %}
+    {% if next_page %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+      {% if next_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ next_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
+      <span>Next</span>
+      <strong>{{ next_page.label }}</strong>
+    </a>
+    {% endif %}
   </nav>
 </article>
 <script type="application/json" id="what-is-ax-data">{{ what_is_ax_json | safe }}</script>

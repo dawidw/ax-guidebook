@@ -17,13 +17,16 @@
     <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}patterns/">Patterns</a> / {{ page.number }}</p>
     <div class="pattern-header-row">
       <div class="pattern-header-copy">
-        <h1><span class="pattern-num">{{ page.number }}</span> {{ page.title }}</h1>
+        <h1>{{ page.title }}</h1>
         {% if page.proposal %}<span class="label proposal">Proposal</span>{% endif %}
         {% if lead %}<p class="pattern-lead">{{ lead | safe }}</p>{% endif %}
-        {% if use_when %}<p class="pattern-use-when"><strong>Use when:</strong> {{ use_when | safe }}</p>{% endif %}
+        {% if use_when %}<p class="pattern-use-when"><span class="use-when-label">Use when</span> <span class="use-when-body">{{ use_when | safe }}</span></p>{% endif %}
       </div>
       {% if page.illustrationId %}
-      <img src="{{ asset_prefix }}assets/illustrations-v2/{{ page.illustrationId }}.svg" alt="" class="pattern-cover-illus" width="120" height="90" />
+      {% if cover_base %}
+      <img src="{{ asset_prefix }}assets/covers-v2/{{ cover_base }}-dark.svg" alt="" class="pattern-cover-illus ax-cover ax-cover--dark" width="150" height="120" />
+      <img src="{{ asset_prefix }}assets/covers-v2/{{ cover_base }}-light.svg" alt="" class="pattern-cover-illus ax-cover ax-cover--light" width="150" height="120" hidden />
+      {% endif %}
       {% endif %}
     </div>
   </header>
@@ -37,6 +40,7 @@
         {% endfor %}
       </div>
       {% endif %}
+      <p class="demo-stage-caption" data-demo-caption aria-live="polite">{{ demo_labels.get(page.demos[0], page.demos[0]) }} · Kettlewick</p>
     </div>
     <div class="stage-band-grid">
       <div class="stage-demo-wrap">
@@ -44,14 +48,10 @@
         <div class="stage-demo-host" data-stage-host {% if not loop.first %}hidden{% endif %}>
           <div class="stage-stage-shell">
             <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
-            <div class="kw-stage-wrap is-page-stage">
+            <div class="kw-stage-wrap is-stage-scaled">
               <div class="demo-stage kw-stage" id="demo-{{ demo }}" data-demo="{{ demo }}"></div>
               <div class="kw-demo-sr" aria-live="polite"></div>
             </div>
-          </div>
-          <div class="contrast-bar v2-segmented demo-segmented" data-contrast-bar role="tablist" aria-label="Do and don't comparison">
-            <button type="button" role="tab" data-contrast-mode="dont" aria-selected="false">Don't</button>
-            <button type="button" role="tab" data-contrast-mode="do" aria-selected="true">Do</button>
           </div>
         </div>
         {% endfor %}
@@ -104,7 +104,7 @@
 
   {% if related_cards %}
   <section class="pattern-related">
-    <h2 class="visually-hidden">Related patterns</h2>
+    <p class="related-label">Related</p>
     <ul class="related-chips">
       {% for rel in related_cards %}
       <li><a href="{{ base_path }}patterns/{{ rel.slug }}/">{{ rel.number }} {{ rel.title }}</a></li>
@@ -116,14 +116,14 @@
   <nav class="prev-next" aria-label="Guide pages">
     {% if prev_page %}
     <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
-      {% if prev_page.illustration %}<img src="{{ asset_prefix }}assets/illustrations-v2/{{ prev_page.illustration }}.svg" alt="" width="72" height="54" />{% endif %}
+      {% if prev_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ prev_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
       <span>Previous</span>
       <strong>{{ prev_page.label }}</strong>
     </a>
     {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
     {% if next_page %}
     <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
-      {% if next_page.illustration %}<img src="{{ asset_prefix }}assets/illustrations-v2/{{ next_page.illustration }}.svg" alt="" width="72" height="54" />{% endif %}
+      {% if next_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ next_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
       <span>Next</span>
       <strong>{{ next_page.label }}</strong>
     </a>

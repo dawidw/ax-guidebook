@@ -19,11 +19,12 @@ export function renderContrastText(panel, doLines, dontLines) {
   panel.innerHTML = `<div class="contrast-text">${fmt(dontLines, "Don't")}${fmt(doLines, "Do")}</div>`;
 }
 
-export function initContrastBar(bar, api) {
+export function initContrastBar(bar, api, stageHost) {
   if (!bar || !api?.variants) return () => {};
 
   const tabs = bar.querySelectorAll("[data-contrast-mode]");
-  const stage = bar.closest("[data-stage-host]")?.querySelector(".demo-stage, .kw-stage");
+  const host = stageHost || bar.closest("[data-stage-host]");
+  const stage = host?.querySelector(".demo-stage, .kw-stage");
 
   const apply = (mode) => {
     tabs.forEach((t) => {
@@ -46,4 +47,24 @@ export function initContrastBar(bar, api) {
   return () => {
     if (stage) delete stage.dataset.contrast;
   };
+}
+
+/** Do / Don't toggle lives in the inspector contrast tab (not under the stage). */
+export function wireContrastToInspector(panel, stageHost, api) {
+  if (!panel || !api?.variants) return () => {};
+
+  let bar = panel.querySelector("[data-contrast-bar]");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.className = "contrast-bar v2-segmented inspector-contrast-toggle";
+    bar.setAttribute("data-contrast-bar", "");
+    bar.setAttribute("role", "tablist");
+    bar.setAttribute("aria-label", "Do and don't comparison");
+    bar.innerHTML = `<button type="button" role="tab" data-contrast-mode="dont" aria-selected="false">Don't</button><button type="button" role="tab" data-contrast-mode="do" aria-selected="true">Do</button>`;
+    const body = panel.querySelector(".contrast-text");
+    if (body) panel.insertBefore(bar, body);
+    else panel.prepend(bar);
+  }
+
+  return initContrastBar(bar, api, stageHost);
 }
