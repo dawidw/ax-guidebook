@@ -1,5 +1,6 @@
 import { SYSTEMS } from "./systems.js";
 import { HERO_ACTIVE, HERO_VARIANTS } from "./hero.js";
+import { mountAllDemos } from "./demos/registry.js";
 
 const FIGURES = {
   "what-ax": "assets/figures/agentic.svg",
@@ -262,6 +263,7 @@ function markProposalPatterns() {
 }
 
 applyHero();
+mountAllDemos();
 insertIllustrations();
 buildToc();
 initProgress();

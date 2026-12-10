@@ -22,6 +22,7 @@ TEMPLATE_HEAD = """<!doctype html>
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/kettlewick.css" />
     <script>
       (function () {
         try {
