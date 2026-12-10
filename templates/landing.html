@@ -2,6 +2,7 @@
 {% from "_ax_cover.html" import ax_cover %}
 {% from "_four_changes_merged.html" import four_changes_merged_block %}
 {% from "_editorial.html" import editorial_scene_rule, editorial_term_callout, editorial_statement, editorial_statement_tone, editorial_note, editorial_cite, editorial_quote, landing_bridge %}
+{% from "_ax_cover.html" import ax_cover %}
 {% block content %}
 <div class="landing-page landing-page--editorial">
 <section class="landing-hero landing-block landing-editorial-beat" id="hero">
@@ -97,13 +98,15 @@
     <a class="link-arrow" href="{{ base_path }}principles/">All eight principles →</a>
   </div>
   <p class="landing-section-lead reading-column">Eight rules for designing with and for agents. Each one is short enough to fit in a post and specific enough to argue with.</p>
-  <div class="landing-principles-narrative">
+  <div class="landing-patterns-grid landing-principles-grid">
     {% for p in principles %}
-    <a class="landing-principle-narrative" href="{{ base_path }}principles/#{{ p.id }}">
-      <span class="pattern-num">{{ p.number }}</span>
-      <h3>{{ p.title }}</h3>
-      <p class="landing-principle-rule">{{ p.rule }}</p>
-      {% if p.moment %}<p class="landing-principle-moment">{{ p.moment }}</p>{% endif %}
+    <a class="landing-pattern-card" href="{{ base_path }}principles/#{{ p.id }}">
+      <span class="card-top">
+        <span class="pattern-num">{{ p.number }}</span>
+      </span>
+      <span class="pattern-cover-frame">{{ ax_cover(p.coverBase, 'card', 'hover') }}</span>
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.oneLine }}</p>
     </a>
     {% endfor %}
   </div>

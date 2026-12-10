@@ -3,6 +3,14 @@
  */
 
 const COVER_ANIM_IDS = new Set([
+  "cover-2-1-show-who-acted",
+  "cover-2-2-agents-never-pass-as-people",
+  "cover-2-3-match-friction-to-risk",
+  "cover-2-4-never-make-people-babysit",
+  "cover-2-5-show-the-work",
+  "cover-2-6-delegation-is-not-the-end-of-control",
+  "cover-2-7-every-action-has-a-way-back",
+  "cover-2-8-one-name-per-state",
   "cover-3-1-delegating-a-task",
   "cover-3-2-plan-and-scope",
   "cover-3-3-background-work-and-progress",
@@ -19,6 +27,14 @@ const COVER_ANIM_IDS = new Set([
 
 /** Vector ids per cover (Figma export naming). */
 const LAYERS = {
+  "cover-2-1-show-who-acted": { actors: ["Actor"], paths: ["Path_main"], accents: ["Accent"] },
+  "cover-2-2-agents-never-pass-as-people": { actors: ["Actor"], paths: ["Path_main"], accents: ["Accent"] },
+  "cover-2-3-match-friction-to-risk": { actors: ["Actor"], paths: ["Path_main"], accents: ["Accent"] },
+  "cover-2-4-never-make-people-babysit": { actors: ["Actor"], paths: ["Path_main"], accents: ["Accent"] },
+  "cover-2-5-show-the-work": { actors: ["Actor"], paths: ["Path_main"], accents: ["Accent"] },
+  "cover-2-6-delegation-is-not-the-end-of-control": { actors: ["Actor"], paths: ["Path_main"], accents: ["Accent"] },
+  "cover-2-7-every-action-has-a-way-back": { actors: ["Actor"], paths: ["Path_main"], accents: ["Accent"] },
+  "cover-2-8-one-name-per-state": { actors: ["Actor"], paths: ["Path_main"], accents: ["Accent"] },
   "cover-3-1-delegating-a-task": { actors: ["Vector_18", "Vector_19"], paths: [], accents: ["Vector_9", "Vector_10"] },
   "cover-3-2-plan-and-scope": { actors: [], paths: ["Vector_96", "Vector_97"], accents: ["Vector_78", "Vector_79", "Vector_80"] },
   "cover-3-3-background-work-and-progress": {
@@ -41,7 +57,11 @@ const LAYERS = {
     paths: ["Vector_38"],
     accents: ["Vector_39", "Vector_40"],
   },
-  "cover-3-7-errors-and-recovery": { actors: [], paths: [], accents: ["Vector_2", "Vector_3"] },
+  "cover-3-7-errors-and-recovery": {
+    actors: ["Vector_38"],
+    paths: ["Vector_37", "Vector_21"],
+    accents: ["Vector_2", "Vector_3"],
+  },
   "cover-3-8-identity-presence-explainability": {
     actors: ["Vector_32", "Vector_33"],
     paths: ["Vector_25"],
@@ -124,9 +144,10 @@ async function mountHost(host) {
   if (!base) return;
 
   const size = host.dataset.axCoverSize || "header";
+  const hoverPlay = host.hasAttribute("data-ax-cover-hover") && COVER_ANIM_IDS.has(base);
   const wantAnim = host.hasAttribute("data-ax-cover-animate") && COVER_ANIM_IDS.has(base);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const animate = wantAnim && !reduced;
+  const animate = (hoverPlay || wantAnim) && !reduced;
 
   const suffix = themeSuffix();
   let svg;
@@ -140,8 +161,11 @@ async function mountHost(host) {
   host.classList.add(`ax-cover--${size}`);
   if (animate) {
     host.dataset.coverAnim = base;
+    if (hoverPlay) host.classList.add("ax-cover--hover-play");
+    else host.classList.remove("ax-cover--hover-play");
   } else {
     delete host.dataset.coverAnim;
+    host.classList.remove("ax-cover--hover-play");
   }
 
   applyLayers(svg, base, animate);

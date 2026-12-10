@@ -14,7 +14,7 @@
         <span class="pattern-num">{{ card.number }}</span>
         {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
       </span>
-      <span class="pattern-cover-frame">{{ ax_cover(card.coverBase, 'card', true) }}</span>
+      <span class="pattern-cover-frame">{{ ax_cover(card.coverBase, 'card', 'hover') }}</span>
       <h2>{{ card.title }}</h2>
       <p>{{ card.oneLine }}</p>
     </a>

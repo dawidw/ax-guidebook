@@ -331,6 +331,27 @@ ANA_TIMELINE = [
     },
 ]
 
+PRINCIPLE_COVER_BY_ID: dict[str, str] = {
+    "show-who-acted": "cover-2-1-show-who-acted",
+    "agents-never-pass-as-people": "cover-2-2-agents-never-pass-as-people",
+    "match-friction-to-risk": "cover-2-3-match-friction-to-risk",
+    "never-make-people-babysit": "cover-2-4-never-make-people-babysit",
+    "show-the-work": "cover-2-5-show-the-work",
+    "delegation-is-not-the-end-of-control": "cover-2-6-delegation-is-not-the-end-of-control",
+    "every-action-has-a-way-back": "cover-2-7-every-action-has-a-way-back",
+    "one-name-per-state": "cover-2-8-one-name-per-state",
+}
+
+
+def principle_cover_base(principle_id: str) -> str:
+    return PRINCIPLE_COVER_BY_ID.get(principle_id, "cover-2-1-show-who-acted")
+
+
+def principle_one_line(principle_id: str) -> str:
+    rule = LANDING_PRINCIPLE_COPY.get(principle_id, {}).get("rule", "")
+    return rule.strip() if rule else ""
+
+
 LANDING_PRINCIPLE_COPY = {
     "show-who-acted": {
         "rule": "Every change an agent makes carries its name, the person it acted for, and a way back to the session.",
@@ -1541,15 +1562,35 @@ def main() -> None:
         card = cards_by_slug[row["slug"]]
         ana_timeline.append({**row, **card})
     landing_principles = []
+    principle_cards = []
     for p in principles:
         extra = LANDING_PRINCIPLE_COPY.get(p["id"], {})
-        landing_principles.append({**p, "rule": extra.get("rule", ""), "moment": extra.get("moment")})
+        one = principle_one_line(p["id"]) or p["title"]
+        landing_principles.append(
+            {
+                **p,
+                "rule": extra.get("rule", ""),
+                "moment": extra.get("moment"),
+                "oneLine": one,
+                "coverBase": principle_cover_base(p["id"]),
+            }
+        )
+        principle_cards.append(
+            {
+                "id": p["id"],
+                "number": p["number"],
+                "title": p["title"],
+                "oneLine": one,
+                "coverBase": principle_cover_base(p["id"]),
+            }
+        )
     meet_ana_cover = cards_by_slug["delegating-a-task"]["coverBase"]
     ctx = base_ctx("landing", 0)
     ctx.update(
         {
             "pattern_cards": pattern_cards,
             "principles": landing_principles,
+            "principle_cards": principle_cards,
             "ax_changes": AX_CHANGES,
             "four_changes_merged": build_four_changes_merged(),
             "ana_timeline": ana_timeline,
@@ -1686,6 +1727,16 @@ def main() -> None:
                         }
                     )
                 ctx["principles_items"] = principles_items
+                ctx["principle_cards"] = [
+                    {
+                        "id": p["id"],
+                        "number": p["number"],
+                        "title": p["title"],
+                        "oneLine": principle_one_line(p["id"]) or p["title"],
+                        "coverBase": principle_cover_base(p["id"]),
+                    }
+                    for p in principles_items
+                ]
             if page_id == "checklist":
                 cl = enrich_checklist(
                     load_json(ROOT / "data" / "interactions" / "checklist.json")

@@ -3,7 +3,7 @@
   class="ax-cover-host{% if size == 'header' %} pattern-cover-illus{% elif size == 'pattern-hero' %} pattern-cover-illus pattern-cover-illus-hero{% elif size == 'hero' %} page-cover-illus{% endif %}"
   data-ax-cover-base="{{ base }}"
   data-ax-cover-size="{{ size }}"
-  {% if animate %}data-ax-cover-animate{% endif %}
+  {% if animate == 'hover' %}data-ax-cover-hover{% elif animate %}data-ax-cover-animate{% endif %}
   aria-hidden="true"
 ></span>
 {%- endmacro %}

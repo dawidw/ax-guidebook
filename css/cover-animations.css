@@ -237,82 +237,186 @@
   }
 }
 
-.ax-cover-host[data-cover-anim="cover-3-4-approval-ladder"] .ax-cover-path {
+/* Index / landing cards: hover-play replaces always-on loops */
+.ax-cover-host.ax-cover--hover-play .ax-cover-anim {
+  animation: none !important;
+}
+
+.ax-cover-host.ax-cover--hover-play .ax-cover-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.8s ease-out;
+}
+
+.ax-cover-host.ax-cover--hover-play .ax-cover-actor,
+.ax-cover-host.ax-cover--hover-play .ax-cover-accent {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.75s ease-out, opacity 0.75s ease-out;
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play .ax-cover-path,
+.landing-pattern-card:focus-within .ax-cover--hover-play .ax-cover-path {
+  stroke-dashoffset: 0;
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-1-delegating-a-task"] .ax-cover-actor,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-1-delegating-a-task"] .ax-cover-actor {
+  transform: translate(12px, -8px);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-2-plan-and-scope"] .ax-cover-accent,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-2-plan-and-scope"] .ax-cover-accent {
+  transform: scale(1.06);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-4-approval-ladder"] .ax-cover-actor,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-4-approval-ladder"] .ax-cover-actor {
+  transform: translate(24px, -14px);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-5-review-queue"] .ax-cover-actor,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-5-review-queue"] .ax-cover-actor {
+  transform: translateY(-6px);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-6-undo-and-revert-log"] .ax-cover-actor,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-6-undo-and-revert-log"] .ax-cover-actor {
+  transform: rotate(-10deg);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-7-errors-and-recovery"] .ax-cover-actor,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-7-errors-and-recovery"] .ax-cover-actor {
+  transform: translate(10px, -8px);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-7-errors-and-recovery"] .ax-cover-path {
+  transition-delay: 0.05s;
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-8-identity-presence-explainability"] .ax-cover-accent,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-8-identity-presence-explainability"] .ax-cover-accent {
+  transform: scale(1.08);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-9-memory-and-context"] .ax-cover-actor,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-9-memory-and-context"] .ax-cover-actor {
+  transform: translateX(6px);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-10-many-agents-handoffs-conflicts"] .ax-cover-actor,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-10-many-agents-handoffs-conflicts"] .ax-cover-actor {
+  transform: rotate(6deg);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-3-11-design-system-read-by-agents"] .ax-cover-actor,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-3-11-design-system-read-by-agents"] .ax-cover-actor {
+  transform: translateY(-5px);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim="cover-4-state-vocabulary"] .ax-cover-accent,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim="cover-4-state-vocabulary"] .ax-cover-accent {
+  transform: scale(1.05);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-actor,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-actor {
+  transform: translate(6px, -4px);
+}
+
+.landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-accent,
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-accent {
+  transform: scale(1.08);
+}
+
+.ax-cover-host[data-cover-anim="cover-3-4-approval-ladder"]:not(.ax-cover--hover-play) .ax-cover-path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: ax-cover-path-draw 6s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-4-approval-ladder"] .ax-cover-actor {
+.ax-cover-host[data-cover-anim="cover-3-4-approval-ladder"]:not(.ax-cover--hover-play) .ax-cover-actor {
   transform-box: fill-box;
   transform-origin: center;
   animation: ax-cover-climb-34 9s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-4-approval-ladder"] .ax-cover-accent {
+.ax-cover-host[data-cover-anim="cover-3-4-approval-ladder"]:not(.ax-cover--hover-play) .ax-cover-accent {
   transform-box: fill-box;
   transform-origin: center;
   animation: ax-cover-check-pop 9s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-1-delegating-a-task"] .ax-cover-actor {
+.ax-cover-host[data-cover-anim="cover-3-1-delegating-a-task"]:not(.ax-cover--hover-play) .ax-cover-actor {
   transform-box: fill-box;
   transform-origin: center;
   animation: ax-cover-delegate-31 7s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-2-plan-and-scope"] .ax-cover-accent {
+.ax-cover-host[data-cover-anim="cover-3-2-plan-and-scope"]:not(.ax-cover--hover-play) .ax-cover-accent {
   transform-box: fill-box;
   transform-origin: center;
   animation: ax-cover-plan-pulse 6s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-3-background-work-and-progress"] .ax-cover-path {
+.ax-cover-host[data-cover-anim="cover-3-3-background-work-and-progress"]:not(.ax-cover--hover-play) .ax-cover-path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: ax-cover-progress-33 5s linear infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-5-review-queue"] .ax-cover-actor {
+.ax-cover-host[data-cover-anim="cover-3-5-review-queue"]:not(.ax-cover--hover-play) .ax-cover-actor {
   animation: ax-cover-queue-35 5s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-6-undo-and-revert-log"] .ax-cover-actor {
+.ax-cover-host[data-cover-anim="cover-3-6-undo-and-revert-log"]:not(.ax-cover--hover-play) .ax-cover-actor {
   transform-box: fill-box;
   transform-origin: center;
   animation: ax-cover-undo-36 8s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-7-errors-and-recovery"] .ax-cover-accent {
+.ax-cover-host[data-cover-anim="cover-3-7-errors-and-recovery"]:not(.ax-cover--hover-play) .ax-cover-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ax-cover-progress-33 5s linear infinite;
+}
+
+.ax-cover-host[data-cover-anim="cover-3-7-errors-and-recovery"]:not(.ax-cover--hover-play) .ax-cover-accent {
   animation: ax-cover-error-37 4s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-8-identity-presence-explainability"] .ax-cover-accent {
+.ax-cover-host[data-cover-anim="cover-3-8-identity-presence-explainability"]:not(.ax-cover--hover-play) .ax-cover-accent {
   transform-box: fill-box;
   transform-origin: center;
   animation: ax-cover-identity-38 6s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-9-memory-and-context"] .ax-cover-actor {
+.ax-cover-host[data-cover-anim="cover-3-9-memory-and-context"]:not(.ax-cover--hover-play) .ax-cover-actor {
   animation: ax-cover-memory-39 7s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-10-many-agents-handoffs-conflicts"] .ax-cover-actor {
+.ax-cover-host[data-cover-anim="cover-3-10-many-agents-handoffs-conflicts"]:not(.ax-cover--hover-play) .ax-cover-actor {
   transform-box: fill-box;
   transform-origin: center;
   animation: ax-cover-agents-310 8s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-3-11-design-system-read-by-agents"] .ax-cover-actor {
+.ax-cover-host[data-cover-anim="cover-3-11-design-system-read-by-agents"]:not(.ax-cover--hover-play) .ax-cover-actor {
   animation: ax-cover-ds-311 6s ease-in-out infinite;
 }
 
-.ax-cover-host[data-cover-anim="cover-4-state-vocabulary"] .ax-cover-accent {
+.ax-cover-host[data-cover-anim="cover-4-state-vocabulary"]:not(.ax-cover--hover-play) .ax-cover-accent {
   animation: ax-cover-vocab-4 5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ax-cover-host .ax-cover-anim {
     animation: none !important;
+  }
+
+  .ax-cover-host.ax-cover--hover-play .ax-cover-path,
+  .ax-cover-host.ax-cover--hover-play .ax-cover-actor,
+  .ax-cover-host.ax-cover--hover-play .ax-cover-accent {
+    transition: none !important;
   }
 }

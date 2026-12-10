@@ -1,0 +1,14 @@
+<svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cover/2-6-delegation-is-not-the-end-of-control/Light">
+<path id="Tile_top" d="M200.0 200.0L320.0 210.0L200.0 220.0L80.0 210.0Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#536471" fill="#000000"/>
+<path id="Tile_left" d="M80.0 210.0L200.0 220.0L200.0 240.0L80.0 230.0Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#536471" fill="#000000"/>
+<path id="Tile_right" d="M200.0 200.0L320.0 210.0L320.0 230.0L200.0 220.0Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#536471" fill="#000000"/>
+<path id="Tile_top" d="M200.0 108.0L228.0 116.0L200.0 124.0L172.0 116.0Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#536471" fill="#000000"/>
+<path id="Tile_left" d="M172.0 116.0L200.0 124.0L200.0 140.0L172.0 132.0Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#536471" fill="#000000"/>
+<path id="Tile_right" d="M200.0 108.0L228.0 116.0L228.0 132.0L200.0 124.0Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#536471" fill="#000000"/>
+
+<rect id="Actor" x="248" y="172" width="72" height="40" rx="8" stroke-width="1.2" stroke="#0f1419" fill="#000000"/>
+<path id="Accent" d="M260 188h16 M284 188h16 M260 200h40" stroke-width="1.2" stroke="#536471" stroke-linecap="round"/>
+<path id="Path_main" d="M120 200h116" stroke-width="1.2" stroke="#536471" stroke-linecap="round"/>
+</g>
+</svg>
