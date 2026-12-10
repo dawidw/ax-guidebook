@@ -853,6 +853,29 @@ def bust_cached_assets(out_dir: Path, version: str) -> None:
     bust_css_cache(out_dir / "css", version)
 
 
+def verify_html_asset_cache_bust(out_dir: Path) -> None:
+    """Fail the build if generated HTML links local css/js without ?v=."""
+    asset_ref = re.compile(
+        r"""(?:href|src)=["']([^"']+\.(?:css|js))(?:\?[^"']*)?["']""",
+        re.I,
+    )
+    missing: list[str] = []
+    for path in out_dir.rglob("*.html"):
+        text = path.read_text(encoding="utf-8")
+        for match in asset_ref.finditer(text):
+            url = match.group(1)
+            if url.startswith(("http://", "https://", "//", "data:")):
+                continue
+            if "/css/" not in url and "/js/" not in url:
+                continue
+            full = match.group(0)
+            if "?v=" not in full and "&v=" not in full:
+                missing.append(f"{path.relative_to(out_dir)}: {url}")
+    if missing:
+        sample = "\n  ".join(missing[:8])
+        raise SystemExit(f"HTML asset URLs missing ?v= cache bust:\n  {sample}")
+
+
 def emit_llms_txt(base_url: str, base_path: str, cards: dict, pages: dict, spine: list[str]) -> None:
     lines = [
         "# AX Guidebook",
@@ -1273,6 +1296,7 @@ def main() -> None:
     emit_llms_txt(config["baseUrl"].rstrip("/"), base_path, cards, pages_data, spine)
     emit_sitemap(config["baseUrl"].rstrip("/"), base_path, pages_data)
     emit_robots(config["baseUrl"].rstrip("/"), base_path)
+    verify_html_asset_cache_bust(OUT)
 
     print(f"Built site to {OUT}")
 
