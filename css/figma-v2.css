@@ -681,6 +681,79 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   margin: 28px 0 0;
 }
 
+/* Four changes — merged stack (landing + What is AX) */
+.site-multipage .four-changes-merged {
+  width: 100%;
+}
+
+.site-multipage .four-changes-row {
+  display: grid;
+  gap: 20px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+
+.site-multipage .four-changes-row:first-child {
+  border-top: none;
+  padding-top: 8px;
+}
+
+@media (min-width: 900px) {
+  .site-multipage .four-changes-row {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+    gap: 32px;
+    padding: 32px 0;
+  }
+}
+
+.site-multipage .four-changes-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.site-multipage .four-changes-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.site-multipage .four-changes-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.site-multipage .four-changes-bars .tl-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.site-multipage .four-changes-bars .tl-row:last-child {
+  margin-bottom: 0;
+}
+
+.site-multipage .four-changes-markers {
+  margin-top: 2px;
+}
+
+.site-multipage .four-changes-legend {
+  margin-top: 4px;
+  gap: 6px;
+}
+
+.site-multipage .four-changes-legend .tl-chip {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
 /* Narrative handoffs between landing sections — every bridge uses this block only */
 .landing-section-bridge {
   display: block;
@@ -3428,6 +3501,234 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   font-size: 17px;
   line-height: 1.55;
   color: var(--text-secondary);
+}
+
+/* State vocabulary page (reference table, flat compare blocks) */
+.site-multipage .state-vocab-page {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 max(20px, calc((100% - 1040px) / 2));
+  box-sizing: border-box;
+}
+
+.site-multipage .state-vocab-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin: 28px 0 40px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.site-multipage .state-vocab-toc a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.site-multipage .state-vocab-toc a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.site-multipage .state-vocab-section {
+  margin-bottom: 96px;
+}
+
+.site-multipage .state-vocab-block {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.site-multipage .state-vocab-block:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.site-multipage .state-vocab-subheading {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.site-multipage .state-vocab-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 32px;
+}
+
+.site-multipage .state-vocab-table {
+  display: flex;
+  flex-direction: column;
+  min-width: 720px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.site-multipage .state-vocab-table-row {
+  display: grid;
+  grid-template-columns: minmax(148px, 1.1fr) minmax(140px, 1.4fr) 88px 120px minmax(160px, 1.5fr);
+  gap: 12px 16px;
+  align-items: start;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.site-multipage .state-vocab-table-row:first-child {
+  border-top: none;
+}
+
+.site-multipage .state-vocab-table-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-multipage .state-vocab-table-example {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.site-multipage .state-vocab-example-card {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: transparent;
+}
+
+.site-multipage .state-vocab-example-label {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-multipage .state-vocab-example-task {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.site-multipage .state-vocab-example-status {
+  margin: 0 0 8px;
+}
+
+.site-multipage .state-vocab-row-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.site-multipage .state-vocab-row-link:hover .kw-state {
+  outline: 2px solid color-mix(in srgb, var(--text) 35%, transparent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.site-multipage .state-vocab-example-ui {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.site-multipage .notify-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 720px) {
+  .site-multipage .notify-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+.site-multipage .notify-compare-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.site-multipage .notify-compare-count {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.site-multipage .state-vocab-page .notify-pill {
+  background: transparent;
+}
+
+.site-multipage .surface-compare-table {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.site-multipage .surface-compare-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.9fr) repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  align-items: start;
+}
+
+.site-multipage .surface-compare-row:first-child {
+  border-top: none;
+}
+
+.site-multipage .surface-compare-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-multipage .surface-table-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.site-multipage .surface-table-cell {
+  display: block;
+}
+
+.site-multipage .state-vocab-page .kw-copy-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 720px) {
+  .site-multipage .state-vocab-page .kw-copy-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+.site-multipage .state-vocab-page .kw-copy-column-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.site-multipage .state-vocab-page .kw-copy-card {
+  margin: 0;
+}
+
+.site-multipage .state-vocab-more {
+  margin-top: 28px;
+  font-size: 15px;
 }
 
 .site-multipage .pattern-page .inspector-panel-body[hidden] {

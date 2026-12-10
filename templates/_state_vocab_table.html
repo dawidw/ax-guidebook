@@ -1,0 +1,30 @@
+{% macro state_vocab_reference(rows, example_row) %}
+<div class="state-vocab-table-wrap">
+  <div class="state-vocab-table" role="table">
+    <div class="state-vocab-table-row state-vocab-table-head" role="row">
+      <span role="columnheader">State</span>
+      <span role="columnheader">What it means</span>
+      <span role="columnheader">Who acts next</span>
+      <span role="columnheader">Notify the person?</span>
+      <span role="columnheader">Example UI line</span>
+    </div>
+    {% for row in rows %}
+    <div class="state-vocab-table-row" id="state-row-{{ row.id }}" role="row">
+      <span class="state-vocab-table-state" role="cell">{{ row.badge_html | safe }}</span>
+      <span class="state-vocab-table-meaning" role="cell">{{ row.meaning }}</span>
+      <span class="state-vocab-table-who" role="cell">{{ row.who }}</span>
+      <span class="state-vocab-table-notify" role="cell">{{ row.notify }}</span>
+      <span class="state-vocab-table-example" role="cell">{{ row.example_ui }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="state-vocab-example-card" aria-labelledby="state-vocab-example-label">
+  <p class="state-vocab-example-label" id="state-vocab-example-label">Example task card</p>
+  <p class="state-vocab-example-task"><strong>Prep Q1 renewals</strong> · Research agent</p>
+  <p class="state-vocab-example-status">
+    <a href="#state-row-{{ example_row.id }}" class="state-vocab-row-link">{{ example_row.badge_html | safe }}</a>
+  </p>
+  <p class="state-vocab-example-ui">{{ example_row.example_ui }}</p>
+</div>
+{% endmacro %}

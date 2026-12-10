@@ -76,6 +76,195 @@ AX_CHANGES = [
     ),
 ]
 
+FOUR_CHANGE_IDS = ("time", "authorship", "supervise", "errors")
+
+
+def build_four_changes_merged() -> list[dict]:
+    wia = load_json(ROOT / "data" / "interactions" / "what-is-ax.json")
+    by_id = {c["id"]: c for c in wia.get("fourChanges", [])}
+    items: list[dict] = []
+    for i, cid in enumerate(FOUR_CHANGE_IDS):
+        title, text = AX_CHANGES[i]
+        fc = by_id.get(cid, {})
+        bars = fc.get("bars", {})
+        items.append(
+            {
+                "id": cid,
+                "title": title,
+                "text": text,
+                "bars_reg": bars.get("reg", [{"k": "you", "w": 1}]),
+                "bars_ax": bars.get("ax", [{"k": "you", "w": 1}]),
+                "markers": fc.get("markers"),
+            }
+        )
+    return items
+
+
+STATE_GLYPHS: dict[str, str] = {
+    "queued": '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>',
+    "planning": '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="7" y1="7" x2="10" y2="4" stroke="currentColor" stroke-width="1.5"/>',
+    "waiting": '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 1.5 A5.5 5.5 0 0 1 7 12.5" fill="currentColor"/>',
+    "working": '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 1.5 A5.5 5.5 0 0 1 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+    "needs": '<circle cx="7" cy="7" r="3" fill="currentColor"/>',
+    "paused": '<rect x="4" y="4" width="2.5" height="6" fill="currentColor"/><rect x="7.5" y="4" width="2.5" height="6" fill="currentColor"/>',
+    "review": '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="1.8" fill="currentColor"/>',
+    "completed": '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 7 L6.5 9 L10 5" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+    "failed": '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 4.5 L9.5 9.5 M9.5 4.5 L4.5 9.5" stroke="currentColor" stroke-width="1.5"/>',
+    "stopped": '<rect x="4.5" y="4.5" width="5" height="5" fill="currentColor"/>',
+    "reverted": '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 5 A3 3 0 1 0 8 8" fill="none" stroke="currentColor" stroke-width="1.3"/><polygon points="5,3 5,7 8,7" fill="currentColor"/>',
+}
+
+STATE_VOCAB_META: list[dict] = [
+    {
+        "id": "queued",
+        "label": "Queued",
+        "person": False,
+        "meaning": "Task received, not started yet.",
+        "who": "Agent",
+        "notify": "No",
+        "example_ui": "Task received. Docs agent is reading 6 files. Follow along in Tasks.",
+    },
+    {
+        "id": "planning",
+        "label": "Planning",
+        "person": False,
+        "meaning": "Building or revising a plan.",
+        "who": "Agent",
+        "notify": "No",
+        "example_ui": "I'll check 24 accounts, fix their contact data and draft renewal emails.",
+    },
+    {
+        "id": "waiting",
+        "label": "Waiting for approval",
+        "person": True,
+        "meaning": "Plan or action proposed, nothing done until a person decides.",
+        "who": "Person",
+        "notify": "Yes",
+        "example_ui": "Allow Docs agent to search your Drive?",
+    },
+    {
+        "id": "working",
+        "label": "Working",
+        "person": False,
+        "meaning": "Executing steps.",
+        "who": "Agent",
+        "notify": "No",
+        "example_ui": "Reading the support macros (3 of 9)",
+    },
+    {
+        "id": "needs",
+        "label": "Needs input",
+        "person": True,
+        "meaning": "Blocked on a question only a person can answer.",
+        "who": "Person",
+        "notify": "Yes",
+        "example_ui": "Needs your input: 1 question about the refund policy",
+    },
+    {
+        "id": "paused",
+        "label": "Paused",
+        "person": True,
+        "meaning": "Stopped on purpose by a person or by a limit. Resumes where it left off.",
+        "who": "Person",
+        "notify": "Only if paused by a limit",
+        "example_ui": "Paused after step 5. Nothing was changed after your pause.",
+    },
+    {
+        "id": "review",
+        "label": "Ready for review",
+        "person": True,
+        "meaning": "Done, output waiting to be accepted.",
+        "who": "Person",
+        "notify": "Yes",
+        "example_ui": "18 drafted replies. 3 flagged for your attention.",
+    },
+    {
+        "id": "completed",
+        "label": "Completed",
+        "person": False,
+        "meaning": "Done and accepted, or done with nothing to review.",
+        "who": "Nobody",
+        "notify": "Optional",
+        "example_ui": "Sent 14 replies. Edited 3. Skipped 1, kept as draft in Inbox.",
+    },
+    {
+        "id": "failed",
+        "label": "Failed",
+        "person": True,
+        "meaning": "Could not finish. Work so far is kept. Reason available.",
+        "who": "Person",
+        "notify": "Yes",
+        "example_ui": "The CRM didn't respond on step 4. I retried once.",
+    },
+    {
+        "id": "stopped",
+        "label": "Stopped",
+        "person": False,
+        "meaning": "Ended early by a person. Says who and when.",
+        "who": "Nobody",
+        "notify": "No",
+        "example_ui": "Stopped by Ana Kim at step 6. Steps 1 to 5 are kept. Revert them?",
+    },
+    {
+        "id": "reverted",
+        "label": "Reverted",
+        "person": False,
+        "meaning": "Changes from this run were undone. Says who and when.",
+        "who": "Nobody",
+        "notify": "No",
+        "example_ui": "Reverted 11 of 12 changes. 1 skipped because of a newer edit.",
+    },
+]
+
+
+def state_badge_html(state_id: str, label: str, person: bool) -> str:
+    glyph = STATE_GLYPHS.get(state_id, STATE_GLYPHS["working"])
+    cls = "kw-state is-person" if person else "kw-state"
+    safe = html_lib.escape(label)
+    return (
+        f'<span class="{cls}"><svg viewBox="0 0 14 14" aria-hidden="true">{glyph}</svg>'
+        f"<span>{safe}</span></span>"
+    )
+
+
+def build_state_vocab_rows() -> list[dict]:
+    rows = []
+    for meta in STATE_VOCAB_META:
+        rows.append(
+            {
+                **meta,
+                "badge_html": state_badge_html(meta["id"], meta["label"], meta["person"]),
+            }
+        )
+    return rows
+
+
+def enrich_checklist(cl: dict) -> dict:
+    pages_file = load_json(ROOT / "data" / "pages.json")
+    pages = pages_file.get("pages", pages_file)
+    drawer = load_json(ROOT / "data" / "checklist-drawer.json")
+    for group in cl.get("groups", []):
+        for item in group.get("items", []):
+            key = item.get("text", "")
+            meta = drawer.get(key, {})
+            item["drawerQuestion"] = meta.get("question", key)
+            item["explanation"] = meta.get("explanation", "")
+            slug = item.get("pattern", "")
+            page = pages.get(slug) if isinstance(pages.get(slug), dict) else {}
+            num = page.get("number")
+            if num:
+                item["patternLinkLabel"] = f"Open pattern {num}"
+            elif slug == "state-vocabulary":
+                item["patternLinkLabel"] = "Open state vocabulary"
+            else:
+                item["patternLinkLabel"] = "Open pattern"
+            path = page.get("path", f"/patterns/{slug}/")
+            item["patternPath"] = path.lstrip("/")
+            ill = page.get("illustrationId")
+            item["coverBase"] = cover_base(ill) if ill else ""
+    return cl
+
+
 ANA_TIMELINE = [
     {
         "time": "Thu 10:40",
@@ -695,6 +884,7 @@ def main() -> None:
             "pattern_cards": pattern_cards,
             "principles": landing_principles,
             "ax_changes": AX_CHANGES,
+            "four_changes_merged": build_four_changes_merged(),
             "ana_timeline": ana_timeline,
             "meet_ana_cover": meet_ana_cover,
             "also_in_guide": [{"slug": s, "title": t, "description": d} for s, t, d in ALSO_IN_GUIDE],
@@ -852,6 +1042,7 @@ def main() -> None:
                     opinion_chips.append({"q": qm["q"], "nums": nums, "href": href})
                 ctx["opinion_chips"] = opinion_chips
                 ctx["wia_task"] = wia.get("task", "Prep Q1 renewals")
+                ctx["four_changes_merged"] = build_four_changes_merged()
                 ctx["what_is_ax_json"] = json.dumps(
                     {**wia, "patternMeta": pattern_meta},
                     separators=(",", ":"),
@@ -928,7 +1119,9 @@ def main() -> None:
                     )
                 ctx["principles_items"] = principles_items
             if page_id == "checklist":
-                cl = load_json(ROOT / "data" / "interactions" / "checklist.json")
+                cl = enrich_checklist(
+                    load_json(ROOT / "data" / "interactions" / "checklist.json")
+                )
                 ctx["checklist_json"] = json.dumps(cl)
             if page_id == "state-vocabulary":
                 sv = sections.get("state-vocabulary", "")
@@ -952,6 +1145,11 @@ def main() -> None:
                     ctx["copy_intro_html"] = intro_paragraph_html(intro)
                 else:
                     ctx["copy_intro_html"] = ""
+                ctx["state_vocab_rows"] = build_state_vocab_rows()
+                ctx["state_example_row"] = next(
+                    (r for r in ctx["state_vocab_rows"] if r["id"] == "needs"),
+                    ctx["state_vocab_rows"][4],
+                )
 
         page_tpl = "patterns.html" if page_id == "patterns" else f"{tpl}.html"
         out_file = f"{rel}index.html" if not rel.endswith(".html") else rel

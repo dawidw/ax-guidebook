@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
+{% from "_four_changes_merged.html" import four_changes_merged_block %}
 {% block content %}
 <div class="landing-page">
 <section class="landing-hero landing-block" id="hero">
@@ -44,14 +45,7 @@
     <h2>What changes when the agent acts</h2>
   </div>
   <p class="landing-section-lead reading-column">Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in four ways.</p>
-  <div class="landing-changes-grid">
-    {% for title, desc in ax_changes %}
-    <div class="landing-change-card">
-      <h3>{{ title }}</h3>
-      <p>{{ desc }}</p>
-    </div>
-    {% endfor %}
-  </div>
+  {{ four_changes_merged_block(four_changes_merged) }}
   <p class="landing-changes-foot"><a class="link-arrow" href="{{ base_path }}what-is-ax/">Read what AX is →</a></p>
   <p class="landing-section-bridge">So let's see how those four changes play out in Ana's day.</p>
 </section>
