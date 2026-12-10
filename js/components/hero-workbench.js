@@ -112,21 +112,14 @@ export function prepareHeroSvg(svg) {
 
 function ensurePillStructure(pill) {
   if (pill.querySelector("[data-pill-label-a]")) return;
+  const first = HERO_SCENE_STATES[0];
   pill.innerHTML = `<span class="status-dot" aria-hidden="true"></span>
     <span class="hero-pill-inner">
       <span class="hero-pill-label-stack">
-        <span class="hero-pill-label is-visible" data-pill-label-a></span>
+        <span class="hero-pill-label is-visible" data-pill-label-a>${first.label}</span>
         <span class="hero-pill-label" data-pill-label-b></span>
       </span>
-      <span class="hero-pill-tail" data-pill-tail></span>
-    </span>`;
-}
-
-function ensureChipStructure(chip) {
-  if (chip.querySelector("[data-chip-label-a]")) return;
-  chip.innerHTML = `<span class="hero-chip-stack">
-      <span class="hero-chip-label is-visible" data-chip-label-a></span>
-      <span class="hero-chip-label" data-chip-label-b></span>
+      <span class="hero-pill-tail" data-pill-tail> · ${first.tail}</span>
     </span>`;
 }
 
@@ -139,10 +132,14 @@ function crossfadeLabel(container, selectorA, selectorB, text) {
     b.textContent = text;
     a.classList.remove("is-visible");
     b.classList.add("is-visible");
+    a.setAttribute("aria-hidden", "true");
+    b.removeAttribute("aria-hidden");
   } else {
     a.textContent = text;
     b.classList.remove("is-visible");
     a.classList.add("is-visible");
+    b.setAttribute("aria-hidden", "true");
+    a.removeAttribute("aria-hidden");
   }
 }
 
@@ -154,7 +151,7 @@ function applyScene(svg, phase, checks, accent, personLit, boxDone) {
   svg.toggleAttribute("data-hero-box-done", boxDone);
 }
 
-function applyPill(pill, illusChip, state) {
+function applyPill(pill, state) {
   const cls = ["hero-status-pill", state.person && "kw-person", state.done && "is-done"]
     .filter(Boolean)
     .join(" ");
@@ -162,12 +159,6 @@ function applyPill(pill, illusChip, state) {
   crossfadeLabel(pill, "[data-pill-label-a]", "[data-pill-label-b]", state.label);
   const tail = pill.querySelector("[data-pill-tail]");
   if (tail) tail.textContent = ` · ${state.tail}`;
-  if (illusChip) {
-    illusChip.className = ["hero-illus-status", state.person && "kw-person", state.done && "is-done"]
-      .filter(Boolean)
-      .join(" ");
-    crossfadeLabel(illusChip, "[data-chip-label-a]", "[data-chip-label-b]", state.label);
-  }
 }
 
 function sceneVisuals(stateId) {
@@ -201,11 +192,10 @@ export async function waitForHeroSvg(visualWrap, timeoutMs = 15000) {
 
 let loopTimer = null;
 
-export function startHeroScene({ pill, visualWrap, visualOuter, illusChip }) {
+export function startHeroScene({ pill, visualWrap, visualOuter }) {
   if (!pill || !visualWrap) return () => {};
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   ensurePillStructure(pill);
-  if (illusChip) ensureChipStructure(illusChip);
 
   let svg = null;
   let index = 0;
@@ -214,7 +204,7 @@ export function startHeroScene({ pill, visualWrap, visualOuter, illusChip }) {
   const runState = (state) => {
     visualWrap.setAttribute("data-hero-sync", state.id);
     visualOuter?.setAttribute("data-hero-sync", state.id);
-    applyPill(pill, illusChip, state);
+    applyPill(pill, state);
     if (svg) {
       const v = sceneVisuals(state.id);
       applyScene(svg, state.id, v.checks, v.accent, v.personLit, v.boxDone);

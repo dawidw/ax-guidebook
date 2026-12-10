@@ -81,7 +81,7 @@ async function run() {
         await p.waitForTimeout(400);
         await p.locator('.wia-read-tabs button[data-read-tab="copy"]').click();
         await p.waitForTimeout(300);
-        await p.locator("[data-next]").click();
+        await p.locator(".moment-pills button[data-i='2']").click();
         await p.waitForTimeout(500);
       }
 

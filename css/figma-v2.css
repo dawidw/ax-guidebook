@@ -1542,6 +1542,30 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   margin-bottom: 20px;
 }
 
+.site-multipage .two-flows-controls .moment-pills {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.site-multipage .two-flows-controls .moment-pills button[aria-selected="true"] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  font-weight: 700;
+}
+
+.site-multipage .two-flows-controls .v2-btn-media {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.site-multipage .two-flows-controls .v2-media-icon {
+  display: inline-flex;
+  line-height: 0;
+}
+
 .two-flows-grid {
   display: grid;
   gap: 20px;
