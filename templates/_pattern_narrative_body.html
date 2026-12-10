@@ -1,8 +1,10 @@
-{% from "_pattern_narrative_sections.html" import narrative_beat, narrative_demo, narrative_inspector, narrative_cheat_sheet, narrative_contrast, narrative_transition %}
+{% from "_pattern_narrative_sections.html" import narrative_beat, narrative_demo, narrative_inspector, narrative_cheat_sheet, narrative_contrast, narrative_transition, narrative_principle_break %}
 <div class="pattern-narrative-prose">
   {% for sec in pattern_narrative.sections %}
     {% if sec.type == "beat" %}
       {{ narrative_beat(sec) }}
+    {% elif sec.type == "principle_break" %}
+      {{ narrative_principle_break(sec) }}
     {% elif sec.type == "demo" %}
       {{ narrative_demo(sec, demo_labels) }}
     {% elif sec.type == "inspector" %}

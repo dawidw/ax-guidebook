@@ -256,7 +256,9 @@
 }
 
 .landing-pattern-card:hover .ax-cover--hover-play .ax-cover-path,
-.landing-pattern-card:focus-within .ax-cover--hover-play .ax-cover-path {
+.landing-pattern-card:focus-within .ax-cover--hover-play .ax-cover-path,
+.pattern-principle-break-link:hover .ax-cover--hover-play .ax-cover-path,
+.pattern-principle-break-link:focus-within .ax-cover--hover-play .ax-cover-path {
   stroke-dashoffset: 0;
 }
 
@@ -320,12 +322,16 @@
 }
 
 .landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-actor,
-.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-actor {
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-actor,
+.pattern-principle-break-link:hover .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-actor,
+.pattern-principle-break-link:focus-within .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-actor {
   transform: translate(6px, -4px);
 }
 
 .landing-pattern-card:hover .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-accent,
-.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-accent {
+.landing-pattern-card:focus-within .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-accent,
+.pattern-principle-break-link:hover .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-accent,
+.pattern-principle-break-link:focus-within .ax-cover--hover-play[data-cover-anim^="cover-2-"] .ax-cover-accent {
   transform: scale(1.08);
 }
 

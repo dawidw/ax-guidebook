@@ -1,4 +1,5 @@
 {% from "_editorial.html" import editorial_scene_rule, editorial_statement, editorial_statement_render, editorial_quote, editorial_prose_main, editorial_prose_gutter, editorial_note, editorial_cite %}
+{% from "_ax_cover.html" import ax_cover %}
 
 {% macro narrative_beat(sec) -%}
 {% set layout = sec.layout or 'prose' %}
@@ -67,6 +68,15 @@
     </div>
   {% endif %}
 </section>
+{%- endmacro %}
+
+{% macro narrative_principle_break(sec) -%}
+<aside class="pattern-principle-break" aria-label="Related principle">
+  <a class="pattern-principle-break-link landing-pattern-card" href="{{ base_path }}principles/#{{ sec.principle_id }}">
+    <span class="pattern-principle-break-label">{{ sec.label }}</span>
+    <span class="pattern-cover-frame pattern-principle-break-illus">{{ ax_cover(sec.coverBase, 'card', 'hover') }}</span>
+  </a>
+</aside>
 {%- endmacro %}
 
 {% macro narrative_demo_stage(sec, demo_labels) -%}

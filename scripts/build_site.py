@@ -352,6 +352,94 @@ def principle_one_line(principle_id: str) -> str:
     return rule.strip() if rule else ""
 
 
+_PRINCIPLES_BY_ID: dict[str, dict] | None = None
+
+
+def principles_by_id() -> dict[str, dict]:
+    global _PRINCIPLES_BY_ID
+    if _PRINCIPLES_BY_ID is None:
+        pages = load_json(ROOT / "data" / "pages.json")
+        _PRINCIPLES_BY_ID = {
+            p["id"]: p for p in pages["pages"]["principles"]["principles"]
+        }
+    return _PRINCIPLES_BY_ID
+
+
+# After which narrative beat id to insert a principle illustration break.
+PATTERN_PRINCIPLE_BREAKS: dict[str, list[tuple[str, str]]] = {
+    "delegating-a-task": [("wrong", "delegation-is-not-the-end-of-control")],
+    "plan-and-scope": [
+        ("wrong", "show-the-work"),
+        ("budget", "delegation-is-not-the-end-of-control"),
+    ],
+    "background-work-and-progress": [
+        ("open", "never-make-people-babysit"),
+        ("steer", "delegation-is-not-the-end-of-control"),
+    ],
+    "approval-ladder": [
+        ("open", "match-friction-to-risk"),
+        ("antipattern", "never-make-people-babysit"),
+    ],
+    "review-queue": [("wrong", "show-the-work")],
+    "undo-and-revert-log": [("open", "every-action-has-a-way-back")],
+    "errors-and-recovery": [("wrong", "every-action-has-a-way-back")],
+    "identity-and-explainability": [
+        ("wrong", "show-who-acted"),
+        ("open", "agents-never-pass-as-people"),
+    ],
+    "memory-and-context": [("wrong", "show-the-work")],
+    "many-agents": [("open", "show-who-acted"), ("conflict", "agents-never-pass-as-people")],
+    "design-system-for-agents": [("wrong", "show-the-work")],
+}
+
+
+def inject_principle_breaks(slug: str, sections: list[dict]) -> list[dict]:
+    spec = PATTERN_PRINCIPLE_BREAKS.get(slug)
+    if not spec:
+        return sections
+    after_to_pid = dict(spec)
+    pmap = principles_by_id()
+    out: list[dict] = []
+    used: set[str] = set()
+    for i, sec in enumerate(sections):
+        out.append(sec)
+        if sec.get("type") != "beat":
+            continue
+        beat_id = sec.get("id")
+        if beat_id not in after_to_pid:
+            continue
+        pid = after_to_pid[beat_id]
+        if pid in used:
+            continue
+        if sec.get("layout") == "statement":
+            continue
+        if not (sec.get("paragraphs") or sec.get("bullets")):
+            continue
+        nxt = sections[i + 1] if i + 1 < len(sections) else None
+        if nxt and nxt.get("type") == "demo":
+            continue
+        if (
+            nxt
+            and nxt.get("type") == "beat"
+            and nxt.get("layout") == "statement"
+            and nxt.get("statement_is_display")
+        ):
+            continue
+        meta = pmap.get(pid, {})
+        label = f'{meta.get("number", "")} {meta.get("title", "")}'.strip()
+        out.append(
+            {
+                "type": "principle_break",
+                "id": f"principle-{pid}",
+                "principle_id": pid,
+                "label": label,
+                "coverBase": principle_cover_base(pid),
+            }
+        )
+        used.add(pid)
+    return out
+
+
 LANDING_PRINCIPLE_COPY = {
     "show-who-acted": {
         "rule": "Every change an agent makes carries its name, the person it acted for, and a way back to the session.",
@@ -562,7 +650,7 @@ def enrich_pattern_narrative_demos(data: dict, demos_meta: dict) -> dict:
     return out
 
 
-def prepare_pattern_narrative(data: dict) -> dict:
+def prepare_pattern_narrative(data: dict, slug: str | None = None) -> dict:
     """Render markdown bullets/paragraphs in narrative sections for templates."""
     out = dict(data)
     sections: list[dict] = []
@@ -616,6 +704,8 @@ def prepare_pattern_narrative(data: dict) -> dict:
                 sec["note"] = narrative_rich_inline(str(sec["note"]))
         sections.append(sec)
     enrich_sections_editorial(sections, md_inline)
+    if slug:
+        sections = inject_principle_breaks(slug, sections)
     out["sections"] = sections
     out["timeline"] = timeline
     out["form"] = dict(out.get("form") or {})
@@ -795,7 +885,7 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
         return "pattern"
     demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
     narrative = enrich_pattern_narrative_demos(load_json(nar_path), demos_interactions)
-    narrative = prepare_pattern_narrative(narrative)
+    narrative = prepare_pattern_narrative(narrative, slug=page_id)
     ctx["pattern_narrative"] = narrative
     ctx["narrative_form"] = narrative["form"]
     ctx["narrative_timeline"] = narrative.get("timeline") or []
@@ -846,7 +936,8 @@ def inject_pattern_narratives_into_full(full_html: str, env: Environment, base_p
         article_id = PATTERN_ARTICLE_IDS[slug]
         demos_meta = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
         narrative = prepare_pattern_narrative(
-            enrich_pattern_narrative_demos(load_json(nar_path), demos_meta)
+            enrich_pattern_narrative_demos(load_json(nar_path), demos_meta),
+            slug=slug,
         )
         fragment = env.get_template("_pattern_narrative_full_embed.html").render(
             pattern_narrative=narrative,
