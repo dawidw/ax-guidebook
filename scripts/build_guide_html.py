@@ -13,6 +13,19 @@ SKIP_START = "## Appendix for the developer"
 HERO_START = "## Hero"
 HOW_START = "## How to read"
 
+GUIDE_LABELS = frozenset(
+    {
+        "When to use",
+        "Anatomy",
+        "Anatomy of an approval card",
+        "States",
+        "Example copy",
+        "Example copy (for your docs site)",
+        "Do",
+        "Don't",
+    }
+)
+
 
 def md_inline(text: str) -> str:
     text = html.escape(text)
@@ -87,6 +100,17 @@ def section_id(title: str, level: int) -> str:
     if level == 3 and t.startswith("2."):
         return "principle-" + re.sub(r"^2\.\d+\s*", "", t).replace(" ", "-")[:40]
     return slug[:56] or "section"
+
+
+def guide_label_html(line: str) -> str | None:
+    stripped = line.strip()
+    m = re.match(r"^\*\*(.+?)\*\*:?\s*$", stripped)
+    if not m:
+        return None
+    label = m.group(1)
+    if label in GUIDE_LABELS:
+        return f'<h4 class="guide-label">{md_inline(label)}</h4>'
+    return None
 
 
 def is_proposal_section(block: str) -> bool:
@@ -259,6 +283,28 @@ def convert(guide: str) -> str:
             continue
 
         if line.strip() == "":
+            i += 1
+            continue
+
+        label = guide_label_html(line)
+        if label:
+            out.append(label)
+            i += 1
+            continue
+
+        stripped = line.strip()
+        if stripped.startswith("**When to use:**"):
+            rest = stripped.replace("**When to use:**", "", 1).strip()
+            out.append('<h4 class="guide-label">When to use</h4>')
+            if rest:
+                out.append(f"<p>{md_inline(rest)}</p>")
+            i += 1
+            continue
+        if stripped.startswith("**States:**"):
+            rest = stripped.replace("**States:**", "", 1).strip()
+            out.append('<h4 class="guide-label">States</h4>')
+            if rest:
+                out.append(f"<p>{md_inline(rest)}</p>")
             i += 1
             continue
 

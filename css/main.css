@@ -19,7 +19,12 @@
   --line: #2f3336;
   --line-soft: #1a1d20;
   --accent: #e7e9ea;
-  --illus-filter: brightness(1.55) contrast(1.08) saturate(0.95);
+  --ill-stroke: #71767b;
+  --ill-mid: #536471;
+  --ill-detail: #2f3336;
+  --ill-fill: #16181c;
+  --ill-bg: #000000;
+  --ill-hi: #1d9bf0;
   --label-proposal-bg: #1a2530;
   --label-proposal-text: #8ec8ff;
   --btn-bg: #16181c;
@@ -37,7 +42,12 @@
   --line: #cfd9de;
   --line-soft: #eff3f4;
   --accent: #0f1419;
-  --illus-filter: brightness(0.55) contrast(1.15) saturate(0.85);
+  --ill-stroke: #8a8d95;
+  --ill-mid: #cfd9de;
+  --ill-detail: #e1e2e6;
+  --ill-fill: #ffffff;
+  --ill-bg: #f7f9f9;
+  --ill-hi: #1d9bf0;
   --label-proposal-bg: #e8f4fd;
   --label-proposal-text: #1d4ed8;
   --btn-bg: #ffffff;
@@ -56,7 +66,12 @@
     --line: #cfd9de;
     --line-soft: #eff3f4;
     --accent: #0f1419;
-    --illus-filter: brightness(0.55) contrast(1.15) saturate(0.85);
+    --ill-stroke: #8a8d95;
+    --ill-mid: #cfd9de;
+    --ill-detail: #e1e2e6;
+    --ill-fill: #ffffff;
+    --ill-bg: #f7f9f9;
+    --ill-hi: #1d9bf0;
     --label-proposal-bg: #e8f4fd;
     --label-proposal-text: #1d4ed8;
     --btn-bg: #ffffff;
@@ -97,8 +112,22 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 17px;
+  font-weight: 400;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+.guide-main {
+  font-weight: 400;
+}
+
+.guide-main strong,
+.chapter strong,
+.pattern strong,
+.principle strong,
+.chapter li strong,
+.pattern li strong {
+  font-weight: 700;
 }
 
 a {
@@ -291,16 +320,34 @@ a:hover {
 
 .chapter h3,
 .pattern h3 {
-  margin: 28px 0 12px;
-  font-size: 22px;
+  margin: 36px 0 14px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
-.chapter h4 {
-  margin: 20px 0 8px;
-  font-size: 17px;
+.pattern > .pattern-title {
+  margin-top: 0;
+  font-size: 26px;
+}
+
+.chapter h4:not(.guide-label) {
+  margin: 24px 0 12px;
+  font-size: 18px;
   font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.guide-label {
+  margin: 28px 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.35;
 }
 
 .chapter p,
@@ -380,7 +427,7 @@ blockquote {
   border-radius: 999px;
   border: 1px solid var(--btn-border);
   background: var(--btn-bg);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 14px;
   text-decoration: none;
 }
@@ -405,24 +452,42 @@ blockquote {
   border-radius: 12px;
 }
 
-.illus {
-  max-width: 100%;
+.illus-inline,
+.illus-slot svg,
+.chapter-illus svg {
+  display: block;
+  width: 100%;
+  max-width: 400px;
   height: auto;
-  filter: var(--illus-filter);
+  margin: 0 auto;
+}
+
+.hero-visual .illus-inline,
+.illus-slot svg {
+  max-width: 420px;
 }
 
 .chapter-illus {
   margin: 0 0 24px;
-  padding: 16px;
-  background: var(--bg-elevated);
+  padding: 16px 20px;
+  background: var(--ill-bg);
   border: 1px solid var(--line-soft);
   border-radius: 12px;
   text-align: center;
 }
 
-.chapter-illus .illus {
-  max-height: 220px;
+.chapter-illus svg {
+  max-height: 240px;
   width: auto;
+  max-width: min(100%, 400px);
+}
+
+.illus-slot {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
 .pattern {

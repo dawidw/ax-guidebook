@@ -18,7 +18,7 @@ TEMPLATE_HEAD = """<!doctype html>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/main.css" />
@@ -70,9 +70,9 @@ TEMPLATE_HEAD = """<!doctype html>
               <a class="btn primary" id="hero-primary" href="#principles"></a>
               <a class="btn" id="hero-secondary" href="#checklist"></a>
             </div>
-          </motion>
+          </div>
           <div class="hero-visual">
-            <img class="illus" src="assets/illustrations/handoff-tray.svg" alt="" width="420" height="340" />
+            <div class="illus-slot" data-illus-slot="hero" aria-busy="true"></div>
           </div>
         </section>
 """

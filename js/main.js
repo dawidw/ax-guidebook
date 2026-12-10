@@ -1,24 +1,7 @@
 import { SYSTEMS } from "./systems.js";
 import { HERO_ACTIVE, HERO_VARIANTS } from "./hero.js";
 import { mountAllDemos } from "./demos/registry.js";
-
-const FIGURES = {
-  "what-ax": "assets/figures/agentic.svg",
-  principles: "assets/figures/strategy.svg",
-  "pattern-1-delegating-a-task": "assets/figures/mentorship.svg",
-  "pattern-2-plan-and-scope": "assets/figures/process.svg",
-  "pattern-3-background-work-and-progress": "assets/figures/agentic.svg",
-  "pattern-4-asking-for-approval-the-approval-ladde": "assets/figures/audits.svg",
-  "pattern-5-handing-off-the-result-the-review-queu": "assets/figures/product.svg",
-  "pattern-6-undo-and-the-revert-log": "assets/illustrations/undo-log.svg",
-  "pattern-7-errors-and-recovery": "assets/figures/workshop.svg",
-  "pattern-8-identity-presence-and-explainability": "assets/figures/design-systems.svg",
-  "pattern-9-memory-and-context": "assets/figures/strategy.svg",
-  "pattern-10-many-agents-handoffs-and-conflicts": "assets/illustrations/conflict.svg",
-  "pattern-11-your-design-system-read-by-agents": "assets/figures/design-systems.svg",
-  checklist: "assets/figures/audits.svg",
-  market: "assets/figures/design-systems.svg",
-};
+import { mountIllustrations } from "./illustrations.js";
 
 const TOC = [
   { id: "hero", label: "Start" },
@@ -61,26 +44,6 @@ function applyHero() {
     secondary.textContent = h.secondary.label;
     secondary.href = h.secondary.href;
   }
-}
-
-function insertIllustrations() {
-  Object.entries(FIGURES).forEach(([id, src]) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (el.querySelector(".chapter-illus")) return;
-    const wrap = document.createElement("div");
-    wrap.className = "chapter-illus";
-    wrap.innerHTML = `<img class="illus" src="${src}" alt="" loading="lazy" width="400" height="280" />`;
-  if (id.startsWith("pattern-")) {
-      const first = el.querySelector(".pattern-title") || el.querySelector("h3");
-      if (first) first.insertAdjacentElement("afterend", wrap);
-      else el.prepend(wrap);
-    } else {
-      const h2 = el.querySelector("h2");
-      if (h2) h2.insertAdjacentElement("afterend", wrap);
-      else el.prepend(wrap);
-    }
-  });
 }
 
 function buildToc() {
@@ -262,14 +225,18 @@ function markProposalPatterns() {
   });
 }
 
-applyHero();
-mountAllDemos();
-insertIllustrations();
-buildToc();
-initProgress();
-initTheme();
-initTocMobile();
-renderSystemsTable();
-bindFilters();
-initChecklist();
-markProposalPatterns();
+async function boot() {
+  applyHero();
+  buildToc();
+  initProgress();
+  initTheme();
+  initTocMobile();
+  renderSystemsTable();
+  bindFilters();
+  initChecklist();
+  markProposalPatterns();
+  await mountIllustrations();
+  mountAllDemos();
+}
+
+boot();
