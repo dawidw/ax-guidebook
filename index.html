@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AX Guidebook</title>
+    <meta
+      name="description"
+      content="An independent guide to agentic experience (AX) in design systems. 17 systems, 13 patterns, sources linked."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <span><b>AX Guidebook</b> &nbsp;Session 01, replay</span>
+      <span>17 systems read · 13 patterns · sources linked</span>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <h1>
+          Most design systems made their docs readable for agents.
+          <span>Fewer designed the agent's own experience.</span>
+        </h1>
+        <p class="hero-lead">
+          5 of the 17 systems I checked go deep on agent patterns like approvals and session states. 12
+          give coding agents access to docs through MCP, llms.txt, or Markdown pages.
+        </p>
+        <p class="hero-meta">
+          Checked 10 December 2026. Every claim links to its
+          <a href="#compare">source</a>.
+        </p>
+        <p class="hero-meta" style="margin-top: 8px">
+          By Dawid Wozniak, Product Designer, AI design. An independent guidebook, not a ranking.
+        </p>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/illustrations/handoff-tray.svg" alt="" width="520" height="400" />
+        <div class="hero-callout" id="hero-callout-wait">
+          <b>00:14 &nbsp;Waiting for you</b><br />1 draft to approve
+        </div>
+        <div class="hero-callout hero-callout-2">
+          <b>05 &nbsp;Handoff</b><br />Tray, 3 drafts back
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="what-ax">
+      <div class="section-inner">
+        <p class="section-label">What AX means here</p>
+        <h2>Three layers of agentic experience in a design system</h2>
+        <p>
+          Agentic experience (AX) is the experience of working with an AI agent that does more than
+          answer: it plans, calls tools, works in the background, asks for permission, and hands work
+          back. I use three layers in this guide.
+        </p>
+        <div class="layers">
+          <div class="layer">
+            <h3>1. Agent patterns for people</h3>
+            <p>Identity, session states, approvals, handoff, steering, and traces shown in product UI.</p>
+          </div>
+          <div class="layer">
+            <h3>2. AI components</h3>
+            <p>Chat, ThoughtChain, confirmation gates, labels, and other building blocks teams ship.</p>
+          </div>
+          <div class="layer">
+            <h3>3. Docs coding agents can read</h3>
+            <p>llms.txt, Markdown pages, MCP servers, skills, and linters agents can query and follow.</p>
+          </div>
+        </div>
+        <p style="margin-top: 20px">
+          For product designers, design system teams, and design engineers who build with agents and
+          want them to use the system well. See how 17 design systems handle agents, learn the
+          patterns that repeat, and find the gaps you can fill.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="finding">
+      <div class="section-inner">
+        <p class="section-label">The finding</p>
+        <h2>Docs for coding agents are ahead of patterns for people using agents</h2>
+        <p>
+          In the sources I checked on 10 December 2026, 5 of 17 systems go deep on agent patterns. 12 of
+          17 give coding agents access to docs through MCP, llms.txt, or Markdown pages. Counts are for
+          these 17 systems only, not the whole market.
+        </p>
+        <div class="finding-bars" aria-label="Summary counts out of 17 systems">
+          <div class="bar-row">
+            <span>Any AI or agent guidance</span><span>15 of 17</span>
+            <div class="bar-track"><div class="bar-fill" style="--w: 88%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span>AI components</span><span>10 of 17</span>
+            <div class="bar-track"><div class="bar-fill" style="--w: 59%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span>Official MCP or MCP repository</span><span>9 of 17</span>
+            <div class="bar-track"><div class="bar-fill" style="--w: 53%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span>llms.txt or Markdown pages</span><span>9 of 17</span>
+            <div class="bar-track"><div class="bar-fill" style="--w: 53%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span>Strong agent patterns (not chat only)</span><span>5 of 17</span>
+            <div class="bar-track"><div class="bar-fill" style="--w: 29%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="section-inner">
+        <p class="section-label">Compare 17 systems</p>
+        <h2>Every system, three layers, one source link each</h2>
+        <p>
+          Missing means I did not find it on the pages I checked, not that it does not exist. Each system
+          name links to the primary source I used.
+        </p>
+        <div class="filters" role="toolbar" aria-label="Filter systems table">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="deep" aria-pressed="false">Deep agent patterns</button>
+          <button type="button" class="filter-btn" data-filter="components" aria-pressed="false">AI components</button>
+          <button type="button" class="filter-btn" data-filter="mcp" aria-pressed="false">MCP</button>
+          <button type="button" class="filter-btn" data-filter="llms" aria-pressed="false">llms.txt or .md</button>
+          <button type="button" class="filter-btn" data-filter="docs" aria-pressed="false">Any agent docs</button>
+        </div>
+        <div class="mobile-layer-tabs" role="toolbar" aria-label="Layers on small screens">
+          <button type="button" class="filter-btn mobile-tab" data-layer="patterns" aria-pressed="true">Agent patterns</button>
+          <button type="button" class="filter-btn mobile-tab" data-layer="components" aria-pressed="false">AI components</button>
+          <button type="button" class="filter-btn mobile-tab" data-layer="docs" aria-pressed="false">Agent docs</button>
+        </div>
+        <div id="systems-mobile" class="systems-mobile"></div>
+        <div class="table-wrap systems-desktop">
+          <table class="systems">
+            <thead>
+              <tr>
+                <th scope="col">System</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Agent patterns</th>
+                <th scope="col">AI components</th>
+                <th scope="col">Docs for coding agents and MCP</th>
+              </tr>
+            </thead>
+            <tbody id="systems-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="patterns">
+      <div class="section-inner">
+        <p class="section-label">Pattern catalog</p>
+        <h2>The AX pattern catalog</h2>
+        <p>
+          Each pattern has a definition, a do, a don't, and the systems that use it. Proposal patterns are
+          ideas to test, not rules verified in a design system.
+        </p>
+        <div class="pattern-grid" id="pattern-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="approval-ladder" data-replay-wait="true">
+      <div class="section-inner">
+        <p class="section-label">Approval ladder</p>
+        <h2>Match friction to risk</h2>
+        <p>
+          Routine tool call: choose a scope. Consequential action: explicit approve or reject.
+          Irreversible: add a confirmation input. Sources:
+          <a href="https://cloudscape.design/gen-ai/patterns/user-authorized-actions/index.html.md" rel="noopener noreferrer">Cloudscape</a>,
+          <a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab</a>,
+          <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai" rel="noopener noreferrer">Apple HIG</a>.
+        </p>
+        <div class="ladder">
+          <div class="ladder-step">
+            <h3>Routine tool call</h3>
+            <p>Let people pick scope for this call, this conversation, or all conversations.</p>
+          </div>
+          <div class="ladder-step">
+            <h3>Consequential action</h3>
+            <p>Show what will change and require approve or reject. Keep the outcome in the transcript.</p>
+          </div>
+          <div class="ladder-step">
+            <h3>Irreversible action</h3>
+            <p>Add a confirmation input or second step before the agent runs the tool.</p>
+          </div>
+        </div>
+        <p style="margin-top: 16px; font-size: 14px; color: var(--text-secondary)">
+          Scroll paused here in session replay until you press Space to approve, or Esc to stop the replay.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="state-vocabulary">
+      <div class="section-inner">
+        <p class="section-label">State vocabulary</p>
+        <h2>One session vocabulary, many naming schemes</h2>
+        <p>
+          <a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas</a>
+          defines five session states to use the same way on every surface:
+        </p>
+        <div class="states">
+          <span class="state-pill primary">Running</span>
+          <span class="state-pill primary">Needs input</span>
+          <span class="state-pill primary">Completed</span>
+          <span class="state-pill primary">Failed</span>
+          <span class="state-pill primary">Canceled</span>
+        </div>
+        <p>
+          <a href="https://x.ant.design/components/thought-chain/" rel="noopener noreferrer">Ant Design X ThoughtChain</a>
+          uses node status: loading, success, error, abort. I did not find a shared vocabulary across
+          systems in the sources I checked.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="two-views">
+      <div class="section-inner">
+        <p class="section-label">Two views of the agent</p>
+        <h2>Is an agent a teammate?</h2>
+        <div class="quotes">
+          <blockquote>
+            Agents aren't replacing people; they're joining teams.
+            <footer>
+              <a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian, AMP Patterns</a>
+            </footer>
+          </blockquote>
+          <blockquote>
+            Avoid referring to agents as human-like or team members.
+            <footer>
+              <a href="https://fluent2.microsoft.design/responsible-AI" rel="noopener noreferrer">Microsoft Fluent 2, Responsible AI</a>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="open-problems">
+      <div class="section-inner">
+        <p class="section-label">Open problems</p>
+        <h2>Parts of agentic experience still open in the sources I checked</h2>
+        <p>Not proof they do not exist somewhere else. Here is what I did not find covered, and what I would try.</p>
+        <ul class="open-list">
+          <li>
+            <strong>Background agents outside the app window</strong>
+            Menu bar, notch, or system notifications while the person is elsewhere. Atlassian mentions local session sync from CLI and IDE into visible surfaces, but not an out-of-window pattern:
+            <a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian AMP</a>.
+            Agents &amp; Humans lists Background Execution as planned:
+            <a href="https://agentsandhumans.ai/components" rel="noopener noreferrer">components</a>.
+          </li>
+          <li>
+            <strong>Shared vocabulary of session states across systems</strong>
+            GitLab is the clearest single-system set:
+            <a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">Agents and Flows</a>.
+            Carbon AI tokens mark AI presence, which is a different problem:
+            <a href="https://www.carbondesignsystem.com/building-blocks/foundations/carbon-for-ai" rel="noopener noreferrer">Carbon for AI</a>.
+          </li>
+          <li>
+            <strong>Cost and budget of an agent</strong>
+            Shape of AI documents Cost estimates as a governor pattern, not in a large design system I checked:
+            <a href="https://www.shapeof.ai/pattern-types/governors" rel="noopener noreferrer">Shape of AI</a>.
+          </li>
+          <li>
+            <strong>Many agents on one object</strong>
+            Atlassian describes shared presence; Primer mentions multiple agents. I did not find a conflict resolution pattern:
+            <a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian</a>,
+            <a href="https://primer.style/accessibility/foundations/copilot-principles/" rel="noopener noreferrer">Primer</a>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="section-inner">
+        <p class="section-label">Checklist</p>
+        <h2>Is your design system ready for agents?</h2>
+        <p>Questions across the three layers. No score, just coverage to discuss with your team.</p>
+        <ul class="checklist">
+          <li>Do agents have a visual identity distinct from people, with a link to the session?</li>
+          <li>Are session states named once and reused on every surface?</li>
+          <li>Does approval friction match the risk of each tool or action?</li>
+          <li>Can people see plans, tool calls, and reasoning as an expandable trail?</li>
+          <li>Are handoffs and in-flow questions explicit before people change context?</li>
+          <li>Can people pause, edit, redirect, or cancel after delegation?</li>
+          <li>Is AI presence labeled with a path to explanation, not used as decoration?</li>
+          <li>Do you ship AI components, or only document patterns in prose?</li>
+          <li>Is there llms.txt or Markdown for agents to read current guidance?</li>
+          <li>Is there an MCP server or equivalent for agents to query the system?</li>
+          <li>Are there skills, linters, or rules to check agent output against the system?</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="section-inner">
+        <p class="section-label">Method and limits</p>
+        <h2>How I checked, what I could not open, what missing means</h2>
+        <p>
+          Checked 10 December 2026. Claims come from owner sites opened in this research, with a URL on
+          each point. Missing only means I did not find it on those pages, not that it does not exist.
+        </p>
+        <ul class="checklist" style="columns: 1">
+          <li>JavaScript-heavy pages: Atlassian Rovo (search index), Apple HIG (page data on developer.apple.com).</li>
+          <li>Could not open: Figma Community SLDS 2 Agentic Experiences (405), lightningdesignsystem.com (no content), GitLab llms.txt (anti-bot page).</li>
+          <li>Aggregators were used only to find candidates (for example Astryx, Chakra, Mantine). No claim without a primary source.</li>
+          <li>Full research canvas with notes:
+            <a href="https://cursor.com/canvas/store-81bbdbec-3326-42b4-96ef-d6c38023f3fc/8f4f953d-ae65-4682-81ff-56c001b049e6" rel="noopener noreferrer">AX in design systems</a>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="closing">
+      <div class="section-inner">
+        <p class="section-label">Closing</p>
+        <h2>Know a system I missed?</h2>
+        <p>Tell me on X. I will update the guidebook as sources change.</p>
+        <div class="cta-row">
+          <a
+            class="btn"
+            href="https://twitter.com/intent/tweet?text=I%20went%20through%2017%20design%20systems%20looking%20for%20agentic%20experience.%20AX%20Guidebook%3A%20patterns%2C%20sources%2C%20and%20gaps."
+            rel="noopener noreferrer"
+            >Share on X</a
+          >
+          <a class="btn" href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu</a>
+          <a class="btn" href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>AX Guidebook · Independent research by Dawid Wozniak · Working definition of AX, not an official standard.</p>
+    </footer>
+
+    <div class="replay-bar" id="replay-bar" aria-hidden="false">
+      <div class="replay-bar-inner">
+        <div class="replay-steps">
+          <span style="left: 0%">Read docs</span>
+          <span style="left: 18%">Plan</span>
+          <span style="left: 34%">Tool call</span>
+          <span style="left: 52%">Tool call</span>
+          <span style="left: 66%">Waiting for you</span>
+          <span style="left: 84%">Handoff</span>
+        </div>
+        <div class="replay-track">
+          <div class="replay-progress"></div>
+          <div class="replay-seg" style="left: 0%"></div>
+          <div class="replay-seg" style="left: 18%"></div>
+          <div class="replay-seg" style="left: 34%"></div>
+          <div class="replay-seg" style="left: 52%"></div>
+          <div class="replay-seg" style="left: 66%"></div>
+          <div class="replay-seg" style="left: 84%"></div>
+          <div class="replay-head" style="left: 0%"></div>
+        </div>
+        <div class="replay-time"><span>00:00</span><span>00:21</span></div>
+        <div class="replay-keys">
+          <kbd>Space</kbd> Approve <kbd>Esc</kbd> Stop
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
