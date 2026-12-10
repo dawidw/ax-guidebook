@@ -320,17 +320,19 @@ async function bootMultipage() {
 }
 
 async function bootFull() {
-  applyHero();
-  buildToc();
-  initProgress();
   initTheme();
-  initTocMobile();
+  if (document.getElementById("hero-title")) applyHero();
+  if (document.getElementById("toc-list")) {
+    buildToc();
+    initTocMobile();
+  }
+  if (document.getElementById("read-progress")) initProgress();
   renderSystemsTable();
   bindFilters();
   initChecklist();
   markProposalPatterns();
   await mountIllustrations();
-  mountAllDemos();
+  if (document.querySelector("[data-demo]")) mountAllDemos();
 }
 
 async function boot() {
