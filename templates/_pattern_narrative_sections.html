@@ -171,7 +171,7 @@
 
 {% macro narrative_transition(trans) -%}
 <div class="pattern-narrative-bridge-wrap">
-  <p class="landing-section-bridge pattern-narrative-bridge">{{ trans.text }}</p>
+  <p class="editorial-statement editorial-statement--bridge pattern-narrative-bridge">{{ trans.text }}</p>
   <p class="pattern-narrative-next"><a class="link-arrow" href="{{ base_path }}{{ trans.next_href }}">{{ trans.next_label }}</a></p>
 </div>
 {%- endmacro %}

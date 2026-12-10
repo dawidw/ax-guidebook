@@ -1,9 +1,6 @@
 {
   "slug": "plan-and-scope",
-  "demos": [
-    "d2",
-    "d2b"
-  ],
+  "demos": ["d2", "d2b"],
   "form": {
     "sticky": "demo",
     "sticky_demo": "d2",
@@ -21,7 +18,7 @@
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: Background work and progress.",
+    "text": "Ana approves the plan and switches tabs. The run keeps going in Tasks with a status she can return to, instead of a spinner that only says \"working\". That is background work and progress (3.3).",
     "next_href": "patterns/background-work-and-progress/",
     "next_label": "3.3 Background work and progress"
   },
@@ -32,26 +29,32 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 10:41",
-      "title": "Where we are",
-      "statement": "Before an agent acts, it says what it intends to do. A plan turns a vague request into something a person can correct in five seconds instead of five minutes later. **When to use:** Multi step tasks, tasks that touch shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work. **Anatomy**",
+      "title": "Where we are in the story",
+      "statement": "The Research agent answers with a plan before it touches CRM data.",
       "paragraphs": [
-        "Agents spend money, tokens, API quota or someone's attention. People should see the likely cost before it happens, and be able to cap it."
+        "One minute after the handoff, Kettlewick opens a proposed plan for Prep Q1 renewals. Five numbered steps name what will be read, what will change in contact fields, and what will stay in draft until review.",
+        "Ana is not approving work yet. She is correcting the agent's understanding while mistakes are still cheap."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "prose",
+      "title": "What can go wrong for her",
+      "paragraphs": [
+        "Without a plan, the Research agent could start merging contacts or drafting sends while Ana still thinks it is only reading history. She would discover the wrong assumption twenty accounts in.",
+        "A plan that lists vague steps like \"Processing accounts\" does not help. Neither does a plan that only shows harmless reads when the run will later edit shared records."
       ]
     },
     {
       "type": "beat",
       "id": "pattern",
-      "layout": "prose",
-      "title": "What this pattern covers",
+      "layout": "quote",
+      "title": "How to solve it: correct in five seconds",
+      "quote": "I'm assuming legacy plan accounts use the 2023 price until you say otherwise. Change this if they don't.",
       "paragraphs": [
-        "**Goal restatement.** One sentence: what the agent understood."
-      ],
-      "bullets": [
-        "**Goal restatement.** One sentence: what the agent understood.",
-        "**Steps.** A short numbered list. Each step names its action and its target.",
-        "**Touches list.** What will be read, what will be changed, what will be sent outside.",
-        "**Assumptions.** The guesses the agent made, phrased so they can be corrected.",
-        "**Plan actions.** \"Start\", \"Edit plan\", \"Cancel\"."
+        "Ana taps the assumption line and edits it. The touches list stays visible: CRM reads, contact field edits, drafts only, nothing sent yet.",
+        "**In the demo:** Goal restatement, steps, touches, assumptions, and Start / Edit plan / Cancel sit on one card. Approved plan becomes the backbone of the progress view later."
       ]
     },
     {
@@ -59,51 +62,51 @@
       "id": "d2",
       "slot": "plan",
       "layout": "split",
-      "intro_statement": "Before an agent acts, it says what it intends to do. A plan turns a vague request into something a person can correct in"
+      "intro_statement": "Five steps, one editable assumption, one approve action.",
+      "intro_paragraphs": [
+        "Ana sets the plan to Start. The badge moves to Working, and step one names the first account batch."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "budget",
+      "layout": "stat",
+      "title": "Cost and budget on the same plan",
+      "stat_label": "Stop at",
+      "stat_value": "60",
+      "stat_caption": "lookups for this task",
+      "paragraphs": [
+        "Account research can burn searches. On the same plan card Ana sees an estimate of about forty lookups and sets a hard stop at sixty.",
+        "If the run hits the cap, Kettlewick pauses and asks whether to continue or finish with what it has, instead of failing silently or overspending."
+      ],
+      "cite": "Sub pattern: cost and budget (Proposal). Shape of AI lists Cost estimates as a governor pattern."
     },
     {
       "type": "demo",
       "id": "d2b",
       "slot": "budget",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "full"
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "Multi step tasks, tasks that touch shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work.",
       "anatomy": [
-        {
-          "part": "Goal restatement",
-          "desc": "One sentence: what the agent understood."
-        },
-        {
-          "part": "Steps",
-          "desc": "A short numbered list. Each step names its action and its target."
-        },
-        {
-          "part": "Touches list",
-          "desc": "What will be read, what will be changed, what will be sent outside."
-        },
-        {
-          "part": "Assumptions",
-          "desc": "The guesses the agent made, phrased so they can be corrected."
-        },
-        {
-          "part": "Plan actions",
-          "desc": "\"Start\", \"Edit plan\", \"Cancel\"."
-        },
-        {
-          "part": "Estimate (optional)",
-          "desc": "Time, cost or usage, only when the agent can actually estimate it."
-        }
+        { "part": "Goal restatement", "desc": "One sentence: what the agent understood." },
+        { "part": "Steps", "desc": "A short numbered list. Each step names its action and its target." },
+        { "part": "Touches list", "desc": "What will be read, what will be changed, what will be sent outside." },
+        { "part": "Assumptions", "desc": "The guesses the agent made, phrased so they can be corrected." },
+        { "part": "Plan actions", "desc": "\"Start\", \"Edit plan\", \"Cancel\"." },
+        { "part": "Estimate (optional)", "desc": "Time, cost or usage, only when the agent can actually estimate it." }
       ],
-      "states": "- Proposed: waiting for the person. - Edited: the person changed steps; the agent confirms the new version. - Approved: work starts; the plan becomes the backbone of the progress view. - Superseded: the agent changed course during the run; the old plan stays visible, struck through, with the reason.",
+      "states": "Proposed: waiting for the person. Edited: the person changed steps; the agent confirms the new version. Approved: work starts; the plan becomes the backbone of the progress view. Superseded: the agent changed course during the run; the old plan stays visible, struck through, with the reason.",
       "copy_examples": [
         "Goal: \"I'll update pricing on 12 product pages to match the new sheet.\"",
         "Assumption: \"I'm assuming prices in the sheet include VAT. Change this if they don't.\"",
         "Touches: \"Will change: 12 pages. Will not publish. Nothing leaves your workspace.\"",
-        "Superseded step: \"Skipped step 4. Two pages were archived, so I left them unchanged.\""
+        "Superseded step: \"Skipped step 4. Two pages were archived, so I left them unchanged.\"",
+        "Estimated: about 40 searches. Stop if it goes over 60?",
+        "Paused at your limit of 60 searches. Continue, or finish with what I have?"
       ]
     },
     {
@@ -111,7 +114,7 @@
       "demo": "d2",
       "slot": "plan",
       "panel": "anatomy",
-      "heading": "Anatomy in the demo"
+      "heading": "Anatomy on the plan card"
     }
   ]
 }

@@ -1,26 +1,24 @@
 {
   "slug": "delegating-a-task",
-  "demos": [
-    "d1"
-  ],
+  "demos": ["d1"],
   "form": {
     "sticky": "cover",
     "sticky_demo": null,
-    "term_callout": null
+    "term_callout": "Delegate"
   },
   "contrast": {
     "do": [
-      "Confirm receipt immediately, even if the work starts later. Primer's Delegate pattern starts with confirming the handoff ([Primer, Delegate](https://primer.style/product/scenario-patterns/delegate/)).",
+      "Confirm receipt immediately, even if the work starts later. Primer's Delegate pattern starts with confirming the handoff (Primer, Delegate).",
       "Show where the task lives after delegation, so the person can leave and come back.",
       "Let people attach context explicitly instead of hoping the agent finds it."
     ],
     "dont": [
-      "Move people into another surface without saying so. SAP's AI handoff guidance says the move from embedded AI to the Joule panel should share context and not pull people into Joule without warning ([SAP Fiori, AI handoff](https://www.sap.com/design-system/fiori-design-ios/v26-1/in-app-ai-design/ai-handoff)).",
-      "Allow switching agents mid conversation without a clear break. GitLab Duo Chat sets the agent at the start of a conversation ([GitLab Pajamas, Duo Chat](https://design.gitlab.com/patterns/duo-chat))."
+      "Move people into another surface without saying so. SAP's AI handoff guidance says the move from embedded AI to the Joule panel should share context and not pull people into Joule without warning (SAP Fiori, AI handoff).",
+      "Allow switching agents mid conversation without a clear break. GitLab Duo Chat sets the agent at the start of a conversation (GitLab Pajamas, Duo Chat)."
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: Plan and scope.",
+    "text": "One minute later, the Research agent answers with a plan of five steps. Ana can fix an assumption there instead of after the wrong work is done. That is plan and scope (3.2).",
     "next_href": "patterns/plan-and-scope/",
     "next_label": "3.2 Plan and scope"
   },
@@ -31,60 +29,57 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 10:40",
-      "title": "Where we are",
-      "statement": "The moment a person hands work to an agent. Most products treat this as \"type a prompt\". It is closer to briefing a colleague: what to do, with what, by when, and how far they may go. **When to use:** Any time a person starts work the agent will do over more than one step, or out of sight. Not needed for a single answer the person reads right away. **Anatomy**",
-      "paragraphs": []
+      "title": "Where we are in the story",
+      "statement": "Prep Q1 renewals: check each account, fix contact data, draft renewal emails.",
+      "paragraphs": [
+        "It is Thursday, 10:40. Ana Kim, an account manager at Fernlight Software, is in Kettlewick with twenty-four renewal accounts selected. She is not opening each record by hand. She is briefing the Research agent: the goal, the account list, the pricing sheet, and how far the agent may go on CRM data.",
+        "This is the handoff the rest of her week hangs on. Everything else in this guide is a later moment of the same task."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for her",
+      "quote": "Describe the task. Add files or links the agent should use.",
+      "paragraphs": [
+        "If delegation is only a chat box, Ana sends \"prep renewals\" and hopes the agent finds the right accounts. There is no scope line, no receipt, and no stable place to return when she closes the tab.",
+        "Worse, some products yank her into another surface mid sentence, or let her switch agents without a break, so the context she thought she attached never travelled with the work."
+      ]
     },
     {
       "type": "beat",
       "id": "pattern",
-      "layout": "prose",
-      "title": "What this pattern covers",
+      "layout": "statement",
+      "title": "How to solve it: briefing, not prompting",
+      "statement": "Most products treat this as \"type a prompt\". It is closer to briefing a colleague: what to do, with what, by when, and how far they may go.",
       "paragraphs": [
-        "**Task field.** Where the goal is written. Plain language, with room for examples."
+        "The delegate sheet makes the briefing visible. Ana writes the goal in plain language, attaches context as removable chips, sees which agent takes the task, and reads one scope line before she sends."
       ],
-      "bullets": [
-        "**Task field.** Where the goal is written. Plain language, with room for examples.",
-        "**Context chips.** The files, records, pages or people the agent should use. Visible and removable, never implied.",
-        "**Agent picker.** Which agent takes the task, shown with its identity mark. Only needed when there is more than one.",
-        "**Scope summary.** One line on what the agent will be allowed to touch. \"Can edit: docs folder. Can't: merge, publish.\"",
-        "**Receipt.** Immediate confirmation that the task was received, with a link to where it now lives."
-      ]
+      "note": "Receipt before the plan. Ana should know the task was received even while the agent is still planning."
     },
     {
       "type": "demo",
       "id": "d1",
       "slot": "delegate",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "**In the demo:** Ana sends \"Prep Q1 renewals\" with the account list attached. Kettlewick confirms receipt and links her to Tasks before the plan appears.",
+      "intro_paragraphs": [
+        "Scope line: this agent can read CRM records and draft email. It cannot merge contacts or send without approval."
+      ]
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "Any time a person starts work the agent will do over more than one step, or out of sight. Not needed for a single answer the person reads right away.",
       "anatomy": [
-        {
-          "part": "Task field",
-          "desc": "Where the goal is written. Plain language, with room for examples."
-        },
-        {
-          "part": "Context chips",
-          "desc": "The files, records, pages or people the agent should use. Visible and removable, never implied."
-        },
-        {
-          "part": "Agent picker",
-          "desc": "Which agent takes the task, shown with its identity mark. Only needed when there is more than one."
-        },
-        {
-          "part": "Scope summary",
-          "desc": "One line on what the agent will be allowed to touch. \"Can edit: docs folder. Can't: merge, publish.\""
-        },
-        {
-          "part": "Receipt",
-          "desc": "Immediate confirmation that the task was received, with a link to where it now lives."
-        }
+        { "part": "Task field", "desc": "Where the goal is written. Plain language, with room for examples." },
+        { "part": "Context chips", "desc": "The files, records, pages or people the agent should use. Visible and removable, never implied." },
+        { "part": "Agent picker", "desc": "Which agent takes the task, shown with its identity mark. Only needed when there is more than one." },
+        { "part": "Scope summary", "desc": "One line on what the agent will be allowed to touch. \"Can edit: docs folder. Can't: merge, publish.\"" },
+        { "part": "Receipt", "desc": "Immediate confirmation that the task was received, with a link to where it now lives." }
       ],
-      "states": "- Draft: task written, not yet sent. - Received: the agent has the task and is building a plan or starting. - Rejected: the agent cannot take this task, with the reason and what to change.",
+      "states": "Draft: task written, not yet sent. Received: the agent has the task and is building a plan or starting. Rejected: the agent cannot take this task, with the reason and what to change.",
       "copy_examples": [
         "Placeholder: \"Describe the task. Add files or links the agent should use.\"",
         "Scope line: \"This agent can edit files in /docs. It can't merge or publish.\"",

@@ -1,8 +1,6 @@
 {
   "slug": "errors-and-recovery",
-  "demos": [
-    "d7"
-  ],
+  "demos": ["d7"],
   "form": {
     "sticky": "cover",
     "sticky_demo": null,
@@ -11,7 +9,7 @@
   "contrast": {
     "do": [
       "Keep completed work unless the person chooses to revert it.",
-      "Always offer a manual way to finish. Twilio Paste calls this an escape hatch for when AI fails ([Twilio Paste, AI experiences](https://paste-dsys.com/experiences/artificial-intelligence/)).",
+      "Always offer a manual way to finish. Twilio Paste calls this an escape hatch for when AI fails (Twilio Paste, AI experiences).",
       "Use the same Failed state name everywhere, with the reason one click away."
     ],
     "dont": [
@@ -21,7 +19,7 @@
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: Identity, presence and explainability.",
+    "text": "When the work surfaces on a customer record, Ana needs to know who touched it and what to trust. At 14:20 on the Quarry Bay Foods page, the health summary carries the AI marker. That is identity and explainability (3.8).",
     "next_href": "patterns/identity-and-explainability/",
     "next_label": "3.8 Identity, presence and explainability"
   },
@@ -32,23 +30,54 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 12:40",
-      "title": "Where we are",
-      "statement": "Agents fail in more interesting ways than buttons. They fail halfway, they succeed at the wrong thing, a tool times out, a permission is missing, the input was ambiguous. Good recovery design keeps the work done so far and gives the person a clear next move. **When to use:** Always. Design the failure states of every pattern above, not only the happy path. **Types of failure, and what to show**",
-      "paragraphs": []
+      "title": "Where we are in the story",
+      "statement": "Billing sync does not respond on step four. Nine accounts are already updated.",
+      "paragraphs": [
+        "Prep Q1 renewals is halfway through invoice checks when the billing integration times out. The Research agent retried once, kept the CRM reads it finished, and marks the run Failed with the step name visible.",
+        "Ana is not starting over. She is choosing Retry now, Continue without billing data, or hand the rest to a person with the trace intact."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for her",
+      "quote": "Something went wrong.",
+      "paragraphs": [
+        "Agents fail halfway, succeed at the wrong thing, lack permissions, or hit ambiguous input. A generic error with no step reference forces Ana to open every account to see what stuck.",
+        "Silent retries burn her lookup budget. Blaming her for vague wording when the agent could ask one clarifying question wastes the approval work from earlier."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "How to solve it: name the failure, keep the work, offer the path",
+      "paragraphs": [
+        "Tool failure names which service and whether the agent retried. Missing access names the permission and who can grant it. Partial completion lists what succeeded and what is left. Wrong result invites correction or full revert.",
+        "**In the demo:** \"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\" Completed steps stay in the trace. Manual finish stays available as the escape hatch."
+      ],
+      "cite": "Design the failure states of every pattern above, not only the happy path."
     },
     {
       "type": "demo",
       "id": "d7",
       "slot": "recovery",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "Failed state with step reference and next actions."
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "Always. Design the failure states of every pattern above, not only the happy path.",
-      "anatomy": [],
-      "states": "",
+      "anatomy": [
+        { "part": "Error line", "desc": "What failed, in plain words." },
+        { "part": "Step reference", "desc": "Which step in the plan or trace broke." },
+        { "part": "What is kept", "desc": "Work completed before the failure." },
+        { "part": "Next actions", "desc": "Retry, Continue without, Revert, Hand to a person." },
+        { "part": "Manual path", "desc": "How to finish without the agent if needed." }
+      ],
+      "states": "Failed uses the shared vocabulary from chapter 4. Partial runs may still show Working on unaffected steps.",
       "copy_examples": [
         "Tool failure: \"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\"",
         "Missing access: \"I can't edit the Billing page. You or an admin can give the Docs agent edit access.\"",
@@ -61,7 +90,7 @@
       "demo": "d7",
       "slot": "recovery",
       "panel": "anatomy",
-      "heading": "Anatomy in the demo"
+      "heading": "Anatomy on the error card"
     }
   ]
 }

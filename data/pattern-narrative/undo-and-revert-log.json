@@ -1,11 +1,9 @@
 {
   "slug": "undo-and-revert-log",
-  "demos": [
-    "d6"
-  ],
+  "demos": ["d6"],
   "form": {
-    "sticky": "cover",
-    "sticky_demo": null,
+    "sticky": "demo",
+    "sticky_demo": "d6",
     "term_callout": "Revert"
   },
   "contrast": {
@@ -20,7 +18,7 @@
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: Errors and recovery.",
+    "text": "Reverting assumes you can see what failed mid-run too. Back on Thursday, the billing sync stopped responding while Prep Q1 renewals was still in flight. That is errors and recovery (3.7).",
     "next_href": "patterns/errors-and-recovery/",
     "next_label": "3.7 Errors and recovery"
   },
@@ -31,62 +29,56 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Fri 09:00",
-      "title": "Where we are",
-      "statement": "Delegation feels safe when you can take it back. The revert log is the receipt: what the agent changed, run by run, with a way to undo each change or the whole run. **When to use:** Any agent that edits, creates or deletes things a person cares about. **Anatomy**",
-      "paragraphs": []
+      "title": "Where we are in the story",
+      "statement": "Tom changed a contact after the Cleanup merge. Ana opens the revert log.",
+      "paragraphs": [
+        "Friday morning, Ana is not redoing twenty-four accounts by hand. She is auditing what the Cleanup agent changed yesterday: 31 merges on contact records tied to Prep Q1 renewals.",
+        "Tom updated one contact overnight. Reverting blindly would delete his edit. The log shows Applied, Conflict and Can't revert on each line before she acts."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for her",
+      "quote": "Undo",
+      "paragraphs": [
+        "A single Undo button with no list is a guessing game. Ana cannot tell which merge she is reversing, or whether an email already left the building.",
+        "If the product hides webhook side effects, she thinks she rolled back a customer record while finance still has the new address."
+      ]
     },
     {
       "type": "beat",
       "id": "pattern",
-      "layout": "prose",
-      "title": "What this pattern covers",
+      "layout": "statement",
+      "title": "How to solve it: run, list, revert with receipts",
+      "statement": "Cleanup agent · Prep Q1 renewals · started by Ana Kim",
       "paragraphs": [
-        "**Run header.** Which agent, which task, who started it, when."
-      ],
-      "bullets": [
-        "**Run header.** Which agent, which task, who started it, when.",
-        "**Change list.** Every change as a line: object, what changed, before and after on demand.",
-        "**Revert per change.** For changes that can be reverted.",
-        "**Revert run.** Undo everything in this run that can be undone.",
-        "**Irreversible marker.** Changes that cannot be reverted, said plainly, with what the person can do instead."
+        "The run header names agent, task and who started it. Each change is one line with before and after on demand. Revert per change or revert run, with conflict checks first.",
+        "**In the demo:** Ana reverts 30 of 31 merges and skips the conflict on Tom's contact. The log records her revert as its own action with her name."
       ]
     },
     {
       "type": "demo",
       "id": "d6",
       "slot": "log",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "Conflict before overwrite.",
+      "intro_paragraphs": [
+        "Irreversible sends stay marked Can't revert with the next step spelled out."
+      ]
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "Any agent that edits, creates or deletes things a person cares about.",
       "anatomy": [
-        {
-          "part": "Run header",
-          "desc": "Which agent, which task, who started it, when."
-        },
-        {
-          "part": "Change list",
-          "desc": "Every change as a line: object, what changed, before and after on demand."
-        },
-        {
-          "part": "Revert per change",
-          "desc": "For changes that can be reverted."
-        },
-        {
-          "part": "Revert run",
-          "desc": "Undo everything in this run that can be undone."
-        },
-        {
-          "part": "Irreversible marker",
-          "desc": "Changes that cannot be reverted, said plainly, with what the person can do instead."
-        },
-        {
-          "part": "Conflict note",
-          "desc": "When something changed after the agent, so reverting would overwrite a person's work."
-        }
+        { "part": "Run header", "desc": "Which agent, which task, who started it, when." },
+        { "part": "Change list", "desc": "Every change as a line: object, what changed, before and after on demand." },
+        { "part": "Revert per change", "desc": "For changes that can be reverted." },
+        { "part": "Revert run", "desc": "Undo everything in this run that can be undone." },
+        { "part": "Irreversible marker", "desc": "Changes that cannot be reverted, said plainly, with what the person can do instead." },
+        { "part": "Conflict note", "desc": "When something changed after the agent, so reverting would overwrite a person's work." }
       ],
       "states": "Applied, Reverted, Can't revert, Conflict.",
       "copy_examples": [
@@ -101,7 +93,7 @@
       "demo": "d6",
       "slot": "log",
       "panel": "anatomy",
-      "heading": "Anatomy in the demo"
+      "heading": "Anatomy in the revert log"
     }
   ]
 }

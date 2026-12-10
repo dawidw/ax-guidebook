@@ -1,12 +1,9 @@
 {
   "slug": "many-agents",
-  "demos": [
-    "d10a",
-    "d10b"
-  ],
+  "demos": ["d10a", "d10b"],
   "form": {
-    "sticky": "cover",
-    "sticky_demo": null,
+    "sticky": "demo",
+    "sticky_demo": "d10a",
     "term_callout": "Handoff"
   },
   "contrast": {
@@ -21,7 +18,7 @@
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: Your design system, read by agents.",
+    "text": "Ana's week stays inside Kettlewick. Fernlight also keeps a design system that coding agents must read to build UI that matches AX. That is your design system, read by agents (3.11).",
     "next_href": "patterns/design-system-for-agents/",
     "next_label": "3.11 Your design system, read by agents"
   },
@@ -32,60 +29,70 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 11:30",
-      "title": "Where we are",
-      "statement": "One agent is a tool. Several agents on the same workspace are a system, and systems need traffic rules. **When to use:** When agents hand work to other agents, run as subagents of a main agent, or can touch the same object at the same time. **Anatomy**",
-      "paragraphs": []
+      "title": "Where we are in the story",
+      "statement": "Research agent finished. Cleanup agent and Outreach agent take the next steps.",
+      "paragraphs": [
+        "Earlier Thursday, Research agent completed reading and summarizing. It hands 22 account summaries to Cleanup agent and Outreach agent under the parent task Prep Q1 renewals.",
+        "Ana should see that handoff in one trace, not as two new notifications competing for attention."
+      ],
+      "note": "This moment is earlier than 3.8 and 3.9 on the clock, but it is the traffic pattern those moments depend on."
     },
     {
       "type": "beat",
-      "id": "pattern",
+      "id": "wrong",
       "layout": "prose",
-      "title": "What this pattern covers",
+      "title": "What can go wrong for her",
       "paragraphs": [
-        "**Orchestration view.** The main agent and its subagents, each with state and current step."
-      ],
-      "bullets": [
-        "**Orchestration view.** The main agent and its subagents, each with state and current step.",
-        "**Handoff line.** \"Research agent handed 6 sources to Writing agent\", visible in the trace.",
-        "**Ownership marker.** Which agent currently holds an object. Others wait or ask.",
-        "**Conflict card.** When two agents, or an agent and a person, want to change the same thing: both proposals, side by side, and who decides."
+        "If Cleanup and Outreach look like unrelated chats, Ana opens each to see whether anything is wrong. If both agents edit the same contact and last write wins, she loses the merge history from 3.4.",
+        "Hiding subagents in separate badges on the home screen trains her to ignore all but the loudest ping."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "handoff",
+      "layout": "statement",
+      "title": "How to solve it: one task, visible handoffs",
+      "statement": "Research agent finished. Cleanup agent is fixing contact data for 22 accounts.",
+      "paragraphs": [
+        "Orchestration stays under the parent task. Handoff lines sit in the shared trace. Ownership markers show who holds each account batch.",
+        "**In the demo (Handoff tab):** Completed Research agent nested under Prep Q1 renewals, Working Cleanup agent, handoff line in the thread."
       ]
     },
     {
       "type": "demo",
       "id": "d10a",
       "slot": "handoff",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "Parent task, subagents, handoff line."
+    },
+    {
+      "type": "beat",
+      "id": "conflict",
+      "layout": "stat",
+      "title": "When two editors disagree",
+      "stat_label": "Default",
+      "stat_value": "Ana",
+      "stat_caption": "wins conflicts unless she chooses otherwise",
+      "paragraphs": [
+        "If Outreach agent and Ana both change the same renewal paragraph, Kettlewick shows both proposals side by side. Ana keeps hers by default, with Compare when she wants detail.",
+        "**In the demo (Conflict tab):** Keep Ana's · Keep agent's · Compare on one card tied to the session."
+      ]
     },
     {
       "type": "demo",
       "id": "d10b",
       "slot": "conflict",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "full"
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "When agents hand work to other agents, run as subagents of a main agent, or can touch the same object at the same time.",
       "anatomy": [
-        {
-          "part": "Orchestration view",
-          "desc": "The main agent and its subagents, each with state and current step."
-        },
-        {
-          "part": "Handoff line",
-          "desc": "\"Research agent handed 6 sources to Writing agent\", visible in the trace."
-        },
-        {
-          "part": "Ownership marker",
-          "desc": "Which agent currently holds an object. Others wait or ask."
-        },
-        {
-          "part": "Conflict card",
-          "desc": "When two agents, or an agent and a person, want to change the same thing: both proposals, side by side, and who decides."
-        }
+        { "part": "Orchestration view", "desc": "The main agent and its subagents, each with state and current step." },
+        { "part": "Handoff line", "desc": "\"Research agent handed 6 sources to Writing agent\", visible in the trace." },
+        { "part": "Ownership marker", "desc": "Which agent currently holds an object. Others wait or ask." },
+        { "part": "Conflict card", "desc": "When two agents, or an agent and a person, want to change the same thing: both proposals, side by side, and who decides." }
       ],
       "states": "Holding, Waiting for another agent, Conflict, Resolved.",
       "copy_examples": [
@@ -99,7 +106,7 @@
       "demo": "d10a",
       "slot": "handoff",
       "panel": "anatomy",
-      "heading": "Anatomy in the demo"
+      "heading": "Anatomy in the orchestration view"
     }
   ]
 }

@@ -1,10 +1,6 @@
 {
   "slug": "background-work-and-progress",
-  "demos": [
-    "d3",
-    "d3b",
-    "d3c"
-  ],
+  "demos": ["d3", "d3b", "d3c"],
   "form": {
     "sticky": "demo",
     "sticky_demo": "d3",
@@ -12,10 +8,10 @@
   },
   "contrast": {
     "do": [
-      "Use a persistent status, not a spinner. Primer's Delegate pattern asks for a persistent status indicator and progress in the context of the task ([Primer, Delegate](https://primer.style/product/scenario-patterns/delegate/)).",
-      "Describe what is happening, not that something is happening. Fluent's guidance is to say what the AI is doing during waits, like \"Gathering sources\" ([Fluent 2, Responsible AI](https://fluent2.microsoft.design/responsible-AI)).",
-      "Update one status in place instead of adding a new message per step ([GitLab Pajamas, Agents and Flows](https://design.gitlab.com/patterns/duo-agents-and-flows/)).",
-      "Announce state changes to assistive tech. Primer's Copilot accessibility practices cover live regions for state changes ([Primer, Copilot accessibility practices](https://primer.style/accessibility/patterns/copilot-accessibility-practices/))."
+      "Use a persistent status, not a spinner. Primer's Delegate pattern asks for a persistent status indicator and progress in the context of the task (Primer, Delegate).",
+      "Describe what is happening, not that something is happening. Fluent's guidance is to say what the AI is doing during waits, like \"Gathering sources\" (Fluent 2, Responsible AI).",
+      "Update one status in place instead of adding a new message per step (GitLab Pajamas, Agents and Flows).",
+      "Announce state changes to assistive tech. Primer's Copilot accessibility practices cover live regions for state changes (Primer, Copilot accessibility practices)."
     ],
     "dont": [
       "Show every token of reasoning inline by default.",
@@ -24,7 +20,7 @@
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: Asking for approval: the approval ladder.",
+    "text": "By 12:10 the Cleanup agent has finished reading in the background and wants permission to merge duplicate contacts. Matching the question to the risk is the approval ladder (3.4).",
     "next_href": "patterns/approval-ladder/",
     "next_label": "3.4 Asking for approval: the approval ladder"
   },
@@ -35,74 +31,96 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 10:45",
-      "title": "Where we are",
-      "statement": "The agent is working. The person is not watching. This is where most of an agent's life happens and where most products give it a spinner. **When to use:** Any task that runs longer than a person would stare at a screen, or runs while they do something else. **Anatomy**",
+      "title": "Where we are in the story",
+      "statement": "Ana approved the plan and opened another tab. Prep Q1 renewals keeps running without her.",
       "paragraphs": [
-        "Agents keep working after the person closes the tab. The interface for them then lives in the operating system: menu bar, system notifications, a lock screen, a watch."
+        "The Research agent is on step two of five, reading account history for twenty-four renewals. Kettlewick shows one status line in Tasks, a trace she can expand, and a link that brings her back to this exact session from a notification later.",
+        "This is where most of an agent's life happens, and where most products only offer a spinner."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for her",
+      "quote": "Processing...",
+      "paragraphs": [
+        "A spinner tells Ana that something is happening, not what. When she returns after twenty minutes she cannot tell whether the agent is on account three or stuck on billing.",
+        "If Stop wipes the trace, she loses the work she already paid for in lookups. If every tool call posts a new chat message, the session becomes unreadable noise."
       ]
     },
     {
       "type": "beat",
       "id": "pattern",
-      "layout": "prose",
-      "title": "What this pattern covers",
+      "layout": "statement",
+      "title": "How to solve it: one status, one place",
+      "statement": "Reading the support macros (3 of 9)",
       "paragraphs": [
-        "**Status line.** One sentence, present tense, on the object being worked on: \"Updating page 7 of 12\"."
+        "The status line names the object and the count. The state badge uses the shared vocabulary from chapter 4. The trace collapses reasoning, tools and sources into one shape.",
+        "**In the demo:** Prep Q1 renewals sits beside the pipeline with a Working badge on Research agent, a live status sentence, and a trace of steps already done."
       ],
-      "bullets": [
-        "**Status line.** One sentence, present tense, on the object being worked on: \"Updating page 7 of 12\".",
-        "**State badge.** One of the shared states from chapter 4.",
-        "**Trace.** The steps so far, collapsed. Reasoning, tool calls and sources share one shape.",
-        "**Steering controls.** Pause, Add instruction, Stop.",
-        "**Return point.** A link that brings the person back to exactly this view from anywhere: a notification, a task list, a comment."
-      ]
+      "note": "Pause, Add instruction and Stop stay on the same panel. Stop asks before it throws away completed steps."
     },
     {
       "type": "demo",
       "id": "d3",
       "slot": "background",
       "layout": "split",
-      "intro_statement": "The agent is working. The person is not watching. This is where most of an agent's life happens and where most products "
+      "intro_statement": "Persistent status and trace, not a spinner.",
+      "intro_paragraphs": [
+        "The Don't column in the demo still shows \"Processing...\" alone, for comparison."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "steer",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 11:05",
+      "title": "Delegation is not the end of control",
+      "statement": "Ana adds an instruction without restarting the task.",
+      "paragraphs": [
+        "Legal flags three accounts under hold. She types \"skip accounts under legal hold\" while the Research agent is still working. Kettlewick confirms where the instruction applies: from step six onward, noted in the trace.",
+        "**In the demo (Steering tab):** Paused after step five, nothing changed after the pause. Added instruction collapses into a trace line Ana can audit later."
+      ]
     },
     {
       "type": "demo",
       "id": "d3b",
       "slot": "steering",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "Add instruction, pause, or stop without losing the log."
+    },
+    {
+      "type": "beat",
+      "id": "outside",
+      "layout": "stat",
+      "title": "When Ana closes the tab",
+      "stat_label": "Attention",
+      "stat_value": "1",
+      "stat_caption": "agent needs you, not three",
+      "paragraphs": [
+        "Agents can keep working outside the app window. The OS surface should stay quiet until one agent truly needs a person, then deep-link back to the exact task.",
+        "At 11:20 only Research agent needs Ana for the legacy pricing question. The menu bar shows that one attention state while Cleanup and Outreach keep working unseen."
+      ],
+      "cite": "Sub pattern: agents outside the app window (Proposal)."
     },
     {
       "type": "demo",
       "id": "d3c",
       "slot": "outside",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "full"
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "Any task that runs longer than a person would stare at a screen, or runs while they do something else.",
       "anatomy": [
-        {
-          "part": "Status line",
-          "desc": "One sentence, present tense, on the object being worked on: \"Updating page 7 of 12\"."
-        },
-        {
-          "part": "State badge",
-          "desc": "One of the shared states from chapter 4."
-        },
-        {
-          "part": "Trace",
-          "desc": "The steps so far, collapsed. Reasoning, tool calls and sources share one shape."
-        },
-        {
-          "part": "Steering controls",
-          "desc": "Pause, Add instruction, Stop."
-        },
-        {
-          "part": "Return point",
-          "desc": "A link that brings the person back to exactly this view from anywhere: a notification, a task list, a comment."
-        }
+        { "part": "Status line", "desc": "One sentence, present tense, on the object being worked on: \"Updating page 7 of 12\"." },
+        { "part": "State badge", "desc": "One of the shared states from chapter 4." },
+        { "part": "Trace", "desc": "The steps so far, collapsed. Reasoning, tool calls and sources share one shape." },
+        { "part": "Steering controls", "desc": "Pause, Add instruction, Stop." },
+        { "part": "Return point", "desc": "A link that brings the person back to exactly this view from anywhere: a notification, a task list, a comment." }
       ],
       "states": "Queued, Working, Needs input, Paused, Completed, Failed, Stopped. Definitions in chapter 4.",
       "copy_examples": [
@@ -110,7 +128,9 @@
         "Waiting on a tool: \"Waiting for the CRM. This usually takes a moment.\"",
         "Steering confirmation: \"Paused after step 5. Nothing was changed after your pause.\"",
         "Added instruction: \"Noted: skip archived customers. Applies from step 6.\"",
-        "Stopped: \"Stopped by Ana Kim at step 6. Steps 1 to 5 are kept. Revert them?\""
+        "Stopped: \"Stopped by Ana Kim at step 6. Steps 1 to 5 are kept. Revert them?\"",
+        "Docs agent needs you: 1 question",
+        "3 agents working. None need you."
       ]
     },
     {
@@ -118,7 +138,7 @@
       "demo": "d3",
       "slot": "background",
       "panel": "anatomy",
-      "heading": "Anatomy in the demo"
+      "heading": "Anatomy in the session panel"
     }
   ]
 }
