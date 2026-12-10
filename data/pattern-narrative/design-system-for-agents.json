@@ -1,8 +1,6 @@
 {
   "slug": "design-system-for-agents",
-  "demos": [
-    "d11"
-  ],
+  "demos": ["d11"],
   "form": {
     "sticky": "cover",
     "sticky_demo": null,
@@ -20,7 +18,7 @@
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: vocabulary and agent copy.",
+    "text": "Back in Ana's task, every surface still has to name states the same way. That is where shared vocabulary and agent copy come in (chapter 4).",
     "next_href": "state-vocabulary/",
     "next_label": "State vocabulary and agent copy"
   },
@@ -30,46 +28,65 @@
       "id": "open",
       "layout": "scene",
       "scene_rule": true,
-      "time": null,
-      "title": "Where we are",
-      "statement": "The other half of AX: designing with agents. Coding agents now build interfaces from your design system. If they cannot read it, they guess, and their guesses are trained on last year's docs. **When to use:** If your team, or anyone using your system, builds UI with coding agents. **Anatomy, three layers**",
-      "paragraphs": []
+      "time": "Not a moment in Ana's day",
+      "title": "Where we are in the story",
+      "statement": "This one lives on Kettlewick's own docs site: docs that agents can read, query and check against.",
+      "paragraphs": [
+        "Prep Q1 renewals plays out inside Fernlight's CRM. The guide you are reading also applies to how Fernlight builds Kettlewick: coding agents need current components, tokens and AX patterns, not last year's training snapshot.",
+        "Ana never opens this layer during Thursday's renewals, but her buttons and approval cards depend on it."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for teams",
+      "quote": "Use with AI: point your agent to /llms.txt",
+      "paragraphs": [
+        "An MCP server without readable docs is lookup without teaching. Markdown exports without linters let agents drift into off-system buttons that break the approval ladder in production.",
+        "Mood-board usage guidance cannot be audited. Agents guess Toast where Banner belongs."
+      ]
     },
     {
       "type": "beat",
       "id": "pattern",
-      "layout": "prose",
-      "title": "What this pattern covers",
+      "layout": "statement",
+      "title": "Read, ask, check",
+      "statement": "Reading without checking means the agent drifts.",
       "paragraphs": [
-        "**Read:** docs as Markdown pages or an llms.txt index, so an agent can load current guidance."
-      ],
-      "bullets": [
-        "**Read:** docs as Markdown pages or an llms.txt index, so an agent can load current guidance.",
-        "**Ask:** an MCP server, so an agent can look up components, tokens and usage rules when it needs them.",
-        "**Check:** rules, linters or audits that verify the result follows the system."
+        "**Read:** docs as Markdown or an llms.txt index. **Ask:** an MCP server for components and tokens when needed. **Check:** rules or audits that verify the output matches the system, including AX patterns.",
+        "**In the demo:** Kettlewick docs show llms.txt, Markdown URLs and an MCP hook, the same three layers the guide recommends."
       ]
     },
     {
       "type": "demo",
       "id": "d11",
       "slot": "docs",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "Three layers on the docs site."
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "If your team, or anyone using your system, builds UI with coding agents.",
-      "anatomy": [],
+      "anatomy": [
+        { "part": "Read", "desc": "Docs as Markdown pages or an llms.txt index, so an agent can load current guidance." },
+        { "part": "Ask", "desc": "An MCP server, so an agent can look up components, tokens and usage rules when it needs them." },
+        { "part": "Check", "desc": "Rules, linters or audits that verify the result follows the system." }
+      ],
       "states": "",
-      "copy_examples": []
+      "copy_examples": [
+        "\"Use with AI: point your agent to /llms.txt, or connect our MCP server.\"",
+        "\"Every page is available as Markdown. Add .md to the URL.\"",
+        "\"Use Banner for page level messages, not Toast\""
+      ]
     },
     {
       "type": "inspector",
       "demo": "d11",
       "slot": "docs",
       "panel": "anatomy",
-      "heading": "Anatomy in the demo"
+      "heading": "Anatomy on the docs site"
     }
   ]
 }

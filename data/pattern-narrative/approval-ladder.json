@@ -1,9 +1,11 @@
 {
   "slug": "approval-ladder",
-  "demos": [
-    "d4",
-    "d4b"
-  ],
+  "demos": ["d4", "d4b"],
+  "form": {
+    "sticky": "demo",
+    "sticky_demo": "d4",
+    "term_callout": "Ladder"
+  },
   "contrast": {
     "do": [
       "Show the real artifact in the approval, so people approve content, not a summary.",
@@ -25,30 +27,38 @@
   "sections": [
     {
       "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
       "time": "Thu 12:10",
       "title": "Where we are in the story",
+      "statement": "The Cleanup agent wants to merge duplicate contacts before Outreach sends anything.",
       "paragraphs": [
         "It is Thursday, 12:10. Ana handed \"Prep Q1 renewals\" to the agents this morning: check each account, fix contact data, draft renewal emails. Since then the Research agent has read the account history, and at 11:30 it handed its 22 account summaries to the Cleanup agent and the Outreach agent.",
         "Now the Cleanup agent stops. It found 31 duplicate contacts and wants to merge them. Merging changes real records, so it asks Ana first. After the merge, the old records are left over, and deleting them permanently is a separate, bigger question.",
         "So in one session Ana faces four kinds of action: reading emails, filling empty job titles, sending a renewal email, and deleting 31 old contact records. They do not all deserve the same question."
-      ],
-      "id": "beat-0"
+      ]
     },
     {
       "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
       "title": "What can go wrong for her",
+      "quote": "Delete 31 contacts?",
       "paragraphs": [
         "There are two ways this goes wrong, and they pull in opposite directions.",
         "If the agent asks the same way for everything, Ana gets a dialog for reading 6 emails and the same dialog for deleting 31 contacts. The small ones train her to click OK without reading, and sooner or later she clicks through the big one too.",
         "If the agent does not ask enough, or asks with a summary instead of the real thing, she approves something she has not really seen. A sent renewal email can't be unsent. Later she may not even know she approved it, if the decision left no trace."
-      ],
-      "id": "beat-1"
+      ]
     },
     {
       "type": "beat",
+      "id": "ladder",
+      "layout": "statement",
       "title": "How to solve it: match the question to the risk",
+      "statement": "How bad if wrong? How hard to undo?",
       "paragraphs": [
-        "The approval ladder gives each action the amount of friction it deserves. You pick the rung with two questions: how bad is it if this is wrong, and how hard is it to undo?"
+        "The approval ladder gives each action the amount of friction it deserves. You pick the rung with those two questions."
       ],
       "bullets": [
         "**Rung 0, just do it.** Reads and drafts. They are logged in the trace, and nobody is interrupted.",
@@ -57,25 +67,31 @@
         "**Rung 3, deliberate confirmation.** Irreversible or high impact. Approval plus a second, deliberate step, like typing a name."
       ],
       "prose_after_bullets": [
-        "**In the demo:** The Agents session shows the four rungs side by side, left to right, under the line \"How bad if wrong? How hard to undo?\". On the left, rung 0 is only a trace line, \"Read 6 emails from Alder & Finch\", with no card at all. Next to it, rung 1 asks \"Allow Cleanup agent to edit contact fields?\" with three scope chips, and \"For this task\" is selected. Rung 2 is a full card: \"Send renewal email to Alder & Finch\", with the real email as a preview, the reason (\"Renewal is on 15 Jan and there was no contact in 60 days.\"), the note \"It goes out immediately. Sent email can't be unsent.\", and the buttons Send email, Edit, Reject. On the right, rung 3, \"Delete 31 old contact records.\", adds a field, \"Type 31 contacts to confirm.\", and the delete button stays disabled until it is typed."
-      ],
-      "id": "beat-2"
+        "**In the demo:** The Agents session shows the four rungs side by side. On the left, rung 0 is only a trace line, \"Read 6 emails from Alder & Finch\", with no card at all. Next to it, rung 1 asks \"Allow Cleanup agent to edit contact fields?\" with three scope chips, and \"For this task\" is selected. Rung 2 is a full card: \"Send renewal email to Alder & Finch\", with the real email as a preview, the reason (\"Renewal is on 15 Jan and there was no contact in 60 days.\"), the note \"It goes out immediately. Sent email can't be unsent.\", and the buttons Send email, Edit, Reject. On the right, rung 3, \"Delete 31 old contact records.\", adds a field, \"Type 31 contacts to confirm.\", and the delete button stays disabled until it is typed."
+      ]
     },
     {
       "type": "demo",
       "id": "d4",
       "slot": "ladder",
-      "caption": "Approval ladder"
+      "layout": "split",
+      "caption": "Approval ladder",
+      "intro_statement": "Four rungs on one row, plus the wrong pattern underneath."
     },
     {
       "type": "beat",
+      "id": "antipattern",
+      "layout": "prose",
+      "tight": true,
       "paragraphs": [
         "Under the row, the same demo shows the opposite: one \"Delete 31 contacts?\" dialog with OK / Cancel, used for every action. That is the \"same dialog for everything\" case from above."
-      ],
-      "id": "beat-4"
+      ]
     },
     {
       "type": "beat",
+      "id": "question",
+      "layout": "scene",
+      "scene_rule": true,
       "time": "Thu 11:20",
       "title": "Sometimes it is not permission, it is a question",
       "paragraphs": [
@@ -83,43 +99,27 @@
         "The risk here is different. A modal that freezes the session with \"The agent needs more information.\" would stop work on every account, including the ones that don't depend on the answer.",
         "**In the demo (Questions tab):** A question card in the thread offers \"Old price\", \"New price\" and \"Ask me per account\", explains why it is asking, and says what it does meanwhile: \"I'll keep drafting the 18 emails that don't depend on this.\" The status line under the card keeps counting, so Ana can see the work did not stop. After she answers, the card collapses into a record line, \"You chose: Ask me per account\"."
       ],
-      "id": "beat-5"
+      "note": "In-flow input is not rung 2. It keeps the batch moving."
     },
     {
       "type": "demo",
       "id": "d4b",
       "slot": "question",
-      "caption": "In-flow question"
+      "layout": "split",
+      "caption": "In-flow question",
+      "intro_statement": "A question card, not an approval card."
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "Before any action that changes something outside a draft: sending, publishing, paying, deleting, merging, changing permissions, contacting a person.",
       "anatomy": [
-        {
-          "part": "1 Action line",
-          "desc": "Verb, object, destination. \"Send email to 214 customers.\""
-        },
-        {
-          "part": "2 Preview",
-          "desc": "The actual thing: the email, the diff, the payment. Not a description of it."
-        },
-        {
-          "part": "3 Why",
-          "desc": "One line on why the agent wants to do this, tied to the task."
-        },
-        {
-          "part": "4 Reversibility note",
-          "desc": "\"Can be undone for 30 days\" or \"Can't be undone\". Only state a window your system actually provides."
-        },
-        {
-          "part": "5 Decision",
-          "desc": "Approve, Edit, Reject. Optional scope choice on rung 1."
-        },
-        {
-          "part": "6 Record",
-          "desc": "After the decision, the card collapses into a line in the trace: who decided, when, what."
-        }
+        { "part": "1 Action line", "desc": "Verb, object, destination. \"Send email to 214 customers.\"" },
+        { "part": "2 Preview", "desc": "The actual thing: the email, the diff, the payment. Not a description of it." },
+        { "part": "3 Why", "desc": "One line on why the agent wants to do this, tied to the task." },
+        { "part": "4 Reversibility note", "desc": "\"Can be undone for 30 days\" or \"Can't be undone\". Only state a window your system actually provides." },
+        { "part": "5 Decision", "desc": "Approve, Edit, Reject. Optional scope choice on rung 1." },
+        { "part": "6 Record", "desc": "After the decision, the card collapses into a line in the trace: who decided, when, what." }
       ],
       "states": "Pending, Approved, Edited and approved, Rejected, Expired (the agent moved on or the context changed).",
       "copy_examples": [
@@ -145,10 +145,5 @@
       "panel": "states",
       "heading": "States in the session"
     }
-  ],
-  "form": {
-    "sticky": "demo",
-    "sticky_demo": "d4",
-    "term_callout": "Ladder"
-  }
+  ]
 }

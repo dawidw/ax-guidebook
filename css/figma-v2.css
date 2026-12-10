@@ -772,37 +772,20 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   padding: 4px 8px;
 }
 
-/* Narrative handoffs between landing sections — every bridge uses this block only */
+/* Legacy bridge class (prefer editorial-statement--bridge on landing) */
 .landing-section-bridge {
   display: block;
   box-sizing: border-box;
   width: 100%;
   max-width: none;
   margin: var(--section-gap) 0 0;
-  padding: 28px 0 0;
-  border-top: 1px solid var(--line);
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+  padding: 0;
+  border: 0;
+  font-size: clamp(36px, 4.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--text);
-}
-
-.landing-block > .landing-section-bridge:last-child {
-  margin-bottom: 0;
-}
-
-@media (min-width: 900px) {
-  .landing-section-bridge {
-    font-size: 24px;
-    line-height: 1.32;
-  }
-}
-
-.landing-hero .landing-section-bridge {
-  grid-column: 1 / -1;
-  margin-top: var(--section-gap);
-  margin-bottom: 0;
 }
 
 .landing-section-lead {

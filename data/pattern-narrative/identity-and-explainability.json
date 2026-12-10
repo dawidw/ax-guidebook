@@ -1,19 +1,16 @@
 {
   "slug": "identity-and-explainability",
-  "demos": [
-    "d8",
-    "d8b"
-  ],
+  "demos": ["d8", "d8b"],
   "form": {
-    "sticky": "cover",
-    "sticky_demo": null,
+    "sticky": "demo",
+    "sticky_demo": "d8",
     "term_callout": "Presence"
   },
   "contrast": {
     "do": [
-      "Keep the attribution order the same on every surface. GitLab specifies author first, then \"on behalf of\" or \"triggered by\", then the Session link, with attribution coming from the session rather than a service account ([GitLab Pajamas, Agent presence](https://design.gitlab.com/patterns/agent-presence)).",
-      "Use one agent shape across the product, including agents running through CLI or MCP ([Atlassian, AMP](https://atlassian.design/amp)).",
-      "When a person and an agent are both on one object, show the hierarchy. Primer nests the agent under the person who delegated ([Primer, Delegate](https://primer.style/product/scenario-patterns/delegate/))."
+      "Keep the attribution order the same on every surface. GitLab specifies author first, then \"on behalf of\" or \"triggered by\", then the Session link, with attribution coming from the session rather than a service account (GitLab Pajamas, Agent presence).",
+      "Use one agent shape across the product, including agents running through CLI or MCP (Atlassian, AMP).",
+      "When a person and an agent are both on one object, show the hierarchy. Primer nests the agent under the person who delegated (Primer, Delegate)."
     ],
     "dont": [
       "Give agents human names and faces that read as colleagues.",
@@ -21,7 +18,7 @@
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: Memory and context.",
+    "text": "Five minutes later the Cleanup agent saves a routing note to memory. Ana needs to see it land and exclude it for this task if it is wrong. That is memory and context (3.9).",
     "next_href": "patterns/memory-and-context/",
     "next_label": "3.9 Memory and context"
   },
@@ -32,66 +29,78 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 14:20",
-      "title": "Where we are",
-      "statement": "These patterns run through every step of the flow: who is this agent, where is it working right now, and why did it do that.",
-      "paragraphs": []
+      "title": "Where we are in the story",
+      "statement": "On the Quarry Bay Foods page, the health summary carries the AI marker.",
+      "paragraphs": [
+        "Outreach agent drafted renewal language from Research sources. Ana is reviewing Quarry Bay before anything sends. The summary looks fluent, but it is agent output on a record customers may rely on.",
+        "She needs agent name, who it acted for, and a path back to the session before she edits a sentence."
+      ]
     },
     {
       "type": "beat",
-      "id": "pattern",
+      "id": "wrong",
       "layout": "prose",
-      "title": "What this pattern covers",
+      "title": "What can go wrong for her",
       "paragraphs": [
-        "**Agent mark.** A shape or icon used only for agents, never for people."
-      ],
-      "bullets": [
-        "**Agent mark.** A shape or icon used only for agents, never for people.",
-        "**Attribution line.** Agent name, the person it acted for, and a session link, always in that order.",
-        "**Live presence.** While the agent works in a shared space, show where: a cursor, an insertion point, a highlight on the row it is editing.",
-        "**Assignee slot.** An agent working on a task can be its assignee, with its state visible."
+        "If agents share avatars with people, Ana cannot tell whether Tom fixed a contact or Cleanup agent did. If attribution order changes between the CRM card and the activity log, she loses trust in the trace from 3.3.",
+        "Sparkles on every AI-adjacent button make the real AI marker meaningless. A paragraph of reasoning where a source list would do slows review."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "identity",
+      "layout": "statement",
+      "title": "Who is this agent, where is it working",
+      "statement": "Edited by Research agent, on behalf of Ana Kim · View session",
+      "paragraphs": [
+        "The hexagon mark appears only on agents. Attribution stays in order on the assignee line and in live presence while the agent works the row.",
+        "**In the demo:** Quarry Bay shows Research agent as assignee with Needs input, distinct from Ana's avatar on the deal owner slot."
       ]
     },
     {
       "type": "demo",
       "id": "d8",
       "slot": "identity",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "Agent mark, attribution, assignee."
+    },
+    {
+      "type": "beat",
+      "id": "marker",
+      "layout": "quote",
+      "title": "What produced this, and can she verify it",
+      "quote": "Written by Research agent from 3 sources. Check before relying on it.",
+      "paragraphs": [
+        "Ana opens the marker popover, checks sources, edits one sentence, and sees the label return to her override with a path to restore the AI version if needed.",
+        "**In the demo (Marker tab):** Based on Support emails, renewal terms and usage notes. Verify before use sits next to Generated by AI."
+      ],
+      "cite": "Carbon returns AI styling to regular after a person overrides, with revert to restore the AI version."
     },
     {
       "type": "demo",
       "id": "d8b",
       "slot": "marker",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "One marker, short explanation, sources on request."
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "Anywhere an agent's work shows up next to people's work: avatars, comments, commits, edits, assignees, activity feeds.",
       "anatomy": [
-        {
-          "part": "Agent mark",
-          "desc": "A shape or icon used only for agents, never for people."
-        },
-        {
-          "part": "Attribution line",
-          "desc": "Agent name, the person it acted for, and a session link, always in that order."
-        },
-        {
-          "part": "Live presence",
-          "desc": "While the agent works in a shared space, show where: a cursor, an insertion point, a highlight on the row it is editing."
-        },
-        {
-          "part": "Assignee slot",
-          "desc": "An agent working on a task can be its assignee, with its state visible."
-        }
+        { "part": "Agent mark", "desc": "A shape or icon used only for agents, never for people." },
+        { "part": "Attribution line", "desc": "Agent name, the person it acted for, and a session link, always in that order." },
+        { "part": "Live presence", "desc": "While the agent works in a shared space, show where: a cursor, an insertion point, a highlight on the row it is editing." },
+        { "part": "Assignee slot", "desc": "An agent working on a task can be its assignee, with its state visible." },
+        { "part": "AI marker", "desc": "A consistent marker on content the AI produced or changed, with explanation and sources on click." }
       ],
       "states": "Working here, Idle, Waiting for someone, Finished.",
       "copy_examples": [
         "Attribution: \"Edited by Docs agent, on behalf of Ana Kim · View session\"",
         "Presence tooltip: \"Docs agent is editing this section\"",
-        "Assignee: \"Docs agent · Needs input\""
+        "Assignee: \"Docs agent · Needs input\"",
+        "Marker popover: \"Written by Docs agent from 3 sources. Check before publishing.\"",
+        "Source line: \"Based on: Pricing sheet (Dec 2026), Support macro #12\""
       ]
     },
     {
@@ -99,7 +108,7 @@
       "demo": "d8",
       "slot": "identity",
       "panel": "anatomy",
-      "heading": "Anatomy in the demo"
+      "heading": "Anatomy on the account page"
     }
   ]
 }

@@ -1,11 +1,9 @@
 {
   "slug": "review-queue",
-  "demos": [
-    "d5"
-  ],
+  "demos": ["d5"],
   "form": {
-    "sticky": "cover",
-    "sticky_demo": null,
+    "sticky": "demo",
+    "sticky_demo": "d5",
     "term_callout": "Queue"
   },
   "contrast": {
@@ -21,7 +19,7 @@
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: Undo and the revert log.",
+    "text": "The next morning, Tom edits a contact after the Cleanup run. Ana needs a revert log she can trust before she delegates another merge. That is undo and the revert log (3.6).",
     "next_href": "patterns/undo-and-revert-log/",
     "next_label": "3.6 Undo and the revert log"
   },
@@ -32,66 +30,57 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 14:02",
-      "title": "Where we are",
-      "statement": "The agent is done, or done with a batch. Now the person has to look at what came back. When the output is one thing, a single review screen works. When it is many things, you need a queue. **When to use:** Any run that produces several items for a person to accept: replies, edits, records, pull requests, posts. **Anatomy**",
-      "paragraphs": []
+      "title": "Where we are in the story",
+      "statement": "Eighteen drafted renewal emails are ready. Three need Ana's attention first.",
+      "paragraphs": [
+        "Outreach agent finished drafting from the account summaries. Sending each email in its own approval dialog would repeat the mistake from 3.4: Ana would click through without reading.",
+        "Instead Kettlewick opens a review queue: summary header, flagged items first, one card at a time with Approve, Edit and Skip, and a running count of what she has seen."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "prose",
+      "title": "What can go wrong for her",
+      "paragraphs": [
+        "Eighteen modals in a row hide the shape of the batch. Ana cannot tell she is on item seven of eighteen, or whether the agent already flagged the ambiguous refunds.",
+        "\"Approve all\" before she has opened a single draft trains the same reflex as identical approval dialogs: speed over comprehension."
+      ]
     },
     {
       "type": "beat",
       "id": "pattern",
-      "layout": "prose",
-      "title": "What this pattern covers",
+      "layout": "quote",
+      "title": "How to solve it: queue, then summarize",
+      "quote": "Not sure: the customer mentions a refund over the limit.",
       "paragraphs": [
-        "**Summary header.** What came back: \"18 drafted replies. 3 flagged for your attention.\""
+        "Ana works flagged items first, edits three drafts inline, skips one she wants to handle herself, and approves the rest after she has seen enough unflagged examples.",
+        "**In the demo:** Progress reads \"7 of 18 reviewed\". Batch approve for the remaining unflagged emails only appears after she has reviewed nine. The end summary states what sent, what stayed draft, and what she skipped."
       ],
-      "bullets": [
-        "**Summary header.** What came back: \"18 drafted replies. 3 flagged for your attention.\"",
-        "**Queue.** Items one at a time, with the item, its source and the agent's note.",
-        "**Item actions.** Approve, Edit, Skip. Keyboard shortcuts for each.",
-        "**Progress.** \"7 of 18 reviewed\".",
-        "**Flags.** Items the agent is unsure about, shown first, with the reason."
-      ]
+      "note": "Landing timeline: she edits 3, skips 1, sends 17."
     },
     {
       "type": "demo",
       "id": "d5",
       "slot": "queue",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "18 drafted replies. 3 flagged for your attention.",
+      "intro_paragraphs": [
+        "Keyboard shortcuts match the item actions so editing stays as fast as approving."
+      ]
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "Any run that produces several items for a person to accept: replies, edits, records, pull requests, posts.",
       "anatomy": [
-        {
-          "part": "Summary header",
-          "desc": "What came back: \"18 drafted replies. 3 flagged for your attention.\""
-        },
-        {
-          "part": "Queue",
-          "desc": "Items one at a time, with the item, its source and the agent's note."
-        },
-        {
-          "part": "Item actions",
-          "desc": "Approve, Edit, Skip. Keyboard shortcuts for each."
-        },
-        {
-          "part": "Progress",
-          "desc": "\"7 of 18 reviewed\"."
-        },
-        {
-          "part": "Flags",
-          "desc": "Items the agent is unsure about, shown first, with the reason."
-        },
-        {
-          "part": "Batch actions",
-          "desc": "\"Approve remaining 9 unflagged\", only after the person has seen some."
-        },
-        {
-          "part": "End summary",
-          "desc": "What was approved, edited, skipped, and what happens next."
-        }
+        { "part": "Summary header", "desc": "What came back: \"18 drafted replies. 3 flagged for your attention.\"" },
+        { "part": "Queue", "desc": "Items one at a time, with the item, its source and the agent's note." },
+        { "part": "Item actions", "desc": "Approve, Edit, Skip. Keyboard shortcuts for each." },
+        { "part": "Progress", "desc": "\"7 of 18 reviewed\"." },
+        { "part": "Flags", "desc": "Items the agent is unsure about, shown first, with the reason." },
+        { "part": "Batch actions", "desc": "\"Approve remaining 9 unflagged\", only after the person has seen some." },
+        { "part": "End summary", "desc": "What was approved, edited, skipped, and what happens next." }
       ],
       "states": "Waiting, Approved, Edited, Skipped, Flagged.",
       "copy_examples": [
@@ -105,7 +94,7 @@
       "demo": "d5",
       "slot": "queue",
       "panel": "anatomy",
-      "heading": "Anatomy in the demo"
+      "heading": "Anatomy in the review queue"
     }
   ]
 }

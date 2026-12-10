@@ -1,11 +1,9 @@
 {
   "slug": "memory-and-context",
-  "demos": [
-    "d9"
-  ],
+  "demos": ["d9"],
   "form": {
-    "sticky": "cover",
-    "sticky_demo": null,
+    "sticky": "demo",
+    "sticky_demo": "d9",
     "term_callout": "Memory"
   },
   "contrast": {
@@ -20,7 +18,7 @@
     ]
   },
   "transition": {
-    "text": "Next in Ana's week: Many agents: handoffs and conflicts.",
+    "text": "That memory sat inside a task where three agents were already passing work. At 11:30 the Research agent handed 22 account summaries to the Cleanup agent and the Outreach agent. That is many agents (3.10).",
     "next_href": "patterns/many-agents/",
     "next_label": "3.10 Many agents: handoffs and conflicts"
   },
@@ -31,53 +29,51 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 14:25",
-      "title": "Where we are",
-      "statement": "Agents carry context: what they were told, what they read, what they remember from last time. People need to see and edit that context, or the agent's behaviour feels arbitrary. **When to use:** Any agent that remembers across sessions, or that uses context the person did not explicitly attach in this task. **Anatomy**",
-      "paragraphs": []
+      "title": "Where we are in the story",
+      "statement": "The Cleanup agent saves \"invoices go to finance@ first\" to memory.",
+      "paragraphs": [
+        "While fixing billing contacts, the agent learns a standing rule Ana has stated before. Kettlewick shows the memory moment in the thread with Undo, not buried in settings.",
+        "For Prep Q1 renewals she excludes that memory for this task only, because finance routing for two accounts follows a different exception."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for her",
+      "quote": "What I'm using for this task",
+      "paragraphs": [
+        "If remembered invoices routing applies silently, Ana wonders why Outreach skipped billing. If context is only raw JSON, she cannot tell what the agent actually read.",
+        "Deleting a useful memory because one task needs an exception forces her to re-teach the agent next week."
+      ]
     },
     {
       "type": "beat",
       "id": "pattern",
       "layout": "prose",
-      "title": "What this pattern covers",
+      "title": "How to solve it: visible context and removable memory",
       "paragraphs": [
-        "**Context panel.** What the agent is using for this task: attached items, items it found, standing instructions."
+        "The context panel lists attachments, findings and standing instructions in plain sentences. The memory list shows what persists across tasks, each with source and remove or pause for this run.",
+        "**In the demo:** Saving line with Undo, using line that cites the note, and exclude-for-task without forget."
       ],
-      "bullets": [
-        "**Context panel.** What the agent is using for this task: attached items, items it found, standing instructions.",
-        "**Memory list.** What it remembers across tasks, in plain sentences, each removable.",
-        "**Source of memory.** When and from where each memory came.",
-        "**Memory moment.** A visible line when the agent saves something new."
-      ]
+      "note": "Status: Proposal. Shape of AI lists Memory among governor patterns."
     },
     {
       "type": "demo",
       "id": "d9",
       "slot": "memory",
-      "layout": "full",
-      "intro_statement": null
+      "layout": "split",
+      "intro_statement": "Memory moment, context panel, exclude for this task."
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
       "use_when": "Any agent that remembers across sessions, or that uses context the person did not explicitly attach in this task.",
       "anatomy": [
-        {
-          "part": "Context panel",
-          "desc": "What the agent is using for this task: attached items, items it found, standing instructions."
-        },
-        {
-          "part": "Memory list",
-          "desc": "What it remembers across tasks, in plain sentences, each removable."
-        },
-        {
-          "part": "Source of memory",
-          "desc": "When and from where each memory came."
-        },
-        {
-          "part": "Memory moment",
-          "desc": "A visible line when the agent saves something new."
-        }
+        { "part": "Context panel", "desc": "What the agent is using for this task: attached items, items it found, standing instructions." },
+        { "part": "Memory list", "desc": "What it remembers across tasks, in plain sentences, each removable." },
+        { "part": "Source of memory", "desc": "When and from where each memory came." },
+        { "part": "Memory moment", "desc": "A visible line when the agent saves something new." }
       ],
       "states": "Active, Paused for this task, Forgotten.",
       "copy_examples": [
@@ -91,7 +87,7 @@
       "demo": "d9",
       "slot": "memory",
       "panel": "anatomy",
-      "heading": "Anatomy in the demo"
+      "heading": "Anatomy in the context panel"
     }
   ]
 }
