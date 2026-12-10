@@ -18,7 +18,12 @@
     <div class="landing-hero-illus-wrap" data-hero-visual>
       {{ ax_cover('cover-hero', 'hero', false) }}
     </div>
-    <div class="hero-status-pill" data-ui-stage data-hero-ticker aria-live="polite"></div>
+    <div class="hero-status-stack" aria-live="polite">
+      <div class="hero-status-pill" data-ui-stage data-hero-ticker></div>
+      <p class="hero-status-meta" data-hero-status-meta>
+        <span data-pill-meta-static>Prep Q1 renewals · Research agent</span><span data-pill-meta-progress hidden></span>
+      </p>
+    </div>
   </div>
   <p class="landing-section-bridge">To answer that question, let's follow one person through one task.</p>
 </section>
