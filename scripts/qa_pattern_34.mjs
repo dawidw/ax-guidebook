@@ -63,7 +63,7 @@ async function run() {
       for (const e of list.getEntries()) durations.push(e.duration);
     });
     obs.observe({ type: "longtask", buffered: true });
-    const end = Date.now() + 8000;
+    const end = Date.now() + 30000;
     while (Date.now() < end) {
       document.querySelector("#tab-anatomy")?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       await new Promise((r) => setTimeout(r, 200));
