@@ -6,7 +6,10 @@ import html
 import re
 from pathlib import Path
 
-GUIDE = Path("/cursor/stores/self/guide.md")
+ROOT = Path(__file__).resolve().parents[1]
+GUIDE = ROOT / "content" / "guide.md"
+if not GUIDE.is_file():
+    GUIDE = Path("/cursor/stores/self/guide.md")
 OUT = Path(__file__).resolve().parents[1] / "guide-body.html"
 
 SKIP_START = "## Appendix for the developer"
@@ -207,6 +210,29 @@ def convert(guide: str) -> str:
     table_lines: list[str] = []
     checklist = False
     checklist_lines: list[str] = []
+    open_article: str | None = None
+    open_subsection = False
+    open_chapter = False
+
+    def close_article() -> None:
+        nonlocal open_article
+        if open_article:
+            out.append("</article>")
+            open_article = None
+
+    def close_subsection() -> None:
+        nonlocal open_subsection
+        if open_subsection:
+            out.append("</div>")
+            open_subsection = False
+
+    def close_chapter() -> None:
+        nonlocal open_chapter
+        close_article()
+        close_subsection()
+        if open_chapter:
+            out.append("</section>")
+            open_chapter = False
 
     while i < len(lines):
         line = lines[i]
@@ -232,7 +258,9 @@ def convert(guide: str) -> str:
             table_lines = []
 
         if line.startswith("## 5. Pre-ship checklist"):
+            close_chapter()
             checklist = True
+            open_chapter = True
             out.append('<section class="chapter" id="checklist">')
             out.append('<p class="chapter-label">5. Pre-ship checklist</p>')
             out.append('<h2 id="checklist-heading">Pre-ship checklist</h2>')
@@ -246,15 +274,17 @@ def convert(guide: str) -> str:
                 if para.strip():
                     out.append(f"<p>{md_inline(para.strip())}</p>")
             out.append(render_checklist([l for l in checklist_lines if l.startswith("**") or l.startswith("- [")]))
-            out.append("</section>")
+            close_chapter()
             checklist = False
             checklist_lines = []
             continue
 
         if line.startswith("## "):
+            close_chapter()
             title = line[3:].strip()
             sid = section_id(title, 2)
             proposal = False
+            open_chapter = True
             out.append(f'<section class="chapter" id="{sid}">')
             label = title if re.match(r"^\d+\.", title) else title
             out.append(f'<p class="chapter-label">{md_inline(label)}</p>')
@@ -269,6 +299,8 @@ def convert(guide: str) -> str:
             continue
 
         if line.startswith("### "):
+            close_article()
+            close_subsection()
             title = line[4:].strip()
             sid = section_id(title, 3)
             proposal = is_proposal_section(title)
@@ -276,12 +308,15 @@ def convert(guide: str) -> str:
             if re.match(r"^3\.\d+", title):
                 num = re.match(r"^(3\.\d+)", title).group(1)
                 name = title.split(" ", 1)[1] if " " in title else title
+                open_article = "pattern"
                 out.append(f'<article class="pattern" id="{sid}">')
                 out.append(f'<h3 class="pattern-title"><span class="pattern-num">{num}</span> {md_inline(name)}{badge}</h3>')
             elif title.startswith("2."):
+                open_article = "principle"
                 out.append(f'<article class="principle" id="{sid}">')
                 out.append(f"<h3>{md_inline(title)}</h3>")
             else:
+                open_subsection = True
                 out.append(f'<div class="subsection" id="{sid}">')
                 out.append(f"<h3>{md_inline(title)}{badge}</h3>")
             i += 1
@@ -390,16 +425,8 @@ def convert(guide: str) -> str:
         out.append(f"<p>{md_inline(line.strip())}</p>")
         i += 1
 
-    text = "\n".join(out)
-    # Close open articles (pattern/principle) - simple pass
-    open_count = text.count('<article class="pattern"') + text.count('<article class="principle"')
-    close_count = text.count("</article>")
-    for _ in range(open_count - close_count):
-        text += "\n</article>"
-    open_div = text.count('<div class="subsection"')
-    close_div = text.count('</div>')
-    # subsection divs are closed on h3 - skip
-    return text
+    close_chapter()
+    return "\n".join(out)
 
 
 def main() -> None:

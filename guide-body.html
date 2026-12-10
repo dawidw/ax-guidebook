@@ -3,6 +3,7 @@
 <h2 id="how-to-read-heading">How to read this guide</h2>
 <p>The guide follows the order in which people actually work with an agent: you hand it a task, it proposes a plan, it works while you do something else, it stops to ask, it hands results back, and sometimes you need to undo what it did. Each pattern chapter has the same parts: when to use it, its anatomy, its states, example copy you can adapt, do and don&#x27;t, and a note on the illustration.</p>
 <p>Two kinds of patterns live here. Most are already described by at least one public design system, and those come with links. A few are my own proposals for gaps I could not find covered. They are marked <strong>Proposal</strong> and should be read as starting points to test, not settled rules.</p>
+</section>
 <section class="chapter" id="what-ax">
 <p class="chapter-label">1. What AX is</p>
 <h2 id="what-ax-heading">What AX is</h2>
@@ -15,13 +16,17 @@
 <p><strong>2. Authorship splits.</strong> Something changed in your document, your repo or your calendar. Who did it, on whose behalf, and why? In regular UX the answer is &quot;you&quot;. In AX it can be an agent you started yesterday, or one somebody else started.</p>
 <p><strong>3. Control moves from steering to supervising.</strong> People do not operate an agent click by click. They set the goal, check the plan, approve the risky parts and review the result. Your interface needs places for those four moments, not a better form.</p>
 <p><strong>4. Errors become ambiguous.</strong> A button either works or it does not. An agent can succeed at the wrong thing, fail halfway, or finish with side effects nobody asked for. Designing recovery is part of the job, not an edge case.</p>
+</div>
 <div class="subsection" id="what-ax-is-not">
 <h3>What AX is not</h3>
 <p>AX is not a chat window. Chat is one surface an agent can use, and often a good one for starting work. But most of an agent&#x27;s life happens elsewhere: in a status on a task, a comment on a pull request, a notification, a review screen, a log. If your AX design ends at the prompt box, you have designed the first ten seconds.</p>
 <p>AX is also not &quot;AI everywhere&quot;. An agent that acts on someone&#x27;s behalf earns its place when the work is repetitive, multi step, or slow enough that a person would rather check it than do it. Plenty of features are better with no agent at all, and a good AX practice includes saying so.</p>
+</div>
 <div class="subsection" id="the-opinion-behind-this-guide">
 <h3>The opinion behind this guide</h3>
 <p>People do not need agents to feel magical. They need agents to be legible: what is it doing, what will it touch, what does it need from me, and how do I take it back. Every pattern in this guide serves one of those four questions.</p>
+</div>
+</section>
 <section class="chapter" id="principles">
 <p class="chapter-label">2. Principles</p>
 <h2 id="principles-heading">Principles</h2>
@@ -34,6 +39,7 @@
 <p>Once agents and people edit the same objects, &quot;who did this?&quot; becomes the first question in every review, audit and bug report. If the answer is a service account or nothing at all, trust erodes quietly.</p>
 <h4 class="guide-label">Example</h4>
 <p>In a commit list, show &quot;Docs agent, on behalf of Ana Kim · View session&quot; instead of &quot;bot updated README&quot;. GitLab&#x27;s Agent presence pattern uses exactly this order: the agent first, then &quot;on behalf of&quot; or &quot;triggered by&quot;, then a Session link (<a href="https://design.gitlab.com/patterns/agent-presence" rel="noopener noreferrer">GitLab Pajamas, Agent presence</a>).</p>
+</article>
 <article class="principle" id="principle-agents-never-pass-as-people">
 <h3>2.2 Agents never pass as people</h3>
 <h4 class="guide-label">Rule</h4>
@@ -42,6 +48,7 @@
 <p>When an avatar stack mixes people and agents, people need to tell at a glance who can be asked a question and who will just keep working. Confusing the two also makes accountability vague.</p>
 <h4 class="guide-label">Example</h4>
 <p>Atlassian reserves a hexagon avatar for agents and keeps circles for people, and applies the same hexagon to agents working through CLI and MCP (<a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian, AMP</a>). Primer uses the Copilot icon for agents and a regular Avatar for people (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Primer, Delegate</a>).</p>
+</article>
 <article class="principle" id="principle-match-friction-to-risk">
 <h3>2.3 Match friction to risk</h3>
 <h4 class="guide-label">Rule</h4>
@@ -50,6 +57,7 @@
 <p>Asking for everything trains people to click &quot;Approve&quot; without reading. Asking for nothing means the first serious mistake is also the last time anyone trusts the agent.</p>
 <h4 class="guide-label">Example</h4>
 <p>Reading files: no prompt, just a line in the trace. Sending one email: an approval card with the draft visible. Deleting a branch: an approval card plus a typed confirmation. Cloudscape describes this kind of ladder: a scope choice for routine tool calls, explicit approve or reject for a consequential action, extra confirmation for irreversible ones (<a href="https://cloudscape.design/gen-ai/patterns/user-authorized-actions/index.html.md" rel="noopener noreferrer">Cloudscape, User authorized actions</a>).</p>
+</article>
 <article class="principle" id="principle-never-make-people-babysit">
 <h3>2.4 Never make people babysit</h3>
 <h4 class="guide-label">Rule</h4>
@@ -58,6 +66,7 @@
 <p>An agent that pings you after every step is a worse version of doing the work yourself. Atlassian names this directly in its guidelines as keeping the flow state (<a href="https://atlassian.design/rovo-ui/ai-interaction-guidelines" rel="noopener noreferrer">Atlassian, AI Interaction Guidelines</a>). GitLab says to notify only when someone needs to act, and to update an existing comment instead of adding new ones (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas, Agents and Flows</a>).</p>
 <h4 class="guide-label">Example</h4>
 <p>A background run updates one status line on the task card while it works. The only notification is &quot;Needs your input: 1 question about the refund policy&quot;.</p>
+</article>
 <article class="principle" id="principle-show-the-work,-at-the-right-depth">
 <h3>2.5 Show the work, at the right depth</h3>
 <h4 class="guide-label">Rule</h4>
@@ -66,6 +75,7 @@
 <p>People check agent work in two moments: while it runs (&quot;is it on track?&quot;) and after it finishes (&quot;can I trust this?&quot;). Both need evidence, neither needs a wall of logs. Atlassian calls this popping the hood: show work that can be checked during and after (<a href="https://atlassian.design/rovo-ui/ai-interaction-guidelines" rel="noopener noreferrer">Atlassian, AI Interaction Guidelines</a>).</p>
 <h4 class="guide-label">Example</h4>
 <p>&quot;Updated 4 files, ran tests, 1 failing&quot; collapsed by default. Expand to see each step. Expand a step to see the tool input and output.</p>
+</article>
 <article class="principle" id="principle-delegation-is-not-the-end-of-control">
 <h3>2.6 Delegation is not the end of control</h3>
 <h4 class="guide-label">Rule</h4>
@@ -74,6 +84,7 @@
 <p>Plans go stale. A person remembers a constraint ten minutes after delegating. If the only option is &quot;cancel and start again&quot;, people stop delegating anything that matters. Primer&#x27;s Delegate pattern lets people stop, edit and resume the agent after delegation (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Primer, Delegate</a>).</p>
 <h4 class="guide-label">Example</h4>
 <p>A running task shows &quot;Pause&quot;, &quot;Add instruction&quot; and &quot;Stop&quot;. &quot;Add instruction&quot; opens a short field: &quot;Also skip archived customers&quot;. The agent confirms: &quot;Got it. Skipping archived customers from step 3 on.&quot;</p>
+</article>
 <article class="principle" id="principle-every-action-has-a-way-back,-or-says-it-">
 <h3>2.7 Every action has a way back, or says it does not</h3>
 <h4 class="guide-label">Rule</h4>
@@ -82,6 +93,7 @@
 <p>Undo is what makes delegation feel safe. And the worst undo is the one that silently does not work, for example a &quot;Revert&quot; button on an email that was already sent.</p>
 <h4 class="guide-label">Example</h4>
 <p>&quot;Revert this run&quot; restores 3 edited records. Next to the sent email: &quot;Sent emails cannot be unsent. You can send a correction.&quot; Carbon&#x27;s AI label pattern includes a revert to bring back the AI version after a person overrides it (<a href="https://www.carbondesignsystem.com/building-blocks/foundations/carbon-for-ai" rel="noopener noreferrer">Carbon for AI</a>). Apple&#x27;s guidance says not to automate destructive or hard to reverse actions (<a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai" rel="noopener noreferrer">Apple HIG, Generative AI</a>).</p>
+</article>
 <article class="principle" id="principle-one-name-per-state,-everywhere">
 <h3>2.8 One name per state, everywhere</h3>
 <h4 class="guide-label">Rule</h4>
@@ -90,6 +102,8 @@
 <p>If the sidebar says &quot;Paused&quot;, the email says &quot;Blocked&quot; and the card says &quot;Waiting&quot;, people cannot tell whether those are three problems or one. GitLab uses one set across surfaces: Running, Needs input, Completed, Failed, Canceled (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas, Agents and Flows</a>).</p>
 <h4 class="guide-label">Example</h4>
 <p>See the state vocabulary in chapter 4.</p>
+</article>
+</section>
 <section class="chapter" id="patterns-intro">
 <p class="chapter-label">3. Patterns along the flow</p>
 <h2 id="patterns-intro-heading">Patterns along the flow</h2>
@@ -150,6 +164,7 @@
 </ul>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;mentorship&quot; (handing over a brief), or a new &quot;delegation&quot; piece: a task card sliding from a person&#x27;s desk into an agent&#x27;s tray.</p>
 <p class="meta-line"><strong>Seen in:</strong> Primer Delegate, SAP AI handoff, GitLab Duo Chat.</p>
+</article>
 <article class="pattern" id="pattern-2-plan-and-scope">
 <h3 class="pattern-title"><span class="pattern-num">3.2</span> Plan and scope</h3>
 <p>Before an agent acts, it says what it intends to do. A plan turns a vague request into something a person can correct in five seconds instead of five minutes later.</p>
@@ -201,6 +216,7 @@
 <li><strong>Context:</strong> Shape of AI lists Cost estimates as a pattern (<a href="https://www.shapeof.ai/pattern-types/governors" rel="noopener noreferrer">Shape of AI, Governors</a>). I did not find a cost pattern in the 17 large design systems I checked.</li>
 </ul>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;strategy&quot; or &quot;process&quot; for the plan; a new &quot;budget&quot; piece with a meter for cost.</p>
+</article>
 <article class="pattern" id="pattern-3-background-work-and-progress">
 <h3 class="pattern-title"><span class="pattern-num">3.3</span> Background work and progress</h3>
 <p>The agent is working. The person is not watching. This is where most of an agent&#x27;s life happens and where most products give it a spinner.</p>
@@ -249,6 +265,7 @@
 <li><strong>Context:</strong> I did not find this pattern in the systems I checked. Atlassian describes syncing sessions from CLI, terminal and IDE into places like Jira boards (<a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian, AMP</a>), which is close but stays inside the product. Agents &amp; Humans lists Background Execution as planned (<a href="https://agentsandhumans.ai/components" rel="noopener noreferrer">Agents &amp; Humans, components</a>).</li>
 </ul>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;agentic&quot; for the working agent; &quot;end-to-end&quot; for the trace; a new piece showing a desk with a small status light for agents outside the window.</p>
+</article>
 <article class="pattern" id="pattern-4-asking-for-approval-the-approval-ladde">
 <h3 class="pattern-title"><span class="pattern-num">3.4</span> Asking for approval: the approval ladder</h3>
 <p>The agent wants to do something with consequences. This chapter is the heart of AX, because it is where autonomy and control meet.</p>
@@ -302,6 +319,7 @@
 </ul>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;audits&quot; for the approval card; a new &quot;gate&quot; piece: two posts with a card waiting in front of them.</p>
 <p class="meta-line"><strong>Seen in:</strong> Cloudscape User authorized actions, GitLab flows with checkpoints, Apple HIG (ask before a significant action on someone&#x27;s behalf, <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai" rel="noopener noreferrer">Apple HIG</a>), shadcn Confirmation (<a href="https://ui.shadcn.com/docs/ai-elements" rel="noopener noreferrer">shadcn/ui, AI Elements</a>).</p>
+</article>
 <article class="pattern" id="pattern-5-handing-off-the-result-the-review-queu">
 <h3 class="pattern-title"><span class="pattern-num">3.5</span> Handing off the result: the review queue</h3>
 <p>The agent is done, or done with a batch. Now the person has to look at what came back. When the output is one thing, a single review screen works. When it is many things, you need a queue.</p>
@@ -338,6 +356,7 @@
 </ul>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;product&quot; or &quot;prototyping&quot;; a new piece: a tray with a stack of cards and one lifted for review.</p>
 <p class="meta-line"><strong>Seen in:</strong> Satin&#x27;s Review queue component (<a href="https://uisatin.dev/ai-patterns/review-queue" rel="noopener noreferrer">Satin, Review queue</a>). Cloudscape paginates bulk tool approvals (<a href="https://cloudscape.design/gen-ai/patterns/user-authorized-actions/index.html.md" rel="noopener noreferrer">Cloudscape, User authorized actions</a>). I did not find a review queue in the large design systems I checked, so treat the anatomy above as partly a proposal.</p>
+</article>
 <article class="pattern" id="pattern-6-undo-and-the-revert-log">
 <h3 class="pattern-title"><span class="pattern-num">3.6</span> Undo and the revert log</h3>
 <p>Delegation feels safe when you can take it back. The revert log is the receipt: what the agent changed, run by run, with a way to undo each change or the whole run.</p>
@@ -373,6 +392,7 @@
 </ul>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;process&quot; with a rewind arrow, or a new piece: a stack of transparent sheets, the top one peeled back.</p>
 <p class="meta-line"><strong>Seen in:</strong> Satin&#x27;s Agent action log (<a href="https://uisatin.dev/ai-patterns/agent-undo-log" rel="noopener noreferrer">Satin, Agent undo log</a>), Primer mentions reverting to a previous state after delegation (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Primer, Delegate</a>), Carbon&#x27;s revert to the AI version (<a href="https://www.carbondesignsystem.com/building-blocks/foundations/carbon-for-ai" rel="noopener noreferrer">Carbon for AI</a>).</p>
+</article>
 <article class="pattern" id="pattern-7-errors-and-recovery">
 <h3 class="pattern-title"><span class="pattern-num">3.7</span> Errors and recovery</h3>
 <p>Agents fail in more interesting ways than buttons. They fail halfway, they succeed at the wrong thing, a tool times out, a permission is missing, the input was ambiguous. Good recovery design keeps the work done so far and gives the person a clear next move.</p>
@@ -409,6 +429,7 @@
 </ul>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;workshop&quot; (tools on a bench), or a new piece: a track with one broken segment and a detour.</p>
 <p class="meta-line"><strong>Seen in:</strong> GitLab&#x27;s Failed and Canceled states (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas, Agents and Flows</a>), Intuit Content Design covers errors, escalation to a person and fallback in its AI patterns (<a href="https://contentdesign.intuit.com/ai/ux-patterns/" rel="noopener noreferrer">Intuit Content Design</a>).</p>
+</article>
 <article class="pattern" id="pattern-8-identity-presence-and-explainability">
 <h3 class="pattern-title"><span class="pattern-num">3.8</span> Identity, presence and explainability</h3>
 <p>These patterns run through every step of the flow: who is this agent, where is it working right now, and why did it do that.</p>
@@ -466,6 +487,7 @@
 <li>Explain with a paragraph of reasoning when a list of sources would do.</li>
 </ul>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;design-systems&quot; for the consistent mark; a new piece: a document with a small hexagon stamp and a pull out note.</p>
+</article>
 <article class="pattern" id="pattern-9-memory-and-context">
 <h3 class="pattern-title"><span class="pattern-num">3.9</span> Memory and context</h3>
 <p>Agents carry context: what they were told, what they read, what they remember from last time. People need to see and edit that context, or the agent&#x27;s behaviour feels arbitrary.</p>
@@ -498,6 +520,7 @@
 </ul>
 <p class="meta-line"><strong>Status:</strong> Proposal. Shape of AI lists Memory among its governor patterns (<a href="https://www.shapeof.ai/pattern-types/governors" rel="noopener noreferrer">Shape of AI, Governors</a>). I did not find a memory pattern in the large design systems I checked.</p>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;strategy&quot; (a pinboard) or a new piece: a card index with one card pulled forward.</p>
+</article>
 <article class="pattern" id="pattern-10-many-agents-handoffs-and-conflicts">
 <h3 class="pattern-title"><span class="pattern-num">3.10</span> Many agents: handoffs and conflicts</h3>
 <p>One agent is a tool. Several agents on the same workspace are a system, and systems need traffic rules.</p>
@@ -531,6 +554,7 @@
 </ul>
 <p class="meta-line"><strong>Status:</strong> Partly proposal. shadcn AI Elements includes a Subagent pattern and Trace covers subagents (<a href="https://ui.shadcn.com/docs/ai-elements" rel="noopener noreferrer">shadcn/ui, AI Elements</a>). Atlassian describes shared presence and identity for teams of people and agents, including multiplayer as one of four modes (<a href="https://atlassian.design/amp" rel="noopener noreferrer">Atlassian, AMP</a>). Primer&#x27;s accessibility principles cover working with many agents at once (<a href="https://primer.style/accessibility/foundations/copilot-principles/" rel="noopener noreferrer">Primer, Copilot principles</a>). I did not find a conflict resolution pattern in the systems I checked.</p>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;workshop&quot; (several hands on one bench); a new piece: two trays connected by a conveyor with a card mid transfer.</p>
+</article>
 <article class="pattern" id="pattern-11-your-design-system-read-by-agents">
 <h3 class="pattern-title"><span class="pattern-num">3.11</span> Your design system, read by agents</h3>
 <p>The other half of AX: designing with agents. Coding agents now build interfaces from your design system. If they cannot read it, they guess, and their guesses are trained on last year&#x27;s docs.</p>
@@ -560,6 +584,8 @@
 </ul>
 <p class="meta-line"><strong>Seen in:</strong> Carbon&#x27;s hosted MCP includes a code audit tool, alongside llms.txt (<a href="https://www.carbondesignsystem.com/getting-started/carbon-mcp/overview" rel="noopener noreferrer">Carbon MCP</a>, <a href="https://www.carbondesignsystem.com/llms.txt" rel="noopener noreferrer">Carbon llms.txt</a>). Primer&#x27;s MCP includes lint_css and component usage guidelines (<a href="https://primer.style/product/getting-started/foundations/mcp/" rel="noopener noreferrer">Primer MCP</a>). Atlassian offers llms.txt, a public MCP and a CLI (<a href="https://atlassian.design/get-started/with-ai" rel="noopener noreferrer">Atlassian, With AI</a>). shadcn offers MCP, llms.txt and Markdown pages (<a href="https://ui.shadcn.com/docs/mcp" rel="noopener noreferrer">shadcn/ui MCP</a>). Cloudscape offers llms.txt and every page as Markdown (<a href="https://cloudscape.design/get-started/for-developers/ai-tools-support/index.html.md" rel="noopener noreferrer">Cloudscape, AI tools support</a>). Figma Code Connect gives agents imports and snippets for connected components (<a href="https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/" rel="noopener noreferrer">Figma, Code Connect</a>).</p>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;design-systems&quot; (a library shelf) with a small agent reading from it.</p>
+</article>
+</section>
 <section class="chapter" id="state-vocabulary">
 <p class="chapter-label">4. State vocabulary and agent copy</p>
 <h2 id="state-vocabulary-heading">State vocabulary and agent copy</h2>
@@ -646,6 +672,7 @@
 <li>Only states where a person acts next should notify.</li>
 <li>Never show two states at once on one task. Pick the one that tells the person what to do.</li>
 </ul>
+</div>
 <div class="subsection" id="agent-copy">
 <h3>4.2 How to write agent copy</h3>
 <h4 class="guide-label">Voice: first person, plainly.</h4>
@@ -672,6 +699,8 @@
 <h4 class="guide-label">No fake feelings.</h4>
 <p>No &quot;I&#x27;d be happy to&quot;, no apologies three times over. One &quot;Sorry, that failed&quot; is fine when it is followed by the next move.</p>
 <p><strong>Words to retire:</strong> &quot;Processing&quot;, &quot;Magic&quot;, &quot;Something went wrong&quot;, &quot;Almost there&quot; (unless it is true and measurable).</p>
+</div>
+</section>
 <section class="chapter" id="checklist">
 <p class="chapter-label">5. Pre-ship checklist</p>
 <h2 id="checklist-heading">Pre-ship checklist</h2>
@@ -741,6 +770,7 @@
 <ul>
 <li><strong>Material 3:</strong> I found no agent guidance and no AI components (<a href="https://m3.material.io/" rel="noopener noreferrer">Material 3</a>).</li>
 </ul>
+</div>
 <div class="subsection" id="market-repeats">
 <h3>What repeats across systems</h3>
 <ul>
@@ -751,11 +781,13 @@
 <li>Marking AI and explaining it: Carbon, GitLab, Fluent.</li>
 <li>Docs in three layers for coding agents (read, ask, check): Carbon, Atlassian, Primer, shadcn.</li>
 </ul>
+</div>
 <div class="subsection" id="market-disagree">
 <h3>Where systems disagree</h3>
 <div class="guide-def-list">
 <div class="guide-def-item"><p class="guide-def-term">Is an agent a teammate?.</p><p class="guide-def-desc">Atlassian: &quot;Agents aren&#x27;t replacing people; they&#x27;re joining teams.&quot; (<a href="https://atlassian.design/amp" rel="noopener noreferrer">AMP</a>). Fluent: &quot;Avoid referring to agents as human-like or team members.&quot; (<a href="https://fluent2.microsoft.design/responsible-AI" rel="noopener noreferrer">Responsible AI</a>). PatternFly asks AI to be approachable but not human (<a href="https://www.patternfly.org/ai/guidelines/ai-design-principles/" rel="noopener noreferrer">PatternFly, AI principles</a>).</p></div>
 <div class="guide-def-item"><p class="guide-def-term">Is chat the home of the agent?.</p><p class="guide-def-desc">Atlassian designs agents for interaction outside the chat window too, in comments, mentions and tasks (<a href="https://atlassian.design/amp" rel="noopener noreferrer">AMP</a>). Microsoft&#x27;s guidance for MCP apps in Copilot says to extract capabilities rather than replicate whole interfaces (<a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps-ui-guidelines" rel="noopener noreferrer">Microsoft Learn</a>). Most AI component sets still start from chat.</p></div>
+</div>
 </div>
 <div class="subsection" id="market-gaps">
 <h3>Gaps I could not find covered</h3>
@@ -767,9 +799,12 @@
 <li>Public measurement of how well coding agents follow a design system.</li>
 </ul>
 <p>These gaps are where the Proposal patterns in this guide come from.</p>
+</div>
 <div class="subsection" id="market-list">
 <h3>Full list checked</h3>
 <p>Cloudscape (AWS), Atlassian Design System, GitLab Pajamas, GitHub Primer, shadcn/ui and AI Elements, Microsoft Fluent 2, IBM Carbon, Ant Design X, SAP Fiori and Joule, Salesforce SLDS 2, Red Hat PatternFly, Elastic EUI, Twilio Paste, Apple HIG, Shopify Polaris, Adobe React Spectrum, Google Material 3. Sources for each are linked in the research page and in the chapters above.</p>
+</div>
+</section>
 <section class="chapter" id="closing">
 <p class="chapter-label">Closing</p>
 <h2 id="closing-heading">Closing</h2>
@@ -819,22 +854,5 @@
 <li>Intuit Content Design, AI patterns: https://contentdesign.intuit.com/ai/ux-patterns/</li>
 <li>Figma, Code Connect: https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/</li>
 </ul>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
-</article>
+</div>
+</section>

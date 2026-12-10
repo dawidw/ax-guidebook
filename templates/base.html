@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ meta_description }}" />
+    {% if noindex %}<meta name="robots" content="noindex, follow" />{% else %}<meta name="robots" content="index, follow" />{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="{{ og_type }}" />
+    <meta property="og:title" content="{{ og_title }}" />
+    <meta property="og:description" content="{{ meta_description }}" />
+    <meta property="og:url" content="{{ canonical_url }}" />
+    <meta property="og:site_name" content="AX Guidebook" />
+    {% if og_image %}<meta property="og:image" content="{{ og_image }}" />
+    <meta property="og:image:alt" content="{{ og_title }}" />{% endif %}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@dawidwu" />
+    <meta name="twitter:title" content="{{ og_title }}" />
+    <meta name="twitter:description" content="{{ meta_description }}" />
+    {% if og_image %}<meta name="twitter:image" content="{{ og_image }}" />{% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ asset_prefix }}css/main.css" />
+    <link rel="stylesheet" href="{{ asset_prefix }}css/kettlewick.css" />
+    {% if hash_redirect_script %}{{ hash_redirect_script | safe }}{% endif %}
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("ax-guide-theme");
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body class="site-multipage">
+    <header class="site-nav" data-site-nav style="height: 56px">
+      <div class="site-nav-inner">
+        <a class="site-wordmark" href="{{ base_path }}"><b>AX Guidebook</b></a>
+        <nav class="site-nav-links" aria-label="Primary">
+          {% for item in nav_links %}
+          <a href="{{ base_path }}{{ item.slug }}/" {% if current_nav == item.slug %}aria-current="page"{% endif %}>{{ item.label }}</a>
+          {% endfor %}
+        </nav>
+        <div class="site-nav-actions">
+          <button type="button" class="btn-icon" id="theme-toggle" aria-pressed="false">Theme</button>
+          <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu</a>
+        </div>
+      </div>
+    </header>
+
+    {% block workflow_rail %}{% endblock %}
+
+    <main class="page-main" id="main">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer site-footer-multipage">
+      <p>Dawid Woźniak, Product Designer, AI design · <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a> · <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a></p>
+      <p><a href="{{ base_path }}full/">Read the whole guide on one page</a> · <a href="{{ base_path }}guide.md">Markdown version</a></p>
+      <button type="button" class="btn-icon" id="theme-toggle-footer" aria-pressed="false">Theme</button>
+    </footer>
+
+    <script type="module" src="{{ asset_prefix }}js/main.js"></script>
+    {% block page_scripts %}{% endblock %}
+  </body>
+</html>

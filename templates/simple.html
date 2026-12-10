@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="content-page reading-column">
+  <header class="content-page-header">
+    {% if breadcrumb %}<p class="breadcrumb">{{ breadcrumb | safe }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.illustrationId %}
+    <img src="{{ asset_prefix }}assets/illustrations-v2/{{ page.illustrationId }}.svg" alt="" class="page-cover-illus page-cover-illus-header" width="120" height="90" />
+    {% endif %}
+  </header>
+  {% if subnav %}
+  <nav class="page-subnav" aria-label="Page sections">
+    {% for link in subnav %}
+    <a href="#{{ link.id }}">{{ link.label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  <div class="data-ui-stage content-ui-stage" data-ui-stage>
+    {% for demo in page.demos %}
+    <div class="demo-stage" id="demo-{{ demo }}" data-demo="{{ demo }}"></div>
+    {% endfor %}
+  </div>
+  <div class="guide-body content-body">
+    {{ body_html | safe }}
+  </div>
+  <nav class="prev-next" aria-label="Guide pages">
+    {% if prev_page %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+      <span>Previous</span>
+      <strong>{{ prev_page.label }}</strong>
+    </a>
+    {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
+    {% if next_page %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+      <span>Next</span>
+      <strong>{{ next_page.label }}</strong>
+    </a>
+    {% endif %}
+  </nav>
+</article>
+{% endblock %}
+{% block page_scripts %}
+{% if page.demos %}
+<script type="module">
+  import { mountDemo } from "{{ asset_prefix }}js/demos/registry.js";
+  {% for demo in page.demos %}
+  mountDemo("{{ demo }}", document.querySelector('[data-demo="{{ demo }}"]'));
+  {% endfor %}
+</script>
+{% endif %}
+{% endblock %}

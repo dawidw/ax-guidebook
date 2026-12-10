@@ -1,0 +1,102 @@
+{
+  "landing": {
+    "title": "AX Guidebook: how to design agentic experience",
+    "description": "A practical guide to designing agentic experience: delegating, planning, waiting, approving, reviewing, undoing. Patterns, states, copy and a checklist."
+  },
+  "patterns": {
+    "delegating-a-task": {
+      "number": "3.1",
+      "title": "Delegating a task",
+      "oneLine": "Brief the agent: task, context, scope, and a receipt.",
+      "description": "Brief the agent with task, context, scope, and a receipt. Pattern 3.1 from the AX Guidebook."
+    },
+    "plan-and-scope": {
+      "number": "3.2",
+      "title": "Plan and scope",
+      "oneLine": "A plan you can correct in five seconds, with a cost cap.",
+      "description": "Editable plans and visible cost caps for agent work. Pattern 3.2 from the AX Guidebook."
+    },
+    "background-work-and-progress": {
+      "number": "3.3",
+      "title": "Background work and progress",
+      "oneLine": "A status, a trace and steering instead of a spinner.",
+      "description": "Status, trace, and steering while an agent works in the background. Pattern 3.3 from the AX Guidebook."
+    },
+    "approval-ladder": {
+      "number": "3.4",
+      "title": "Asking for approval",
+      "oneLine": "Match friction to risk, from silent reads to typed confirmation.",
+      "description": "Match approval friction to risk on the approval ladder. Pattern 3.4 from the AX Guidebook."
+    },
+    "review-queue": {
+      "number": "3.5",
+      "title": "Review queue",
+      "oneLine": "Review many results at once, uncertain ones first.",
+      "description": "Review queues for agent results, uncertain items first. Pattern 3.5 from the AX Guidebook."
+    },
+    "undo-and-revert-log": {
+      "number": "3.6",
+      "title": "Undo and revert log",
+      "oneLine": "A receipt for every change, honest about what cannot be undone.",
+      "description": "Revert logs that show every change and honest limits on undo. Pattern 3.6 from the AX Guidebook."
+    },
+    "errors-and-recovery": {
+      "number": "3.7",
+      "title": "Errors and recovery",
+      "oneLine": "Keep the work done, say what failed, offer the next move.",
+      "description": "Error recovery that keeps progress, names the failure, and suggests next steps. Pattern 3.7 from the AX Guidebook."
+    },
+    "identity-and-explainability": {
+      "number": "3.8",
+      "title": "Identity and explainability",
+      "oneLine": "Who acted, where, and why: marks, attribution, sources.",
+      "description": "Agent identity, attribution, and explainability in the product UI. Pattern 3.8 from the AX Guidebook."
+    },
+    "memory-and-context": {
+      "number": "3.9",
+      "title": "Memory and context",
+      "oneLine": "See, pause and forget what the agent remembers.",
+      "description": "Visible, controllable agent memory and context. Pattern 3.9 from the AX Guidebook."
+    },
+    "many-agents": {
+      "number": "3.10",
+      "title": "Many agents",
+      "oneLine": "Handoffs between agents, and conflicts a person can settle.",
+      "description": "Multi-agent handoffs and conflict resolution people can settle. Pattern 3.10 from the AX Guidebook."
+    },
+    "design-system-for-agents": {
+      "number": "3.11",
+      "title": "Design system for agents",
+      "oneLine": "Docs agents can read, query and check against.",
+      "description": "Design system docs agents can read, query, and check against. Pattern 3.11 from the AX Guidebook."
+    }
+  },
+  "principles": [
+  ],
+  "pages": {
+    "what-is-ax": {
+      "description": "What agentic experience is, how it differs from regular UX, and how to read this guide."
+    },
+    "principles": {
+      "description": "Eight principles for designing with and for agents: attribution, friction, supervision, undo, and more."
+    },
+    "patterns": {
+      "description": "Eleven patterns along one delegated task, from briefing through review, undo, and recovery."
+    },
+    "state-vocabulary": {
+      "description": "Eleven shared state names and how to write clear agent copy for your product."
+    },
+    "checklist": {
+      "description": "Thirty one yes or no questions to check agentic UX before you ship."
+    },
+    "market": {
+      "description": "How seventeen design systems handle agent patterns and docs for coding agents, as of Dec 2026."
+    },
+    "sources": {
+      "description": "Sources cited in the AX Guidebook, grouped as in the guide."
+    },
+    "full": {
+      "description": "The complete AX Guidebook on one page for printing and search."
+    }
+  }
+}

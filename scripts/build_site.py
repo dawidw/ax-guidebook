@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""Build multi-page static site from content/guide.md and templates/."""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDE = ROOT / "content" / "guide.md"
+OUT = ROOT / "_site"
+TEMPLATES = ROOT / "templates"
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_guide_html import convert, md_inline  # noqa: E402
+
+PATTERN_SLUGS = [
+    "delegating-a-task",
+    "plan-and-scope",
+    "background-work-and-progress",
+    "approval-ladder",
+    "review-queue",
+    "undo-and-revert-log",
+    "errors-and-recovery",
+    "identity-and-explainability",
+    "memory-and-context",
+    "many-agents",
+    "design-system-for-agents",
+]
+
+AX_CHANGES = [
+    ("Time stretches.", "A click used to produce a result in a moment."),
+    ("Authorship splits.", "Something changed in your document, your repo or your calendar."),
+    ("You supervise instead of steer.", "People do not operate an agent click by click."),
+    ("Errors get ambiguous.", "A button either works or it does not."),
+]
+
+ENTRY_CARDS = [
+    ("state-vocabulary", "State vocabulary and agent copy", "Eleven shared state names and how to write them."),
+    ("checklist", "Pre-ship checklist", "31 yes or no questions."),
+    ("market", "State of the market", "17 design systems checked as of 10 Dec 2026."),
+]
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def guide_sections(guide: str) -> dict[str, str]:
+    """Split guide.md into logical chunks for page rendering."""
+    if "## Appendix for the developer" in guide:
+        guide = guide.split("## Appendix for the developer")[0]
+    chunks: dict[str, str] = {}
+    # Landing closing from ## Closing
+    if "## Closing" in guide:
+        chunks["closing"] = guide.split("## Closing", 1)[1].strip()
+
+    # What is AX: how to read + section 1
+    parts: list[str] = []
+    if "## How to read this guide" in guide:
+        tail = guide.split("## How to read this guide", 1)[1]
+        end = tail.find("## 2. Principles")
+        block = "## How to read this guide" + (tail[:end] if end != -1 else tail)
+        parts.append(block.strip())
+    if "## 1. What AX is" in guide:
+        tail = guide.split("## 1. What AX is", 1)[1]
+        end = tail.find("## 2. Principles")
+        block = "## 1. What AX is" + (tail[:end] if end != -1 else tail)
+        parts.append(block.strip())
+    chunks["what-is-ax"] = "\n\n".join(parts)
+
+    for key, start, end_markers in [
+        ("principles", "## 2. Principles", ["## 3."]),
+        ("patterns", "## 3. Patterns along the flow", ["### 3.1"]),
+        ("state-vocabulary", "## 4.", ["## 5."]),
+        ("checklist", "## 5. Pre-ship checklist", ["## 6."]),
+        ("market", "## 6. State of the market", ["## Closing", "### Sources"]),
+        ("sources", "### Sources", ["## Closing"]),
+    ]:
+        if start not in guide:
+            continue
+        tail = guide.split(start, 1)[1]
+        end_idx = len(tail)
+        for em in end_markers:
+            if em in tail:
+                end_idx = min(end_idx, tail.index(em))
+        chunks[key] = (start + tail[:end_idx]).strip()
+
+    pat = re.compile(r"^### 3\.(\d+)\s+.+$", re.MULTILINE)
+    matches = list(pat.finditer(guide))
+    for j, m in enumerate(matches):
+        num = int(m.group(1))
+        if num < 1 or num > 11:
+            continue
+        slug = PATTERN_SLUGS[num - 1]
+        start = m.start()
+        end = matches[j + 1].start() if j + 1 < len(matches) else len(guide)
+        stop = guide.find("## 4.", start)
+        if stop != -1:
+            end = min(end, stop)
+        chunks[slug] = guide[start:end].strip()
+
+    return chunks
+
+
+def html_for_markdown(md: str) -> str:
+    wrapped = md
+    if not wrapped.lstrip().startswith("## How to read"):
+        wrapped = "## Section\n\n" + wrapped
+    return convert(wrapped)
+
+
+def first_sentence(text: str) -> str:
+    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if not text:
+        return ""
+    m = re.match(r"^(.+?[.!?])(\s|$)", text)
+    return m.group(1) if m else text[:120]
+
+
+def extract_pattern_fields(body_html: str) -> dict[str, str]:
+    fields = {"lead": "", "use_when": "", "anatomy_html": "", "states_html": "", "copy_html": "", "contrast_html": ""}
+    # lead: first paragraph after h3
+    m = re.search(r"<h3[^>]*>.*?</h3>\s*<p>(.+?)</p>", body_html, re.DOTALL)
+    if m:
+        fields["lead"] = m.group(1)
+    wm = re.search(
+        r'<h4 class="guide-label">When to use</h4>\s*<p>(.+?)</p>',
+        body_html,
+        re.DOTALL | re.I,
+    )
+    if wm:
+        fields["use_when"] = first_sentence(wm.group(1))
+    for label, key in [
+        ("Anatomy", "anatomy_html"),
+        ("States", "states_html"),
+        ("Example copy", "copy_html"),
+    ]:
+        block = re.search(
+            rf'<h4 class="guide-label">{label}[^<]*</h4>(.*?)(?=<h4 class="guide-label">|</article>|$)',
+            body_html,
+            re.DOTALL | re.I,
+        )
+        if block:
+            fields[key] = block.group(1).strip()
+    do_block = re.search(
+        r'<h4 class="guide-label">Do</h4>(.*?)(?:<h4 class="guide-label">Don\'t</h4>(.*?))?(?=<h4|$)',
+        body_html,
+        re.DOTALL | re.I,
+    )
+    if do_block:
+        fields["contrast_html"] = (do_block.group(1) or "") + (do_block.group(2) or "")
+    return fields
+
+
+def redirect_script(redirects: dict[str, str], base_path: str) -> str:
+    payload = json.dumps(redirects, separators=(",", ":"))
+    return f"""<script>
+(function () {{
+  var base = {json.dumps(base_path)};
+  var map = {payload};
+  var raw = location.hash.replace(/^#/, "");
+  if (!raw) return;
+  var target = map[raw];
+  if (target) location.replace(base + target.replace(/^\\//, ""));
+}})();
+</script>"""
+
+
+def spine_neighbors(spine: list[str], slug: str) -> tuple[dict | None, dict | None]:
+    pages_data = load_json(ROOT / "data" / "pages.json")["pages"]
+    try:
+        idx = spine.index(slug)
+    except ValueError:
+        return None, None
+    prev_p = None
+    next_p = None
+    if idx > 0:
+        ps = spine[idx - 1]
+        prev_p = {"href": pages_data[ps]["path"].lstrip("/"), "label": pages_data[ps]["title"]}
+    if idx < len(spine) - 1:
+        ns = spine[idx + 1]
+        next_p = {"href": pages_data[ns]["path"].lstrip("/"), "label": pages_data[ns]["title"]}
+    return prev_p, next_p
+
+
+def meta_for_page(page_id: str, cards: dict, pages: dict) -> tuple[str, str]:
+    if page_id == "landing":
+        return cards["landing"]["title"], cards["landing"]["description"]
+    if page_id in cards.get("patterns", {}):
+        c = cards["patterns"][page_id]
+        title = f'{c["number"]} {c["title"]} · AX Guidebook'
+        return title, c["description"]
+    p = pages["pages"].get(page_id, {})
+    title = f'{p.get("title", page_id)} · AX Guidebook'
+    desc = cards.get("pages", {}).get(page_id, {}).get("description", title)
+    return title, desc
+
+
+def write_page(env: Environment, rel_path: str, template: str, **ctx) -> None:
+    html = env.get_template(template).render(**ctx)
+    dest = OUT / rel_path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(html, encoding="utf-8")
+
+
+def copy_assets() -> None:
+    for name in ("css", "js", "assets"):
+        src = ROOT / name
+        dst = OUT / name
+        if dst.exists():
+            shutil.rmtree(dst)
+        if src.exists():
+            shutil.copytree(src, dst)
+
+
+def emit_llms_txt(base_url: str, base_path: str, cards: dict, pages: dict, spine: list[str]) -> None:
+    lines = [
+        "# AX Guidebook",
+        "",
+        "A practical guide to designing agentic experience for product designers.",
+        "",
+        "## Pages",
+        "",
+    ]
+    lines.append(f"- Home ({base_url}{base_path}): {cards['landing']['description']}")
+    for slug in spine:
+        if slug not in pages["pages"]:
+            continue
+        p = pages["pages"][slug]
+        desc = cards.get("pages", {}).get(slug, {}).get("description")
+        if slug in cards.get("patterns", {}):
+            desc = cards["patterns"][slug]["oneLine"]
+        path = (base_path + p["path"].lstrip("/")).rstrip("/") + "/index.md"
+        lines.append(f"- {p['title']} ({base_url}{path}): {desc}")
+    (OUT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def emit_sitemap(base_url: str, base_path: str, pages: dict) -> None:
+    urls = [base_url + base_path]
+    for pid, p in pages["pages"].items():
+        if pid in ("landing", "full"):
+            continue
+        urls.append(base_url + base_path.rstrip("/") + p["path"])
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        body.append("  <url>")
+        body.append(f"    <loc>{u}</loc>")
+        body.append(f"    <lastmod>{today}</lastmod>")
+        body.append("  </url>")
+    body.append("</urlset>")
+    (OUT / "sitemap.xml").write_text("\n".join(body) + "\n", encoding="utf-8")
+
+
+def emit_robots(base_url: str, base_path: str) -> None:
+    text = f"User-agent: *\nAllow: /\nSitemap: {base_url}{base_path}sitemap.xml\n"
+    (OUT / "robots.txt").write_text(text, encoding="utf-8")
+
+
+def main() -> None:
+    config = load_json(ROOT / "site.config.json")
+    pages_data = load_json(ROOT / "data" / "pages.json")
+    cards = load_json(ROOT / "data" / "cards.json")
+    redirects = load_json(ROOT / "data" / "redirects.json")
+
+    base_path = config["basePath"]
+    base_url = config["baseUrl"].rstrip("/") + base_path
+
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_guide_html.py")], check=True)
+    guide = GUIDE.read_text(encoding="utf-8")
+    sections = guide_sections(guide)
+    full_body = (ROOT / "guide-body.html").read_text(encoding="utf-8")
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    copy_assets()
+    shutil.copy2(GUIDE, OUT / "guide.md")
+
+    hash_script = redirect_script(redirects, base_path)
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATES)),
+        autoescape=select_autoescape(["html", "xml"]),
+    )
+
+    spine = pages_data["spine"]
+    nav_links = pages_data["nav"]
+
+    def base_ctx(page_id: str, depth: int = 0) -> dict:
+        page_title, meta_desc = meta_for_page(page_id, cards, pages_data)
+        page_meta = pages_data["pages"].get(page_id, {})
+        path = page_meta.get("path", "/")
+        canonical = base_url.rstrip("/") + path.lstrip("/")
+        if not canonical.endswith("/") and not path.endswith(".html"):
+            canonical += "/" if path != "/" else ""
+        asset_prefix = "../" * depth if depth else ""
+        return {
+            "base_path": base_path,
+            "asset_prefix": asset_prefix,
+            "base_url": base_url,
+            "page_title": page_title,
+            "meta_description": meta_desc,
+            "og_title": page_title.replace(" · AX Guidebook", ""),
+            "og_type": "website" if page_id == "landing" else "article",
+            "canonical_url": canonical,
+            "og_image": None,
+            "noindex": page_meta.get("noindex", False),
+            "nav_links": nav_links,
+            "current_nav": page_meta.get("navId"),
+            "hash_redirect_script": hash_script if page_id in ("landing",) else None,
+        }
+
+    # Landing
+    pattern_cards = []
+    for slug in PATTERN_SLUGS:
+        c = cards["patterns"][slug]
+        p = pages_data["pages"][slug]
+        pattern_cards.append(
+            {
+                "slug": slug,
+                "number": c["number"],
+                "title": c["title"],
+                "oneLine": c["oneLine"],
+                "illustrationId": p["illustrationId"],
+                "proposal": p.get("proposal", False),
+            }
+        )
+    principles = pages_data["pages"]["principles"]["principles"]
+    ctx = base_ctx("landing", 0)
+    ctx.update(
+        {
+            "pattern_cards": pattern_cards,
+            "principles": principles,
+            "ax_changes": AX_CHANGES,
+            "entry_cards": [{"slug": s, "title": t, "description": d} for s, t, d in ENTRY_CARDS],
+            "hash_redirect_script": hash_script,
+        }
+    )
+    write_page(env, "index.html", "landing.html", **ctx)
+
+    # Content pages
+    page_ids = [
+        "what-is-ax",
+        "principles",
+        "patterns",
+        "state-vocabulary",
+        "checklist",
+        "market",
+        "sources",
+        "full",
+    ] + PATTERN_SLUGS
+
+    for page_id in page_ids:
+        pinfo = pages_data["pages"][page_id]
+        tpl = pinfo["template"]
+        rel = pinfo["path"].lstrip("/")
+        if rel == "/":
+            continue
+        depth = rel.count("/")
+        ctx = base_ctx(page_id, depth)
+        ctx["page"] = pinfo
+        prev_p, next_p = spine_neighbors(spine, page_id)
+        ctx["prev_page"] = prev_p
+        ctx["next_page"] = next_p
+
+        md_chunk = sections.get(page_id, "")
+        if page_id == "full":
+            ctx["body_html"] = full_body
+        elif tpl == "pattern":
+            body = html_for_markdown(md_chunk) if md_chunk else ""
+            fields = extract_pattern_fields(body)
+            ctx.update(fields)
+            ctx["body_html"] = body
+            idx = PATTERN_SLUGS.index(page_id) + 1
+            ctx["pattern_index"] = idx
+            ctx["workflow_ticks"] = [
+                {
+                    "index": n + 1,
+                    "slug": PATTERN_SLUGS[n],
+                    "title": cards["patterns"][PATTERN_SLUGS[n]]["title"],
+                    "current": PATTERN_SLUGS[n] == page_id,
+                }
+                for n in range(11)
+            ]
+            rel_slugs = pinfo.get("related", [])
+            ctx["related_cards"] = [
+                {
+                    "slug": s,
+                    "number": cards["patterns"][s]["number"],
+                    "title": cards["patterns"][s]["title"],
+                }
+                for s in rel_slugs
+                if s in cards["patterns"]
+            ]
+        else:
+            ctx["body_html"] = html_for_markdown(md_chunk) if md_chunk else ""
+            ctx["subnav"] = None
+            if page_id == "state-vocabulary":
+                ctx["subnav"] = [{"id": "names", "label": "Names"}, {"id": "copy", "label": "Copy"}]
+
+        out_file = f"{rel}index.html" if not rel.endswith(".html") else rel
+        write_page(env, out_file, f"{tpl}.html", **ctx)
+
+        # Optional markdown export
+        md_out = OUT / rel / "index.md"
+        md_out.parent.mkdir(parents=True, exist_ok=True)
+        md_out.write_text(md_chunk or f"# {pinfo['title']}\n", encoding="utf-8")
+
+    # 404
+    ctx404 = base_ctx("landing", 0)
+    ctx404["hash_redirect_script"] = hash_script
+    write_page(env, "404.html", "404.html", **ctx404)
+
+    emit_llms_txt(config["baseUrl"].rstrip("/"), base_path, cards, pages_data, spine)
+    emit_sitemap(config["baseUrl"].rstrip("/"), base_path, pages_data)
+    emit_robots(config["baseUrl"].rstrip("/"), base_path)
+
+    print(f"Built site to {OUT}")
+
+
+if __name__ == "__main__":
+    main()

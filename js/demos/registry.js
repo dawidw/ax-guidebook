@@ -697,6 +697,13 @@ export const DEMOS = {
   d13: { mount: mountD13, pattern: "agent-copy", title: "Demo D13 · Agent copy", slug: "agent-copy" },
 };
 
+export function mountDemo(id, stageEl, options = {}) {
+  if (!stageEl) return null;
+  const meta = DEMOS[id];
+  if (!meta) return null;
+  return meta.mount(stageEl, { live: true, ...options });
+}
+
 export function mountAllDemos() {
   Object.entries(DEMOS).forEach(([id, meta]) => {
     const article = document.getElementById(meta.pattern);

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block workflow_rail %}
+<nav class="workflow-rail" aria-label="Pattern workflow" data-workflow-rail style="height: 36px">
+  <div class="workflow-rail-inner">
+    <ol class="workflow-ticks">
+      {% for tick in workflow_ticks %}
+      <li><a href="{{ base_path }}patterns/{{ tick.slug }}/" {% if tick.current %}aria-current="step"{% endif %} title="{{ tick.title }}"><span>{{ tick.index }}</span></a></li>
+      {% endfor %}
+    </ol>
+    <span class="workflow-label">{{ pattern_index }} of 11</span>
+  </div>
+</nav>
+{% endblock %}
+{% block content %}
+<article class="pattern-page">
+  <header class="pattern-page-header">
+    <p class="breadcrumb"><a href="{{ base_path }}patterns/">Patterns</a> / {{ page.number }}</p>
+    <div class="pattern-header-row">
+      <div class="pattern-header-copy">
+        <h1><span class="pattern-num">{{ page.number }}</span> {{ page.title }}</h1>
+        {% if page.proposal %}<span class="label proposal">Proposal</span>{% endif %}
+        {% if lead %}<p class="pattern-lead">{{ lead | safe }}</p>{% endif %}
+        {% if use_when %}<p class="pattern-use-when"><strong>Use when:</strong> {{ use_when | safe }}</p>{% endif %}
+      </div>
+      {% if page.illustrationId %}
+      <img src="{{ asset_prefix }}assets/illustrations-v2/{{ page.illustrationId }}.svg" alt="" class="pattern-cover-illus" width="120" height="90" />
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="stage-band" data-ui-stage>
+    {% if page.demos|length > 1 %}
+    <div class="demo-segmented" role="tablist" aria-label="Demo views">
+      {% for demo in page.demos %}
+      <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo | upper }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="stage-band-grid">
+      <div class="stage-demo-wrap">
+        {% for demo in page.demos %}
+        <div class="demo-stage" id="demo-{{ demo }}" data-demo="{{ demo }}" {% if not loop.first %}hidden{% endif %}></div>
+        {% endfor %}
+      </div>
+      <aside class="inspector-panel" data-inspector>
+        <div class="inspector-tabs" role="tablist" aria-label="Pattern inspector">
+          <button type="button" role="tab" id="tab-anatomy" aria-selected="true" aria-controls="panel-anatomy">Anatomy</button>
+          <button type="button" role="tab" id="tab-states" aria-controls="panel-states">States</button>
+          <button type="button" role="tab" id="tab-copy" aria-controls="panel-copy">Copy</button>
+          <button type="button" role="tab" id="tab-contrast" aria-controls="panel-contrast">Do and Don't</button>
+        </div>
+        <div id="panel-anatomy" role="tabpanel" aria-labelledby="tab-anatomy" class="inspector-panel-body" data-part-list>
+          {{ anatomy_html | safe }}
+        </div>
+        <div id="panel-states" role="tabpanel" aria-labelledby="tab-states" class="inspector-panel-body" hidden="until-found">
+          {{ states_html | safe }}
+        </div>
+        <div id="panel-copy" role="tabpanel" aria-labelledby="tab-copy" class="inspector-panel-body" hidden="until-found">
+          {{ copy_html | safe }}
+        </div>
+        <div id="panel-contrast" role="tabpanel" aria-labelledby="tab-contrast" class="inspector-panel-body" hidden="until-found">
+          {{ contrast_html | safe }}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pattern-more guide-main reading-column">
+    {{ body_html | safe }}
+  </section>
+
+  {% if related_cards %}
+  <section class="pattern-related">
+    <h2 class="visually-hidden">Related patterns</h2>
+    <ul class="related-chips">
+      {% for rel in related_cards %}
+      <li><a href="{{ base_path }}patterns/{{ rel.slug }}/">{{ rel.number }} {{ rel.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <nav class="prev-next" aria-label="Guide pages">
+    {% if prev_page %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+      <span>Previous</span>
+      <strong>{{ prev_page.label }}</strong>
+    </a>
+    {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
+    {% if next_page %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+      <span>Next</span>
+      <strong>{{ next_page.label }}</strong>
+    </a>
+    {% endif %}
+  </nav>
+</article>
+{% endblock %}
+{% block page_scripts %}
+<script type="module">
+  import { mountDemo } from "{{ asset_prefix }}js/demos/registry.js";
+  {% for demo in page.demos %}
+  mountDemo("{{ demo }}", document.querySelector('[data-demo="{{ demo }}"]'));
+  {% endfor %}
+</script>
+{% endblock %}
