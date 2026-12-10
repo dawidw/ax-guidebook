@@ -257,7 +257,6 @@ function initLandingHero() {
     pill,
     visualWrap,
     visualOuter: document.querySelector(".landing-hero-visual"),
-    illusChip: document.querySelector("[data-hero-illus-sync]"),
   });
 }
 

@@ -1,33 +1,28 @@
 /* Landing hero workbench motion (synced with status pill) */
 
+.hero-status-pill {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
 .hero-pill-inner {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0;
-  min-width: 18rem;
+  display: inline;
+  white-space: nowrap;
 }
 
-.hero-pill-label-stack,
-.hero-chip-stack {
-  position: relative;
-  display: inline-block;
-  min-width: 8.5rem;
-  height: 1.35em;
-  vertical-align: bottom;
+.hero-pill-label-stack {
+  display: inline-grid;
+  vertical-align: baseline;
 }
 
-.hero-pill-label,
-.hero-chip-label {
-  position: absolute;
-  left: 0;
-  top: 0;
+.hero-pill-label-stack > .hero-pill-label {
+  grid-area: 1 / 1;
   opacity: 0;
   transition: opacity 0.45s ease;
   white-space: nowrap;
 }
 
-.hero-pill-label.is-visible,
-.hero-chip-label.is-visible {
+.hero-pill-label.is-visible {
   opacity: 1;
 }
 
@@ -42,11 +37,6 @@
 
 .hero-status-pill.kw-person .hero-pill-label.is-visible {
   color: var(--person);
-}
-
-.site-multipage .hero-illus-status {
-  min-width: 7.5rem;
-  text-align: center;
 }
 
 .hero-workbench-svg {
@@ -178,15 +168,9 @@
   }
 }
 
-.site-multipage .landing-hero-visual[data-hero-sync="needs-input"] .hero-illus-status,
-.site-multipage .landing-hero-visual[data-hero-sync="ready-for-review"] .hero-illus-status {
-  color: var(--text);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-workbench-svg .hero-active-card,
-  .hero-pill-label,
-  .hero-chip-label {
+  .hero-pill-label {
     transition: none !important;
     animation: none !important;
   }
