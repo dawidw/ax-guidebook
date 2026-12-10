@@ -55,7 +55,9 @@ function wireInspectorBlock(block, metaByDemo, apis, disposers) {
   const panel = block.querySelector("[data-part-list], [data-state-panel], [data-copy-panel]");
   if (!panel || !meta) return;
 
-  const stageRoot = document.querySelector(`[data-narrative-demo="${demoId}"]`);
+  const stageRoot =
+    document.querySelector(`.pattern-narrative-demo--sticky[data-narrative-demo="${demoId}"]`) ||
+    document.querySelector(`[data-narrative-demo="${demoId}"]`);
   const stage = stageRoot?.querySelector(`[data-demo="${demoId}"]`);
   const api = apis[demoId];
 
@@ -105,7 +107,17 @@ export function initPatternNarrativePage(root = document) {
   const disposers = [];
   const apis = {};
 
+  const stickyHost = page.querySelector(".pattern-narrative-demo--sticky");
+  const stickyDemoId = stickyHost?.dataset.narrativeDemo;
+
   page.querySelectorAll("[data-narrative-demo]").forEach((host) => {
+    if (
+      stickyDemoId &&
+      host.dataset.narrativeDemo === stickyDemoId &&
+      !host.classList.contains("pattern-narrative-demo--sticky")
+    ) {
+      return;
+    }
     const td = wireNarrativeDemo(host, metaByDemo, apis);
     if (td) disposers.push(td);
   });

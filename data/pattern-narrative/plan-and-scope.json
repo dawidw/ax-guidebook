@@ -1,6 +1,9 @@
 {
   "slug": "plan-and-scope",
-  "demos": ["d2", "d2b"],
+  "demos": [
+    "d2",
+    "d2b"
+  ],
   "form": {
     "sticky": "demo",
     "sticky_demo": "d2",
@@ -29,7 +32,6 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 10:41",
-      "title": "Where we are in the story",
       "statement": "The Research agent answers with a plan before it touches CRM data.",
       "paragraphs": [
         "One minute after the handoff, Kettlewick opens a proposed plan for Prep Q1 renewals. Five numbered steps name what will be read, what will change in contact fields, and what will stay in draft until review.",
@@ -54,7 +56,7 @@
       "quote": "I'm assuming legacy plan accounts use the 2023 price until you say otherwise. Change this if they don't.",
       "paragraphs": [
         "Ana taps the assumption line and edits it. The touches list stays visible: CRM reads, contact field edits, drafts only, nothing sent yet.",
-        "**In the demo:** Goal restatement, steps, touches, assumptions, and Start / Edit plan / Cancel sit on one card. Approved plan becomes the backbone of the progress view later."
+        "Goal restatement, steps, touches, assumptions, and Start / Edit plan / Cancel sit on one card. Approved plan becomes the backbone of the progress view later."
       ]
     },
     {
@@ -92,12 +94,30 @@
       "title": "Cheat sheet",
       "use_when": "Multi step tasks, tasks that touch shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work.",
       "anatomy": [
-        { "part": "Goal restatement", "desc": "One sentence: what the agent understood." },
-        { "part": "Steps", "desc": "A short numbered list. Each step names its action and its target." },
-        { "part": "Touches list", "desc": "What will be read, what will be changed, what will be sent outside." },
-        { "part": "Assumptions", "desc": "The guesses the agent made, phrased so they can be corrected." },
-        { "part": "Plan actions", "desc": "\"Start\", \"Edit plan\", \"Cancel\"." },
-        { "part": "Estimate (optional)", "desc": "Time, cost or usage, only when the agent can actually estimate it." }
+        {
+          "part": "Goal restatement",
+          "desc": "One sentence: what the agent understood."
+        },
+        {
+          "part": "Steps",
+          "desc": "A short numbered list. Each step names its action and its target."
+        },
+        {
+          "part": "Touches list",
+          "desc": "What will be read, what will be changed, what will be sent outside."
+        },
+        {
+          "part": "Assumptions",
+          "desc": "The guesses the agent made, phrased so they can be corrected."
+        },
+        {
+          "part": "Plan actions",
+          "desc": "\"Start\", \"Edit plan\", \"Cancel\"."
+        },
+        {
+          "part": "Estimate (optional)",
+          "desc": "Time, cost or usage, only when the agent can actually estimate it."
+        }
       ],
       "states": "Proposed: waiting for the person. Edited: the person changed steps; the agent confirms the new version. Approved: work starts; the plan becomes the backbone of the progress view. Superseded: the agent changed course during the run; the old plan stays visible, struck through, with the reason.",
       "copy_examples": [

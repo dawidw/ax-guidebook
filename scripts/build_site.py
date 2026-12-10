@@ -771,6 +771,45 @@ def inject_pattern_narratives_into_full(full_html: str, env: Environment, base_p
     return full_html
 
 
+NARRATIVE_LEAK_PHRASES = (
+    "Where we are in the story",
+    "Don't column in the demo",
+    "The Don't column in the demo",
+    "**In the demo:",
+    "In the demo (",
+)
+
+
+def verify_pattern_narrative_pages(site_dir: Path) -> list[str]:
+    """Static QA on built pattern narrative HTML (no screenshots)."""
+    errors: list[str] = []
+    for slug in PATTERN_SLUGS:
+        page_path = site_dir / "patterns" / slug / "index.html"
+        if not page_path.is_file():
+            continue
+        html = page_path.read_text(encoding="utf-8")
+        if "pattern-narrative-page" not in html:
+            continue
+        demo_ids = re.findall(r'data-narrative-demo="([^"]+)"', html)
+        counts: dict[str, int] = {}
+        for did in demo_ids:
+            counts[did] = counts.get(did, 0) + 1
+        sticky_m = re.search(
+            r'class="pattern-narrative-demo pattern-narrative-demo--sticky"[^>]*data-narrative-demo="([^"]+)"',
+            html,
+        )
+        sticky_id = sticky_m.group(1) if sticky_m else None
+        for did, n in counts.items():
+            if n > 1:
+                errors.append(f"{slug}: demo {did} mounted {n} times")
+        if sticky_id and counts.get(sticky_id, 0) > 1:
+            errors.append(f"{slug}: sticky demo {sticky_id} also mounted in main column")
+        for phrase in NARRATIVE_LEAK_PHRASES:
+            if phrase in html:
+                errors.append(f"{slug}: authoring leak {phrase!r}")
+    return errors
+
+
 def inject_narratives_into_full(
     full_html: str, env: Environment, base_path: str, cards: dict, sections: dict
 ) -> str:
@@ -1557,6 +1596,12 @@ def main() -> None:
     emit_sitemap(config["baseUrl"].rstrip("/"), base_path, pages_data)
     emit_robots(config["baseUrl"].rstrip("/"), base_path)
     verify_html_asset_cache_bust(OUT)
+
+    narrative_qa = verify_pattern_narrative_pages(OUT)
+    if narrative_qa:
+        raise SystemExit(
+            "Pattern narrative QA failed:\n" + "\n".join(f"  - {e}" for e in narrative_qa)
+        )
 
     print(f"Built site to {OUT}")
 

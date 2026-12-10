@@ -21,7 +21,14 @@
 
   {% elif layout == 'quote' %}
     {% if sec.title %}<h2 class="editorial-heading">{{ sec.title }}</h2>{% endif %}
+    {% if sec.quote_style == 'lonely_status' %}
+    <figure class="editorial-lonely-status" aria-label="Unhelpful status example">
+      <span class="editorial-lonely-status-dot" aria-hidden="true"></span>
+      <span class="editorial-lonely-status-text">{{ sec.quote }}</span>
+    </figure>
+    {% elif sec.quote %}
     {{ editorial_quote(sec.quote) }}
+    {% endif %}
     <div class="editorial-prose-grid editorial-prose-grid--wide-main">
       {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
       {{ editorial_prose_gutter(sec.note, sec.cite) }}
@@ -62,15 +69,19 @@
 </section>
 {%- endmacro %}
 
-{% macro narrative_demo(sec, demo_labels) -%}
+{% macro narrative_demo(sec, demo_labels, sticky_host_demo=false, sticky_demo_id=none) -%}
 {% set split = sec.layout == 'split' %}
-{% if split and (sec.intro_paragraphs_html or sec.intro_statement) %}
-<div class="editorial-split editorial-split--demo-right pattern-narrative-demo-split">
+{% set hide_mount = sticky_host_demo and sticky_demo_id and sec.id == sticky_demo_id %}
+{% if hide_mount and not (split and (sec.intro_paragraphs_html or sec.intro_statement or sec.note)) %}
+{# Sticky column already hosts this demo; skip empty placeholder. #}
+{% elif split and (sec.intro_paragraphs_html or sec.intro_statement or sec.note) %}
+<div class="editorial-split editorial-split--demo-right pattern-narrative-demo-split{% if hide_mount %} pattern-narrative-demo-split--sticky-hosted{% endif %}">
   <div class="editorial-split-copy">
     {% if sec.intro_statement %}{{ editorial_statement(sec.intro_statement, 'solo') }}{% endif %}
     {% if sec.intro_paragraphs_html %}<div class="editorial-prose-main">{{ sec.intro_paragraphs_html | safe }}</div>{% endif %}
     {{ editorial_note(sec.note) }}
   </div>
+  {% if not hide_mount %}
   <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--split">
     <p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>
     <div class="pattern-narrative-demo" data-narrative-demo="{{ sec.id }}" data-narrative-slot="{{ sec.slot }}">
@@ -83,7 +94,9 @@
       </div>
     </div>
   </div>
+  {% endif %}
 </div>
+{% elif hide_mount %}
 {% else %}
 <div class="pattern-narrative-demo-wrap">
   <p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>

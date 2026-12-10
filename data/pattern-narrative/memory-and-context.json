@@ -1,6 +1,8 @@
 {
   "slug": "memory-and-context",
-  "demos": ["d9"],
+  "demos": [
+    "d9"
+  ],
   "form": {
     "sticky": "demo",
     "sticky_demo": "d9",
@@ -29,7 +31,6 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 14:25",
-      "title": "Where we are in the story",
       "statement": "The Cleanup agent saves \"invoices go to finance@ first\" to memory.",
       "paragraphs": [
         "While fixing billing contacts, the agent learns a standing rule Ana has stated before. Kettlewick shows the memory moment in the thread with Undo, not buried in settings.",
@@ -54,7 +55,7 @@
       "title": "How to solve it: visible context and removable memory",
       "paragraphs": [
         "The context panel lists attachments, findings and standing instructions in plain sentences. The memory list shows what persists across tasks, each with source and remove or pause for this run.",
-        "**In the demo:** Saving line with Undo, using line that cites the note, and exclude-for-task without forget."
+        "Saving line with Undo, using line that cites the note, and exclude-for-task without forget."
       ],
       "note": "Status: Proposal. Shape of AI lists Memory among governor patterns."
     },
@@ -70,10 +71,22 @@
       "title": "Cheat sheet",
       "use_when": "Any agent that remembers across sessions, or that uses context the person did not explicitly attach in this task.",
       "anatomy": [
-        { "part": "Context panel", "desc": "What the agent is using for this task: attached items, items it found, standing instructions." },
-        { "part": "Memory list", "desc": "What it remembers across tasks, in plain sentences, each removable." },
-        { "part": "Source of memory", "desc": "When and from where each memory came." },
-        { "part": "Memory moment", "desc": "A visible line when the agent saves something new." }
+        {
+          "part": "Context panel",
+          "desc": "What the agent is using for this task: attached items, items it found, standing instructions."
+        },
+        {
+          "part": "Memory list",
+          "desc": "What it remembers across tasks, in plain sentences, each removable."
+        },
+        {
+          "part": "Source of memory",
+          "desc": "When and from where each memory came."
+        },
+        {
+          "part": "Memory moment",
+          "desc": "A visible line when the agent saves something new."
+        }
       ],
       "states": "Active, Paused for this task, Forgotten.",
       "copy_examples": [

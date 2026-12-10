@@ -1,6 +1,8 @@
 {
   "slug": "review-queue",
-  "demos": ["d5"],
+  "demos": [
+    "d5"
+  ],
   "form": {
     "sticky": "demo",
     "sticky_demo": "d5",
@@ -30,7 +32,6 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 14:02",
-      "title": "Where we are in the story",
       "statement": "Eighteen drafted renewal emails are ready. Three need Ana's attention first.",
       "paragraphs": [
         "Outreach agent finished drafting from the account summaries. Sending each email in its own approval dialog would repeat the mistake from 3.4: Ana would click through without reading.",
@@ -55,7 +56,7 @@
       "quote": "Not sure: the customer mentions a refund over the limit.",
       "paragraphs": [
         "Ana works flagged items first, edits three drafts inline, skips one she wants to handle herself, and approves the rest after she has seen enough unflagged examples.",
-        "**In the demo:** Progress reads \"7 of 18 reviewed\". Batch approve for the remaining unflagged emails only appears after she has reviewed nine. The end summary states what sent, what stayed draft, and what she skipped."
+        "Progress reads \"7 of 18 reviewed\". Batch approve for the remaining unflagged emails only appears after she has reviewed nine. The end summary states what sent, what stayed draft, and what she skipped."
       ],
       "note": "Landing timeline: she edits 3, skips 1, sends 17."
     },
@@ -74,13 +75,34 @@
       "title": "Cheat sheet",
       "use_when": "Any run that produces several items for a person to accept: replies, edits, records, pull requests, posts.",
       "anatomy": [
-        { "part": "Summary header", "desc": "What came back: \"18 drafted replies. 3 flagged for your attention.\"" },
-        { "part": "Queue", "desc": "Items one at a time, with the item, its source and the agent's note." },
-        { "part": "Item actions", "desc": "Approve, Edit, Skip. Keyboard shortcuts for each." },
-        { "part": "Progress", "desc": "\"7 of 18 reviewed\"." },
-        { "part": "Flags", "desc": "Items the agent is unsure about, shown first, with the reason." },
-        { "part": "Batch actions", "desc": "\"Approve remaining 9 unflagged\", only after the person has seen some." },
-        { "part": "End summary", "desc": "What was approved, edited, skipped, and what happens next." }
+        {
+          "part": "Summary header",
+          "desc": "What came back: \"18 drafted replies. 3 flagged for your attention.\""
+        },
+        {
+          "part": "Queue",
+          "desc": "Items one at a time, with the item, its source and the agent's note."
+        },
+        {
+          "part": "Item actions",
+          "desc": "Approve, Edit, Skip. Keyboard shortcuts for each."
+        },
+        {
+          "part": "Progress",
+          "desc": "\"7 of 18 reviewed\"."
+        },
+        {
+          "part": "Flags",
+          "desc": "Items the agent is unsure about, shown first, with the reason."
+        },
+        {
+          "part": "Batch actions",
+          "desc": "\"Approve remaining 9 unflagged\", only after the person has seen some."
+        },
+        {
+          "part": "End summary",
+          "desc": "What was approved, edited, skipped, and what happens next."
+        }
       ],
       "states": "Waiting, Approved, Edited, Skipped, Flagged.",
       "copy_examples": [
