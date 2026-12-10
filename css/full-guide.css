@@ -1,4 +1,4 @@
-/* Single-page /full/ — same 1040 shell and 640 read column as V2 chapters */
+/* Single-page /full/ — 1040 shell, sticky TOC, pattern visuals */
 
 .site-full-guide .site-nav-inner {
   max-width: none;
@@ -10,16 +10,13 @@
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-}
-
-.site-full-guide .full-page-article .content-page-header,
-.site-full-guide .full-page-article .guide-body-full {
-  max-width: var(--read-col);
+  padding: 0 max(20px, calc((100% - var(--container)) / 2));
 }
 
 .site-full-guide .content-page-header {
+  max-width: var(--read-col);
   padding-top: 48px;
-  margin-bottom: 8px;
+  margin-bottom: 24px;
 }
 
 .site-full-guide .content-page-header h1 {
@@ -38,10 +35,72 @@
   color: var(--text-secondary);
 }
 
+.site-full-guide .full-guide-shell {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 899px) {
+  .site-full-guide .full-guide-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .site-full-guide .full-guide-toc {
+    position: relative;
+    top: 0;
+    max-height: none;
+  }
+}
+
+.site-full-guide .full-guide-toc {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 88px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.site-full-guide .full-guide-toc-label {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-full-guide .full-guide-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-full-guide .full-guide-toc-list a {
+  display: block;
+  padding: 6px 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.site-full-guide .full-guide-toc-list a[aria-current="true"] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.site-full-guide .full-guide-toc-list .full-toc-depth-1 a {
+  padding-left: 12px;
+  font-size: 12px;
+}
+
 .site-full-guide .guide-body-full {
   font-size: 17px;
   line-height: 1.55;
   color: var(--text);
+  min-width: 0;
 }
 
 .site-full-guide .guide-body-full .chapter-label {
@@ -57,6 +116,7 @@
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .site-full-guide .guide-body-full h3,
@@ -65,25 +125,175 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
+  color: var(--text);
 }
 
-.site-full-guide .guide-body-full ol,
-.site-full-guide .guide-body-full ul {
-  margin: 0 0 20px;
-  padding-left: 1.35em;
+.site-full-guide .guide-body-full .guide-label {
+  margin: 28px 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
-.site-full-guide .guide-body-full li {
-  margin: 0 0 8px;
+.site-full-guide .pattern-full-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 20px;
 }
 
 @media (max-width: 767px) {
-  .site-full-guide .content-page-header {
-    padding-top: 32px;
+  .site-full-guide .pattern-full-head {
+    grid-template-columns: 1fr;
   }
+}
 
-  .site-full-guide .content-page-header h1 {
-    font-size: 28px;
-    line-height: 1.16;
+.site-full-guide .pattern-opening {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.site-full-guide .pattern-full-cover .chapter-illus,
+.site-full-guide .pattern-full-cover svg {
+  display: block;
+  width: 100%;
+  max-width: min(360px, 42vw);
+  height: auto;
+  margin-left: auto;
+}
+
+.site-full-guide .inspector-contrast-block {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--surface);
+}
+
+.site-full-guide .inspector-contrast-heading {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.site-full-guide .inspector-contrast-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-full-guide .inspector-contrast-list li {
+  position: relative;
+  margin: 0 0 10px;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.site-full-guide .inspector-contrast-list li::before {
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-full-guide .inspector-contrast-list.is-do li::before {
+  content: "✓";
+  color: var(--text);
+}
+
+.site-full-guide .inspector-contrast-list.is-dont li::before {
+  content: "✕";
+  color: var(--person);
+}
+
+.site-full-guide .full-states-panel .state-switcher-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+}
+
+.site-full-guide .full-states-panel .state-switcher-btn {
+  min-height: 88px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.site-full-guide .guide-def-term {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.site-full-guide .guide-def-desc {
+  color: var(--text-secondary);
+}
+
+.site-full-guide .full-anatomy {
+  display: grid;
+  gap: 16px;
+  margin: 12px 0 20px;
+}
+
+@media (min-width: 900px) {
+  .site-full-guide .full-anatomy {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
   }
+}
+
+.site-full-guide .full-anatomy-stage {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.site-full-guide .full-states-panel .state-switcher-controls {
+  display: none;
+}
+
+.site-full-guide .full-contrast-panel .inspector-contrast-stack {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 520px) {
+  .site-full-guide .full-contrast-panel .inspector-contrast-stack {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.site-full-guide .full-question-stage {
+  margin: 16px 0 24px;
+}
+
+.site-full-guide .full-question-stage .kw-stage-wrap {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--surface);
+}
+
+.site-full-guide .guide-body-full > section.chapter {
+  margin-bottom: var(--section-gap);
+}
+
+.site-full-guide .guide-body-full article.pattern {
+  margin-bottom: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
 }

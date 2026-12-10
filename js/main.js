@@ -1,6 +1,7 @@
 import { SYSTEMS } from "./systems.js";
 import { HERO_ACTIVE, HERO_VARIANTS } from "./hero.js";
-import { mountAllDemos, mountDemo } from "./demos/registry.js";
+import { mountDemo } from "./demos/registry.js";
+import { initFullGuide, wrapPatternHeads } from "./pages/full-guide.js";
 import { initInspector } from "./components/inspector.js";
 import { mountIllustrations } from "./illustrations.js";
 import { startHeroScene } from "./components/hero-workbench.js";
@@ -330,8 +331,9 @@ async function bootFull() {
   bindFilters();
   initChecklist();
   markProposalPatterns();
+  wrapPatternHeads();
   await mountIllustrations();
-  if (document.querySelector("[data-demo]")) mountAllDemos();
+  initFullGuide();
 }
 
 async function boot() {
