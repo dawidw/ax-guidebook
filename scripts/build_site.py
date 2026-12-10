@@ -194,12 +194,38 @@ def first_sentence(text: str) -> str:
     return m.group(1) if m else text[:120]
 
 
+# Figma pattern 3.4 related row (principle + pattern, not pages.json spine)
+PATTERN_RELATED: dict[str, list[dict[str, str]]] = {
+    "approval-ladder": [
+        {"href": "principles/#match-friction-to-risk", "label": "2.3 Match friction to risk"},
+        {"href": "patterns/review-queue/", "label": "3.5 Review queue"},
+    ],
+}
+
+
+def pattern_related_cards(slug: str, pinfo: dict, cards: dict) -> list[dict[str, str]]:
+    if slug in PATTERN_RELATED:
+        return PATTERN_RELATED[slug]
+    out = []
+    for s in pinfo.get("related", []):
+        if s not in cards.get("patterns", {}):
+            continue
+        c = cards["patterns"][s]
+        out.append(
+            {
+                "href": f"patterns/{s}/",
+                "label": f'{c["number"]} {c["title"]}',
+            }
+        )
+    return out
+
+
 def extract_pattern_fields(body_html: str) -> dict[str, str]:
     fields = {"lead": "", "use_when": "", "anatomy_html": "", "states_html": "", "copy_html": "", "contrast_html": ""}
     # lead: first paragraph after h3
     m = re.search(r"<h3[^>]*>.*?</h3>\s*<p>(.+?)</p>", body_html, re.DOTALL)
     if m:
-        fields["lead"] = strip_tags(m.group(1))
+        fields["lead"] = first_sentence(strip_tags(m.group(1)))
     wm = re.search(
         r'<h4 class="guide-label">When to use</h4>\s*<p>(.+?)</p>',
         body_html,
@@ -243,18 +269,28 @@ def redirect_script(redirects: dict[str, str], base_path: str) -> str:
 </script>"""
 
 
-def neighbor_card(pages_map: dict, slug: str) -> dict:
+def neighbor_card(pages_map: dict, slug: str, cards: dict | None = None) -> dict:
     p = pages_map[slug]
     ill = p.get("illustrationId")
+    label = p["title"]
+    if slug == "landing":
+        label = "The AX Guidebook"
+    elif cards and slug in cards.get("patterns", {}):
+        c = cards["patterns"][slug]
+        label = f'{c["number"]} {c["title"]}'
+    elif p.get("number"):
+        label = f'{p["number"]} {p["title"]}'
     return {
         "href": p["path"].lstrip("/"),
-        "label": p["title"],
+        "label": label,
         "illustration": ill,
         "coverBase": cover_base(ill),
     }
 
 
-def spine_neighbors(spine: list[str], slug: str) -> tuple[dict | None, dict | None]:
+def spine_neighbors(
+    spine: list[str], slug: str, cards: dict | None = None
+) -> tuple[dict | None, dict | None]:
     pages_data = load_json(ROOT / "data" / "pages.json")["pages"]
     try:
         idx = spine.index(slug)
@@ -263,11 +299,11 @@ def spine_neighbors(spine: list[str], slug: str) -> tuple[dict | None, dict | No
     prev_p = None
     next_p = None
     if idx > 0:
-        prev_p = neighbor_card(pages_data, spine[idx - 1])
+        prev_p = neighbor_card(pages_data, spine[idx - 1], cards)
     elif slug == "what-is-ax":
-        prev_p = neighbor_card(pages_data, "landing")
+        prev_p = neighbor_card(pages_data, "landing", cards)
     if idx < len(spine) - 1:
-        next_p = neighbor_card(pages_data, spine[idx + 1])
+        next_p = neighbor_card(pages_data, spine[idx + 1], cards)
     return prev_p, next_p
 
 
@@ -450,7 +486,7 @@ def main() -> None:
         depth = rel.count("/")
         ctx = base_ctx(page_id, depth)
         ctx["page"] = pinfo
-        prev_p, next_p = spine_neighbors(spine, page_id)
+        prev_p, next_p = spine_neighbors(spine, page_id, cards)
         ctx["prev_page"] = prev_p
         ctx["next_page"] = next_p
 
@@ -482,16 +518,7 @@ def main() -> None:
                 }
                 for n in range(11)
             ]
-            rel_slugs = pinfo.get("related", [])
-            ctx["related_cards"] = [
-                {
-                    "slug": s,
-                    "number": cards["patterns"][s]["number"],
-                    "title": cards["patterns"][s]["title"],
-                }
-                for s in rel_slugs
-                if s in cards["patterns"]
-            ]
+            ctx["related_cards"] = pattern_related_cards(page_id, pinfo, cards)
             ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
         else:
             ctx["body_html"] = html_for_markdown(md_chunk) if md_chunk else ""

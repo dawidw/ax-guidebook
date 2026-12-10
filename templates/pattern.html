@@ -17,7 +17,7 @@
     <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}patterns/">Patterns</a> / {{ page.number }}</p>
     <div class="pattern-header-row">
       <div class="pattern-header-copy">
-        <h1>{{ page.title }}</h1>
+        <h1>{{ page.number }} {{ page.title }}</h1>
         {% if page.proposal %}<span class="label proposal">Proposal</span>{% endif %}
         {% if lead %}<p class="pattern-lead">{{ lead }}</p>{% endif %}
         {% if use_when %}<p class="pattern-use-when"><span class="use-when-label">Use when</span> <span class="use-when-body">{{ use_when | safe }}</span></p>{% endif %}
@@ -31,19 +31,22 @@
     </div>
   </header>
 
+  <div class="pattern-demo-switcher">
+    {% if page.demos|length > 1 %}
+    <div class="demo-segmented v2-segmented" role="tablist" aria-label="Demo views">
+      {% for demo in page.demos %}
+      <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo_labels.get(demo, demo) }}</button>
+      {% endfor %}
+    </div>
+    {% else %}
+    <span></span>
+    {% endif %}
+    <p class="demo-stage-caption" data-demo-caption aria-live="polite">{{ demo_captions.get(page.demos[0], page.demos[0]) }} · Kettlewick</p>
+  </div>
+
   <section class="stage-band" data-ui-stage>
     <div class="stage-band-grid">
       <div class="stage-col">
-        <div class="pattern-stage-toolbar">
-          {% if page.demos|length > 1 %}
-          <div class="demo-segmented v2-segmented" role="tablist" aria-label="Demo views">
-            {% for demo in page.demos %}
-            <button type="button" role="tab" data-demo-tab="{{ demo }}" {% if loop.first %}aria-selected="true"{% endif %}>{{ demo_labels.get(demo, demo) }}</button>
-            {% endfor %}
-          </div>
-          {% endif %}
-          <p class="demo-stage-caption" data-demo-caption aria-live="polite">{{ demo_captions.get(page.demos[0], page.demos[0]) }} · Kettlewick</p>
-        </div>
         <div class="stage-demo-wrap">
         {% for demo in page.demos %}
         <div class="stage-demo-host" data-stage-host {% if not loop.first %}hidden{% endif %}>
@@ -109,7 +112,7 @@
     <p class="related-label">Related</p>
     <ul class="related-chips">
       {% for rel in related_cards %}
-      <li><a href="{{ base_path }}patterns/{{ rel.slug }}/">{{ rel.number }} {{ rel.title }}</a></li>
+      <li><a href="{{ base_path }}{{ rel.href }}">{{ rel.label }}</a></li>
       {% endfor %}
     </ul>
   </section>
@@ -118,16 +121,20 @@
   <nav class="prev-next" aria-label="Guide pages">
     {% if prev_page %}
     <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+      <div class="prev-next-text">
+        <span>Previous</span>
+        <strong>{{ prev_page.label }}</strong>
+      </div>
       {% if prev_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ prev_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
-      <span>Previous</span>
-      <strong>{{ prev_page.label }}</strong>
     </a>
     {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
     {% if next_page %}
     <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+      <div class="prev-next-text">
+        <span>Next</span>
+        <strong>{{ next_page.label }}</strong>
+      </div>
       {% if next_page.coverBase %}<img src="{{ asset_prefix }}assets/covers-v2/{{ next_page.coverBase }}-dark.svg" alt="" class="ax-cover ax-cover--dark" width="80" height="64" />{% endif %}
-      <span>Next</span>
-      <strong>{{ next_page.label }}</strong>
     </a>
     {% endif %}
   </nav>

@@ -17,9 +17,11 @@ export function renderPartList(panel, parts) {
       (p, i) => `
     <button type="button" class="inspector-item" data-part-id="${p.id}" data-part-index="${i + 1}">
       <span class="pin-num" aria-hidden="true">${i + 1}</span>
-      <span class="inspector-term">${p.label}</span>
-      <span class="inspector-sentence">${firstSentence(p.hint)}</span>
-      ${p.hint && p.hint.length > firstSentence(p.hint).length ? '<span class="inspector-more">Read more</span>' : ""}
+      <span class="inspector-item-text">
+        <span class="inspector-term">${p.label}</span>
+        <span class="inspector-sentence">${firstSentence(p.hint)}</span>
+        ${p.hint && p.hint.length > firstSentence(p.hint).length ? '<span class="inspector-more">Read more</span>' : ""}
+      </span>
     </button>`
     )
     .join("");
