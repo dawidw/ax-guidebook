@@ -660,8 +660,9 @@
   color: var(--bg);
 }
 
-.workflow-ticks a.is-visited span {
-  outline: 2px solid var(--text-secondary);
+.workflow-ticks a.is-visited:not([aria-current="step"]) {
+  border-color: var(--text);
+  color: var(--text);
 }
 
 [data-part].is-dimmed {

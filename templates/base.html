@@ -24,10 +24,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ asset_prefix }}css/main.css" />
-    <link rel="stylesheet" href="{{ asset_prefix }}css/kettlewick.css" />
-    <link rel="stylesheet" href="{{ asset_prefix }}css/components.css" />
-    {% if page_id != 'full' %}<link rel="stylesheet" href="{{ asset_prefix }}css/figma-v2.css" />{% endif %}
+    <link rel="stylesheet" href="{{ asset_prefix }}css/main.css?v={{ asset_v }}" />
+    <link rel="stylesheet" href="{{ asset_prefix }}css/kettlewick.css?v={{ asset_v }}" />
+    <link rel="stylesheet" href="{{ asset_prefix }}css/components.css?v={{ asset_v }}" />
+    {% if page_id != 'full' %}<link rel="stylesheet" href="{{ asset_prefix }}css/figma-v2.css?v={{ asset_v }}" />{% endif %}
     {% if hash_redirect_script %}{{ hash_redirect_script | safe }}{% endif %}
     <script>if(location.hash&&/demo-d/.test(location.hash))document.documentElement.dataset.pendingDemoHash=location.hash;</script>
     <script>
@@ -89,7 +89,7 @@
       </div>
     </footer>
 
-    <script type="module" src="{{ asset_prefix }}js/main.js"></script>
+    <script type="module" src="{{ asset_prefix }}js/main.js?v={{ asset_v }}"></script>
     {% block page_scripts %}{% endblock %}
   </body>
 </html>

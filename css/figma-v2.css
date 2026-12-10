@@ -2157,3 +2157,235 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
 .link-muted {
   color: var(--text-secondary);
 }
+
+/* --- V2 template rebuild: static Kettlewick frames & page shells --- */
+.site-multipage .pattern-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.site-multipage .pattern-page-header .pattern-header-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 580px;
+}
+
+.site-multipage .pattern-demo-switcher-grid {
+  box-sizing: border-box;
+  max-width: var(--container);
+  margin: 40px auto 0;
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .site-multipage .pattern-demo-switcher-grid {
+    grid-template-columns: minmax(0, 640px) minmax(0, 360px);
+    gap: 40px;
+    align-items: center;
+  }
+
+  .site-multipage .pattern-demo-switcher-grid .switcher-col-cap {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .site-multipage .pattern-demo-switcher-grid .demo-stage-caption {
+    margin: 0;
+  }
+}
+
+.site-multipage .static-demo-frame {
+  width: 100%;
+  max-width: 640px;
+}
+
+.site-multipage .static-demo-frame-wide {
+  max-width: min(100%, 1040px);
+}
+
+.site-multipage .static-demo-window {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.site-multipage .static-demo-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-multipage .static-demo-dots {
+  width: 36px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--text-secondary) 0 8px,
+    transparent 8px 14px,
+    var(--text-secondary) 14px 22px,
+    transparent 22px 28px,
+    var(--text-secondary) 28px 36px
+  );
+  opacity: 0.35;
+}
+
+.site-multipage .static-demo-wordmark {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.site-multipage .static-demo-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  background: var(--bg);
+}
+
+.site-multipage .static-demo-frame-compact .static-demo-canvas {
+  min-height: 200px;
+}
+
+.site-multipage .static-demo-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-multipage .static-demo-placeholder {
+  margin: 0;
+  padding: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.site-multipage .patterns-index-page .patterns-index-header {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-top: 48px;
+}
+
+.site-multipage .patterns-index-grid {
+  max-width: var(--container);
+  margin: 40px auto 0;
+}
+
+.site-multipage .patterns-index-nav {
+  max-width: var(--container);
+  margin: 48px auto 0;
+}
+
+.site-multipage .principles-shell {
+  display: grid;
+  gap: 32px;
+  max-width: var(--container);
+  margin: 40px auto 0;
+}
+
+@media (min-width: 900px) {
+  .site-multipage .principles-shell {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.site-multipage .principles-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-multipage .principle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.site-multipage .principle-row.is-active {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.site-multipage .principle-compare-grid {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .site-multipage .principle-compare-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.site-multipage .principle-compare-label {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.site-multipage .pattern-more-column {
+  max-width: var(--container);
+  margin: 40px auto 0;
+}
+
+.site-multipage .pattern-more-column .pattern-more {
+  max-width: 640px;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.site-multipage .pattern-related .related-chips {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-multipage .workflow-ticks a:focus {
+  outline: none;
+}
+
+.site-multipage .workflow-ticks a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.site-multipage .state-vocab-tabs {
+  max-width: var(--read-col);
+  margin: 32px auto 0;
+}
+
+.site-multipage .state-vocab-panel {
+  max-width: var(--container);
+  margin: 32px auto 0;
+}
+
+.site-multipage .state-vocab-intro {
+  max-width: var(--read-col);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
