@@ -14,7 +14,13 @@
         <span class="pattern-num">{{ card.number }}</span>
         {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
       </span>
-      <span class="pattern-cover-frame">{{ ax_cover(card.coverBase, 'card', 'hover') }}</span>
+      <span class="pattern-cover-frame{% if card.deskPreviewSrc %} pattern-cover-frame--desk-photo{% endif %}">
+        {% if card.deskPreviewSrc %}
+        <img class="pattern-desk-preview-cover" src="{{ asset_prefix }}{{ card.deskPreviewSrc }}" alt="" loading="lazy" decoding="async" width="800" height="450">
+        {% else %}
+        {{ ax_cover(card.coverBase, 'card', 'hover') }}
+        {% endif %}
+      </span>
       <h2>{{ card.title }}</h2>
       <p>{{ card.oneLine }}</p>
     </a>
