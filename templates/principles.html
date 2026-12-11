@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_principle_callout.html" import principle_callout %}
 {% block content %}
 <article class="principles-page v2-page">
   <header class="content-page-header">
@@ -13,7 +14,7 @@
         <span class="pattern-num">{{ card.number }}</span>
       </span>
       {% if card.imageSrc %}
-      <span class="pattern-cover-frame principle-card-illus-frame">
+      <div class="principle-card-illus-frame">
         <img
           class="principle-card-illus"
           src="{{ asset_prefix }}{{ card.imageSrc }}"
@@ -23,7 +24,8 @@
           loading="lazy"
           decoding="async"
         />
-      </span>
+        {{ principle_callout(card.number) }}
+      </div>
       {% endif %}
       <h2>{{ card.title }}</h2>
       <p>{{ card.oneLine }}</p>
