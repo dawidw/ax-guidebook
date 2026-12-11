@@ -1170,6 +1170,28 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   margin: 0;
 }
 
+.site-multipage .pattern-cover-frame--desk-photo {
+  height: 160px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: #000;
+}
+
+.site-multipage .pattern-cover-frame--desk-photo .pattern-desk-preview-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+  margin: 0;
+  transition: transform 0.4s ease;
+}
+
+.site-multipage .landing-pattern-card:hover .pattern-desk-preview-cover,
+.site-multipage .landing-pattern-card:focus-within .pattern-desk-preview-cover {
+  transform: scale(1.05);
+}
+
 @media (max-width: 767px) {
   .site-multipage .pattern-cover-frame img {
     max-width: 100%;
