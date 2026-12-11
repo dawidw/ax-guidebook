@@ -12,6 +12,19 @@
       <span class="card-top">
         <span class="pattern-num">{{ card.number }}</span>
       </span>
+      {% if card.imageSrc %}
+      <span class="pattern-cover-frame principle-card-illus-frame">
+        <img
+          class="principle-card-illus"
+          src="{{ asset_prefix }}{{ card.imageSrc }}"
+          alt=""
+          width="400"
+          height="300"
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+      {% endif %}
       <h2>{{ card.title }}</h2>
       <p>{{ card.oneLine }}</p>
     </a>
