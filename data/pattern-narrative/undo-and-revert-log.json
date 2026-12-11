@@ -32,7 +32,7 @@
       "statement": "Tom changed a contact after the Cleanup merge. Ana opens the revert log.",
       "paragraphs": [
         "Friday morning, Ana is not redoing twenty-four accounts by hand. She is auditing what the Cleanup agent changed yesterday: 31 merges on contact records tied to Prep Q1 renewals.",
-        "Tom updated one contact overnight. Reverting blindly would delete his edit. The log shows Applied, Conflict and Can't revert on each line before she acts."
+        "Tom updated one contact overnight. Reverting blindly would delete his edit. The log shows Applied, Conflict, and Can't revert on each line before she acts."
       ]
     },
     {
@@ -53,7 +53,7 @@
       "title": "How to solve it: run, list, revert with receipts",
       "statement": "Cleanup agent \u00b7 Prep Q1 renewals \u00b7 started by Ana Kim",
       "paragraphs": [
-        "The run header names agent, task and who started it. Each change is one line with before and after on demand. Revert per change or revert run, with conflict checks first.",
+        "The run header names the agent, the task, and who started it. Each change is one line with before and after on demand. She can revert per change or revert the whole run, with conflict checks first.",
         "Ana reverts 30 of 31 merges and skips the conflict on Tom's contact. The log records her revert as its own action with her name."
       ]
     },
@@ -63,13 +63,13 @@
       "slot": "log",
       "intro_statement": "Conflict before overwrite.",
       "intro_paragraphs": [
-        "Irreversible sends stay marked Can't revert with the next step spelled out."
+        "Irreversible sends stay marked Can't revert, with the next step spelled out."
       ]
     },
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
-      "use_when": "Any agent that edits, creates or deletes things a person cares about.",
+      "use_when": "Any agent that edits, creates, or deletes things a person cares about.",
       "anatomy": [
         {
           "part": "Run header",

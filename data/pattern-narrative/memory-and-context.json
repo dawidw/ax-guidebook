@@ -42,7 +42,7 @@
       "title": "What can go wrong for her",
       "quote": "What I'm using for this task",
       "paragraphs": [
-        "If remembered invoices routing applies silently, Ana wonders why Outreach skipped billing. If context is only raw JSON, she cannot tell what the agent actually read.",
+        "If remembered invoice routing applies silently, Ana wonders why Outreach skipped billing. If context shows up only as raw JSON, she cannot tell what the agent actually read.",
         "Deleting a useful memory because one task needs an exception forces her to re-teach the agent next week."
       ]
     },
@@ -52,8 +52,8 @@
       "layout": "prose",
       "title": "How to solve it: visible context and removable memory",
       "paragraphs": [
-        "The context panel lists attachments, findings and standing instructions in plain sentences. The memory list shows what persists across tasks, each with source and remove or pause for this run.",
-        "Saving line with Undo, using line that cites the note, and exclude-for-task without forget."
+        "The context panel lists attachments, findings, and standing instructions in plain sentences. The memory list shows what persists across tasks, each with a source and a way to remove or pause it for this run.",
+        "When the agent saves something new, a visible line appears with Undo. When it uses a memory, the line cites the note. When one task needs an exception, she can exclude that memory for this task without forgetting it globally."
       ],
       "note": "Status: Proposal. Shape of AI lists Memory among governor patterns."
     },

@@ -21,7 +21,7 @@
     ]
   },
   "transition": {
-    "text": "Later, at 14:02, the Outreach agent comes back with 18 drafted renewal emails at once, and asking her to approve each one in its own dialog would be the stream of dialogs this page warns about. That is where the review queue comes in (3.5).",
+    "text": "Later, at 14:02, the Outreach agent comes back with 18 drafted renewal emails at once. Asking her to approve each one in its own dialog would repeat the stream of dialogs this page warns about. That is where the review queue comes in (3.5).",
     "next_href": "patterns/review-queue/",
     "next_label": "3.5 Handing off the result: the review queue"
   },
@@ -35,8 +35,8 @@
       "statement": "The Cleanup agent wants to merge duplicate contacts before Outreach sends anything.",
       "paragraphs": [
         "It is Thursday, 12:10. Ana handed \"Prep Q1 renewals\" to the agents this morning: check each account, fix contact data, draft renewal emails. Since then the Research agent has read the account history, and at 11:30 it handed its 22 account summaries to the Cleanup agent and the Outreach agent.",
-        "Now the Cleanup agent stops. It found 31 duplicate contacts and wants to merge them. Merging changes real records, so it asks Ana first. After the merge, the old records are left over, and deleting them permanently is a separate, bigger question.",
-        "So in one session Ana faces four kinds of action: reading emails, filling empty job titles, sending a renewal email, and deleting 31 old contact records. They do not all deserve the same question."
+        "Now the Cleanup agent stops. It found 31 duplicate contacts and wants to merge them. Merging changes real records, so it asks Ana first. After the merge, the old records are still there, and deleting them permanently is a separate, bigger question.",
+        "In one session Ana faces four kinds of action: reading emails, filling empty job titles, sending a renewal email, and deleting 31 old contact records. They do not all deserve the same question."
       ]
     },
     {
@@ -48,7 +48,7 @@
       "paragraphs": [
         "There are two ways this goes wrong, and they pull in opposite directions.",
         "If the agent asks the same way for everything, Ana gets a dialog for reading 6 emails and the same dialog for deleting 31 contacts. The small ones train her to click OK without reading, and sooner or later she clicks through the big one too.",
-        "If the agent does not ask enough, or asks with a summary instead of the real thing, she approves something she has not really seen. A sent renewal email can't be unsent. Later she may not even know she approved it, if the decision left no trace."
+        "If the agent does not ask enough, or asks with a summary instead of the real thing, she approves something she has not really seen. A sent renewal email cannot be unsent. Later she may not even know she approved it, if the decision left no trace."
       ]
     },
     {
@@ -58,12 +58,12 @@
       "title": "How to solve it: match the question to the risk",
       "statement": "**How bad if wrong?** How hard to undo?",
       "paragraphs": [
-        "The approval ladder gives each action the amount of friction it deserves. You pick the rung with those two questions."
+        "The approval ladder gives each action the amount of friction it deserves. You pick the rung with those two questions in mind."
       ],
       "bullets": [
         "**Rung 0, just do it.** Reads and drafts. They are logged in the trace, and nobody is interrupted.",
         "**Rung 1, scoped trust.** Routine tool calls. Ask once, and let the person choose how long the trust lasts: this time, this task, or always for this tool.",
-        "**Rung 2, explicit approval.** One consequential action. Show exactly what will happen, with Approve, Edit and Reject.",
+        "**Rung 2, explicit approval.** One consequential action. Show exactly what will happen, with Approve, Edit, and Reject.",
         "**Rung 3, deliberate confirmation.** Irreversible or high impact. Approval plus a second, deliberate step, like typing a name."
       ],
       "prose_after_bullets": [
@@ -83,7 +83,7 @@
       "layout": "prose",
       "tight": true,
       "paragraphs": [
-        "Under the row, the same demo shows the opposite: one \"Delete 31 contacts?\" dialog with OK / Cancel, used for every action. That is the \"same dialog for everything\" case from above."
+        "Under the row, the same demo shows the opposite: one \"Delete 31 contacts?\" dialog with OK / Cancel, used for every action. That is the same-dialog-for-everything case from above."
       ]
     },
     {
@@ -95,8 +95,8 @@
       "title": "Sometimes it is not permission, it is a question",
       "paragraphs": [
         "Earlier in the day, at 11:20, the Research agent had a different kind of stop. It did not need Ana's permission. It needed information: \"Which price applies to accounts on the legacy plan?\" The pricing sheet has two values, and 4 accounts are still on the 2023 plan.",
-        "The risk here is different. A modal that freezes the session with \"The agent needs more information.\" would stop work on every account, including the ones that don't depend on the answer.",
-        "A question card in the thread offers \"Old price\", \"New price\" and \"Ask me per account\", explains why it is asking, and says what it does meanwhile: \"I'll keep drafting the 18 emails that don't depend on this.\" The status line under the card keeps counting, so Ana can see the work did not stop. After she answers, the card collapses into a record line, \"You chose: Ask me per account\"."
+        "The risk here is different. A modal that freezes the session with \"The agent needs more information.\" would stop work on every account, including the ones that do not depend on the answer.",
+        "A question card in the thread offers \"Old price\", \"New price\", and \"Ask me per account\". It explains why it is asking, and says what it does meanwhile: \"I'll keep drafting the 18 emails that don't depend on this.\" The status line under the card keeps counting, so Ana can see the work did not stop. After she answers, the card collapses into a record line: \"You chose: Ask me per account\"."
       ],
       "note": "In-flow input is not rung 2. It keeps the batch moving."
     },
