@@ -8,7 +8,7 @@
       "title": "Step back from the story",
       "statement": "The home page follows Ana through one task. This page names what you were watching.",
       "paragraphs": [
-        "That is a working definition, not an industry standard. It is useful because it draws a line most interfaces still blur: the line between an assistant that answers and an agent that acts."
+        "That is a working definition, not an industry standard. It still helps because it draws a line most interfaces blur: between an assistant that answers and an agent that acts."
       ]
     },
     {
@@ -18,8 +18,8 @@
       "title": "Working definition",
       "statement": "An agent that **acts**, not only answers.",
       "paragraphs": [
-        "AX, agentic experience, is the experience of working with an AI that does things, not only says things. It plans, calls tools, works in the background, asks for permission and hands work back to a person.",
-        "The person is no longer the only actor on the screen. Someone sets a goal, checks a plan, approves what is risky, and reviews what comes back. The product has to support that supervisor, not only the driver."
+        "AX, agentic experience, is what it feels like to work with an AI that does things, not only says things. It plans, calls tools, works in the background, asks permission, and hands work back.",
+        "The person is not the only actor on the screen anymore. Someone sets a goal, checks a plan, approves what is risky, and reviews what comes back. The product has to support that supervisor, not only the driver."
       ]
     },
     {
@@ -33,7 +33,7 @@
       "title": "Who is the user now",
       "quote": "People do not operate an agent click by click.",
       "paragraphs": [
-        "At 10:40 on Thursday, Ana hands off Prep Q1 renewals. From that point the product has to make clear who is driving each minute."
+        "At 10:40 on Thursday, Ana hands off Prep Q1 renewals in Kettlewick. From there the product has to make clear who is driving each minute."
       ]
     },
     {
@@ -59,7 +59,7 @@
       "stat_label": "Not",
       "stat_value": "A chat window, alone",
       "paragraphs": [
-        "Chat is one surface an agent can use, and often a good one for starting work. But most of an agent's life happens elsewhere: in a status on a task, a comment on a pull request, a notification, a review screen, a log. If your AX design ends at the prompt box, you have designed the first ten seconds."
+        "Chat is one surface an agent can use, and often a good place to start. Most of an agent's life happens elsewhere: a task status, a pull request comment, a notification, a review screen, a log. If AX design stops at the prompt box, you have designed the first ten seconds."
       ]
     },
     {
@@ -92,7 +92,7 @@
       "layout": "prose",
       "tight": true,
       "paragraphs": [
-        "At 10:45, while Ana works in another tab, one status line has to stay honest. At 12:40, when billing sync fails, the failure has to say which step failed and what is kept. Friday at 09:00, take it back needs a list, not a guess."
+        "At 10:45, while Ana works in another tab, one status line has to stay honest. At 12:40, if billing sync fails, the message has to name the step and what was kept. On Friday at 09:00, taking it back needs a list, not a guess."
       ]
     },
     {
@@ -101,7 +101,7 @@
     }
   ],
   "transition": {
-    "text": "Eight rules turn that definition into product decisions. They are on the next page.",
+    "text": "Eight rules turn that definition into decisions you can argue about in a review. They are on the next page.",
     "next_href": "principles/",
     "next_label": "Principles"
   }

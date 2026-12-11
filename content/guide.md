@@ -1,6 +1,6 @@
 # The AX Guidebook
 
-How to design agentic experience: the part of the product where an AI agent plans, acts, waits for you and hands work back.
+This guide is about agentic experience, AX: the part of the product where an AI agent plans, acts, waits for you, and hands work back.
 
 By Dawid Woźniak, Product Designer, AI design. [dawidw.pl](https://dawidw.pl) · [@dawidwu on X](https://x.com/dawidwu)
 
@@ -32,9 +32,9 @@ Primary CTA: "Start with the principles". Secondary link: "Jump to the checklist
 
 ## How to read this guide
 
-The guide follows the order in which people actually work with an agent: you hand it a task, it proposes a plan, it works while you do something else, it stops to ask, it hands results back, and sometimes you need to undo what it did. Each pattern chapter has the same parts: when to use it, its anatomy, its states, example copy you can adapt, do and don't, and a note on the illustration.
+The guide follows the order people actually work in: hand off a task, read the plan, let it run while you do something else, answer when it stops, review what comes back, and sometimes undo what it did. Each pattern chapter uses the same shape: when to use it, anatomy, states, example copy, do and don't, and a note on the illustration.
 
-Two kinds of patterns live here. Most are already described by at least one public design system, and those come with links. A few are my own proposals for gaps I could not find covered. They are marked **Proposal** and should be read as starting points to test, not settled rules.
+Most patterns here already appear in at least one public design system, with links. A few are **Proposal** patterns for gaps I could not find covered. Treat those as starting points to test, not finished rules.
 
 ---
 
@@ -70,13 +70,13 @@ People do not need agents to feel magical. They need agents to be legible: what 
 
 ## 2. Principles
 
-Eight rules for designing with and for agents. Each one is short enough to fit in a post and specific enough to argue with.
+Eight rules for designing with and for agents. Each one is short enough to quote in a review and specific enough that a team can disagree with it on purpose.
 
 ### 2.1 Show who acted, every time
 
 **Rule:** Every change an agent makes carries its name, the person it acted for, and a way back to the session.
 
-**Why it matters:** Once agents and people edit the same objects, "who did this?" becomes the first question in every review, audit and bug report. If the answer is a service account or nothing at all, trust erodes quietly.
+**Why it matters:** Once agents and people edit the same objects, "who did this?" is the first question in every review, audit, and bug report. If the answer is a service account or silence, trust erodes quietly.
 
 **Example:** In a commit list, show "Docs agent, on behalf of Ana Kim · View session" instead of "bot updated README". GitLab's Agent presence pattern uses exactly this order: the agent first, then "on behalf of" or "triggered by", then a Session link ([GitLab Pajamas, Agent presence](https://design.gitlab.com/patterns/agent-presence)).
 
@@ -100,7 +100,7 @@ Eight rules for designing with and for agents. Each one is short enough to fit i
 
 **Rule:** Interrupt only when a person has to decide something. Everything else goes to a place they can check when they want.
 
-**Why it matters:** An agent that pings you after every step is a worse version of doing the work yourself. Atlassian names this directly in its guidelines as keeping the flow state ([Atlassian, AI Interaction Guidelines](https://atlassian.design/rovo-ui/ai-interaction-guidelines)). GitLab says to notify only when someone needs to act, and to update an existing comment instead of adding new ones ([GitLab Pajamas, Agents and Flows](https://design.gitlab.com/patterns/duo-agents-and-flows/)).
+**Why it matters:** An agent that pings you after every step is a worse version of doing the work yourself. Atlassian calls this keeping the flow state ([Atlassian, AI Interaction Guidelines](https://atlassian.design/rovo-ui/ai-interaction-guidelines)). GitLab says to notify only when someone must act, and to update one comment instead of adding a new one per step ([GitLab Pajamas, Agents and Flows](https://design.gitlab.com/patterns/duo-agents-and-flows/)).
 
 **Example:** A background run updates one status line on the task card while it works. The only notification is "Needs your input: 1 question about the refund policy".
 
@@ -140,7 +140,7 @@ Eight rules for designing with and for agents. Each one is short enough to fit i
 
 ## 3. Patterns along the flow
 
-The chapters follow a single task from start to finish:
+The chapters follow one task from start to finish. On the site, Ana Kim's Q1 renewal prep in Kettlewick is that thread; here the ideas are general, but the order is the same:
 
 1. Delegating a task
 2. Plan and scope (including cost and budget)
@@ -157,27 +157,31 @@ Then four chapters that run through the whole flow:
 10. Many agents: handoffs and conflicts
 11. Your design system, read by agents
 
-Each pattern notes where you can see it in public design systems. "Proposal" means I could not find it described in the systems I checked.
+Each pattern notes where you can see it in public design systems. **Proposal** means I could not find it described in the systems I checked.
 
 ### 3.1 Delegating a task
 
-The moment a person hands work to an agent. Most products treat this as "type a prompt". It is closer to briefing a colleague: what to do, with what, by when, and how far they may go.
+Thursday, 10:40. Ana Kim has twenty-four Q1 renewal accounts selected in Kettlewick at Fernlight Software. She could spend the day on each record by hand, or she can brief the Research agent: the goal, the account list and pricing sheet, and how far it may go in the CRM.
 
-**When to use:** Any time a person starts work the agent will do over more than one step, or out of sight. Not needed for a single answer the person reads right away.
+Most products treat this as "type a prompt". It works better as **briefing a colleague**: what you need, what to work from, and how far the other person may go. A lot of her week rides on this handoff. Every later chapter is another moment on the same task.
+
+If delegation is only an empty chat box, Ana will type "prep renewals" and hope the agent guesses the right accounts. Nothing may say what it is allowed to change, nothing confirms it took the task, and if she closes the tab there is no obvious place to come back. Worse, some products move her to another screen mid sentence, or let her switch agents without a clear break, and the context she thought she attached can stay behind until the wrong work returns.
+
+**When to use:** Any time someone starts work the agent will carry on over more than one step, or out of sight. Not for a single answer they read right away.
 
 **Anatomy**
 
 - **Task field.** Where the goal is written. Plain language, with room for examples.
-- **Context chips.** The files, records, pages or people the agent should use. Visible and removable, never implied.
+- **Context chips.** The files, records, pages or people the agent should use. Keep them visible and easy to remove, so nobody has to assume the agent already knows about them.
 - **Agent picker.** Which agent takes the task, shown with its identity mark. Only needed when there is more than one.
 - **Scope summary.** One line on what the agent will be allowed to touch. "Can edit: docs folder. Can't: merge, publish."
 - **Receipt.** Immediate confirmation that the task was received, with a link to where it now lives.
 
 **States**
 
-- Draft: task written, not yet sent.
-- Received: the agent has the task and is building a plan or starting.
-- Rejected: the agent cannot take this task, with the reason and what to change.
+- Draft: written but not sent yet.
+- Received: the agent has the task and is building a plan or already starting.
+- Rejected: the agent cannot take this task; it says why and what to change.
 
 **Example copy**
 
@@ -188,14 +192,14 @@ The moment a person hands work to an agent. Most products treat this as "type a 
 
 **Do**
 
-- Confirm receipt immediately, even if the work starts later. Primer's Delegate pattern starts with confirming the handoff ([Primer, Delegate](https://primer.style/product/scenario-patterns/delegate/)).
-- Show where the task lives after delegation, so the person can leave and come back.
-- Let people attach context explicitly instead of hoping the agent finds it.
+- Confirm receipt as soon as the task is sent, even if the work starts later. Primer's Delegate pattern begins by confirming the handoff ([Primer, Delegate](https://primer.style/product/scenario-patterns/delegate/)).
+- Show where the task went, so people can leave and still find it later.
+- Let people attach context themselves, instead of leaving them to hope the agent finds the right material.
 
 **Don't**
 
-- Move people into another surface without saying so. SAP's AI handoff guidance says the move from embedded AI to the Joule panel should share context and not pull people into Joule without warning ([SAP Fiori, AI handoff](https://www.sap.com/design-system/fiori-design-ios/v26-1/in-app-ai-design/ai-handoff)).
-- Allow switching agents mid conversation without a clear break. GitLab Duo Chat sets the agent at the start of a conversation ([GitLab Pajamas, Duo Chat](https://design.gitlab.com/patterns/duo-chat)).
+- Move people to another screen without telling them. SAP's AI handoff guidance says the move from embedded AI to the Joule panel should carry the context along and should not pull people into Joule without warning ([SAP Fiori, AI handoff](https://www.sap.com/design-system/fiori-design-ios/v26-1/in-app-ai-design/ai-handoff)).
+- Let people switch agents in the middle of a conversation without a clear break. GitLab Duo Chat sets the agent when the conversation starts ([GitLab Pajamas, Duo Chat](https://design.gitlab.com/patterns/duo-chat)).
 
 **Illustration:** "mentorship" (handing over a brief), or a new "delegation" piece: a task card sliding from a person's desk into an agent's tray.
 
@@ -205,9 +209,11 @@ The moment a person hands work to an agent. Most products treat this as "type a 
 
 ### 3.2 Plan and scope
 
-Before an agent acts, it says what it intends to do. A plan turns a vague request into something a person can correct in five seconds instead of five minutes later.
+A minute later the Research agent comes back with a plan. Ana gets a restated goal, a short list of steps, what will be read or changed, and at least one assumption she can fix now instead of after the wrong work is done.
 
-**When to use:** Multi step tasks, tasks that touch shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work.
+Before an agent acts, it should say what it intends to do. A good plan turns a vague request into something a person can correct in five seconds, not five minutes later.
+
+**When to use:** Multi step tasks, work that touches shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work.
 
 **Anatomy**
 
@@ -247,7 +253,7 @@ Before an agent acts, it says what it intends to do. A plan turns a vague reques
 
 #### Sub pattern: cost and budget (Proposal)
 
-Agents spend money, tokens, API quota or someone's attention. People should see the likely cost before it happens, and be able to cap it.
+Agents spend money, tokens, API quota, or someone's attention. People should see the likely bill before work starts, and be able to cap it.
 
 - **Anatomy:** estimate on the plan, budget field ("Stop at"), running meter during the run, final cost in the summary.
 - **States:** Within budget, Near limit, Paused at limit.
@@ -262,9 +268,11 @@ Agents spend money, tokens, API quota or someone's attention. People should see 
 
 ### 3.3 Background work and progress
 
-The agent is working. The person is not watching. This is where most of an agent's life happens and where most products give it a spinner.
+By 10:45 Ana is working in another tab. The renewal prep keeps running without her. This is where most of an agent's life happens, and where many products still offer only a spinner.
 
-**When to use:** Any task that runs longer than a person would stare at a screen, or runs while they do something else.
+The person is not watching. The interface still owes them one honest status line, a place to steer if they need to, and a link that brings them back from a notification or task list.
+
+**When to use:** Any task that runs longer than someone would stare at a screen, or runs while they do something else.
 
 **Anatomy**
 
@@ -301,7 +309,7 @@ The agent is working. The person is not watching. This is where most of an agent
 
 #### Sub pattern: agents outside the app window (Proposal)
 
-Agents keep working after the person closes the tab. The interface for them then lives in the operating system: menu bar, system notifications, a lock screen, a watch.
+Agents keep working after someone closes the tab. Then the interface lives in the operating system: menu bar, system notifications, lock screen, watch.
 
 - **Anatomy:** a quiet presence indicator (one mark for all agents), a single attention state that only lights up for an agent that needs the person, a summary on click, and a deep link back to the exact task.
 - **States:** All quiet, One needs you, Several need you.
@@ -316,7 +324,7 @@ Agents keep working after the person closes the tab. The interface for them then
 
 ### 3.4 Asking for approval: the approval ladder
 
-The agent wants to do something with consequences. This chapter is the heart of AX, because it is where autonomy and control meet.
+Around 12:10 the agent stops for something that matters. It might want to merge duplicate contacts, send mail, or change data that is hard to take back. This chapter is the heart of AX, because it is where autonomy and control meet.
 
 **When to use:** Before any action that changes something outside a draft: sending, publishing, paying, deleting, merging, changing permissions, contacting a person.
 
@@ -373,7 +381,7 @@ Cloudscape describes these levels of friction for agent actions, including trust
 
 ### 3.5 Handing off the result: the review queue
 
-The agent is done, or done with a batch. Now the person has to look at what came back. When the output is one thing, a single review screen works. When it is many things, you need a queue.
+The agent finishes, or finishes a batch. Now Ana has to look at what came back: drafted renewal emails, flagged exceptions, edits she did not watch happen. When the output is one thing, a single review screen is enough. When it is many things, she needs a queue.
 
 **When to use:** Any run that produces several items for a person to accept: replies, edits, records, pull requests, posts.
 
@@ -415,7 +423,7 @@ The agent is done, or done with a batch. Now the person has to look at what came
 
 ### 3.6 Undo and the revert log
 
-Delegation feels safe when you can take it back. The revert log is the receipt: what the agent changed, run by run, with a way to undo each change or the whole run.
+Delegation only feels safe when you can take it back. The revert log is the receipt: what the agent changed, run by run, with a way to undo each change or the whole run. On Friday morning Ana may need that list, not a guess.
 
 **When to use:** Any agent that edits, creates or deletes things a person cares about.
 
@@ -456,7 +464,9 @@ Delegation feels safe when you can take it back. The revert log is the receipt: 
 
 ### 3.7 Errors and recovery
 
-Agents fail in more interesting ways than buttons. They fail halfway, they succeed at the wrong thing, a tool times out, a permission is missing, the input was ambiguous. Good recovery design keeps the work done so far and gives the person a clear next move.
+Agents fail in more interesting ways than buttons. They fail halfway, succeed at the wrong thing, time out on a tool, hit a missing permission, or misread an ambiguous request. When billing sync fails at 12:40, Ana needs to know which step broke, what was kept, and what she can do next.
+
+Good recovery keeps completed work in place and offers a clear next move.
 
 **When to use:** Always. Design the failure states of every pattern above, not only the happy path.
 
@@ -497,7 +507,7 @@ Agents fail in more interesting ways than buttons. They fail halfway, they succe
 
 ### 3.8 Identity, presence and explainability
 
-These patterns run through every step of the flow: who is this agent, where is it working right now, and why did it do that.
+These patterns run through every step: who is this agent, where is it working right now, and why did it do that. At 14:20 a health summary might carry an AI marker; at other times it is the hexagon on an assignee or the line on a commit.
 
 #### Agent identity and presence
 
@@ -560,9 +570,9 @@ These patterns run through every step of the flow: who is this agent, where is i
 
 ### 3.9 Memory and context
 
-Agents carry context: what they were told, what they read, what they remember from last time. People need to see and edit that context, or the agent's behaviour feels arbitrary.
+Agents carry context: what they were told, what they read, what they remember from last time. If Ana cannot see or edit that, the agent's next move feels arbitrary.
 
-**When to use:** Any agent that remembers across sessions, or that uses context the person did not explicitly attach in this task.
+**When to use:** Any agent that remembers across sessions, or uses context the person did not attach in this task.
 
 **Anatomy**
 
@@ -598,7 +608,7 @@ Agents carry context: what they were told, what they read, what they remember fr
 
 ### 3.10 Many agents: handoffs and conflicts
 
-One agent is a tool. Several agents on the same workspace are a system, and systems need traffic rules.
+One agent is a tool. Several agents on the same workspace are a system, and systems need traffic rules: who holds an object, what happens when two agents want the same row, and how a handoff stays visible in the trace.
 
 **When to use:** When agents hand work to other agents, run as subagents of a main agent, or can touch the same object at the same time.
 
@@ -636,7 +646,7 @@ One agent is a tool. Several agents on the same workspace are a system, and syst
 
 ### 3.11 Your design system, read by agents
 
-The other half of AX: designing with agents. Coding agents now build interfaces from your design system. If they cannot read it, they guess, and their guesses are trained on last year's docs.
+The other half of AX is designing **with** agents. Coding agents now build interfaces from your design system. If they cannot read current guidance, they guess, and their guesses come from last year's training data.
 
 **When to use:** If your team, or anyone using your system, builds UI with coding agents.
 
@@ -827,9 +837,9 @@ Cloudscape (AWS), Atlassian Design System, GitLab Pajamas, GitHub Primer, shadcn
 
 ## Closing
 
-Agents are getting better at doing the work. The interface around them decides whether people let them.
+Agents are getting better at doing the work. Whether people actually let them do it still comes down to the interface around them.
 
-If this guide helped, or you think a pattern is wrong, tell me. I'm updating it as systems change.
+If this guide helped, or you think a pattern is wrong, tell me. I update it as public systems change.
 
 **Follow [@dawidwu on X](https://x.com/dawidwu)** for new patterns and updates. More of my work at **[dawidw.pl](https://dawidw.pl)**.
 
