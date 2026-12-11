@@ -34,16 +34,6 @@ def cover_base(illustration_id: str | None) -> str | None:
     return ILLUSTRATION_TO_COVER.get(illustration_id, f"cover-{illustration_id}")
 
 
-# Temporary preview: isometric desk photos on index cards and 3.1 detail hero.
-PATTERN_DESK_PREVIEW: dict[str, str] = {
-    "delegating-a-task": "img/patterns/pattern-3-1.jpg",
-    "plan-and-scope": "img/patterns/pattern-3-2.jpg",
-}
-
-
-def pattern_desk_preview_src(slug: str) -> str | None:
-    return PATTERN_DESK_PREVIEW.get(slug)
-
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
@@ -74,6 +64,19 @@ PATTERN_SLUGS = [
     "many-agents",
     "design-system-for-agents",
 ]
+
+
+def pattern_desk_preview_src(slug: str) -> str | None:
+    """Isometric desk illustration for pattern index cards and narrative heroes."""
+    try:
+        idx = PATTERN_SLUGS.index(slug) + 1
+    except ValueError:
+        return None
+    rel = f"img/patterns/pattern-3-{idx}.jpg"
+    if (ROOT / rel).is_file():
+        return rel
+    return None
+
 
 AX_CHANGES = [
     (
@@ -853,7 +856,7 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
     ]
     ctx["related_cards"] = pattern_related_cards(page_id, pinfo, cards)
     ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
-    ctx["desk_preview_hero_src"] = pattern_desk_preview_src(page_id) if page_id == "delegating-a-task" else None
+    ctx["desk_preview_hero_src"] = pattern_desk_preview_src(page_id)
     return "pattern-narrative"
 
 
