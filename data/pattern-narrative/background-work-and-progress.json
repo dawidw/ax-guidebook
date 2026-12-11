@@ -36,7 +36,7 @@
       "statement": "Ana approved the plan and opened another tab. Prep Q1 renewals keeps running without her.",
       "paragraphs": [
         "The Research agent is on step two of five, reading account history for twenty-four renewals. Kettlewick shows one status line in Tasks, a trace she can expand, and a link that brings her back to this exact session from a notification later.",
-        "This is where most of an agent's life happens, and where most products only offer a spinner."
+        "This is where most of an agent's life happens, and where many products still only offer a spinner."
       ]
     },
     {
@@ -46,7 +46,7 @@
       "title": "What can go wrong for her",
       "quote": "Processing...",
       "paragraphs": [
-        "A spinner tells Ana that something is happening, not what. When she returns after twenty minutes she cannot tell whether the agent is on account three or stuck on billing.",
+        "A spinner tells Ana that something is happening, but not what. When she returns after twenty minutes she cannot tell whether the agent is on account three or stuck on billing.",
         "If Stop wipes the trace, she loses the work she already paid for in lookups. If every tool call posts a new chat message, the session becomes unreadable noise."
       ],
       "quote_style": "lonely_status"
@@ -58,10 +58,10 @@
       "title": "How to solve it: one status, one place",
       "statement": "**Reading the support macros** (3 of 9)",
       "paragraphs": [
-        "The status line names the object and the count. The state badge uses the shared vocabulary from chapter 4. The trace collapses reasoning, tools and sources into one shape.",
-        "Kettlewick shows the task beside the pipeline with a Working badge, a live status sentence, and a trace of steps already done."
+        "The status line names the object and the count. The state badge uses the shared vocabulary from chapter 4. The trace collapses reasoning, tools, and sources into one shape.",
+        "In Tasks, Kettlewick shows Prep Q1 renewals beside the pipeline with a Working badge, a live status sentence, and a trace of steps already done."
       ],
-      "note": "Pause, Add instruction and Stop stay on the same panel. Stop asks before it throws away completed steps."
+      "note": "Pause, Add instruction, and Stop stay on the same panel. Stop asks before it throws away completed steps."
     },
     {
       "type": "demo",
@@ -79,7 +79,7 @@
       "statement": "Ana adds an instruction without restarting the task.",
       "paragraphs": [
         "Legal flags three accounts under hold. She types \"skip accounts under legal hold\" while the Research agent is still working. Kettlewick confirms where the instruction applies: from step six onward, noted in the trace.",
-        "Paused after step five, nothing changed after the pause. Added instruction collapses into a trace line Ana can audit later."
+        "The run pauses after step five, and nothing changes after the pause. The added instruction collapses into a trace line Ana can audit later."
       ]
     },
     {
@@ -98,7 +98,7 @@
       "stat_caption": "agent needs you, not three",
       "paragraphs": [
         "Agents can keep working outside the app window. The OS surface should stay quiet until one agent truly needs a person, then deep-link back to the exact task.",
-        "At 11:20 only Research agent needs Ana for the legacy pricing question. The menu bar shows that one attention state while Cleanup and Outreach keep working unseen."
+        "At 11:20 only the Research agent needs Ana for the legacy pricing question. The menu bar shows that one attention state while Cleanup and Outreach keep working unseen."
       ],
       "cite": "Sub pattern: agents outside the app window (Proposal)."
     },
@@ -122,7 +122,7 @@
         },
         {
           "part": "Trace",
-          "desc": "The steps so far, collapsed. Reasoning, tool calls and sources share one shape."
+          "desc": "The steps so far, collapsed. Reasoning, tool calls, and sources share one shape."
         },
         {
           "part": "Steering controls",

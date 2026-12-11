@@ -53,8 +53,8 @@
       "layout": "prose",
       "title": "How to solve it: name the failure, keep the work, offer the path",
       "paragraphs": [
-        "Tool failure names which service and whether the agent retried. Missing access names the permission and who can grant it. Partial completion lists what succeeded and what is left. Wrong result invites correction or full revert.",
-        "\"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\" Completed steps stay in the trace. Manual finish stays available as the escape hatch."
+        "When a tool fails, name which service broke and whether the agent retried. When access is missing, name the permission and who can grant it. When the run only partly finished, list what succeeded and what is left. When the result is wrong, invite correction or a full revert.",
+        "Ana might see: \"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\" Completed steps stay in the trace. Manual finish stays available as the escape hatch."
       ],
       "cite": "Design the failure states of every pattern above, not only the happy path."
     },

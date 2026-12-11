@@ -361,34 +361,34 @@ def principle_image_src(number: str) -> str:
 
 LANDING_PRINCIPLE_COPY = {
     "show-who-acted": {
-        "rule": "Every change an agent makes carries its name, the person it acted for, and a way back to the session.",
+        "rule": "When an agent changes something, say who it was, who it acted for, and link back to the session.",
         "moment": "Thu 14:20, the AI marker on the health summary.",
     },
     "agents-never-pass-as-people": {
-        "rule": "Give agents a visual identity that cannot be confused with a person's.",
+        "rule": "Give agents a mark people cannot mistake for a person's avatar.",
     },
     "match-friction-to-risk": {
-        "rule": "The harder an action is to undo, the more deliberately the agent should ask.",
+        "rule": "If an action is hard to undo, make the agent ask more deliberately, not less.",
         "moment": "Thu 12:10, the approval ladder.",
     },
     "never-make-people-babysit": {
-        "rule": "Interrupt only when a person has to decide something. Everything else goes to a place they can check when they want.",
-        "moment": "Thu 10:45, background work; 11:20, one notification when the agent needs her.",
+        "rule": "Only interrupt when someone must decide. Put everything else where they can check when they want.",
+        "moment": "Thu 10:45, one status line while Ana works elsewhere; 11:20, a single ping when the agent needs her.",
     },
     "show-the-work": {
-        "rule": "Every agent run leaves a readable trail: a one line summary first, the steps on demand, raw detail behind that.",
+        "rule": "Leave a trail people can skim: one line up front, steps on tap, raw detail behind that.",
     },
     "delegation-is-not-the-end-of-control": {
-        "rule": "After handing over a task, people can still pause, redirect, edit or cancel it, without starting over.",
-        "moment": "Thu 11:05, Ana adds an instruction.",
+        "rule": "After someone delegates, they can still pause, steer, or stop without throwing the task away.",
+        "moment": "Thu 11:05, Ana adds an instruction mid run.",
     },
     "every-action-has-a-way-back": {
-        "rule": "Pair every agent change with a revert, and say plainly when something cannot be reverted, before it happens.",
+        "rule": "Offer a revert for each change, and say upfront when there is no undo.",
         "moment": 'Fri 09:00, the revert log, 17 sent emails marked "can\'t revert".',
     },
     "one-name-per-state": {
-        "rule": "Define your agent states once and use the same words on every surface: the task card, the notification, the log, the API.",
-        "moment": "Any time: the sessions panel and every notification use the same 11 state names.",
+        "rule": "Pick one word per state and use it on the card, the notification, the log, and the API.",
+        "moment": "Any time: Kettlewick's sessions panel and every notification share the same 11 state names.",
     },
 }
 

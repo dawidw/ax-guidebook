@@ -1,8 +1,8 @@
 <section class="chapter" id="how-to-read">
 <p class="chapter-label">How to read this guide</p>
 <h2 id="how-to-read-heading">How to read this guide</h2>
-<p>The guide follows the order in which people actually work with an agent: you hand it a task, it proposes a plan, it works while you do something else, it stops to ask, it hands results back, and sometimes you need to undo what it did. Each pattern chapter has the same parts: when to use it, its anatomy, its states, example copy you can adapt, do and don&#x27;t, and a note on the illustration.</p>
-<p>Two kinds of patterns live here. Most are already described by at least one public design system, and those come with links. A few are my own proposals for gaps I could not find covered. They are marked <strong>Proposal</strong> and should be read as starting points to test, not settled rules.</p>
+<p>The guide follows the order people actually work in: hand off a task, read the plan, let it run while you do something else, answer when it stops, review what comes back, and sometimes undo what it did. Each pattern chapter uses the same shape: when to use it, anatomy, states, example copy, do and don&#x27;t, and a note on the illustration.</p>
+<p>Most patterns here already appear in at least one public design system, with links. A few are <strong>Proposal</strong> patterns for gaps I could not find covered. Treat those as starting points to test, not finished rules.</p>
 </section>
 <section class="chapter" id="what-ax">
 <p class="chapter-label">1. What AX is</p>
@@ -30,13 +30,13 @@
 <section class="chapter" id="principles">
 <p class="chapter-label">2. Principles</p>
 <h2 id="principles-heading">Principles</h2>
-<p>Eight rules for designing with and for agents. Each one is short enough to fit in a post and specific enough to argue with.</p>
+<p>Eight rules for designing with and for agents. Each one is short enough to quote in a review and specific enough that a team can disagree with it on purpose.</p>
 <article class="principle" id="principle-show-who-acted,-every-time">
 <h3>2.1 Show who acted, every time</h3>
 <h4 class="guide-label">Rule</h4>
 <p>Every change an agent makes carries its name, the person it acted for, and a way back to the session.</p>
 <h4 class="guide-label">Why it matters</h4>
-<p>Once agents and people edit the same objects, &quot;who did this?&quot; becomes the first question in every review, audit and bug report. If the answer is a service account or nothing at all, trust erodes quietly.</p>
+<p>Once agents and people edit the same objects, &quot;who did this?&quot; is the first question in every review, audit, and bug report. If the answer is a service account or silence, trust erodes quietly.</p>
 <h4 class="guide-label">Example</h4>
 <p>In a commit list, show &quot;Docs agent, on behalf of Ana Kim · View session&quot; instead of &quot;bot updated README&quot;. GitLab&#x27;s Agent presence pattern uses exactly this order: the agent first, then &quot;on behalf of&quot; or &quot;triggered by&quot;, then a Session link (<a href="https://design.gitlab.com/patterns/agent-presence" rel="noopener noreferrer">GitLab Pajamas, Agent presence</a>).</p>
 </article>
@@ -63,7 +63,7 @@
 <h4 class="guide-label">Rule</h4>
 <p>Interrupt only when a person has to decide something. Everything else goes to a place they can check when they want.</p>
 <h4 class="guide-label">Why it matters</h4>
-<p>An agent that pings you after every step is a worse version of doing the work yourself. Atlassian names this directly in its guidelines as keeping the flow state (<a href="https://atlassian.design/rovo-ui/ai-interaction-guidelines" rel="noopener noreferrer">Atlassian, AI Interaction Guidelines</a>). GitLab says to notify only when someone needs to act, and to update an existing comment instead of adding new ones (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas, Agents and Flows</a>).</p>
+<p>An agent that pings you after every step is a worse version of doing the work yourself. Atlassian calls this keeping the flow state (<a href="https://atlassian.design/rovo-ui/ai-interaction-guidelines" rel="noopener noreferrer">Atlassian, AI Interaction Guidelines</a>). GitLab says to notify only when someone must act, and to update one comment instead of adding a new one per step (<a href="https://design.gitlab.com/patterns/duo-agents-and-flows/" rel="noopener noreferrer">GitLab Pajamas, Agents and Flows</a>).</p>
 <h4 class="guide-label">Example</h4>
 <p>A background run updates one status line on the task card while it works. The only notification is &quot;Needs your input: 1 question about the refund policy&quot;.</p>
 </article>
@@ -107,7 +107,7 @@
 <section class="chapter" id="patterns-intro">
 <p class="chapter-label">3. Patterns along the flow</p>
 <h2 id="patterns-intro-heading">Patterns along the flow</h2>
-<p>The chapters follow a single task from start to finish:</p>
+<p>The chapters follow one task from start to finish. On the site, Ana Kim&#x27;s Q1 renewal prep in Kettlewick is that thread; here the ideas are general, but the order is the same:</p>
 <ol>
 <li>Delegating a task</li>
 <li>Plan and scope (including cost and budget)</li>
@@ -124,25 +124,27 @@
 <li>Many agents: handoffs and conflicts</li>
 <li>Your design system, read by agents</li>
 </ol>
-<p>Each pattern notes where you can see it in public design systems. &quot;Proposal&quot; means I could not find it described in the systems I checked.</p>
+<p>Each pattern notes where you can see it in public design systems. <strong>Proposal</strong> means I could not find it described in the systems I checked.</p>
 <article class="pattern" id="pattern-1-delegating-a-task">
 <h3 class="pattern-title"><span class="pattern-num">3.1</span> Delegating a task</h3>
-<p class="pattern-opening">The moment a person hands work to an agent. Most products treat this as &quot;type a prompt&quot;. It is closer to briefing a colleague: what to do, with what, by when, and how far they may go.</p>
+<p class="pattern-opening">Thursday, 10:40. Ana Kim has twenty-four Q1 renewal accounts selected in Kettlewick at Fernlight Software. She could spend the day on each record by hand, or she can brief the Research agent: the goal, the account list and pricing sheet, and how far it may go in the CRM.</p>
+<p>Most products treat this as &quot;type a prompt&quot;. It works better as <strong>briefing a colleague</strong>: what you need, what to work from, and how far the other person may go. A lot of her week rides on this handoff. Every later chapter is another moment on the same task.</p>
+<p>If delegation is only an empty chat box, Ana will type &quot;prep renewals&quot; and hope the agent guesses the right accounts. Nothing may say what it is allowed to change, nothing confirms it took the task, and if she closes the tab there is no obvious place to come back. Worse, some products move her to another screen mid sentence, or let her switch agents without a clear break, and the context she thought she attached can stay behind until the wrong work returns.</p>
 <h4 class="guide-label">When to use</h4>
-<p>Any time a person starts work the agent will do over more than one step, or out of sight. Not needed for a single answer the person reads right away.</p>
+<p>Any time someone starts work the agent will carry on over more than one step, or out of sight. Not for a single answer they read right away.</p>
 <h4 class="guide-label">Anatomy</h4>
 <div class="guide-def-list">
 <div class="guide-def-item"><p class="guide-def-term">Task field.</p><p class="guide-def-desc">Where the goal is written. Plain language, with room for examples.</p></div>
-<div class="guide-def-item"><p class="guide-def-term">Context chips.</p><p class="guide-def-desc">The files, records, pages or people the agent should use. Visible and removable, never implied.</p></div>
+<div class="guide-def-item"><p class="guide-def-term">Context chips.</p><p class="guide-def-desc">The files, records, pages or people the agent should use. Keep them visible and easy to remove, so nobody has to assume the agent already knows about them.</p></div>
 <div class="guide-def-item"><p class="guide-def-term">Agent picker.</p><p class="guide-def-desc">Which agent takes the task, shown with its identity mark. Only needed when there is more than one.</p></div>
 <div class="guide-def-item"><p class="guide-def-term">Scope summary.</p><p class="guide-def-desc">One line on what the agent will be allowed to touch. &quot;Can edit: docs folder. Can&#x27;t: merge, publish.&quot;</p></div>
 <div class="guide-def-item"><p class="guide-def-term">Receipt.</p><p class="guide-def-desc">Immediate confirmation that the task was received, with a link to where it now lives.</p></div>
 </div>
 <h4 class="guide-label">States</h4>
 <ul>
-<li>Draft: task written, not yet sent.</li>
-<li>Received: the agent has the task and is building a plan or starting.</li>
-<li>Rejected: the agent cannot take this task, with the reason and what to change.</li>
+<li>Draft: written but not sent yet.</li>
+<li>Received: the agent has the task and is building a plan or already starting.</li>
+<li>Rejected: the agent cannot take this task; it says why and what to change.</li>
 </ul>
 <h4 class="guide-label">Example copy</h4>
 <ul>
@@ -153,23 +155,24 @@
 </ul>
 <h4 class="guide-label">Do</h4>
 <ul>
-<li>Confirm receipt immediately, even if the work starts later. Primer&#x27;s Delegate pattern starts with confirming the handoff (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Primer, Delegate</a>).</li>
-<li>Show where the task lives after delegation, so the person can leave and come back.</li>
-<li>Let people attach context explicitly instead of hoping the agent finds it.</li>
+<li>Confirm receipt as soon as the task is sent, even if the work starts later. Primer&#x27;s Delegate pattern begins by confirming the handoff (<a href="https://primer.style/product/scenario-patterns/delegate/" rel="noopener noreferrer">Primer, Delegate</a>).</li>
+<li>Show where the task went, so people can leave and still find it later.</li>
+<li>Let people attach context themselves, instead of leaving them to hope the agent finds the right material.</li>
 </ul>
 <h4 class="guide-label">Don&#x27;t</h4>
 <ul>
-<li>Move people into another surface without saying so. SAP&#x27;s AI handoff guidance says the move from embedded AI to the Joule panel should share context and not pull people into Joule without warning (<a href="https://www.sap.com/design-system/fiori-design-ios/v26-1/in-app-ai-design/ai-handoff" rel="noopener noreferrer">SAP Fiori, AI handoff</a>).</li>
-<li>Allow switching agents mid conversation without a clear break. GitLab Duo Chat sets the agent at the start of a conversation (<a href="https://design.gitlab.com/patterns/duo-chat" rel="noopener noreferrer">GitLab Pajamas, Duo Chat</a>).</li>
+<li>Move people to another screen without telling them. SAP&#x27;s AI handoff guidance says the move from embedded AI to the Joule panel should carry the context along and should not pull people into Joule without warning (<a href="https://www.sap.com/design-system/fiori-design-ios/v26-1/in-app-ai-design/ai-handoff" rel="noopener noreferrer">SAP Fiori, AI handoff</a>).</li>
+<li>Let people switch agents in the middle of a conversation without a clear break. GitLab Duo Chat sets the agent when the conversation starts (<a href="https://design.gitlab.com/patterns/duo-chat" rel="noopener noreferrer">GitLab Pajamas, Duo Chat</a>).</li>
 </ul>
 <p class="illustration-note"><strong>Illustration:</strong> &quot;mentorship&quot; (handing over a brief), or a new &quot;delegation&quot; piece: a task card sliding from a person&#x27;s desk into an agent&#x27;s tray.</p>
 <p class="meta-line"><strong>Seen in:</strong> Primer Delegate, SAP AI handoff, GitLab Duo Chat.</p>
 </article>
 <article class="pattern" id="pattern-2-plan-and-scope">
 <h3 class="pattern-title"><span class="pattern-num">3.2</span> Plan and scope</h3>
-<p class="pattern-opening">Before an agent acts, it says what it intends to do. A plan turns a vague request into something a person can correct in five seconds instead of five minutes later.</p>
+<p class="pattern-opening">A minute later the Research agent comes back with a plan. Ana gets a restated goal, a short list of steps, what will be read or changed, and at least one assumption she can fix now instead of after the wrong work is done.</p>
+<p>Before an agent acts, it should say what it intends to do. A good plan turns a vague request into something a person can correct in five seconds, not five minutes later.</p>
 <h4 class="guide-label">When to use</h4>
-<p>Multi step tasks, tasks that touch shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work.</p>
+<p>Multi step tasks, work that touches shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work.</p>
 <h4 class="guide-label">Anatomy</h4>
 <div class="guide-def-list">
 <div class="guide-def-item"><p class="guide-def-term">Goal restatement.</p><p class="guide-def-desc">One sentence: what the agent understood.</p></div>
@@ -206,7 +209,7 @@
 </ul>
 <p class="meta-line"><strong>Seen in:</strong> shadcn AI Elements includes Plan, Task and Queue patterns (<a href="https://ui.shadcn.com/docs/ai-elements" rel="noopener noreferrer">shadcn/ui, AI Elements</a>). Cloudscape describes Progressive steps (<a href="https://cloudscape.design/gen-ai/patterns/progressive-steps/index.html.md" rel="noopener noreferrer">Cloudscape, Progressive steps</a>). Agents &amp; Humans lists a plan-preview component (<a href="https://agentsandhumans.ai/patterns" rel="noopener noreferrer">Agents &amp; Humans</a>).</p>
 <h4>Sub pattern: cost and budget <span class="label proposal">Proposal</span></h4>
-<p>Agents spend money, tokens, API quota or someone&#x27;s attention. People should see the likely cost before it happens, and be able to cap it.</p>
+<p>Agents spend money, tokens, API quota, or someone&#x27;s attention. People should see the likely bill before work starts, and be able to cap it.</p>
 <ul>
 <li><strong>Anatomy:</strong> estimate on the plan, budget field (&quot;Stop at&quot;), running meter during the run, final cost in the summary.</li>
 <li><strong>States:</strong> Within budget, Near limit, Paused at limit.</li>
@@ -219,9 +222,10 @@
 </article>
 <article class="pattern" id="pattern-3-background-work-and-progress">
 <h3 class="pattern-title"><span class="pattern-num">3.3</span> Background work and progress</h3>
-<p class="pattern-opening">The agent is working. The person is not watching. This is where most of an agent&#x27;s life happens and where most products give it a spinner.</p>
+<p class="pattern-opening">By 10:45 Ana is working in another tab. The renewal prep keeps running without her. This is where most of an agent&#x27;s life happens, and where many products still offer only a spinner.</p>
+<p>The person is not watching. The interface still owes them one honest status line, a place to steer if they need to, and a link that brings them back from a notification or task list.</p>
 <h4 class="guide-label">When to use</h4>
-<p>Any task that runs longer than a person would stare at a screen, or runs while they do something else.</p>
+<p>Any task that runs longer than someone would stare at a screen, or runs while they do something else.</p>
 <h4 class="guide-label">Anatomy</h4>
 <div class="guide-def-list">
 <div class="guide-def-item"><p class="guide-def-term">Status line.</p><p class="guide-def-desc">One sentence, present tense, on the object being worked on: &quot;Updating page 7 of 12&quot;.</p></div>
@@ -255,7 +259,7 @@
 </ul>
 <p class="meta-line"><strong>Seen in:</strong> GitLab Agents and Flows (session states), shadcn Trace (<a href="https://ui.shadcn.com/docs/changelog" rel="noopener noreferrer">shadcn/ui changelog</a>), Ant Design X ThoughtChain with node states loading, success, error and abort (<a href="https://x.ant.design/components/thought-chain/" rel="noopener noreferrer">Ant Design X, ThoughtChain</a>), Cloudscape Timeline overview (<a href="https://cloudscape.design/gen-ai/patterns/timeline-overview/index.html.md" rel="noopener noreferrer">Cloudscape</a>), Fluent Wait UX (<a href="https://fluent2.microsoft.design/wait-ux/" rel="noopener noreferrer">Fluent 2, Wait UX</a>).</p>
 <h4>Sub pattern: agents outside the app window <span class="label proposal">Proposal</span></h4>
-<p>Agents keep working after the person closes the tab. The interface for them then lives in the operating system: menu bar, system notifications, a lock screen, a watch.</p>
+<p>Agents keep working after someone closes the tab. Then the interface lives in the operating system: menu bar, system notifications, lock screen, watch.</p>
 <ul>
 <li><strong>Anatomy:</strong> a quiet presence indicator (one mark for all agents), a single attention state that only lights up for an agent that needs the person, a summary on click, and a deep link back to the exact task.</li>
 <li><strong>States:</strong> All quiet, One needs you, Several need you.</li>
@@ -268,7 +272,7 @@
 </article>
 <article class="pattern" id="pattern-4-asking-for-approval-the-approval-ladde">
 <h3 class="pattern-title"><span class="pattern-num">3.4</span> Asking for approval: the approval ladder</h3>
-<p class="pattern-opening">The agent wants to do something with consequences. This chapter is the heart of AX, because it is where autonomy and control meet.</p>
+<p class="pattern-opening">Around 12:10 the agent stops for something that matters. It might want to merge duplicate contacts, send mail, or change data that is hard to take back. This chapter is the heart of AX, because it is where autonomy and control meet.</p>
 <h4 class="guide-label">When to use</h4>
 <p>Before any action that changes something outside a draft: sending, publishing, paying, deleting, merging, changing permissions, contacting a person.</p>
 <h4 class="guide-label">The ladder.</h4>
@@ -322,7 +326,7 @@
 </article>
 <article class="pattern" id="pattern-5-handing-off-the-result-the-review-queu">
 <h3 class="pattern-title"><span class="pattern-num">3.5</span> Handing off the result: the review queue</h3>
-<p class="pattern-opening">The agent is done, or done with a batch. Now the person has to look at what came back. When the output is one thing, a single review screen works. When it is many things, you need a queue.</p>
+<p class="pattern-opening">The agent finishes, or finishes a batch. Now Ana has to look at what came back: drafted renewal emails, flagged exceptions, edits she did not watch happen. When the output is one thing, a single review screen is enough. When it is many things, she needs a queue.</p>
 <h4 class="guide-label">When to use</h4>
 <p>Any run that produces several items for a person to accept: replies, edits, records, pull requests, posts.</p>
 <h4 class="guide-label">Anatomy</h4>
@@ -359,7 +363,7 @@
 </article>
 <article class="pattern" id="pattern-6-undo-and-the-revert-log">
 <h3 class="pattern-title"><span class="pattern-num">3.6</span> Undo and the revert log</h3>
-<p class="pattern-opening">Delegation feels safe when you can take it back. The revert log is the receipt: what the agent changed, run by run, with a way to undo each change or the whole run.</p>
+<p class="pattern-opening">Delegation only feels safe when you can take it back. The revert log is the receipt: what the agent changed, run by run, with a way to undo each change or the whole run. On Friday morning Ana may need that list, not a guess.</p>
 <h4 class="guide-label">When to use</h4>
 <p>Any agent that edits, creates or deletes things a person cares about.</p>
 <h4 class="guide-label">Anatomy</h4>
@@ -395,7 +399,8 @@
 </article>
 <article class="pattern" id="pattern-7-errors-and-recovery">
 <h3 class="pattern-title"><span class="pattern-num">3.7</span> Errors and recovery</h3>
-<p class="pattern-opening">Agents fail in more interesting ways than buttons. They fail halfway, they succeed at the wrong thing, a tool times out, a permission is missing, the input was ambiguous. Good recovery design keeps the work done so far and gives the person a clear next move.</p>
+<p class="pattern-opening">Agents fail in more interesting ways than buttons. They fail halfway, succeed at the wrong thing, time out on a tool, hit a missing permission, or misread an ambiguous request. When billing sync fails at 12:40, Ana needs to know which step broke, what was kept, and what she can do next.</p>
+<p>Good recovery keeps completed work in place and offers a clear next move.</p>
 <h4 class="guide-label">When to use</h4>
 <p>Always. Design the failure states of every pattern above, not only the happy path.</p>
 <h4 class="guide-label">Types of failure, and what to show</h4>
@@ -432,7 +437,7 @@
 </article>
 <article class="pattern" id="pattern-8-identity-presence-and-explainability">
 <h3 class="pattern-title"><span class="pattern-num">3.8</span> Identity, presence and explainability</h3>
-<p class="pattern-opening">These patterns run through every step of the flow: who is this agent, where is it working right now, and why did it do that.</p>
+<p class="pattern-opening">These patterns run through every step: who is this agent, where is it working right now, and why did it do that. At 14:20 a health summary might carry an AI marker; at other times it is the hexagon on an assignee or the line on a commit.</p>
 <h4>Agent identity and presence</h4>
 <h4 class="guide-label">When to use</h4>
 <p>Anywhere an agent&#x27;s work shows up next to people&#x27;s work: avatars, comments, commits, edits, assignees, activity feeds.</p>
@@ -490,9 +495,9 @@
 </article>
 <article class="pattern" id="pattern-9-memory-and-context">
 <h3 class="pattern-title"><span class="pattern-num">3.9</span> Memory and context</h3>
-<p class="pattern-opening">Agents carry context: what they were told, what they read, what they remember from last time. People need to see and edit that context, or the agent&#x27;s behaviour feels arbitrary.</p>
+<p class="pattern-opening">Agents carry context: what they were told, what they read, what they remember from last time. If Ana cannot see or edit that, the agent&#x27;s next move feels arbitrary.</p>
 <h4 class="guide-label">When to use</h4>
-<p>Any agent that remembers across sessions, or that uses context the person did not explicitly attach in this task.</p>
+<p>Any agent that remembers across sessions, or uses context the person did not attach in this task.</p>
 <h4 class="guide-label">Anatomy</h4>
 <div class="guide-def-list">
 <div class="guide-def-item"><p class="guide-def-term">Context panel.</p><p class="guide-def-desc">What the agent is using for this task: attached items, items it found, standing instructions.</p></div>
@@ -523,7 +528,7 @@
 </article>
 <article class="pattern" id="pattern-10-many-agents-handoffs-and-conflicts">
 <h3 class="pattern-title"><span class="pattern-num">3.10</span> Many agents: handoffs and conflicts</h3>
-<p class="pattern-opening">One agent is a tool. Several agents on the same workspace are a system, and systems need traffic rules.</p>
+<p class="pattern-opening">One agent is a tool. Several agents on the same workspace are a system, and systems need traffic rules: who holds an object, what happens when two agents want the same row, and how a handoff stays visible in the trace.</p>
 <h4 class="guide-label">When to use</h4>
 <p>When agents hand work to other agents, run as subagents of a main agent, or can touch the same object at the same time.</p>
 <h4 class="guide-label">Anatomy</h4>
@@ -557,7 +562,7 @@
 </article>
 <article class="pattern" id="pattern-11-your-design-system-read-by-agents">
 <h3 class="pattern-title"><span class="pattern-num">3.11</span> Your design system, read by agents</h3>
-<p class="pattern-opening">The other half of AX: designing with agents. Coding agents now build interfaces from your design system. If they cannot read it, they guess, and their guesses are trained on last year&#x27;s docs.</p>
+<p class="pattern-opening">The other half of AX is designing <strong>with</strong> agents. Coding agents now build interfaces from your design system. If they cannot read current guidance, they guess, and their guesses come from last year&#x27;s training data.</p>
 <h4 class="guide-label">When to use</h4>
 <p>If your team, or anyone using your system, builds UI with coding agents.</p>
 <h4 class="guide-label">Anatomy, three layers</h4>
@@ -808,8 +813,8 @@
 <section class="chapter" id="closing">
 <p class="chapter-label">Closing</p>
 <h2 id="closing-heading">Closing</h2>
-<p>Agents are getting better at doing the work. The interface around them decides whether people let them.</p>
-<p>If this guide helped, or you think a pattern is wrong, tell me. I&#x27;m updating it as systems change.</p>
+<p>Agents are getting better at doing the work. Whether people actually let them do it still comes down to the interface around them.</p>
+<p>If this guide helped, or you think a pattern is wrong, tell me. I update it as public systems change.</p>
 <h4 class="guide-label">Follow <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a></h4>
 <p>for new patterns and updates. More of my work at <strong><a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a></strong>.</p>
 <p>Dawid Woźniak, Product Designer, AI design.</p>

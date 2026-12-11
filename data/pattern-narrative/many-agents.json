@@ -43,7 +43,7 @@
       "layout": "prose",
       "title": "What can go wrong for her",
       "paragraphs": [
-        "If Cleanup and Outreach look like unrelated chats, Ana opens each to see whether anything is wrong. If both agents edit the same contact and last write wins, she loses the merge history from 3.4.",
+        "If Cleanup and Outreach look like unrelated chats, Ana opens each one to see whether anything is wrong. If both agents edit the same contact and last write wins, she loses the merge history from 3.4.",
         "Hiding subagents in separate badges on the home screen trains her to ignore all but the loudest ping."
       ]
     },
@@ -55,7 +55,7 @@
       "statement": "Research agent finished. Cleanup agent is fixing contact data for 22 accounts.",
       "paragraphs": [
         "Orchestration stays under the parent task. Handoff lines sit in the shared trace. Ownership markers show who holds each account batch.",
-        "Completed Research agent nested under Prep Q1 renewals, Working Cleanup agent, handoff line in the thread."
+        "Completed Research agent nests under Prep Q1 renewals, Cleanup agent shows Working, and the handoff line appears in the thread."
       ]
     },
     {
@@ -74,7 +74,7 @@
       "stat_caption": "wins conflicts unless she chooses otherwise",
       "paragraphs": [
         "If Outreach agent and Ana both change the same renewal paragraph, Kettlewick shows both proposals side by side. Ana keeps hers by default, with Compare when she wants detail.",
-        "Keep Ana's \u00b7 Keep agent's \u00b7 Compare on one card tied to the session."
+        "Keep Ana's, Keep agent's, and Compare sit on one card tied to the session."
       ]
     },
     {

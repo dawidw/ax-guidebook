@@ -32,8 +32,8 @@
       "time": "Thu 14:02",
       "statement": "Eighteen drafted renewal emails are ready. Three need Ana's attention first.",
       "paragraphs": [
-        "Outreach agent finished drafting from the account summaries. Sending each email in its own approval dialog would repeat the mistake from 3.4: Ana would click through without reading.",
-        "Instead Kettlewick opens a review queue: summary header, flagged items first, one card at a time with Approve, Edit and Skip, and a running count of what she has seen."
+        "The Outreach agent finished drafting from the account summaries. Sending each email in its own approval dialog would repeat the mistake from 3.4: Ana would click through without reading.",
+        "Instead Kettlewick opens a review queue with a summary header, flagged items first, one card at a time with Approve, Edit, and Skip, and a running count of what she has seen."
       ]
     },
     {
@@ -64,7 +64,7 @@
       "slot": "queue",
       "intro_statement": "18 drafted replies. 3 flagged for your attention.",
       "intro_paragraphs": [
-        "Keyboard shortcuts match the item actions so editing stays as fast as approving."
+        "Keyboard shortcuts match the item actions, so editing stays as fast as approving."
       ]
     },
     {
@@ -78,7 +78,7 @@
         },
         {
           "part": "Queue",
-          "desc": "Items one at a time, with the item, its source and the agent's note."
+          "desc": "Items one at a time, with the item, its source, and the agent's note."
         },
         {
           "part": "Item actions",

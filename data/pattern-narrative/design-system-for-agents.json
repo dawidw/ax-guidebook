@@ -29,9 +29,9 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Not a moment in Ana's day",
-      "statement": "This one lives on Kettlewick's own docs site: docs that agents can read, query and check against.",
+      "statement": "This one lives on Kettlewick's own docs site: docs that agents can read, query, and check against.",
       "paragraphs": [
-        "Prep Q1 renewals plays out inside Fernlight's CRM. The guide you are reading also applies to how Fernlight builds Kettlewick: coding agents need current components, tokens and AX patterns, not last year's training snapshot.",
+        "Prep Q1 renewals plays out inside Fernlight's CRM. The guide you are reading also applies to how Fernlight builds Kettlewick: coding agents need current components, tokens, and AX patterns, not last year's training snapshot.",
         "Ana never opens this layer during Thursday's renewals, but her buttons and approval cards depend on it."
       ]
     },
@@ -53,8 +53,8 @@
       "title": "Read, ask, check",
       "statement": "Reading without checking means the agent drifts.",
       "paragraphs": [
-        "**Read:** docs as Markdown or an llms.txt index. **Ask:** an MCP server for components and tokens when needed. **Check:** rules or audits that verify the output matches the system, including AX patterns.",
-        "Kettlewick docs show llms.txt, Markdown URLs and an MCP hook, the same three layers the guide recommends."
+        "Ship three layers together. Agents **read** docs as Markdown or an llms.txt index so guidance stays current. They **ask** through an MCP server when they need a specific component or token. They **check** against rules or audits so the output still matches the system, including AX patterns.",
+        "Kettlewick docs show llms.txt, Markdown URLs, and an MCP hook, the same three layers the guide recommends."
       ]
     },
     {
@@ -74,11 +74,11 @@
         },
         {
           "part": "Ask",
-          "desc": "An MCP server, so an agent can look up components, tokens and usage rules when it needs them."
+          "desc": "An MCP server, so an agent can look up components, tokens, and usage rules when it needs them."
         },
         {
           "part": "Check",
-          "desc": "Rules, linters or audits that verify the result follows the system."
+          "desc": "Rules, linters, or audits that verify the result follows the system."
         }
       ],
       "states": "",

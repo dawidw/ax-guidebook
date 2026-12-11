@@ -32,8 +32,8 @@
       "time": "Thu 10:41",
       "statement": "The Research agent answers with a **plan** before it touches CRM data.",
       "paragraphs": [
-        "One minute after the handoff, Kettlewick opens a proposed plan for Prep Q1 renewals. Five numbered steps name what will be read, what will change in contact fields, and what will stay in draft until review.",
-        "Ana is not approving work yet. She is correcting the agent's understanding while mistakes are still cheap."
+        "About a minute after the handoff, Kettlewick opens a proposed plan for Prep Q1 renewals. Five numbered steps spell out what will be read, what will change in contact fields, and what will stay in draft until Ana reviews it.",
+        "She is not approving work yet. She is correcting the agent's understanding while mistakes are still cheap."
       ]
     },
     {
@@ -42,8 +42,8 @@
       "layout": "prose",
       "title": "What can go wrong for her",
       "paragraphs": [
-        "Without a plan, the Research agent could start merging contacts or drafting sends while Ana still thinks it is only reading history. She would discover the wrong assumption twenty accounts in.",
-        "A plan that lists vague steps like \"Processing accounts\" does not help. Neither does a plan that only shows harmless reads when the run will later edit shared records."
+        "Without a plan, the Research agent could start merging contacts or drafting sends while Ana still thinks it is only reading history. She might not notice the wrong assumption until she is twenty accounts in.",
+        "A plan full of vague steps like \"Processing accounts\" does not help her steer. Neither does a plan that only shows harmless reads when the run will later edit shared records."
       ]
     },
     {
@@ -54,7 +54,7 @@
       "quote": "I'm assuming legacy plan accounts use the 2023 price until you say otherwise. Change this if they don't.",
       "paragraphs": [
         "Ana taps the assumption line and edits it. The touches list stays visible: CRM reads, contact field edits, drafts only, nothing sent yet.",
-        "Goal restatement, steps, touches, assumptions, and Start / Edit plan / Cancel sit on one card. Approved plan becomes the backbone of the progress view later."
+        "Goal restatement, steps, touches, assumptions, and Start / Edit plan / Cancel sit on one card. Once she approves, that plan becomes the backbone of the progress view she will live in for the rest of the morning."
       ]
     },
     {
@@ -63,7 +63,7 @@
       "slot": "plan",
       "intro_statement": "Five steps, one editable assumption, one approve action.",
       "intro_paragraphs": [
-        "Ana sets the plan to Start. The badge moves to Working, and step one names the first account batch."
+        "When Ana hits Start, the badge moves to Working and step one names the first account batch."
       ]
     },
     {
@@ -75,7 +75,7 @@
       "stat_value": "60",
       "stat_caption": "lookups for this task",
       "paragraphs": [
-        "Account research can burn searches. On the same plan card Ana sees an estimate of about forty lookups and sets a hard stop at sixty.",
+        "Account research can burn through searches. On the same plan card Ana sees an estimate of about forty lookups and sets a hard stop at sixty.",
         "If the run hits the cap, Kettlewick pauses and asks whether to continue or finish with what it has, instead of failing silently or overspending."
       ],
       "cite": "Sub pattern: cost and budget (Proposal). Shape of AI lists Cost estimates as a governor pattern."
@@ -88,11 +88,11 @@
     {
       "type": "cheat_sheet",
       "title": "Cheat sheet",
-      "use_when": "Multi step tasks, tasks that touch shared or external things, and anything where a wrong first step is expensive. Skip it for quick, read only work.",
+      "use_when": "Use this for multi-step tasks, tasks that touch shared or external systems, and anything where a wrong first step is expensive. You can skip it for quick, read-only work.",
       "anatomy": [
         {
           "part": "Goal restatement",
-          "desc": "One sentence: what the agent understood."
+          "desc": "One sentence that says what the agent understood."
         },
         {
           "part": "Steps",
@@ -100,11 +100,11 @@
         },
         {
           "part": "Touches list",
-          "desc": "What will be read, what will be changed, what will be sent outside."
+          "desc": "What will be read, what will be changed, and what will be sent outside."
         },
         {
           "part": "Assumptions",
-          "desc": "The guesses the agent made, phrased so they can be corrected."
+          "desc": "The guesses the agent made, phrased so the person can correct them."
         },
         {
           "part": "Plan actions",
@@ -112,10 +112,10 @@
         },
         {
           "part": "Estimate (optional)",
-          "desc": "Time, cost or usage, only when the agent can actually estimate it."
+          "desc": "Time, cost, or usage, only when the agent can actually estimate it."
         }
       ],
-      "states": "Proposed: waiting for the person. Edited: the person changed steps; the agent confirms the new version. Approved: work starts; the plan becomes the backbone of the progress view. Superseded: the agent changed course during the run; the old plan stays visible, struck through, with the reason.",
+      "states": "Proposed means waiting for the person. Edited means the person changed steps and the agent confirms the new version. Approved means work starts and the plan becomes the backbone of the progress view. Superseded means the agent changed course during the run; the old plan stays visible, struck through, with the reason.",
       "copy_examples": [
         "Goal: \"I'll update pricing on 12 product pages to match the new sheet.\"",
         "Assumption: \"I'm assuming prices in the sheet include VAT. Change this if they don't.\"",
