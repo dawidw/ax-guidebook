@@ -176,6 +176,27 @@ function observeHost(host) {
   io.observe(host);
 }
 
+function wirePatternCardCoverHover(root = document) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  root.querySelectorAll(".landing-pattern-card").forEach((card) => {
+    const host = card.querySelector(".ax-cover-host[data-ax-cover-hover]");
+    if (!host) return;
+
+    const activate = () => {
+      if (host.classList.contains("ax-cover--hover-play")) host.classList.add("is-cover-card-active");
+    };
+    const deactivate = () => host.classList.remove("is-cover-card-active");
+
+    card.addEventListener("pointerenter", activate);
+    card.addEventListener("pointerleave", deactivate);
+    card.addEventListener("focusin", activate);
+    card.addEventListener("focusout", (e) => {
+      if (!card.contains(e.relatedTarget)) deactivate();
+    });
+  });
+}
+
 export async function initAxCovers(root = document) {
   const hosts = [...root.querySelectorAll("[data-ax-cover-base]")];
   await Promise.all(
@@ -184,15 +205,24 @@ export async function initAxCovers(root = document) {
       await mountHost(host);
     })
   );
+  wirePatternCardCoverHover(root);
 
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".theme-toggle-btn")) return;
     setTimeout(() => {
       hosts.forEach((h) => mountHost(h));
+      wirePatternCardCoverHover(root);
     }, 0);
   });
 }
 
-if (document.body.classList.contains("site-multipage")) {
+function bootAxCovers() {
+  if (!document.body.classList.contains("site-multipage")) return;
   initAxCovers();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootAxCovers);
+} else {
+  bootAxCovers();
 }

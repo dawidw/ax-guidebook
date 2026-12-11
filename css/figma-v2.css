@@ -1160,7 +1160,7 @@ html[data-theme="light"] .site-multipage img.ax-cover--light {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .site-multipage .pattern-cover-frame img {
