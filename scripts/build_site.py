@@ -353,6 +353,12 @@ def principle_one_line(principle_id: str) -> str:
     return rule.strip() if rule else ""
 
 
+def principle_image_src(number: str) -> str:
+    """Raster principle card art: img/principles/principle-2-1.jpg, etc."""
+    slug = (number or "").strip().replace(".", "-")
+    return f"img/principles/principle-{slug}.jpg"
+
+
 LANDING_PRINCIPLE_COPY = {
     "show-who-acted": {
         "rule": "Every change an agent makes carries its name, the person it acted for, and a way back to the session.",
@@ -1301,7 +1307,7 @@ def write_page(env: Environment, rel_path: str, template: str, **ctx) -> None:
 
 
 def copy_assets() -> None:
-    for name in ("css", "js", "assets"):
+    for name in ("css", "js", "assets", "img"):
         src = ROOT / name
         dst = OUT / name
         if dst.exists():
@@ -1582,6 +1588,7 @@ def main() -> None:
                 "number": p["number"],
                 "title": p["title"],
                 "oneLine": one,
+                "imageSrc": principle_image_src(p["number"]),
             }
         )
     meet_ana_cover = cards_by_slug["delegating-a-task"]["coverBase"]
@@ -1733,6 +1740,7 @@ def main() -> None:
                         "number": p["number"],
                         "title": p["title"],
                         "oneLine": principle_one_line(p["id"]) or p["title"],
+                        "imageSrc": principle_image_src(p["number"]),
                     }
                     for p in principles_items
                 ]
