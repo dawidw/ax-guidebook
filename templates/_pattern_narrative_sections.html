@@ -28,7 +28,7 @@
       <span class="editorial-lonely-status-text">{{ sec.quote }}</span>
     </figure>
     {% elif sec.quote %}
-    {{ editorial_quote(sec.quote) }}
+    {{ editorial_quote(sec.quote, sec.quote_class or '') }}
     {% endif %}
     <div class="editorial-prose-grid editorial-prose-grid--wide-main">
       {{ editorial_prose_main(sec.paragraphs_html, sec.bullets_html, sec.prose_after_html) }}
@@ -167,12 +167,14 @@
   <p class="pattern-narrative-meta"><strong>States:</strong> {{ sec.states }}</p>
   {% endif %}
   {% if sec.copy_examples %}
-  <h3 class="pattern-narrative-subhead">Example copy</h3>
-  <ul class="pattern-narrative-copy-list">
-    {% for line in sec.copy_examples %}
-    <li>{{ line }}</li>
-    {% endfor %}
-  </ul>
+  <div class="pattern-narrative-copy-block">
+    <h3 class="pattern-narrative-subhead">Example copy</h3>
+    <ul class="pattern-narrative-copy-list">
+      {% for line in sec.copy_examples %}
+      <li>{{ line }}</li>
+      {% endfor %}
+    </ul>
+  </div>
   {% endif %}
 </section>
 {%- endmacro %}
@@ -203,6 +205,8 @@
 {% macro narrative_transition(trans) -%}
 <div class="pattern-narrative-bridge-wrap">
   <p class="editorial-statement editorial-statement--bridge pattern-narrative-bridge">{{ trans.text }}</p>
+  {% if trans.next_href and trans.next_label %}
   <p class="pattern-narrative-next"><a class="link-arrow" href="{{ base_path }}{{ trans.next_href }}">{{ trans.next_label }}</a></p>
+  {% endif %}
 </div>
 {%- endmacro %}

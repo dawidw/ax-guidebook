@@ -67,23 +67,15 @@
       ]
     },
     {
-      "type": "beat",
-      "id": "budget",
-      "layout": "stat",
-      "title": "Cost and budget on the same plan",
-      "stat_label": "Stop at",
-      "stat_value": "60",
-      "stat_caption": "lookups for this task",
-      "paragraphs": [
-        "Account research can burn through searches. On the same plan card Ana sees an estimate of about forty lookups and sets a hard stop at sixty.",
-        "If the run hits the cap, Kettlewick pauses and asks whether to continue or finish with what it has, instead of failing silently or overspending."
-      ],
-      "cite": "Sub pattern: cost and budget (Proposal). Shape of AI lists Cost estimates as a governor pattern."
-    },
-    {
       "type": "demo",
       "id": "d2b",
-      "slot": "budget"
+      "slot": "budget",
+      "frame": "statement",
+      "intro_statement": "Cost and budget stay on the same plan card",
+      "intro_paragraphs": [
+        "Research for renewals can burn through lookups fast. On the plan Ana sees an estimate of about forty and sets a hard stop at sixty.",
+        "If the run hits the cap, Kettlewick pauses and asks whether to continue or finish with what it has, instead of overspending in silence."
+      ]
     },
     {
       "type": "cheat_sheet",
@@ -117,12 +109,12 @@
       ],
       "states": "Proposed means waiting for the person. Edited means the person changed steps and the agent confirms the new version. Approved means work starts and the plan becomes the backbone of the progress view. Superseded means the agent changed course during the run; the old plan stays visible, struck through, with the reason.",
       "copy_examples": [
-        "Goal: \"I'll update pricing on 12 product pages to match the new sheet.\"",
-        "Assumption: \"I'm assuming prices in the sheet include VAT. Change this if they don't.\"",
-        "Touches: \"Will change: 12 pages. Will not publish. Nothing leaves your workspace.\"",
-        "Superseded step: \"Skipped step 4. Two pages were archived, so I left them unchanged.\"",
-        "Estimated: about 40 searches. Stop if it goes over 60?",
-        "Paused at your limit of 60 searches. Continue, or finish with what I have?"
+        "Goal line: \"I'll check all 24 renewal accounts, fix contact fields, and draft emails for your review.\"",
+        "Assumption Ana can tap to edit: \"Legacy plan accounts use 2023 pricing unless you say otherwise.\"",
+        "Touches line: \"Will read CRM history. Will edit contact fields. Will not send email.\"",
+        "When the agent changes course: \"Skipped merging duplicates on Acme Corp. Their contact is already verified.\"",
+        "Budget on the plan: \"About 40 lookups. Stop at 60 unless you raise the cap.\"",
+        "When the cap hits: \"Paused at 60 lookups. Continue, or finish with the 22 accounts done so far?\""
       ]
     }
   ]

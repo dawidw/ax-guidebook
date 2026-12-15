@@ -41,6 +41,7 @@ function destroyDemo() {
 export function closeCheckDrawer(drawer) {
   if (!drawer || drawer.hidden) return;
   drawer.hidden = true;
+  document.querySelector(".checklist-page")?.classList.remove("check-drawer-open");
   drawer.innerHTML = "";
   destroyDemo();
   drawer.removeAttribute("role");
@@ -64,6 +65,7 @@ export function openCheckDrawer(drawer, item, basePath, handlers = {}) {
   };
 
   closeCheckDrawer(drawer);
+  document.querySelector(".checklist-page")?.classList.add("check-drawer-open");
   drawer.hidden = false;
   drawer.setAttribute("role", "dialog");
   drawer.setAttribute("aria-modal", "true");
