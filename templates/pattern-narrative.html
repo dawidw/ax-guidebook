@@ -19,12 +19,10 @@
     <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}patterns/">Patterns</a> / {{ page.number }}</p>
     <div class="pattern-header-row pattern-narrative-header-row">
       <div class="pattern-header-copy">
-        <p class="pattern-narrative-number" aria-hidden="true">{{ page.number }}</p>
         <div class="pattern-title-row">
           <h1>{{ page.title }}</h1>
           {% if page.proposal %}<span class="label proposal pattern-proposal-badge">Proposal</span>{% endif %}
         </div>
-        {% if lead %}<p class="pattern-lead">{{ lead }}</p>{% endif %}
       </div>
       {% if cover_base %}{{ ax_cover(cover_base, 'pattern-hero', true) }}{% endif %}
     </div>
@@ -52,6 +50,7 @@
         <img src="{{ asset_prefix }}{{ desk_preview_hero_src }}" alt="" width="1600" height="900" loading="eager" decoding="async">
       </figure>
       {% endif %}
+      {% if lead %}<p class="pattern-lead pattern-lead--below-hero">{{ lead }}</p>{% endif %}
       <div class="pattern-narrative-shell">
         {% include "_pattern_narrative_body.html" %}
       </div>

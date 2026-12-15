@@ -1,5 +1,6 @@
 {% from "_pattern_narrative_sections.html" import narrative_beat, narrative_transition %}
-{% from "_editorial.html" import editorial_term_callout %}
+{% from "_four_changes_merged.html" import four_changes_merged_block %}
+{% from "_editorial.html" import editorial_term_callout, editorial_statement_tone %}
 
 <div class="what-is-ax-narrative prose">
   {% for sec in wia_narrative.sections %}
@@ -8,6 +9,12 @@
       <div class="what-is-ax-term">{{ editorial_term_callout(sec.term_callout) }}</div>
       {% endif %}
       {{ narrative_beat(sec) }}
+    {% elif sec.type == "four_changes" %}
+    <section class="wia-section wia-four-changes-block wia-contained" id="how-ax-differs">
+      <h2 class="editorial-heading">How AX differs from regular UX</h2>
+      {{ editorial_statement_tone('Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in **four ways**.', 'wia-four-changes-lead') }}
+      {{ four_changes_merged_block(four_changes_merged) }}
+    </section>
     {% elif sec.type == "two_flows" %}
     <section class="wia-section wia-two-flows wia-contained wia-narrative-two-flows" id="same-task-two-flows">
       <div class="wia-two-flows-mount" data-two-flows id="two-flows-root"></div>

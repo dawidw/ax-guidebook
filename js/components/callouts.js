@@ -76,11 +76,11 @@ export function initCallouts({ stage, overlay, listPanel, parts }) {
       pin.textContent = String(i + 1);
       const top = Math.min(
         shellRect.height - pinSize - 4,
-        Math.max(4, r.top - shellRect.top + Math.max(0, (r.height - pinSize) / 2))
+        Math.max(4, r.top - shellRect.top - pinSize * 0.25)
       );
       const left = Math.max(
         4,
-        Math.min(shellRect.width - pinSize - 4, r.left - shellRect.left - pinSize - 6)
+        Math.min(shellRect.width - pinSize - 4, r.left - shellRect.left - pinSize * 0.35)
       );
       pin.style.left = `${left}px`;
       pin.style.top = `${top}px`;

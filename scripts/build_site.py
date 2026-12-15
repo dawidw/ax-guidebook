@@ -1718,6 +1718,7 @@ def main() -> None:
                 wia_md = sections.get("what-is-ax", "")
                 shared = what_is_ax_interaction_ctx(wia_md, cards, sections)
                 ctx.update(shared)
+                ctx["four_changes_merged"] = build_four_changes_merged()
                 ctx["body_html"] = ""
                 if WHAT_IS_AX_NARRATIVE_PATH.exists():
                     ctx["wia_narrative"] = prepare_what_is_ax_narrative(

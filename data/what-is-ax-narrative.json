@@ -37,35 +37,14 @@
       ]
     },
     {
-      "type": "beat",
-      "id": "four-changes",
-      "layout": "prose",
-      "title": "How AX differs from regular UX",
-      "paragraphs": [
-        "Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in four ways."
-      ],
-      "bullets": [
-        "**Time stretches.** A click used to produce a result in a moment. A delegated task can take minutes or hours, and the person leaves. The interface has to work when nobody is looking, and catch the person up when they return.",
-        "**Authorship splits.** Something changed in your document, your repo or your calendar. Who did it, on whose behalf, and why? In regular UX the answer is \"you\". In AX it can be an agent you started yesterday, or one somebody else started.",
-        "**Control moves from steering to supervising.** People do not operate an agent click by click. They set the goal, check the plan, approve the risky parts and review the result. Your interface needs places for those four moments, not a better form.",
-        "**Errors become ambiguous.** A button either works or it does not. An agent can succeed at the wrong thing, fail halfway, or finish with side effects nobody asked for. Designing recovery is part of the job, not an edge case."
-      ]
-    },
-    {
-      "type": "beat",
-      "id": "not-chat",
-      "layout": "stat",
-      "title": "What AX is not",
-      "stat_label": "Not",
-      "stat_value": "A chat window, alone",
-      "paragraphs": [
-        "Chat is one surface an agent can use, and often a good place to start. Most of an agent's life happens elsewhere: a task status, a pull request comment, a notification, a review screen, a log. If AX design stops at the prompt box, you have designed the first ten seconds."
-      ]
+      "type": "four_changes",
+      "id": "four-changes"
     },
     {
       "type": "beat",
       "id": "not-everywhere",
       "layout": "quote",
+      "quote_class": "wia-standalone-quote",
       "quote": "AX is also not \"AI everywhere\".",
       "paragraphs": [
         "An agent that acts on someone's behalf earns its place when the work is repetitive, multi step, or slow enough that a person would rather check it than do it. Plenty of features are better with no agent at all, and a good AX practice includes saying so."
@@ -75,12 +54,12 @@
       "type": "beat",
       "id": "legibility",
       "layout": "statement",
-      "title": "The opinion behind this guide",
-      "statement": "People do not need agents to feel magical. They need agents to be **legible**.",
+      "title": "Why this guide exists",
+      "statement": "This guide is opinionated about **clarity**, not magic.",
       "paragraphs": [
-        "What is it doing, what will it touch, what does it need from me, and how do I take it back."
+        "When an agent runs, people should always know what it is doing, what it might change, what it needs from them, and how to take it back. Those four questions show up in every pattern here."
       ],
-      "note": "Remember Thu 12:10, when the Cleanup agent asked to merge 31 duplicate contacts? That is what legibility looks like when risk rises."
+      "note": "Remember Thu 12:10, when the Cleanup agent asked to merge 31 duplicate contacts? That is what clarity looks like when risk rises."
     },
     {
       "type": "opinion_chips",
@@ -101,8 +80,8 @@
     }
   ],
   "transition": {
-    "text": "Eight rules turn that definition into decisions you can argue about in a review. They are on the next page.",
-    "next_href": "principles/",
-    "next_label": "Principles"
+    "text": "Eight rules turn that definition into choices you can defend in a review. Principles is where we start.",
+    "next_href": "",
+    "next_label": ""
   }
 }

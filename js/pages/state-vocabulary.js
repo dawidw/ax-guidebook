@@ -25,6 +25,7 @@ if (nf) {
   ).join("");
   nf.innerHTML = `
     <h3 class="state-vocab-subheading">Notification stream</h3>
+    <p class="state-vocab-notify-intro">Same states as the task card, shown as a stream of pings. Compare every change against only the moments that need Ana.</p>
     <div class="notify-compare">
       <div class="notify-compare-col">
         <p class="notify-compare-title">Notify on every change</p>
