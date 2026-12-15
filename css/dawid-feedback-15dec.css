@@ -5,16 +5,30 @@
   display: none;
 }
 
+/* Eyebrow labels stay tight to the copy they introduce (16–24px). Section gaps stay large elsewhere. */
+.site-multipage .editorial-heading {
+  margin-bottom: 20px;
+}
+
 .site-multipage .landing-meet-ana-heading {
-  margin: 0 0 20px;
+  margin-bottom: 20px;
+}
+
+.site-multipage .landing-meet-ana-intro {
+  margin-bottom: clamp(64px, 8vw, 96px);
+}
+
+.site-multipage .landing-the-task .editorial-statement--meet-ana {
+  margin-top: 8px;
 }
 
 .site-multipage #what-changes .editorial-heading {
-  margin-bottom: 40px;
+  margin-bottom: 20px;
 }
 
 .site-multipage #what-changes .editorial-statement--landing-lead {
   max-width: min(52rem, 100%);
+  margin-top: 0;
   margin-bottom: 48px;
 }
 
@@ -37,15 +51,16 @@
 }
 
 .site-multipage #principles-learned .editorial-heading {
-  margin-bottom: 40px;
+  margin-bottom: 20px;
 }
 
 .site-multipage #principles-learned .landing-section-lead {
-  margin-bottom: 40px;
+  margin-top: 0;
+  margin-bottom: 48px;
 }
 
 .site-multipage #principles-learned .landing-principles-grid .landing-pattern-card h2 {
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .site-multipage #principles-learned {
@@ -75,15 +90,24 @@
 
 .site-multipage .what-is-ax-page--narrative #beat-frame .editorial-statement--solo {
   max-width: none;
-  margin-bottom: 48px;
+  margin-bottom: 20px;
 }
 
 .site-multipage .what-is-ax-page--narrative .pattern-narrative-beat .editorial-heading {
-  margin-bottom: 36px;
+  margin-bottom: 20px;
 }
 
-.site-multipage .what-is-ax-page--narrative .pattern-narrative-beat .editorial-statement--after-title,
-.site-multipage .what-is-ax-page--narrative .pattern-narrative-beat .editorial-statement--solo {
+.site-multipage .what-is-ax-page--narrative .pattern-narrative-beat .editorial-heading + .editorial-prose-grid,
+.site-multipage .what-is-ax-page--narrative .pattern-narrative-beat .editorial-heading + .editorial-prose-grid--wide-main {
+  margin-top: 0;
+}
+
+.site-multipage .what-is-ax-page--narrative .pattern-narrative-beat .editorial-statement--after-title {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.site-multipage .what-is-ax-page--narrative .pattern-narrative-beat--scene .editorial-heading + .editorial-statement--after-title {
   margin-top: 0;
 }
 
@@ -103,12 +127,21 @@
 }
 
 .site-multipage .wia-four-changes-block .editorial-heading {
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .site-multipage .editorial-statement--wia-four-changes-lead {
   max-width: min(46rem, 100%);
+  margin-top: 0;
   margin-bottom: 40px;
+}
+
+.site-multipage .guide-legend .editorial-heading {
+  margin-bottom: 20px;
+}
+
+.site-multipage .pattern-narrative-subhead {
+  margin-bottom: 16px;
 }
 
 .site-multipage .editorial-quote.wia-standalone-quote {
@@ -178,7 +211,7 @@
 .site-multipage .pattern-narrative-page .pattern-narrative-beat--prose > .editorial-heading {
   font-size: 13px;
   letter-spacing: 0.14em;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .site-multipage .pattern-lead--below-hero {
