@@ -923,6 +923,8 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
     ctx["desk_preview_hero_src"] = desk["src"]
     ctx["desk_preview_hero_has_file"] = desk["has_file"]
     ctx["desk_placeholder_label"] = pattern_desk_placeholder_label(page_id)
+    if desk["has_file"]:
+        ctx["lead"] = ""
     return "pattern-narrative"
 
 

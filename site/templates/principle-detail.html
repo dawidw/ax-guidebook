@@ -1,33 +1,30 @@
 {% extends "base.html" %}
-{% from "_ax_illus.html" import ax_illus %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% block content %}
 <article class="principle-detail-page v2-page shell">
   <header class="principle-detail-header reading-measure">
     <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}principles/">Principles</a> / {{ principle.number }}</p>
     <p class="eyebrow">{{ principle.number }} · {{ principle.title }}</p>
     <blockquote class="principle-manifesto">{{ principle.share_quote }}</blockquote>
-    {{ ax_illus(principle.imageSrc, principle.imageHasFile, 'hero', 'Principle ' ~ principle.number, '') }}
   </header>
 
   <div class="principle-detail-layout">
     <nav class="principle-detail-rail" aria-label="On this page">
-      <p class="pattern-day-rail-time" style="margin:0 0 0.5rem;font-size:0.625rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted)">On this page</p>
+      <p class="principle-rail-label">On this page</p>
       <ul class="principle-detail-rail-list">
-        {% if principle.rule_html or principle.why_html %}<li><a class="principle-detail-rail-link" href="#principle-rule">Rule</a></li>{% endif %}
+        <li><a class="principle-detail-rail-link" href="#principle-illustration">Illustration</a></li>
         <li><a class="principle-detail-rail-link" href="#compare-heading">Without / With</a></li>
+        {% if principle.rule_html or principle.why_html %}<li><a class="principle-detail-rail-link" href="#principle-rule">Rule</a></li>{% endif %}
         {% if principle.user_flow_href %}<li><a class="principle-detail-rail-link" href="#principle-used-in">In Ana's day</a></li>{% endif %}
       </ul>
     </nav>
 
-    <div class="principle-detail-body reading-measure">
-      {% if principle.rule_html or principle.why_html %}
-      <div class="principle-body prose-compact" id="principle-rule">
-        {{ principle.rule_html | safe }}
-        {{ principle.why_html | safe }}
+    <div class="principle-detail-body">
+      <div class="principle-article-hero reading-measure" id="principle-illustration">
+        {{ ax_illus(principle.imageSrc, principle.imageHasFile, 'hero', 'Principle ' ~ principle.number, principle.title ~ ' illustration') }}
       </div>
-      {% endif %}
 
-      <section class="principle-compare-wireframes" aria-labelledby="compare-heading">
+      <section class="principle-compare-wireframes reading-measure" aria-labelledby="compare-heading">
         <h2 id="compare-heading" class="editorial-heading">Without and with the rule</h2>
         <p class="principle-compare-summary">
           <span class="principle-compare-summary-col"><strong>Without:</strong> {{ principle.without }}</span>
@@ -45,8 +42,15 @@
         </div>
       </section>
 
+      {% if principle.rule_html or principle.why_html %}
+      <div class="principle-body prose-compact reading-measure" id="principle-rule">
+        {{ principle.rule_html | safe }}
+        {{ principle.why_html | safe }}
+      </div>
+      {% endif %}
+
       {% if principle.user_flow_href %}
-      <section class="principle-used-in" id="principle-used-in">
+      <section class="principle-used-in reading-measure" id="principle-used-in">
         <p class="principle-used-label">Shows up in Ana's day</p>
         <ul class="related-chips">
           <li><a href="{{ base_path }}{{ principle.user_flow_href }}">{{ principle.moment or principle.pattern_label }}</a></li>
@@ -54,7 +58,7 @@
         </ul>
       </section>
       {% endif %}
-      <p class="principle-pattern-link"><a class="link-arrow" href="{{ base_path }}{{ principle.pattern_href }}">See the full pattern</a></p>
+      <p class="principle-pattern-link reading-measure"><a class="link-arrow" href="{{ base_path }}{{ principle.pattern_href }}">See the full pattern</a></p>
     </div>
   </div>
 

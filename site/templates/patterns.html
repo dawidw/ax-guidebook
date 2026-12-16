@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_ax_illus.html" import ax_illus %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% set pattern_mosaic_cols = [7, 5, 6, 6, 8, 4, 5, 7, 6, 6, 12] %}
 {% block content %}
 <article class="patterns-index-page patterns-page--creative v2-page shell">
@@ -19,14 +19,16 @@
   <div class="patterns-mosaic" role="list">
     {% for card in pattern_cards %}
     <a class="pattern-mosaic-tile pattern-mosaic-tile--c{{ pattern_mosaic_cols[loop.index0] }}" role="listitem" href="{{ base_path }}patterns/{{ card.slug }}/">
-      {{ ax_illus(card.deskPreviewSrc, card.deskPreviewHasFile, 'card', 'Pattern ' ~ card.number, '') }}
-      <div class="pattern-mosaic-meta">
-        <span class="pattern-num">{{ card.number }}</span>
-        {% if card.anaTime %}<span>{{ card.anaTime }}</span>{% endif %}
-        {% if card.proposal %}<span class="label proposal">Proposal</span>{% endif %}
+      {{ ax_illus(card.deskPreviewSrc, card.deskPreviewHasFile, 'mosaic', 'Pattern ' ~ card.number, card.title) }}
+      <div class="pattern-mosaic-body">
+        <div class="pattern-mosaic-meta">
+          <span class="pattern-num">{{ card.number }}</span>
+          {% if card.anaTime %}<span>{{ card.anaTime }}</span>{% endif %}
+          {% if card.proposal %}<span class="label proposal">Proposal</span>{% endif %}
+        </div>
+        <h2>{{ card.title }}</h2>
+        <p class="pattern-mosaic-lead">{{ card.oneLine }}</p>
       </div>
-      <h2>{{ card.title }}</h2>
-      <p class="pattern-mosaic-lead">{{ card.oneLine }}</p>
     </a>
     {% endfor %}
   </div>

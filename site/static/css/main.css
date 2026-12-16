@@ -1,6 +1,7 @@
 /* AX Guidebook — editorial product site */
 @import url("editorial-pass.css");
 @import url("landing-creative.css");
+@import url("illustrations-ui.css");
 
 :root {
   --font-ui: "DM Sans", system-ui, sans-serif;
@@ -625,9 +626,20 @@ strong { font-weight: 600; }
   color: var(--text-muted);
   white-space: nowrap;
 }
-.workflow-step-link:hover, .workflow-step-link[aria-current="step"] {
+.workflow-step-link:hover {
   background: var(--bg-subtle);
   color: var(--text);
+}
+.workflow-step-link[aria-current="step"] {
+  background: color-mix(in srgb, var(--ax-cobalt) 10%, var(--bg-elevated));
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ax-cobalt) 42%, var(--line));
+}
+.workflow-step-link[aria-current="step"] .workflow-step-num {
+  color: var(--ax-cobalt);
+}
+.workflow-step-link[aria-current="step"] .workflow-step-name {
+  font-weight: 600;
 }
 .workflow-label {
   flex-shrink: 0;

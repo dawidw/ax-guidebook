@@ -19,23 +19,28 @@ PAGES = [
     ("user-flow", "/user-flow/"),
     ("state-vocabulary", "/state-vocabulary/"),
 ]
+FULL_PAGE = [
+    ("home-full", "/"),
+    ("patterns-full", "/patterns/"),
+    ("principles-full", "/principles/"),
+    ("pattern-34-full", "/patterns/approval-ladder/"),
+    ("principle-21-full", "/principles/show-who-acted/"),
+]
 
 
-def shot(url: str, dest: Path, w: int, h: int) -> None:
+def shot(url: str, dest: Path, w: int, h: int, *, full_page: bool = False) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            "npx",
-            "--yes",
-            "playwright@1.49.1",
-            "screenshot",
-            f"--viewport-size={w},{h}",
-            url,
-            str(dest),
-        ],
-        check=True,
-        capture_output=True,
-    )
+    cmd = [
+        "npx",
+        "--yes",
+        "playwright@1.49.1",
+        "screenshot",
+        f"--viewport-size={w},{h}",
+    ]
+    if full_page:
+        cmd.append("--full-page")
+    cmd.extend([url, str(dest)])
+    subprocess.run(cmd, check=True, capture_output=True)
 
 
 def main() -> None:
@@ -48,6 +53,10 @@ def main() -> None:
         shot(url, OUT / f"{name}-390.png", 390, 844)
         print("ok", name)
 
+    for name, path in FULL_PAGE:
+        shot(BASE + path, OUT / f"{name}-1440.png", 1440, 900, full_page=True)
+        print("ok", name, "full")
+
     sheet_html = f"""<!DOCTYPE html><html lang="en" class="ax-root"><head>
     <meta charset="utf-8"><title>Wireframes D1–D11</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,19 +66,7 @@ def main() -> None:
     </head><body class="ax-site site-multipage" data-theme="dark">{wireframe_sheet_html()}</body></html>"""
     sheet_path = ROOT / "_site" / "wireframe-sheet.html"
     sheet_path.write_text(sheet_html, encoding="utf-8")
-    subprocess.run(
-        [
-            "npx",
-            "--yes",
-            "playwright@1.49.1",
-            "screenshot",
-            "--viewport-size=1440,900",
-            "--full-page",
-            f"{BASE}/wireframe-sheet.html",
-            str(OUT / "wireframes-d1-d11-full.png"),
-        ],
-        check=True,
-    )
+    shot(f"{BASE}/wireframe-sheet.html", OUT / "wireframes-d1-d11-full.png", 1440, 900, full_page=True)
     print("ok wireframe sheet")
 
 

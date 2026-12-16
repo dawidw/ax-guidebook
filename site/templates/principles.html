@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_ax_illus.html" import ax_illus %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% set p_manifest_spans = [8, 4, 6, 6, 4, 8, 6, 6] %}
 {% block content %}
 <article class="principles-page principles-page--creative v2-page shell">
@@ -13,9 +13,11 @@
     {% for p in principle_cards %}
     <a class="principle-manifest-card principle-manifest-card--span-{{ p_manifest_spans[loop.index0] }}" href="{{ base_path }}principles/{{ p.id }}/">
       <span class="principle-manifest-watermark" aria-hidden="true">{{ p.number }}</span>
-      {{ ax_illus(p.imageSrc, p.imageHasFile, 'card', 'Principle ' ~ p.number, '') }}
-      <h2>{{ p.title }}</h2>
-      <p class="principle-manifest-lead">{{ p.oneLine }}</p>
+      {{ ax_illus(p.imageSrc, p.imageHasFile, 'mosaic', 'Principle ' ~ p.number, p.title) }}
+      <div class="principle-manifest-copy">
+        <h2>{{ p.title }}</h2>
+        <p class="principle-manifest-lead">{{ p.oneLine }}</p>
+      </div>
     </a>
     {% endfor %}
   </div>

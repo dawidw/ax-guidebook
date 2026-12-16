@@ -1,21 +1,13 @@
 {% extends "base.html" %}
-{% from "_ax_illus.html" import ax_illus %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% set p_manifest_spans = [8, 4, 6, 6, 4, 8, 6, 6] %}
 {% set pattern_mosaic_cols = [7, 5, 6, 6, 8, 4, 5, 7, 6, 6, 12] %}
 {% set ana_moments = ana_timeline|rejectattr('aside')|list %}
 {% block content %}
 <div class="landing-page landing-page--editorial index-page index-page--creative">
 <section class="landing-hero index-hero index-hero--creative" id="hero">
-  <div class="index-hero-ink" aria-hidden="true">
-    <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M40 320 L180 280 L260 300 L340 220 L420 240 L520 160 L620 200 L760 120" stroke="currentColor" stroke-width="1"/>
-      <circle cx="520" cy="160" r="5" fill="currentColor"/>
-      <path d="M520 160 L520 80" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
-    </svg>
-  </div>
   <div class="index-hero-inner index-hero-inner--creative shell">
     <div class="index-hero-type">
-      <span class="index-display-ghost" aria-hidden="true">AX</span>
       <p class="chapter-label">The AX Guidebook</p>
       <h1>
         <span class="index-h1-line">Your agent</span>
@@ -39,11 +31,8 @@
       </div>
     </div>
     <div class="index-hero-visual index-hero-visual--creative">
-      <div class="index-agent-legend" aria-hidden="true">
-        <span class="leg-person">Ana</span>
-        <span class="leg-agent">Agents</span>
-      </div>
-      {{ ax_illus(hero_illus_src, hero_illus_has_file, 'hero', 'Ana and the Research agent', 'Illustration: Ana delegates renewals to an agent') }}
+      <span class="index-display-ghost index-display-ghost--portrait" aria-hidden="true">AX</span>
+      {{ ax_illus(hero_illus_src, hero_illus_has_file, 'hero-portrait', 'Ana and the Research agent', 'Portrait of Ana Kim at her desk') }}
     </div>
   </div>
 </section>
@@ -76,9 +65,11 @@
     {% for p in principle_cards %}
     <a class="principle-manifest-card principle-manifest-card--span-{{ p_manifest_spans[loop.index0] }}" href="{{ base_path }}principles/{{ p.id }}/">
       <span class="principle-manifest-watermark" aria-hidden="true">{{ p.number }}</span>
-      {{ ax_illus(p.imageSrc, p.imageHasFile, 'card', 'Principle ' ~ p.number, '') }}
-      <h2>{{ p.title }}</h2>
-      <p class="principle-manifest-lead">{{ p.oneLine }}</p>
+      {{ ax_illus(p.imageSrc, p.imageHasFile, 'mosaic', 'Principle ' ~ p.number, p.title) }}
+      <div class="principle-manifest-copy">
+        <h2>{{ p.title }}</h2>
+        <p class="principle-manifest-lead">{{ p.oneLine }}</p>
+      </div>
     </a>
     {% endfor %}
   </div>
@@ -93,13 +84,15 @@
   <div class="patterns-mosaic" role="list">
     {% for card in pattern_cards %}
     <a class="pattern-mosaic-tile pattern-mosaic-tile--c{{ pattern_mosaic_cols[loop.index0] }}" role="listitem" href="{{ base_path }}patterns/{{ card.slug }}/">
-      {{ ax_illus(card.deskPreviewSrc, card.deskPreviewHasFile, 'card', 'Pattern ' ~ card.number, '') }}
-      <div class="pattern-mosaic-meta">
-        <span class="pattern-num">{{ card.number }}</span>
-        {% if card.anaTime %}<span>{{ card.anaTime }}</span>{% endif %}
+      {{ ax_illus(card.deskPreviewSrc, card.deskPreviewHasFile, 'mosaic', 'Pattern ' ~ card.number, card.title) }}
+      <div class="pattern-mosaic-body">
+        <div class="pattern-mosaic-meta">
+          <span class="pattern-num">{{ card.number }}</span>
+          {% if card.anaTime %}<span>{{ card.anaTime }}</span>{% endif %}
+        </div>
+        <h2>{{ card.title }}</h2>
+        <p class="pattern-mosaic-lead">{{ card.oneLine }}</p>
       </div>
-      <h2>{{ card.title }}</h2>
-      <p class="pattern-mosaic-lead">{{ card.oneLine }}</p>
     </a>
     {% endfor %}
   </div>

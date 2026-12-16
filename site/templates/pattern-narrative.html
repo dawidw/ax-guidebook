@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
-{% from "_ax_illus.html" import ax_illus %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% from "_editorial.html" import editorial_term_callout %}
 {% block workflow_rail %}
 <nav class="workflow-rail" aria-label="Pattern workflow" data-workflow-rail>
@@ -20,14 +20,9 @@
 <article class="pattern-page pattern-narrative-page v2-page" data-pattern-narrative>
   <header class="pattern-page-header pattern-narrative-header">
     <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}patterns/">Patterns</a> / {{ page.number }}</p>
-    <div class="pattern-header-row pattern-narrative-header-row">
-      <div class="pattern-header-copy">
-        <div class="pattern-title-row">
-          <h1>{{ page.title }}</h1>
-          {% if page.proposal %}<span class="label proposal pattern-proposal-badge">Proposal</span>{% endif %}
-        </div>
-      </div>
-      {% if cover_base %}{{ ax_cover(cover_base, 'pattern-hero', true) }}{% endif %}
+    <div class="pattern-title-row">
+      <h1>{{ page.title }}</h1>
+      {% if page.proposal %}<span class="label proposal pattern-proposal-badge">Proposal</span>{% endif %}
     </div>
   </header>
 
@@ -49,7 +44,7 @@
 
     <div class="pattern-narrative-main pattern-narrative-reading">
       {% if desk_preview_hero_src %}
-      <div class="pattern-desk-preview-hero">
+      <div class="pattern-desk-preview-hero pattern-article-hero">
         {{ ax_illus(desk_preview_hero_src, desk_preview_hero_has_file, 'hero', desk_placeholder_label, page.title ~ ' illustration') }}
       </div>
       {% endif %}
