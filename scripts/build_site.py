@@ -40,9 +40,11 @@ from markupsafe import Markup
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "content" / "guide.md"
 OUT = ROOT / "_site"
-TEMPLATES = ROOT / "templates"
+TEMPLATES = ROOT / "site" / "templates"
+STATIC = ROOT / "site" / "static"
 
 sys.path.insert(0, str(ROOT / "scripts"))
+from ax_build.demos import inject_site_dir  # noqa: E402
 from build_guide_html import convert, md_inline  # noqa: E402
 from editorial_rhythm import (  # noqa: E402
     enrich_sections_editorial,
@@ -1189,8 +1191,12 @@ def extract_contrast_lists(body_html: str) -> dict[str, list[str]]:
 
 def demo_preview_path(demo_id: str) -> str | None:
     rel = DEMO_PREVIEW_FILES.get(demo_id)
-    if rel and (ROOT / rel).is_file():
-        return rel
+    if not rel:
+        return None
+    for base in (STATIC, ROOT):
+        candidate = base / rel
+        if candidate.is_file():
+            return rel
     return None
 
 
@@ -1345,7 +1351,7 @@ def write_page(env: Environment, rel_path: str, template: str, **ctx) -> None:
 
 def copy_assets() -> None:
     for name in ("css", "js", "assets", "img"):
-        src = ROOT / name
+        src = STATIC / name
         dst = OUT / name
         if dst.exists():
             shutil.rmtree(dst)
@@ -1849,6 +1855,11 @@ def main() -> None:
     emit_sitemap(config["baseUrl"].rstrip("/"), base_path, pages_data)
     emit_robots(config["baseUrl"].rstrip("/"), base_path)
     verify_html_asset_cache_bust(OUT)
+
+    demo_warnings = inject_site_dir(OUT)
+    if demo_warnings:
+        sample = "\n  ".join(demo_warnings[:12])
+        raise SystemExit(f"Server-rendered demos missing HTML:\n  {sample}")
 
     layout_qa = (
         verify_pattern_narrative_pages(OUT)

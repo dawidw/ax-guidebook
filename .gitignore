@@ -3,3 +3,4 @@ _site/
 guide-body.html
 scripts/__pycache__/
 _site/scripts/__pycache__/
+scripts/ax_build/__pycache__/
