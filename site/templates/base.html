@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="ax-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ meta_description }}" />
+    {% if noindex %}<meta name="robots" content="noindex, follow" />{% else %}<meta name="robots" content="index, follow" />{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="ax-base" content="{{ base_path }}" />
+    <meta property="og:type" content="{{ og_type }}" />
+    <meta property="og:title" content="{{ og_title }}" />
+    <meta property="og:description" content="{{ meta_description }}" />
+    <meta property="og:url" content="{{ canonical_url }}" />
+    <meta property="og:site_name" content="AX Guidebook" />
+    {% if og_image %}<meta property="og:image" content="{{ og_image }}" />
+    <meta property="og:image:alt" content="{{ og_title }}" />{% endif %}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@dawidwu" />
+    <meta name="twitter:title" content="{{ og_title }}" />
+    <meta name="twitter:description" content="{{ meta_description }}" />
+    {% if og_image %}<meta name="twitter:image" content="{{ og_image }}" />{% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ asset_prefix }}css/main.css?v={{ asset_v }}" />
+    {% if hash_redirect_script %}{{ hash_redirect_script | safe }}{% endif %}
+    <script>if(location.hash&&/demo-d/.test(location.hash))document.documentElement.dataset.pendingDemoHash=location.hash;</script>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("ax-guide-theme");
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body class="ax-site site-multipage{% if page_id == 'full' %} site-full-guide{% endif %}" data-ax-page="{{ page_id }}">
+    <div class="ax-chrome">
+    <header class="ax-header site-nav" data-site-nav style="height: 56px">
+      <div class="ax-header-inner site-nav-inner">
+        <a class="ax-wordmark site-wordmark" href="{{ base_path }}"><b>AX Guidebook</b></a>
+        <nav class="ax-nav site-nav-links" aria-label="Primary">
+          {% for item in nav_links %}
+          <a href="{{ base_path }}{{ item.slug }}/" {% if current_nav == item.slug %}aria-current="page"{% endif %}>{{ item.label }}</a>
+          {% endfor %}
+        </nav>
+        <div class="ax-header-actions site-nav-actions">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle light or dark theme">
+            <svg class="icon-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icon-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+          <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu</a>
+          <button type="button" class="btn-icon ax-menu-btn" id="mobile-menu" aria-expanded="false" aria-controls="mobile-sheet">Menu</button>
+        </div>
+      </div>
+    </header>
+    <a class="mobile-overlay" id="mobile-overlay" href="#" hidden tabindex="-1" aria-hidden="true"></a>
+    <aside class="mobile-sheet" id="mobile-sheet" hidden>
+      <nav aria-label="Mobile">
+        {% for item in nav_links %}
+        <a href="{{ base_path }}{{ item.slug }}/">{{ item.label }}</a>
+        {% endfor %}
+        <a href="{{ base_path }}full/">Whole guide</a>
+      </nav>
+    </aside>
+
+    {% block workflow_rail %}{% endblock %}
+
+    <main class="ax-main page-main" id="main">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="ax-footer site-footer site-footer-multipage">
+      <p>Dawid Woźniak, Product Designer, AI design</p>
+      <div class="footer-links">
+        <a href="https://dawidw.pl" rel="noopener noreferrer">dawidw.pl</a>
+        <a href="https://x.com/dawidwu" rel="noopener noreferrer">@dawidwu on X</a>
+        <a href="{{ base_path }}full/">Read the whole guide on one page</a>
+        <a href="{{ base_path }}guide.md">Markdown version</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-footer" aria-pressed="false" aria-label="Toggle theme">
+          <svg class="icon-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </footer>
+    </div>
+
+    <script type="module" src="{{ asset_prefix }}js/site.js?v={{ asset_v }}"></script>
+    {% block page_scripts %}{% endblock %}
+  </body>
+</html>

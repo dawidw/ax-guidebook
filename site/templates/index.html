@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="landing-page landing-page--editorial index-page">
+<section class="landing-hero index-hero" id="hero">
+  <div class="index-hero-copy shell">
+    <p class="chapter-label">The AX Guidebook</p>
+    <h1>Your agent can act. Can your interface keep up?</h1>
+    <p class="hero-sub">A practical guide to designing agentic experience for designers: one renewal story, eight principles, eleven patterns, and a checklist you can ship with.</p>
+    <p class="hero-ctas">
+      <a class="btn primary" href="{{ base_path }}user-flow/">Start with User flow</a>
+      <a class="btn" href="{{ base_path }}checklist/">Jump to the checklist</a>
+    </p>
+    <ul class="hero-kicker" aria-label="What the guide covers">
+      <li>Thu 10:40 to Fri 09:00</li>
+      <li>24 Q1 accounts</li>
+      <li>11 patterns</li>
+      <li>8 principles</li>
+    </ul>
+  </div>
+</section>
+
+<section class="landing-block index-inside shell" id="whats-inside">
+  <h2 class="section-heading"><span class="eyebrow">What is inside</span></h2>
+  <p class="index-inside-lead">One walkthrough, then the vocabulary. Each chapter links forward from Ana Kim's day in Kettlewick CRM.</p>
+  <ol class="index-dossier">
+    {% for entry in index_sections %}
+    <li class="index-dossier-item">
+      <a class="index-dossier-link" href="{{ base_path }}{{ entry.slug }}/">
+        <h3>{{ entry.title }}</h3>
+        <p>{{ entry.description }}</p>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+</div>
+{% endblock %}

@@ -40,9 +40,11 @@ from markupsafe import Markup
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "content" / "guide.md"
 OUT = ROOT / "_site"
-TEMPLATES = ROOT / "templates"
+TEMPLATES = ROOT / "site" / "templates"
+STATIC = ROOT / "site" / "static"
 
 sys.path.insert(0, str(ROOT / "scripts"))
+from ax_build.demos import inject_demo_html_into_narrative, inject_site_dir  # noqa: E402
 from build_guide_html import convert, md_inline  # noqa: E402
 from editorial_rhythm import (  # noqa: E402
     enrich_sections_editorial,
@@ -50,6 +52,20 @@ from editorial_rhythm import (  # noqa: E402
     statement_two_tone_html,
     two_tone_spacing_errors,
 )
+
+PATTERN_RAIL_SHORT: dict[str, str] = {
+    "delegating-a-task": "Delegate",
+    "plan-and-scope": "Plan",
+    "background-work-and-progress": "Background",
+    "approval-ladder": "Approval",
+    "review-queue": "Review",
+    "undo-and-revert-log": "Undo",
+    "errors-and-recovery": "Errors",
+    "identity-and-explainability": "Identity",
+    "memory-and-context": "Memory",
+    "many-agents": "Many agents",
+    "design-system-for-agents": "DS for agents",
+}
 
 PATTERN_SLUGS = [
     "delegating-a-task",
@@ -829,6 +845,7 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
     demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
     narrative = enrich_pattern_narrative_demos(load_json(nar_path), demos_interactions)
     narrative = prepare_pattern_narrative(narrative, slug=page_id)
+    narrative = inject_demo_html_into_narrative(narrative, demos_interactions)
     ctx["pattern_narrative"] = narrative
     ctx["narrative_form"] = narrative["form"]
     ctx["narrative_timeline"] = narrative.get("timeline") or []
@@ -862,6 +879,9 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
             "number": cards["patterns"][PATTERN_SLUGS[n]]["number"],
             "slug": PATTERN_SLUGS[n],
             "title": cards["patterns"][PATTERN_SLUGS[n]]["title"],
+            "short_title": PATTERN_RAIL_SHORT.get(
+                PATTERN_SLUGS[n], cards["patterns"][PATTERN_SLUGS[n]]["title"]
+            ),
             "current": PATTERN_SLUGS[n] == page_id,
         }
         for n in range(11)
@@ -1189,8 +1209,12 @@ def extract_contrast_lists(body_html: str) -> dict[str, list[str]]:
 
 def demo_preview_path(demo_id: str) -> str | None:
     rel = DEMO_PREVIEW_FILES.get(demo_id)
-    if rel and (ROOT / rel).is_file():
-        return rel
+    if not rel:
+        return None
+    for base in (STATIC, ROOT):
+        candidate = base / rel
+        if candidate.is_file():
+            return rel
     return None
 
 
@@ -1325,7 +1349,15 @@ def meta_for_page(page_id: str, cards: dict, pages: dict) -> tuple[str, str]:
     if page_id == "landing":
         return cards["landing"]["title"], cards["landing"]["description"]
     if page_id == "user-flow":
-        return "User flow · AX Guidebook", "Follow Ana Kim through one Q1 renewal task in Kettlewick, moment by moment."
+        return (
+            "User flow · AX Guidebook",
+            "Follow Ana Kim from Thu 10:40 through Fri 09:00: 24 Q1 renewals in Kettlewick CRM, moment by moment.",
+        )
+    if page_id == "principles":
+        return (
+            "Principles · AX Guidebook",
+            "Eight screenshot-worthy rules for agentic UX: attribution, friction, supervision, undo, and shared state names.",
+        )
     if page_id in cards.get("patterns", {}):
         c = cards["patterns"][page_id]
         title = f'{c["number"]} {c["title"]} · AX Guidebook'
@@ -1345,7 +1377,7 @@ def write_page(env: Environment, rel_path: str, template: str, **ctx) -> None:
 
 def copy_assets() -> None:
     for name in ("css", "js", "assets", "img"):
-        src = ROOT / name
+        src = STATIC / name
         dst = OUT / name
         if dst.exists():
             shutil.rmtree(dst)
@@ -1735,6 +1767,9 @@ def main() -> None:
                         "number": cards["patterns"][PATTERN_SLUGS[n]]["number"],
                         "slug": PATTERN_SLUGS[n],
                         "title": cards["patterns"][PATTERN_SLUGS[n]]["title"],
+                        "short_title": PATTERN_RAIL_SHORT.get(
+                            PATTERN_SLUGS[n], cards["patterns"][PATTERN_SLUGS[n]]["title"]
+                        ),
                         "current": PATTERN_SLUGS[n] == page_id,
                     }
                     for n in range(11)
@@ -1767,11 +1802,13 @@ def main() -> None:
                     prose = extract_principle_prose(pr_chunks.get(p["number"], ""))
                     rel_slug = p.get("relatedPattern", "")
                     rel_card = cards["patterns"].get(rel_slug, {})
+                    share = principle_one_line(p["id"]) or p["title"]
                     principles_items.append(
                         {
                             "id": p["id"],
                             "number": p["number"],
                             "title": p["title"],
+                            "share_quote": share,
                             "without": mini.get("without", ""),
                             "with": mini.get("with", ""),
                             "rule_html": prose["rule_html"],
@@ -1849,6 +1886,11 @@ def main() -> None:
     emit_sitemap(config["baseUrl"].rstrip("/"), base_path, pages_data)
     emit_robots(config["baseUrl"].rstrip("/"), base_path)
     verify_html_asset_cache_bust(OUT)
+
+    demo_warnings = inject_site_dir(OUT)
+    if demo_warnings:
+        sample = "\n  ".join(demo_warnings[:12])
+        raise SystemExit(f"Server-rendered demos missing HTML:\n  {sample}")
 
     layout_qa = (
         verify_pattern_narrative_pages(OUT)
