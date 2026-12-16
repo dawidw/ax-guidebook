@@ -52,13 +52,14 @@ def demo_body_html(demo_id: str, meta: dict | None = None) -> str:
             kw.panel(demo_id, sid, _panel_inner(demo_id, sid, copy), hidden=(sid != default))
         )
 
-    inner = (
-        kw.see_line(DEMO_SEE.get(demo_id, ""))
+    window = (
+        kw.chrome_head(_nav_for(demo_id), _screen_for(demo_id))
         + kw.state_tabs(demo_id, states, default)
         + "".join(panels)
+        + kw.chrome_foot()
     )
-    body = kw.chrome_head(_nav_for(demo_id), _screen_for(demo_id)) + inner + kw.chrome_foot()
-    return kw.wrap_article(demo_id, default, body)
+    caption = kw.see_line(DEMO_SEE.get(demo_id, ""))
+    return kw.wrap_article(demo_id, default, caption + window)
 
 
 def _nav_for(demo_id: str) -> str:
@@ -145,8 +146,8 @@ def _d1(state: str, copy: dict) -> str:
     elif state == "received":
         body = (
             '<div class="kw-card">'
-            f'<p class="ax-focus-inline">{kw.esc(copy.get("receipt", "Task received. Open Tasks."))}</p>'
-            '<p class="kw-muted"><span class="kw-link">Open Tasks</span></p></div>'
+            + kw.focus_block(copy.get("receipt", "Task received. Research agent is building a plan."))
+            + '<p class="kw-muted"><span class="kw-link">Open Tasks</span> · receipt stays visible</p></div>'
         )
     else:
         body = f'<div class="kw-card"><p class="kw-warn">{kw.esc(copy.get("rejected", "Cannot take task."))}</p></div>'
@@ -162,7 +163,24 @@ def _d2(state: str, copy: dict) -> str:
     )
     assumption = copy.get("assumption", "Prices include VAT. Tap to edit.")
     if state == "superseded":
-        return f"<p>{kw.esc(copy.get('superseded', 'Plan superseded.'))}</p>{steps}"
+        return (
+            '<div class="kw-plan-layout">'
+            f"<p class='kw-warn'>{kw.esc(copy.get('superseded', 'Plan superseded.'))}</p>"
+            f"{steps}</div>"
+        )
+    if state == "approved":
+        return (
+            '<div class="kw-plan-layout">'
+            '<p><span class="kw-badge kw-badge-ok">Approved</span> Work started</p>'
+            f"<p class='kw-muted'>{kw.esc(goal)}</p>{steps}</div>"
+        )
+    if state == "edited":
+        return (
+            '<div class="kw-plan-layout">'
+            '<p><span class="kw-badge">Edited</span> Ana changed step 2</p>'
+            f"<p><strong>Goal</strong> {kw.esc(goal)}</p>{steps}"
+            f'<div class="kw-row">{kw.btn("Confirm plan", cobalt=True)}</div></div>'
+        )
     return (
         '<div class="kw-plan-layout">'
         f"<p><strong>Goal</strong> {kw.esc(goal)}</p>{steps}"
@@ -191,16 +209,29 @@ def _d2b(state: str, copy: dict) -> str:
 
 
 def _d3(state: str, copy: dict) -> str:
+    badge = "Working"
     status = copy.get("status", "Reading account history (8 of 24)")
-    if state == "stopped":
-        status = copy.get("stopped", status)
+    if state == "queued":
+        badge, status = "Queued", copy.get("waiting", "Task received, not started yet.")
+    elif state == "needs-input":
+        badge, status = "Needs input", copy.get("needs", "Which price applies to legacy plan accounts?")
     elif state == "paused":
-        status = copy.get("pause", status)
+        badge, status = "Paused", copy.get("pause", status)
+    elif state == "stopped":
+        badge, status = "Stopped", copy.get("stopped", status)
+    elif state == "completed":
+        badge, status = "Completed", "21 summaries saved · queue ready for review"
+    elif state == "failed":
+        badge, status = "Failed", "Billing sync failed · partial work kept"
+    badge_cls = "kw-badge--focus" if badge == "Needs input" else ""
     return (
         '<div class="kw-session-panel">'
-        f'<p><span class="kw-badge">Working</span> {kw.esc(status)}</p>'
-        '<details class="kw-trace-mini"><summary>Trace</summary><ol><li>Opened 24 accounts</li><li>Reading history</li></ol></details>'
+        f'<p><span class="kw-badge {badge_cls}">{badge}</span> {kw.esc(status)}</p>'
+        '<details class="kw-trace-mini"><summary>Trace</summary>'
+        "<ol><li>Opened 24 accounts</li><li>Reading history (8 of 24)</li><li>Drafting emails (queued)</li></ol>"
+        "</details>"
         f'<div class="kw-steering-bar">{kw.btn("Pause")}{kw.btn("Add instruction", cobalt=True)}{kw.btn("Stop")}</div>'
+        '<p class="kw-muted"><span class="kw-link">Open from Tasks</span> · same view as notification</p>'
         "</div>"
     )
 
@@ -233,16 +264,35 @@ def _d3c(state: str, copy: dict) -> str:
 
 
 def _d4(state: str, copy: dict) -> str:
+    approved = state in ("approved", "edited", "rejected", "expired")
+    focus_btn = (
+        f'<div class="kw-row">{kw.btn("Approve merges", cobalt=True)}{kw.btn("Edit")}{kw.btn("Reject")}</div>'
+        if not approved
+        else f"<p class='kw-ok'>{kw.esc(copy.get('record', 'Ana Kim approved merges · trace updated'))}</p>"
+    )
     return (
-        '<div class="kw-ladder">'
-        '<article class="kw-ladder-rung kw-card"><h5>Rung 1</h5><p class="kw-muted">Update note · trace only</p></article>'
-        '<article class="kw-ladder-rung kw-card"><h5>Rung 2</h5><p>Merge 2 contacts</p><p class="kw-muted">Preview diff</p></article>'
-        '<article class="kw-ladder-rung kw-card kw-rung-focus"><h5>Rung 3</h5>'
+        '<p class="kw-ladder-axis">Friction rises with risk</p>'
+        '<div class="kw-ladder kw-ladder--four">'
+        '<article class="kw-ladder-rung kw-card kw-rung-silent"><h5>Rung 1</h5>'
+        '<p class="kw-muted">Note added · logged in trace only</p></article>'
+        '<article class="kw-ladder-rung kw-card"><h5>Rung 2</h5><p>Merge 2 contacts</p>'
+        '<p class="kw-muted">Scoped trust · preview diff</p></article>'
+        '<article class="kw-ladder-rung kw-card kw-rung-focus"><h5>Rung 3 · now</h5>'
         "<p><strong>Merge 31 duplicate contacts?</strong></p>"
-        '<p class="kw-muted">Revert each merge later</p>'
-        f'<div class="kw-row">{kw.btn("Approve merges", cobalt=True)}</div></article>'
+        '<p class="kw-muted">Each merge can be reverted later</p>'
+        f"{focus_btn}</article>"
         '<article class="kw-ladder-rung kw-card"><h5>Rung 4</h5><p>Delete 31 records</p>'
-        '<label class="kw-field-label">Type 31 contacts</label><input class="kw-field" placeholder="31 contacts" /></article>'
+        '<label class="kw-field-label">Type 31 contacts to confirm</label>'
+        '<input class="kw-field" placeholder="31 contacts" /></article>'
+        "</div>"
+        '<div class="kw-compare">'
+        '<div class="kw-compare-col kw-dont"><p class="kw-compare-label">Do not</p><div class="kw-card kw-card-flat">'
+        "<p><strong>Delete 31 contacts?</strong></p>"
+        '<p class="kw-muted">Same OK / Cancel on every action.</p>'
+        '<div class="kw-row"><button type="button" class="kw-btn kw-btn-secondary" disabled>OK</button>'
+        '<button type="button" class="kw-btn kw-btn-secondary" disabled>Cancel</button></div></div></div>'
+        '<div class="kw-compare-col kw-do"><p class="kw-compare-label">Do</p>'
+        '<p class="kw-muted">Four friction levels: trace, scoped preview, approval card, typed confirmation.</p></div>'
         "</div>"
     )
 
@@ -258,44 +308,65 @@ def _d4b(state: str, copy: dict) -> str:
 
 
 def _d5(state: str, copy: dict) -> str:
+    flag = kw.esc(copy.get("flag", "Legacy plan pricing does not match the sheet."))
     return (
+        '<p class="kw-plan-bar"><strong>18 drafts</strong> · 3 flagged · reviewed 6 of 18</p>'
         '<ul class="kw-review-queue">'
-        '<li class="kw-review-row kw-review-row--focus"><span class="kw-flag">Review</span> Quarry Bay Foods email</li>'
-        "<li>Standard renewal template · 16 rows</li>"
-        '<li class="kw-muted">3 flagged uncertain</li></ul>'
+        f'<li class="kw-review-row kw-review-row--focus"><span class="kw-flag">Flagged</span> Quarry Bay Foods · {flag}</li>'
+        "<li>Northwind renewal · approved</li>"
+        "<li>Harborview renewal · approved</li>"
+        '<li class="kw-muted">+15 unflagged waiting</li></ul>'
+        f'<div class="kw-row">{kw.btn("Approve", person=True)}{kw.btn("Edit")}{kw.btn("Skip")}</div>'
         f'<div class="kw-row">{kw.btn("Send 17 approved", cobalt=True)}</div>'
+        f'<p class="kw-muted">{kw.esc(copy.get("batch", ""))}</p>'
     )
 
 
 def _d6(state: str, copy: dict) -> str:
+    run = (
+        '<header class="kw-run-header">'
+        f"{kw.AGENT_HEX}<span>Cleanup agent · Q1 renewals · started Thu 10:40 by Ana Kim</span></header>"
+    )
     return (
-        '<div class="kw-split-compare">'
+        run
+        + '<div class="kw-split-compare">'
         '<div class="kw-split-col"><p class="kw-split-label">Before revert</p>'
-        "<ul class='kw-log-mini'><li>Merge Kasia · <span class='kw-link'>Revert</span></li>"
-        "<li>Merge Kasia · <span class='kw-link'>Revert</span></li>"
-        "<li class='kw-muted'>17 emails sent</li></ul></div>"
+        "<ul class='kw-log-mini'>"
+        "<li>Merge Kasia Nowak duplicates · <span class='kw-link'>Revert</span></li>"
+        "<li>Merge Kasia Nowak duplicates · <span class='kw-link'>Revert</span></li>"
+        "<li class='kw-muted'>17 renewal emails sent · cannot revert</li></ul></div>"
         '<div class="kw-split-col"><p class="kw-split-label">After one revert</p>'
-        "<ul class='kw-log-mini'><li class='kw-muted'>Merge reverted</li>"
-        "<li>Merge Kasia · <span class='kw-link'>Revert</span></li>"
-        "<li class='kw-muted'>17 emails · cannot revert</li></ul></div>"
+        "<ul class='kw-log-mini'>"
+        "<li class='kw-ok'>Merge reverted · contacts restored</li>"
+        "<li>Merge Kasia Nowak · <span class='kw-link'>Revert</span></li>"
+        "<li class='kw-muted'>17 emails sent · irreversible</li></ul></div>"
         "</div>"
     )
 
 
 def _d7(state: str, copy: dict) -> str:
     return (
-        '<div class="kw-card">'
-        '<p class="kw-warn">Billing sync failed after retry.</p>'
-        "<p>21 summaries saved · 17 emails queued</p>"
-        f'<div class="kw-row">{kw.btn("Resume from step 8", cobalt=True)}{kw.btn("Continue without billing")}</div></div>'
+        '<div class="kw-split-compare">'
+        '<div class="kw-split-col"><p class="kw-split-label">Succeeded</p>'
+        "<ul class='kw-log-mini'><li>21 account summaries</li><li>17 emails queued for review</li></ul></div>"
+        '<div class="kw-split-col"><p class="kw-split-label">Failed</p>'
+        '<p class="kw-warn">Billing sync · no response after retry</p>'
+        + kw.focus_block("Resume from step 8 or continue without billing sync.")
+        + f'<div class="kw-row">{kw.btn("Resume from step 8", cobalt=True)}{kw.btn("Continue without billing")}</div>'
+        "</div></div>"
     )
 
 
 def _d8(state: str, copy: dict) -> str:
     return (
-        f'<p class="kw-row ax-focus-inline">{kw.AGENT_HEX} Edited by Cleanup agent · Ana Kim</p>'
+        '<div class="kw-account-panel">'
+        '<p class="kw-muted">Quarry Bay Foods · account record</p>'
+        f'<p class="kw-row ax-focus-inline">{kw.AGENT_HEX} Edited by Cleanup agent · on behalf of Ana Kim</p>'
         '<p>Health summary <span class="kw-ai-tag">AI</span></p>'
-        '<details open><summary class="kw-muted">Sources</summary><ul><li>CRM notes</li><li>Last call</li></ul></details>'
+        '<p class="kw-field kw-field-static">Renewal risk moderate. Finance flagged invoicing delay.</p>'
+        '<details open><summary class="kw-muted">Sources</summary>'
+        "<ul><li>CRM notes · Tue</li><li>Last call transcript</li></ul></details>"
+        '<p class="kw-muted"><span class="kw-link">View session</span></p></div>'
     )
 
 
@@ -329,8 +400,6 @@ def _d9(state: str, copy: dict) -> str:
     )
 
 
-# Fix _d9 duplicate function - I need to clean demos.py
-
 def _d10a(state: str, copy: dict) -> str:
     handoff = copy.get(
         "handoff",
@@ -359,14 +428,17 @@ def _d10b(state: str, copy: dict) -> str:
 
 def _d11(state: str, copy: dict) -> str:
     return (
+        '<p class="kw-muted">Same control · two surfaces</p>'
         '<div class="kw-ds-split">'
-        '<div class="kw-ds-human"><p class="kw-field-label">Button</p>'
-        '<button type="button" class="kw-btn kw-btn-secondary">Approve merges</button></div>'
-        '<div class="kw-ds-agent"><p class="kw-field-label">Agent read</p>'
+        '<div class="kw-ds-human"><p class="kw-field-label">Human UI</p>'
+        '<button type="button" class="kw-btn kw-btn-secondary">Approve merges</button>'
+        '<p class="kw-muted">Visible label people read</p></div>'
+        '<div class="kw-ds-agent"><p class="kw-field-label">Agent-readable</p>'
         '<ul class="kw-agent-spec">'
-        '<li><span class="ax-focus-inline">role=button</span> name=Approve merges</li>'
-        "<li>state=default | disabled</li>"
-        "<li>action=submit_approval</li></ul></div></div>"
+        '<li><span class="ax-focus-inline">role=button</span> · name=Approve merges</li>'
+        "<li>state=default</li>"
+        '<li><span class="ax-focus-inline">action=submit_approval</span></li>'
+        "<li>shared_state=Needs input</li></ul></div></div>"
     )
 
 
@@ -407,18 +479,36 @@ def inject_site_dir(site_dir: Path) -> list[str]:
     return []
 
 
+WIRE_SHEET_ORDER: list[tuple[str, str | list[str]]] = [
+    ("D1", "d1"),
+    ("D2", "d2"),
+    ("D3", "d3"),
+    ("D4", "d4"),
+    ("D5", "d5"),
+    ("D6", "d6"),
+    ("D7", "d7"),
+    ("D8", "d8"),
+    ("D9", "d9"),
+    ("D10", ["d10a", "d10b"]),
+    ("D11", "d11"),
+]
+
+
 def wireframe_sheet_html() -> str:
-    """All D1–D11 frames for contact sheet export."""
+    """D1–D11 Kettlewick frames for contact sheet export."""
     demos = json.loads((ROOT / "data" / "interactions" / "demos.json").read_text(encoding="utf-8"))["demos"]
-    order = [f"d{i}" for i in range(1, 12)]
-    if "d2b" in demos:
-        order = ["d1", "d2", "d2b", "d3", "d3b", "d3c", "d4", "d4b", "d5", "d6", "d7", "d8", "d8b", "d9", "d10a", "d10b", "d11"]
     parts = []
-    for did in order:
-        if did not in demos:
-            continue
-        parts.append(
-            f'<section class="wireframe-sheet-item"><h2 class="wireframe-sheet-label">{did.upper()}</h2>'
-            f'{demo_body_html(did, demos[did])}</section>'
-        )
+    for label, ids in WIRE_SHEET_ORDER:
+        if isinstance(ids, str):
+            ids = [ids]
+        inner = ""
+        for did in ids:
+            if did not in demos:
+                continue
+            sub = f'<p class="wireframe-sheet-sublabel">{did.upper()}</p>' if len(ids) > 1 else ""
+            inner += sub + demo_body_html(did, demos[did])
+        if inner:
+            parts.append(
+                f'<section class="wireframe-sheet-item"><h2 class="wireframe-sheet-label">{label}</h2>{inner}</section>'
+            )
     return '<div class="wireframe-sheet">' + "".join(parts) + "</div>"

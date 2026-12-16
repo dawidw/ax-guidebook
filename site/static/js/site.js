@@ -224,9 +224,27 @@ function initLandingCreative() {
   );
 }
 
+function initExpanders(root = document) {
+  const details = [...root.querySelectorAll("details.ax-expander")];
+  if (!details.length) return;
+  const params = new URLSearchParams(location.search);
+  const fullKey = "ax-fulltext";
+  const full = params.get("full") === "1" || localStorage.getItem(fullKey) === "1";
+  if (full) details.forEach((d) => { d.open = true; });
+  const expandAll = document.querySelector("[data-expand-all]");
+  expandAll?.addEventListener("click", () => {
+    const anyClosed = details.some((d) => !d.open);
+    details.forEach((d) => { d.open = anyClosed; });
+    try {
+      localStorage.setItem(fullKey, anyClosed ? "1" : "0");
+    } catch (_) {}
+  });
+}
+
 initTheme();
 initMobileNav();
 initDemoTabs();
 initChecklist();
 initShareLinks();
 initLandingCreative();
+initExpanders();

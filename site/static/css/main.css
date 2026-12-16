@@ -1128,10 +1128,12 @@ strong { font-weight: 600; }
 }
 
 .reading-measure,
-.pattern-narrative-reading {
-  max-width: 42rem;
+.pattern-narrative-reading,
+.pattern-narrative-shell .editorial-prose-main {
+  max-width: 68ch;
 }
 .pattern-narrative-reading { margin-inline: auto; }
+.pattern-narrative-shell { width: 100%; }
 
 .ax-illus {
   position: relative;
@@ -1339,6 +1341,11 @@ strong { font-weight: 600; }
 }
 @media (min-width: 720px) {
   .pattern-cheat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .pattern-cheat-grid:has(.pattern-cheat-card:nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .pattern-cheat-card {
   padding: 1rem 1.1rem;
@@ -1554,13 +1561,65 @@ strong { font-weight: 600; }
   background: var(--ax-cobalt);
 }
 .kw-steering-bar { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--demo-border); }
+.kw-ladder-axis {
+  margin: 0 0 0.5rem;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--demo-border);
+}
 .kw-ladder {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.35rem;
   overflow-x: auto;
+  margin-bottom: 0.35rem;
 }
+.kw-ladder--four { grid-template-columns: repeat(4, minmax(4.5rem, 1fr)); }
 .kw-ladder--mini { grid-template-columns: repeat(3, 1fr); }
+.kw-rung-silent { display: flex; flex-direction: column; justify-content: center; min-height: 5rem; }
+.kw-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--demo-border);
+}
+.kw-compare-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.kw-card-flat { background: transparent; }
+.kw-run-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--demo-border);
+  font-size: 0.5625rem;
+  color: var(--text-muted);
+}
+.kw-plan-bar {
+  margin: 0 0 0.5rem;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.625rem;
+}
+.kw-spinner-dont { text-align: center; padding: 0.5rem; color: var(--text-muted); }
+.kw-toast--focus { border-color: color-mix(in srgb, var(--ax-cobalt) 50%, var(--demo-border)); }
 .kw-ladder-rung { min-width: 4.5rem; font-size: 0.5625rem; }
 .kw-ladder-rung h5 { margin: 0 0 0.25rem; font-size: 0.5rem; text-transform: uppercase; color: var(--text-muted); }
 .kw-rung-focus, .kw-ladder-step--focus, .kw-review-row--focus, .kw-memory-row--focus {
@@ -1630,6 +1689,41 @@ strong { font-weight: 600; }
   font: 600 0.75rem var(--font-mono);
   letter-spacing: 0.1em;
   color: var(--text-muted);
+}
+.wireframe-sheet-sublabel {
+  margin: 0.75rem 0 0.35rem;
+  font: 600 0.625rem var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.principle-detail-rail { display: none; }
+.principle-detail-layout {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 1100px) {
+  .principle-detail-layout { grid-template-columns: 9rem minmax(0, 1fr); }
+  .principle-detail-rail {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    align-self: start;
+  }
+}
+.principle-detail-rail-list { margin: 0; padding: 0; list-style: none; font-size: 0.75rem; }
+.principle-detail-rail-link {
+  display: block;
+  padding: 0.3rem 0;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+.principle-detail-rail-link:hover { color: var(--text); }
+.principle-compare-grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 720px) {
+  .principle-compare-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
