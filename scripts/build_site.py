@@ -45,6 +45,7 @@ STATIC = ROOT / "site" / "static"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from ax_build.demos import inject_demo_html_into_narrative, inject_site_dir  # noqa: E402
+from ax_build.principle_wireframes import compare_frames  # noqa: E402
 from ax_build.illustrations import (  # noqa: E402
     ana_portrait,
     hero_illustration,
@@ -1931,6 +1932,9 @@ def main() -> None:
                 idx = next(i for i, x in enumerate(all_items) if x["id"] == ref)
                 prev_p = all_items[idx - 1] if idx > 0 else None
                 next_p = all_items[idx + 1] if idx < len(all_items) - 1 else None
+                frames = compare_frames(item["id"])
+                ctx["principle_without_html"] = frames["without_html"]
+                ctx["principle_with_html"] = frames["with_html"]
                 ctx["principle"] = item
                 title = f"{item['number']} {item['title']}"
                 ctx["page"]["title"] = title

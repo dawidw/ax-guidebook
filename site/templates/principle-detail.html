@@ -19,18 +19,18 @@
 
     <section class="principle-compare-wireframes" aria-labelledby="compare-heading">
       <h2 id="compare-heading" class="editorial-heading">Without and with the rule</h2>
+      <p class="principle-compare-summary">
+        <span class="principle-compare-summary-col"><strong>Without:</strong> {{ principle.without }}</span>
+        <span class="principle-compare-summary-col"><strong>With:</strong> {{ principle.with }}</span>
+      </p>
       <div class="principle-compare-grid">
         <figure class="principle-wireframe principle-wireframe--without">
           <figcaption class="principle-compare-label">Without the rule</figcaption>
-          <div class="principle-wireframe-canvas" data-variant="without">
-            <span class="principle-wireframe-line">{{ principle.without }}</span>
-          </div>
+          {{ principle_without_html | safe }}
         </figure>
         <figure class="principle-wireframe principle-wireframe--with">
           <figcaption class="principle-compare-label">With the rule</figcaption>
-          <div class="principle-wireframe-canvas principle-wireframe-canvas--accent" data-variant="with">
-            <span class="principle-wireframe-line principle-wireframe-line--accent">{{ principle.with }}</span>
-          </div>
+          {{ principle_with_html | safe }}
         </figure>
       </div>
     </section>
