@@ -106,6 +106,21 @@ def main() -> None:
     )
     print("ok home-tile-311-element")
 
+    for w, suffix in ((1440, "1440"), (390, "390")):
+        subprocess.run(
+            [
+                "node",
+                str(ELEMENT_JS),
+                BASE + "/",
+                "a.pattern-mosaic-cap--guide",
+                str(OUT / f"home-tile-whole-guide-{suffix}.png"),
+                str(w),
+                "900" if w == 1440 else "844",
+            ],
+            check=True,
+        )
+        print("ok home-tile-whole-guide", suffix)
+
     for name, path, scroll in VIEWPORT_SCROLL_1440:
         shot(BASE + path, OUT / f"{name}.png", 1440, 900, scroll_mode=scroll)
         print("ok", name)

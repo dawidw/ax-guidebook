@@ -158,10 +158,16 @@
   transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease;
 }
 
-.pattern-mosaic-tile:hover .pattern-mosaic-lead,
-.pattern-mosaic-tile:focus-visible .pattern-mosaic-lead {
+.pattern-mosaic-tile:not(.pattern-mosaic-cap):hover .pattern-mosaic-lead,
+.pattern-mosaic-tile:not(.pattern-mosaic-cap):focus-visible .pattern-mosaic-lead {
   max-height: 4rem;
   margin-top: 0.35rem;
+  opacity: 1;
+}
+
+.pattern-mosaic-tile.pattern-mosaic-cap .pattern-mosaic-lead {
+  max-height: none;
+  overflow: visible;
   opacity: 1;
 }
 

@@ -452,10 +452,53 @@
   .pattern-mosaic-tile--c4 { grid-column: span 4; }
 }
 
-.pattern-mosaic-cap {
-  grid-template-rows: 1fr;
+.pattern-mosaic-tile.pattern-mosaic-cap {
+  padding: 0;
   min-height: 10rem;
-  padding: 1.25rem;
+}
+
+.pattern-mosaic-cap--guide {
+  grid-template-rows: minmax(7rem, 1fr) auto;
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--ax-cobalt) 14%, transparent), transparent 55%),
+    var(--bg-elevated);
+}
+
+.pattern-mosaic-cap-hero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem 0.65rem;
+}
+
+.pattern-mosaic-cap-hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  text-align: center;
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.pattern-mosaic-cap-hero-stat strong {
+  font: 700 clamp(2rem, 6vw, 3.25rem) / 0.95 var(--font-ui);
+  color: color-mix(in srgb, var(--ax-cobalt) 88%, var(--text));
+  letter-spacing: -0.05em;
+}
+
+.pattern-mosaic-cap-copy {
+  padding: 1rem 1.15rem 1.15rem;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--line-soft);
+}
+
+.pattern-mosaic-cap-copy .pattern-mosaic-lead {
+  max-height: none;
+  margin-top: 0.35rem;
+  opacity: 1;
 }
 
 .pattern-mosaic-cap-inner {
@@ -464,37 +507,7 @@
   justify-content: flex-end;
   gap: 0.35rem;
   height: 100%;
-}
-
-.pattern-mosaic-cap--guide {
-  background:
-    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--ax-cobalt) 14%, transparent), transparent 55%),
-    var(--bg-elevated);
-}
-
-.pattern-mosaic-cap-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0.75rem 0 0.35rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line-soft);
-}
-
-.pattern-mosaic-cap-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  line-height: 1.2;
-}
-
-.pattern-mosaic-cap-stat strong {
-  font: 700 clamp(1.35rem, 2.5vw, 1.75rem) / 1 var(--font-ui);
-  color: var(--ax-cobalt);
-  letter-spacing: -0.03em;
+  padding: 1rem 1.15rem 1.15rem;
 }
 
 .index-patterns--creative .patterns-mosaic {
@@ -515,11 +528,16 @@
   font-size: clamp(1.05rem, 2vw, 1.35rem);
 }
 
+.pattern-mosaic-cap--checklist {
+  grid-template-rows: 1fr;
+}
+
 .pattern-mosaic-cap-check {
   display: flex;
   align-items: center;
   gap: 1rem;
   height: 100%;
+  padding: 1rem 1.15rem 1.15rem;
 }
 
 .index-checklist-ring--mosaic {
