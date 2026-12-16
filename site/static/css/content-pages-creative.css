@@ -87,8 +87,55 @@
   font-size: 1.0625rem;
 }
 
+.content-surface-card[data-notify-filter],
+.content-surface-card[data-surface-row] {
+  min-width: 0;
+}
+
+[data-surface-row] .surface-compare-table {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+[data-surface-row] .surface-compare-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.95fr) repeat(3, minmax(5rem, 1fr));
+  gap: 0.65rem 0.85rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.875rem;
+  align-items: start;
+}
+
+[data-surface-row] .surface-compare-row:first-child {
+  border-top: 0;
+}
+
+[data-surface-row] .surface-compare-head {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+[data-surface-row] .surface-table-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+[data-surface-row] .surface-table-cell {
+  display: block;
+}
+
+.state-vocab-page.content-creative-page {
+  overflow-x: hidden;
+}
+
 .state-vocab-page.content-creative-page .state-vocab-block {
   margin: 1.75rem 0;
+  min-width: 0;
 }
 
 .state-vocab-page .state-vocab-sidecard-intro {
@@ -165,13 +212,207 @@
   margin-bottom: 0;
 }
 
-.what-is-ax-page .wia-two-flows-host {
-  margin: 2rem 0 2.5rem;
-  padding: 1.25rem;
+.what-is-ax-page .wia-narrative-two-flows {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.what-is-ax-page .wia-two-flows-mount {
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--content-band);
   min-height: 12rem;
+}
+
+.wia-section--split {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .wia-section--split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  }
+}
+
+.content-inline-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.content-inline-figure .ax-illus--hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.content-inline-figure--compact .ax-illus--mosaic {
+  border-radius: var(--radius);
+}
+
+.market-prose-layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .market-prose-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  }
+}
+
+.market-prose-aside {
+  display: grid;
+  gap: 1rem;
+  position: sticky;
+  top: calc(var(--header-h) + 1rem);
+}
+
+.guide-body--rich h2,
+.guide-body--rich h3 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.market-prose-main > h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+  margin: 2rem 0 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--content-band);
+  border: 1px solid var(--line);
+}
+
+.market-prose-main > h3:first-of-type {
+  margin-top: 0;
+}
+
+.market-prose-main > ul {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.market-prose-main > ul > li {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+}
+
+.guide-body--rich h2:first-child {
+  margin-top: 0;
+}
+
+.guide-body--rich p {
+  max-width: 42rem;
+  color: var(--text-secondary);
+}
+
+.guide-body--rich blockquote,
+.guide-body--rich .pull-quote {
+  margin: 2rem 0;
+  padding: 1rem 0 1rem 1.25rem;
+  border-left: 3px solid var(--ax-cobalt);
+  font: 500 1.25rem / 1.45 var(--font-ui);
+  color: var(--text);
+  max-width: 36rem;
+}
+
+.guide-body--rich ul {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 42rem;
+  padding-left: 1.1rem;
+}
+
+.guide-body--rich li {
+  color: var(--text-secondary);
+}
+
+.state-vocab-reference-layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .state-vocab-reference-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  }
+}
+
+.what-is-ax-narrative .wia-contained {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+.what-is-ax-narrative .pattern-narrative-beat {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.checklist-page .checklist-group {
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.checklist-page .checklist-group-title {
+  margin: 0 0 1rem;
+  font: 600 1.125rem var(--font-ui);
+}
+
+.checklist-page .checklist-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.checklist-page .checklist-item label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  padding: 0.5rem 0.35rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.checklist-page .checklist-item label:hover {
+  background: var(--bg-subtle);
+}
+
+.checklist-page .checklist-item input {
+  margin-top: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  accent-color: var(--ax-cobalt);
+}
+
+.market-page.content-creative-page .market-matrix-wrap.stage-band {
+  border-style: solid;
+  border-color: var(--line);
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.market-prose-main > h2:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
 
 .sources-page.content-creative-page .guide-body,

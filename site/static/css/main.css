@@ -3,6 +3,7 @@
 @import url("landing-creative.css");
 @import url("illustrations-ui.css");
 @import url("content-pages-creative.css");
+@import url("content-interactive.css");
 
 :root {
   --font-ui: "DM Sans", system-ui, sans-serif;
@@ -1094,14 +1095,6 @@ html.ax-shot-fullpage .ax-site {
 .prose-compact p { margin-bottom: 0.75rem; }
 .v2-section-title { font: 500 1.375rem var(--font-ui); margin: 0 0 1rem; }
 .state-vocab-section { margin-bottom: 3rem; }
-.state-vocab-table-wrap { overflow-x: auto; margin: 1rem 0; }
-.state-vocab-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-.state-vocab-table th, .state-vocab-table td {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
 .state-vocab-more, .state-vocab-sidecard-intro { font-size: 0.9375rem; color: var(--text-secondary); }
 .stage-band {
   margin: 2rem 0;

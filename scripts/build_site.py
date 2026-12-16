@@ -1988,6 +1988,14 @@ def main() -> None:
                     ctx["content_hero_src"], ctx["content_hero_has"] = principle_image(num)
                 else:
                     ctx["content_hero_src"], ctx["content_hero_has"] = pattern_image(num)
+            if page_id == "what-is-ax":
+                ctx["wia_split_illus_src"], ctx["wia_split_illus_has"] = pattern_image("3.3")
+                ctx["wia_opinion_illus_src"], ctx["wia_opinion_illus_has"] = pattern_image("3.7")
+            if page_id == "market":
+                ctx["market_inline_src"], ctx["market_inline_has"] = principle_image("2.5")
+                ctx["market_aside_src"], ctx["market_aside_has"] = pattern_image("3.10")
+            if page_id == "state-vocabulary":
+                ctx["state_inline_src"], ctx["state_inline_has"] = pattern_image("3.3")
             if page_id == "state-vocabulary":
                 sv = sections.get("state-vocabulary", "")
                 names_m = re.search(

@@ -1,6 +1,7 @@
 {% from "_pattern_narrative_sections.html" import narrative_beat, narrative_transition with context %}
 {% from "_four_changes_merged.html" import four_changes_merged_block %}
 {% from "_editorial.html" import editorial_term_callout, editorial_statement_tone %}
+{% from "_ax_illus.html" import ax_illus with context %}
 
 <div class="what-is-ax-narrative prose">
   {% for sec in wia_narrative.sections %}
@@ -10,23 +11,37 @@
       {% endif %}
       {{ narrative_beat(sec) }}
     {% elif sec.type == "four_changes" %}
-    <section class="wia-section wia-four-changes-block wia-contained" id="how-ax-differs">
-      <h2 class="editorial-heading">How AX differs from regular UX</h2>
-      {{ editorial_statement_tone('Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in **four ways**.', 'wia-four-changes-lead') }}
-      {{ four_changes_merged_block(four_changes_merged) }}
+    <section class="wia-section wia-four-changes-block wia-contained wia-section--split" id="how-ax-differs">
+      <div class="wia-section-split-copy">
+        <h2 class="editorial-heading">How AX differs from regular UX</h2>
+        {{ editorial_statement_tone('Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in **four ways**.', 'wia-four-changes-lead') }}
+        {{ four_changes_merged_block(four_changes_merged) }}
+      </div>
+      {% if wia_split_illus_src is defined %}
+      <figure class="wia-section-split-visual content-inline-figure">
+        {{ ax_illus(wia_split_illus_src, wia_split_illus_has, 'hero', 'Pattern 3.3', 'Background work and progress') }}
+      </figure>
+      {% endif %}
     </section>
     {% elif sec.type == "two_flows" %}
     <section class="wia-section wia-two-flows wia-contained wia-narrative-two-flows" id="same-task-two-flows">
       <div class="wia-two-flows-mount" data-two-flows id="two-flows-root"></div>
     </section>
     {% elif sec.type == "opinion_chips" %}
-    <section class="wia-section opinion-section wia-contained wia-narrative-opinion" id="legibility-questions">
+    <section class="wia-section opinion-section wia-contained wia-narrative-opinion wia-section--split" id="legibility-questions">
+      <div class="wia-section-split-copy">
       <ul class="wia-opinion-chips">
         {% for chip in opinion_chips %}
         <li><a class="opinion-chip" href="{{ base_path }}{{ chip.href }}"><span>{{ chip.q }}</span> <span class="chip-num">{{ chip.nums }}</span></a></li>
         {% endfor %}
       </ul>
       <p class="opinion-footnote">Every pattern in this guide serves one of those four questions.</p>
+      </div>
+      {% if wia_opinion_illus_src is defined %}
+      <figure class="wia-section-split-visual content-inline-figure">
+        {{ ax_illus(wia_opinion_illus_src, wia_opinion_illus_has, 'hero', 'Pattern 3.7', 'Errors and recovery') }}
+      </figure>
+      {% endif %}
     </section>
     {% elif sec.type == "how_to_read" %}
     <section id="how-to-read" class="wia-section guide-legend wia-contained" data-how-to-read>
