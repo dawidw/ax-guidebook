@@ -42,9 +42,9 @@ def demo_body_html(demo_id: str, meta: dict | None = None) -> str:
     panels = []
     for st in states:
         sid = st["id"]
-        hidden = "" if sid == default else " hidden"
+        hidden_attr = "" if sid == default else " hidden"
         panels.append(
-            f'<div class="ax-demo-panel{hidden}" data-demo-panel="{_esc(demo_id)}" data-state="{_esc(sid)}" role="tabpanel">'
+            f'<div class="ax-demo-panel"{hidden_attr} data-demo-panel="{_esc(demo_id)}" data-state="{_esc(sid)}" role="tabpanel">'
             f'{_panel_inner(demo_id, sid, meta, copy)}'
             f"</div>"
         )

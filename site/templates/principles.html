@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "_principle_callout.html" import principle_callout %}
 {% block content %}
 <article class="principles-page v2-page">
   <header class="content-page-header">
@@ -27,7 +26,6 @@
         {% else %}
         <div class="principle-illus-placeholder" role="img" aria-label="Illustration placeholder">Frosted glass sculpture · principle {{ card.number }} (placeholder)</div>
         {% endif %}
-        {{ principle_callout(card.number) }}
       </div>
       <h2>{{ card.title }}</h2>
       <p>{{ card.oneLine }}</p>
