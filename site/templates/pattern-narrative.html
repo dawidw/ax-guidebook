@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
+{% from "_ax_illus.html" import ax_illus %}
 {% from "_editorial.html" import editorial_term_callout %}
 {% block workflow_rail %}
 <nav class="workflow-rail" aria-label="Pattern workflow" data-workflow-rail>
@@ -46,13 +47,11 @@
     </nav>
     {% endif %}
 
-    <div class="pattern-narrative-main">
+    <div class="pattern-narrative-main pattern-narrative-reading">
       {% if desk_preview_hero_src %}
-      <figure class="pattern-desk-preview-hero" aria-label="Isometric desk illustration">
-        <img src="{{ asset_prefix }}{{ desk_preview_hero_src }}" alt="" width="1600" height="900" loading="eager" decoding="async">
-      </figure>
-      {% elif desk_placeholder_label %}
-      <div class="pattern-desk-placeholder" role="img" aria-label="Illustration placeholder">{{ desk_placeholder_label }}</div>
+      <div class="pattern-desk-preview-hero">
+        {{ ax_illus(desk_preview_hero_src, desk_preview_hero_has_file, 'hero', desk_placeholder_label, page.title ~ ' illustration') }}
+      </div>
       {% endif %}
       {% if lead %}<p class="pattern-lead pattern-lead--below-hero">{{ lead }}</p>{% endif %}
       <div class="pattern-narrative-shell">

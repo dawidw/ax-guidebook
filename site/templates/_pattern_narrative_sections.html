@@ -136,33 +136,40 @@
 {% macro narrative_cheat_sheet(sec) -%}
 <section class="pattern-narrative-cheat">
   <h2 class="editorial-heading">{{ sec.title or "Cheat sheet" }}</h2>
-  {% if sec.use_when %}
-  <p class="pattern-narrative-use-when"><span class="use-when-label">Use when</span> <span class="use-when-body">{{ sec.use_when }}</span></p>
-  {% endif %}
-  {% if sec.anatomy %}
-  <h3 class="pattern-narrative-subhead">Anatomy</h3>
-  <table class="pattern-narrative-table">
-    <thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead>
-    <tbody>
-      {% for row in sec.anatomy %}
-      <tr><td>{{ row.part }}</td><td>{{ row.desc }}</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% endif %}
-  {% if sec.states %}
-  <p class="pattern-narrative-meta"><strong>States:</strong> {{ sec.states }}</p>
-  {% endif %}
-  {% if sec.copy_examples %}
-  <div class="pattern-narrative-copy-block">
-    <h3 class="pattern-narrative-subhead">Example copy</h3>
-    <ul class="pattern-narrative-copy-list">
-      {% for line in sec.copy_examples %}
-      <li>{{ line }}</li>
-      {% endfor %}
-    </ul>
+  <div class="pattern-cheat-grid">
+    {% if sec.use_when %}
+    <div class="pattern-cheat-card">
+      <h3 class="pattern-cheat-card-title">Use when</h3>
+      <p class="pattern-cheat-card-body">{{ sec.use_when }}</p>
+    </div>
+    {% endif %}
+    {% if sec.anatomy %}
+    <div class="pattern-cheat-card">
+      <h3 class="pattern-cheat-card-title">Anatomy</h3>
+      <ul class="pattern-cheat-list">
+        {% for row in sec.anatomy %}
+        <li><strong>{{ row.part }}</strong> {{ row.desc }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if sec.copy_examples %}
+    <div class="pattern-cheat-card">
+      <h3 class="pattern-cheat-card-title">Example copy</h3>
+      <ul class="pattern-cheat-list">
+        {% for line in sec.copy_examples %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if sec.states %}
+    <div class="pattern-cheat-card">
+      <h3 class="pattern-cheat-card-title">States</h3>
+      <p class="pattern-cheat-card-body">{{ sec.states }}</p>
+    </div>
+    {% endif %}
   </div>
-  {% endif %}
 </section>
 {%- endmacro %}
 

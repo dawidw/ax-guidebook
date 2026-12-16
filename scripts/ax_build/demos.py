@@ -10,6 +10,28 @@ ROOT = Path(__file__).resolve().parents[2]
 
 from ax_build.scenario_copy import SCENARIO_COPY  # noqa: E402
 
+DEMO_SEE: dict[str, str] = {
+    "d1": "Delegation is a briefing sheet with goal, context chips, agent pick, and a scope line before Delegate.",
+    "d2": "A plan to approve: steps, what the agent will touch, and an editable assumption with a draft-only boundary.",
+    "d2b": "A usage cap that pauses the run and asks whether to continue past the person's limit.",
+    "d3": "Background work: status, expandable trace, and pause or steer controls while Ana is elsewhere.",
+    "d3b": "Steering mid run: pause, add instruction, or stop without discarding progress.",
+    "d3c": "Outside the app: one notification when the agent needs Ana, not a stack of pings.",
+    "d4": "The approval ladder: four actions from silent trace to typed confirmation, with the ask highlighted.",
+    "d4b": "Needs input: one blocking question while the rest of the work keeps moving.",
+    "d5": "Review queue: flagged items on top, inline edits, and a batch send for approved rows.",
+    "d6": "Revert log: each change can roll back, with honest can't revert on sent email.",
+    "d7": "Partial failure: what succeeded, what failed, and resume from the stop point.",
+    "d8": "Authorship on the result: agent mark, on behalf of, and sources behind the summary.",
+    "d8b": "AI marker plus explainability: popover with why and sources on the health summary.",
+    "d9": "Controlled memory: rules with source, pause, or remove, with the newest rule highlighted.",
+    "d10a": "Handoff trace: one agent finishes and the next picks up with a clear line between them.",
+    "d10b": "Two agents reach for the same batch; conflict surfaced before damage.",
+    "d11": "Same component for human scan and agent read: UI on the left, labeled parts on the right.",
+    "d12": "Shared state vocabulary mirrored on card, glossary rail, and example copy.",
+    "d13": "Agent copy before and after applying the shared state names.",
+}
+
 
 def _esc(text: str) -> str:
     return html.escape(text or "")
@@ -17,6 +39,35 @@ def _esc(text: str) -> str:
 
 def _copy_map(meta: dict) -> dict[str, str]:
     return {c["id"]: c["text"] for c in meta.get("copy", []) if c.get("id")}
+
+
+def _kw_chrome_head(active_nav: str = "Agents", screen: str = "Agent session") -> str:
+    items = ("Home", "Pipeline", "Contacts", "Inbox", "Agents")
+    nav = "".join(
+        f'<span class="kw-nav-item{" is-active" if label == active_nav else ""}">{label}</span>'
+        for label in items
+    )
+    return (
+        '<div class="kw-stage">'
+        '<div class="kw-window">'
+        '<div class="kw-window-bar" aria-hidden="true"><span></span><span></span><span></span>'
+        '<span class="kw-window-title">Kettlewick</span></div>'
+        '<div class="kw-shell">'
+        f'<aside class="kw-side"><div class="kw-wordmark">Kettlewick</div><nav class="kw-nav">{nav}</nav>'
+        '<p class="kw-side-foot">Fernlight · 380 accounts</p></aside>'
+        '<div class="kw-main">'
+        '<header class="kw-topbar">'
+        f'<div class="kw-topbar-left"><h3 class="kw-screen-title">{_esc(screen)}</h3>'
+        '<p class="kw-topbar-sub">Thu 10 Dec · Ana Kim</p></div>'
+        '<div class="kw-topbar-actions"><span class="kw-agent-hex" aria-hidden="true">'
+        '<svg viewBox="0 0 16 16" width="14" height="14"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
+        "</span></div></header>"
+        '<div class="kw-main-body">'
+    )
+
+
+def _kw_chrome_foot() -> str:
+    return "</div></div></div></div></div>"
 
 
 def demo_body_html(demo_id: str, meta: dict | None = None) -> str:
@@ -27,7 +78,6 @@ def demo_body_html(demo_id: str, meta: dict | None = None) -> str:
     default = meta.get("defaultState") or (states[0]["id"] if states else "default")
     copy = _copy_map(meta)
     copy.update(SCENARIO_COPY.get(demo_id, {}))
-    parts = meta.get("parts") or []
 
     state_tabs = ""
     if len(states) > 1:
@@ -52,21 +102,17 @@ def demo_body_html(demo_id: str, meta: dict | None = None) -> str:
             f"</div>"
         )
 
-    parts_html = ""
-    if parts:
-        chips = "".join(
-            f'<span class="ax-demo-part" title="{_esc(p.get("hint", ""))}">{_esc(p.get("label", ""))}</span>'
-            for p in parts[:8]
-        )
-        parts_html = f'<div class="ax-demo-parts" aria-label="Anatomy">{chips}</div>'
-
+    see = DEMO_SEE.get(demo_id, "")
+    see_html = (
+        f'<p class="ax-demo-see"><span class="ax-demo-see-label">What you are seeing:</span> {_esc(see)}</p>'
+        if see
+        else ""
+    )
+    chrome = _kw_chrome_head()
+    inner = f"{see_html}{state_tabs}{''.join(panels)}"
     return (
-        f'<article class="ax-demo" data-ax-demo="{_esc(demo_id)}" data-default-state="{_esc(default)}">'
-        f'<header class="ax-demo-head"><span class="ax-demo-app">Kettlewick</span>'
-        f'<span class="ax-demo-id">{_esc(demo_id.upper())}</span></header>'
-        f"{state_tabs}"
-        f'{"".join(panels)}'
-        f"{parts_html}"
+        f'<article class="ax-demo kw-demo" data-ax-demo="{_esc(demo_id)}" data-default-state="{_esc(default)}">'
+        f"{chrome}{inner}{_kw_chrome_foot()}"
         f"</article>"
     )
 
@@ -99,32 +145,34 @@ def _panel_inner(demo_id: str, state: str, meta: dict, copy: dict[str, str]) -> 
 
 def _card(title: str, body: str, footer: str = "") -> str:
     foot = f'<footer class="ax-ui-card-foot">{footer}</footer>' if footer else ""
+    title_html = f'<h3 class="ax-ui-card-title">{_esc(title)}</h3>' if title else ""
     return (
         f'<div class="ax-ui-card">'
-        f'<h3 class="ax-ui-card-title">{_esc(title)}</h3>'
+        f"{title_html}"
         f'<div class="ax-ui-card-body">{body}</div>{foot}</div>'
     )
 
 
 def _d1(state: str, copy: dict, meta: dict) -> str:
     task = copy.get("placeholder", "Prep Q1 renewals: check accounts, fix contacts, draft emails.")
-    scope = copy.get("scope-line", "")
+    scope = copy.get("scope-line", "May read CRM records and draft emails. Cannot send or merge without approval.")
     receipt = copy.get("receipt", "")
     rejected = copy.get("rejected", "")
     if state == "draft":
         body = (
-            f'<label class="ax-ui-field"><span class="ax-ui-label">Task</span>'
+            f'<label class="ax-ui-field"><span class="ax-ui-label">Goal</span>'
             f'<textarea class="ax-ui-input" rows="3">{_esc(task or copy.get("placeholder", ""))}</textarea></label>'
             f'<div class="ax-ui-chips"><span class="ax-ui-chip">24 accounts · Q1 renewals</span>'
             f'<span class="ax-ui-chip">Pricing sheet</span></div>'
-            f'<p class="ax-ui-muted">{_esc(scope)}</p>'
-            f'<button type="button" class="ax-ui-btn ax-ui-btn-primary">Delegate to Research agent</button>'
+            f'<p class="ax-ui-scope ax-focus">{_esc(scope)}</p>'
+            f'<p class="ax-ui-muted">Research agent · delegated by Ana Kim</p>'
+            f'<button type="button" class="ax-ui-btn ax-ui-btn-cobalt">Delegate</button>'
         )
     elif state == "received":
         body = f'<p class="ax-ui-success">{_esc(receipt)}</p><a class="ax-ui-link" href="#">Open Tasks</a>'
     else:
         body = f'<p class="ax-ui-warn">{_esc(rejected)}</p>'
-    return _card("Delegate a task", body)
+    return _card("", body)
 
 
 def _d2(state: str, copy: dict, meta: dict) -> str:

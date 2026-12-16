@@ -1,27 +1,99 @@
 {% extends "base.html" %}
+{% from "_ax_illus.html" import ax_illus %}
 {% block content %}
 <div class="landing-page landing-page--editorial index-page">
 <section class="landing-hero index-hero" id="hero">
-  <div class="index-hero-copy shell">
-    <p class="chapter-label">The AX Guidebook</p>
-    <h1>Your agent can act. Can your interface keep up?</h1>
-    <p class="hero-sub">A practical guide to designing agentic experience for designers: one renewal story, eight principles, eleven patterns, and a checklist you can ship with.</p>
-    <p class="hero-ctas">
-      <a class="btn primary" href="{{ base_path }}user-flow/">Start with User flow</a>
-      <a class="btn" href="{{ base_path }}checklist/">Jump to the checklist</a>
-    </p>
-    <ul class="hero-kicker" aria-label="What the guide covers">
-      <li>Thu 10:40 to Fri 09:00</li>
-      <li>24 Q1 accounts</li>
-      <li>11 patterns</li>
-      <li>8 principles</li>
-    </ul>
+  <div class="index-hero-inner shell">
+    <div class="index-hero-copy">
+      <p class="chapter-label">The AX Guidebook</p>
+      <h1>Your agent can act. Can your interface keep up?</h1>
+      <p class="hero-sub">One renewal story with Ana Kim, eight principles, eleven patterns, and a checklist you can ship with.</p>
+      <p class="hero-ctas">
+        <a class="btn primary" href="{{ base_path }}user-flow/">Start with User flow</a>
+        <a class="btn" href="{{ base_path }}checklist/">Jump to the checklist</a>
+      </p>
+      <div class="index-hero-timeline" aria-label="Ana's task from Thursday to Friday">
+        <div class="index-timeline-track">
+          <span class="index-timeline-start">Thu 10:40</span>
+          <span class="index-timeline-bar" role="presentation"></span>
+          <span class="index-timeline-end">Fri 09:00</span>
+        </div>
+        <p class="index-timeline-caption">Prep Q1 renewals · 24 accounts · Kettlewick CRM</p>
+      </div>
+    </div>
+    <div class="index-hero-visual">
+      {{ ax_illus(hero_illus_src, hero_illus_has_file, 'hero', 'Ana and the Research agent', 'Illustration: Ana delegates renewals to an agent') }}
+    </div>
+  </div>
+</section>
+
+<section class="landing-block index-moments shell" id="ana-moments">
+  <h2 class="section-heading"><span class="eyebrow">Along Ana's day</span></h2>
+  <p class="index-inside-lead">Eleven patterns in the order they showed up. Each tile opens the full chapter.</p>
+  <div class="index-moment-tape" role="list">
+    {% for row in ana_timeline %}
+    {% if not row.aside %}
+    <a class="index-moment-card" role="listitem" href="{{ base_path }}patterns/{{ row.slug }}/">
+      <span class="index-moment-time">{{ row.time }}</span>
+      <span class="pattern-num">{{ row.number }}</span>
+      {{ ax_illus(row.deskPreviewSrc, row.deskPreviewHasFile, 'thumb', 'Pattern ' ~ row.number, '') }}
+      <span class="index-moment-title">{{ row.title }}</span>
+    </a>
+    {% endif %}
+    {% endfor %}
+  </div>
+  <p class="index-moment-foot"><a class="link-arrow" href="{{ base_path }}user-flow/#ana-day">Follow the full timeline</a></p>
+</section>
+
+<section class="landing-block index-principles shell" id="principles-preview">
+  <div class="section-head">
+    <h2 class="section-heading"><span class="eyebrow">Principles</span></h2>
+    <a class="link-arrow" href="{{ base_path }}principles/">All eight</a>
+  </div>
+  <p class="index-inside-lead">Rules that keep returning when agents act. Short enough to share, specific enough to argue with.</p>
+  <div class="landing-patterns-grid landing-principles-grid principles-index-grid">
+    {% for p in principle_cards %}
+    <a class="landing-pattern-card principle-index-card" href="{{ base_path }}principles/{{ p.id }}/">
+      {{ ax_illus(p.imageSrc, p.imageHasFile, 'card', 'Principle ' ~ p.number, '') }}
+      <span class="card-top"><span class="pattern-num">{{ p.number }}</span></span>
+      <h2>{{ p.title }}</h2>
+      <p class="principle-card-lead">{{ p.oneLine }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="landing-block index-patterns shell" id="patterns-preview">
+  <div class="section-head">
+    <h2 class="section-heading"><span class="eyebrow">Patterns</span></h2>
+    <a class="link-arrow" href="{{ base_path }}patterns/">Index of eleven</a>
+  </div>
+  <div class="landing-patterns-grid patterns-index-grid patterns-index-grid--landing">
+    {% for card in pattern_cards %}
+    <a class="landing-pattern-card pattern-index-card" href="{{ base_path }}patterns/{{ card.slug }}/">
+      {{ ax_illus(card.deskPreviewSrc, card.deskPreviewHasFile, 'card', 'Pattern ' ~ card.number, '') }}
+      <span class="card-top">
+        <span class="pattern-num">{{ card.number }}</span>
+        {% if card.anaTime %}<span class="pattern-time-chip">{{ card.anaTime }}</span>{% endif %}
+      </span>
+      <h2>{{ card.title }}</h2>
+      <p class="pattern-card-lead">{{ card.oneLine }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="landing-block index-checklist shell" id="checklist-preview">
+  <div class="index-checklist-panel">
+    <p class="chapter-label">Pre-ship checklist</p>
+    <p class="index-checklist-stat"><span class="index-checklist-number">{{ checklist_count }}</span> yes or no questions</p>
+    <p class="index-inside-lead">Run through before you ship agentic flows: attribution, friction, undo, and shared state names.</p>
+    <a class="btn primary" href="{{ base_path }}checklist/">Open the checklist</a>
   </div>
 </section>
 
 <section class="landing-block index-inside shell" id="whats-inside">
   <h2 class="section-heading"><span class="eyebrow">What is inside</span></h2>
-  <p class="index-inside-lead">One walkthrough, then the vocabulary. Each chapter links forward from Ana Kim's day in Kettlewick CRM.</p>
   <ol class="index-dossier">
     {% for entry in index_sections %}
     <li class="index-dossier-item">

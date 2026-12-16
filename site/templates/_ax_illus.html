@@ -1,0 +1,15 @@
+{% macro ax_illus(src, has_file, variant='cover', label='', alt='') -%}
+<figure class="ax-illus ax-illus--{{ variant }}" role="{% if not has_file and label %}img{% else %}presentation{% endif %}"{% if not has_file and label %} aria-label="{{ label }}"{% endif %}>
+  {% if has_file %}
+  <img class="ax-illus-img" src="{{ asset_prefix }}{{ src }}" alt="{{ alt }}" width="1600" height="900" loading="{% if variant == 'hero' %}eager{% else %}lazy{% endif %}" decoding="async">
+  {% else %}
+  <div class="ax-illus-placeholder" aria-hidden="true">
+    <svg class="ax-illus-glyph" viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <rect x="8" y="8" width="144" height="74" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M20 62 L52 38 L76 50 L108 28 L132 42" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="108" cy="28" r="3" fill="var(--ax-cobalt)"/>
+    </svg>
+  </div>
+  {% endif %}
+</figure>
+{%- endmacro %}

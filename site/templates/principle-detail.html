@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_ax_illus.html" import ax_illus %}
+{% block content %}
+<article class="principle-detail-page v2-page shell">
+  <header class="principle-detail-header">
+    <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}principles/">Principles</a> / {{ principle.number }}</p>
+    <p class="eyebrow">{{ principle.number }} · {{ principle.title }}</p>
+    <blockquote class="principle-manifesto">{{ principle.share_quote }}</blockquote>
+    {{ ax_illus(principle.imageSrc, principle.imageHasFile, 'hero', 'Principle ' ~ principle.number, '') }}
+  </header>
+
+  <div class="principle-detail-body reading-measure">
+    {% if principle.rule_html or principle.why_html %}
+    <div class="principle-body prose-compact">
+      {{ principle.rule_html | safe }}
+      {{ principle.why_html | safe }}
+    </div>
+    {% endif %}
+
+    <section class="principle-compare-wireframes" aria-labelledby="compare-heading">
+      <h2 id="compare-heading" class="editorial-heading">Without and with the rule</h2>
+      <div class="principle-compare-grid">
+        <figure class="principle-wireframe principle-wireframe--without">
+          <figcaption class="principle-compare-label">Without the rule</figcaption>
+          <div class="principle-wireframe-canvas" data-variant="without">
+            <span class="principle-wireframe-line">{{ principle.without }}</span>
+          </div>
+        </figure>
+        <figure class="principle-wireframe principle-wireframe--with">
+          <figcaption class="principle-compare-label">With the rule</figcaption>
+          <div class="principle-wireframe-canvas principle-wireframe-canvas--accent" data-variant="with">
+            <span class="principle-wireframe-line principle-wireframe-line--accent">{{ principle.with }}</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    {% if principle.user_flow_href %}
+    <section class="principle-used-in">
+      <p class="principle-used-label">Shows up in Ana's day</p>
+      <ul class="related-chips">
+        <li><a href="{{ base_path }}{{ principle.user_flow_href }}">{{ principle.moment or principle.pattern_label }}</a></li>
+        <li><a href="{{ base_path }}{{ principle.pattern_href }}">{{ principle.pattern_label }}</a></li>
+      </ul>
+    </section>
+    {% endif %}
+    <p class="principle-pattern-link"><a class="link-arrow" href="{{ base_path }}{{ principle.pattern_href }}">See the full pattern</a></p>
+  </div>
+
+  <nav class="prev-next" aria-label="Principles">
+    {% if prev_principle %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_principle.href }}">
+      <div class="prev-next-text"><span>Previous</span><strong>{{ prev_principle.label }}</strong></div>
+    </a>
+    {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
+    {% if next_principle %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_principle.href }}">
+      <div class="prev-next-text"><span>Next</span><strong>{{ next_principle.label }}</strong></div>
+    </a>
+    {% endif %}
+  </nav>
+</article>
+{% endblock %}

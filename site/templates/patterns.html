@@ -1,28 +1,25 @@
 {% extends "base.html" %}
-{% from "_ax_cover.html" import ax_cover %}
+{% from "_ax_illus.html" import ax_illus %}
 {% block content %}
-<article class="patterns-index-page v2-page">
-  <header class="patterns-index-header">
+<article class="patterns-index-page v2-page shell">
+  <header class="patterns-index-header content-page-header">
+    <p class="chapter-label">Chapter 3</p>
     <h1>{{ page.title }}</h1>
     {% if page_lead %}<p class="page-lead">{{ page_lead }}</p>{% endif %}
+    <p class="patterns-index-note">Each tile follows a moment from Ana's Thursday to Friday. Hover for the lead line.</p>
   </header>
 
-  <div class="landing-patterns-grid patterns-index-grid">
+  <div class="landing-patterns-grid patterns-index-grid patterns-index-grid--rich">
     {% for card in pattern_cards %}
-    <a class="landing-pattern-card" href="{{ base_path }}patterns/{{ card.slug }}/">
+    <a class="landing-pattern-card pattern-index-card" href="{{ base_path }}patterns/{{ card.slug }}/">
+      {{ ax_illus(card.deskPreviewSrc, card.deskPreviewHasFile, 'card', 'Pattern ' ~ card.number, '') }}
       <span class="card-top">
         <span class="pattern-num">{{ card.number }}</span>
-        {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
-      </span>
-      <span class="pattern-cover-frame{% if card.deskPreviewSrc %} pattern-cover-frame--desk-photo{% endif %}">
-        {% if card.deskPreviewSrc %}
-        <img class="pattern-desk-preview-cover" src="{{ asset_prefix }}{{ card.deskPreviewSrc }}" alt="" loading="lazy" decoding="async" width="800" height="450">
-        {% else %}
-        {{ ax_cover(card.coverBase, 'card', 'hover') }}
-        {% endif %}
+        {% if card.anaTime %}<span class="pattern-time-chip">{{ card.anaTime }}</span>{% endif %}
+        {% if card.proposal %}<span class="label proposal">Proposal</span>{% endif %}
       </span>
       <h2>{{ card.title }}</h2>
-      <p>{{ card.oneLine }}</p>
+      <p class="pattern-card-lead">{{ card.oneLine }}</p>
     </a>
     {% endfor %}
   </div>
@@ -34,7 +31,6 @@
         <span>Previous</span>
         <strong>{{ prev_page.label }}</strong>
       </div>
-      {% if prev_page.coverBase %}{{ ax_cover(prev_page.coverBase, 'thumb', false) }}{% endif %}
     </a>
     {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
     {% if next_page %}
@@ -43,7 +39,6 @@
         <span>Next</span>
         <strong>{{ next_page.label }}</strong>
       </div>
-      {% if next_page.coverBase %}{{ ax_cover(next_page.coverBase, 'thumb', false) }}{% endif %}
     </a>
     {% endif %}
   </nav>
