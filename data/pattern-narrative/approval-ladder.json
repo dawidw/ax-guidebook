@@ -34,8 +34,8 @@
       "time": "Thu 12:10",
       "statement": "The Cleanup agent wants to merge duplicate contacts before Outreach sends anything.",
       "paragraphs": [
-        "It is Thursday, 12:10. Ana handed \"Prep Q1 renewals\" to the agents this morning: check each account, fix contact data, draft renewal emails. Since then the Research agent has read the account history, and at 11:30 it handed its 22 account summaries to the Cleanup agent and the Outreach agent.",
-        "Now the Cleanup agent stops. It found 31 duplicate contacts and wants to merge them. Merging changes real records, so it asks Ana first. After the merge, the old records are still there, and deleting them permanently is a separate, bigger question.",
+        "It is Thursday, 12:10. Ana handed \"Prep Q1 renewals\" to the agents this morning: check each account, fix contact data, draft renewal emails. Since then the Research agent has read the account history, and at 11:30 it handed its 21 account summaries to the Cleanup agent and the Outreach agent.",
+        "Now the Cleanup agent stops. It found 31 duplicate contacts and wants to merge them. Merging changes real records, so it asks Ana first. She reviews the list and approves the merge at rung 2. After the merge, the old records are still there, and deleting them permanently is a separate, bigger question.",
         "In one session Ana faces four kinds of action: reading emails, filling empty job titles, sending a renewal email, and deleting 31 old contact records. They do not all deserve the same question."
       ]
     },
@@ -96,7 +96,7 @@
       "paragraphs": [
         "Earlier in the day, at 11:20, the Research agent had a different kind of stop. It did not need Ana's permission. It needed information: \"Which price applies to accounts on the legacy plan?\" The pricing sheet has two values, and 4 accounts are still on the 2023 plan.",
         "The risk here is different. A modal that freezes the session with \"The agent needs more information.\" would stop work on every account, including the ones that do not depend on the answer.",
-        "A question card in the thread offers \"Old price\", \"New price\", and \"Ask me per account\". It explains why it is asking, and says what it does meanwhile: \"I'll keep drafting the 18 emails that don't depend on this.\" The status line under the card keeps counting, so Ana can see the work did not stop. After she answers, the card collapses into a record line: \"You chose: Ask me per account\"."
+        "A question card in the thread offers \"Old price\", \"New price\", and \"Ask me per account\". It explains why it is asking, and says what it does meanwhile: \"I'll keep summarizing the 17 accounts that do not depend on this.\" Cleanup and Outreach have not started yet. The status line under the card keeps counting on Research work. After she answers, the card collapses into a record line: \"You chose: Ask me per account\"."
       ],
       "note": "In-flow input is not rung 2. It keeps the batch moving."
     },
@@ -144,7 +144,7 @@
         "Rung 3: \"Delete the staging database. This can't be undone. Type staging-db to confirm.\"",
         "Rejected, agent reply: \"Okay, I won't send it. I'll keep the draft in Outbox.\"",
         "Record line: \"Ana Kim approved: sent email to 214 customers \u00b7 14:02\"",
-        "Question: \"Which price applies to accounts on the legacy plan?\" Options: \"Old price\" \u00b7 \"New price\" \u00b7 \"Ask me per account\". \"I'll keep drafting the 18 emails that don't depend on this.\""
+        "Question: \"Which price applies to accounts on the legacy plan?\" Options: \"Old price\" \u00b7 \"New price\" \u00b7 \"Ask me per account\". \"I'll keep summarizing the 17 accounts that do not depend on this.\""
       ]
     }
   ]

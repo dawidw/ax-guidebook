@@ -1,0 +1,104 @@
+{
+  "slug": "delegating-a-task",
+  "demos": [
+    "d1"
+  ],
+  "form": {
+    "term_callout": "Delegate"
+  },
+  "contrast": {
+    "do": [
+      "Confirm receipt as soon as the task is sent, even if the work starts later. Primer's Delegate pattern begins by confirming the handoff (Primer, Delegate).",
+      "Show where the task went, so people can leave and still find it later.",
+      "Let people attach the context themselves, instead of leaving them to hope the agent finds the right material."
+    ],
+    "dont": [
+      "Move people to another screen without telling them. SAP's AI handoff guidance says the move from embedded AI to the Joule panel should carry the context along and shouldn't pull people into Joule without warning (SAP Fiori, AI handoff).",
+      "Let people switch agents in the middle of a conversation without a clear break. GitLab Duo Chat sets the agent when the conversation starts (GitLab Pajamas, Duo Chat)."
+    ]
+  },
+  "transition": {
+    "text": "A minute later, the Research agent comes back with a plan of five steps. This gives Ana a chance to correct a wrong assumption now, before the agent has done the wrong work. That is plan and scope (3.2).",
+    "next_href": "patterns/plan-and-scope/",
+    "next_label": "3.2 Plan and scope"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 10:40",
+      "statement": "Prep Q1 renewals: check each account, fix contact data, draft renewal emails.",
+      "paragraphs": [
+        "It is Thursday, 10:40. Ana Kim is an account manager at Fernlight Software, and she has twenty-four renewal accounts selected in Kettlewick. Going through each record by hand would take most of her day, so instead she briefs the Research agent. She tells it what she wants done, gives it the account list and the pricing sheet, and makes clear how far it is allowed to go with the CRM data.",
+        "A lot of her week depends on this one handoff going well. Everything else in this guide is a later moment of the same task."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for her",
+      "quote": "Describe the task. Add files or links the agent should use.",
+      "paragraphs": [
+        "If the only way to delegate is an empty chat box, Ana will probably type something like \"prep renewals\" and hope the agent figures out which accounts she means. Nothing tells her what the agent is allowed to change, nothing confirms that it actually took the task, and if she closes the tab there is no obvious place to come back to.",
+        "Some products make it worse by moving her to a different screen halfway through writing, or by letting her switch agents without any clear break. The context she thought she had attached can quietly stay behind, and she may not notice until the wrong work comes back."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "statement",
+      "title": "How to solve it: briefing, not prompting",
+      "statement": "Most products treat this as \"type a prompt\". We think it works better as **briefing a colleague**, where you explain what you need, what to work from, and how far the other person can go.",
+      "paragraphs": [
+        "The delegate sheet puts that whole briefing on screen. Ana writes the goal in her own words and attaches the context as chips she can remove if she changes her mind. She can see which agent will take the task, and before she sends anything she gets one line telling her what that agent is allowed to touch."
+      ],
+      "note": "Ana should hear that the task was received straight away, even if the agent is still putting its plan together."
+    },
+    {
+      "type": "demo",
+      "id": "d1",
+      "slot": "delegate",
+      "intro_statement": "Ana sends \"Prep Q1 renewals\" with the account list attached. Kettlewick confirms receipt and links her to Tasks before the plan appears.",
+      "intro_paragraphs": [
+        "Before she hits send, Ana can also see that this agent may read CRM records and draft emails, while merging contacts or sending anything still needs her approval."
+      ]
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Whenever someone starts a piece of work the agent will carry on over several steps, or somewhere they can't watch it happen. If they only need a single answer and will read it right away, this is more than they need.",
+      "anatomy": [
+        {
+          "part": "Task field",
+          "desc": "Where the person writes the goal, in plain language. Leave enough room for an example or two."
+        },
+        {
+          "part": "Context chips",
+          "desc": "The files, records, pages or people the agent should use. Keep them visible and easy to remove, so nobody has to assume the agent knows about them."
+        },
+        {
+          "part": "Agent picker",
+          "desc": "Shows which agent takes the task, with its identity mark. You only need it when there is more than one agent to choose from."
+        },
+        {
+          "part": "Scope summary",
+          "desc": "One line saying what the agent is allowed to touch, for example \"Can edit: docs folder. Can't: merge, publish.\""
+        },
+        {
+          "part": "Receipt",
+          "desc": "A confirmation, right after sending, that the task arrived, with a link to where it now lives."
+        }
+      ],
+      "states": "A task starts as a draft, written but not sent yet. Once it is received, the agent has it and is either building a plan or already working. If the agent can't take the task, it should say why and what the person can change.",
+      "copy_examples": [
+        "Placeholder: \"Describe the task. Add files or links the agent should use.\"",
+        "Scope line: \"This agent can edit files in /docs. It can't merge or publish.\"",
+        "Receipt: \"Task received. Docs agent is reading 6 files. Follow along in Tasks.\"",
+        "Rejected: \"This agent can't send email. Pick an agent with email access, or remove that step.\""
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "errors-and-recovery",
+  "demos": [
+    "d7"
+  ],
+  "form": {
+    "term_callout": "Recovery"
+  },
+  "contrast": {
+    "do": [
+      "Keep completed work unless the person chooses to revert it.",
+      "Always offer a manual way to finish. Twilio Paste calls this an escape hatch for when AI fails (Twilio Paste, AI experiences).",
+      "Use the same Failed state name everywhere, with the reason one click away."
+    ],
+    "dont": [
+      "Say \"Something went wrong\" with no step and no next move.",
+      "Retry silently forever.",
+      "Blame the person for an ambiguous request. Ask the question instead."
+    ]
+  },
+  "transition": {
+    "text": "When the work surfaces on a customer record, Ana needs to know who touched it and what to trust. At 14:20 on the Quarry Bay Foods page, the health summary carries the AI marker. That is identity and explainability (3.8).",
+    "next_href": "patterns/identity-and-explainability/",
+    "next_label": "3.8 Identity, presence and explainability"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 12:40",
+      "statement": "Billing sync does not respond on step four. Nine accounts are already updated.",
+      "paragraphs": [
+        "Prep Q1 renewals is halfway through invoice checks when the billing integration times out. The Research agent retried once, kept the CRM reads it finished, and marks the run Failed with the step name visible.",
+        "Ana is not starting over. She is choosing Retry now, Continue without billing data, or hand the rest to a person with the trace intact."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for her",
+      "quote": "Something went wrong.",
+      "paragraphs": [
+        "Agents fail halfway, succeed at the wrong thing, lack permissions, or hit ambiguous input. A generic error with no step reference forces Ana to open every account to see what stuck.",
+        "Silent retries burn her lookup budget. Blaming her for vague wording when the agent could ask one clarifying question wastes the approval work from earlier."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "How to solve it: name the failure, keep the work, offer the path",
+      "paragraphs": [
+        "When a tool fails, name which service broke and whether the agent retried. When access is missing, name the permission and who can grant it. When the run only partly finished, list what succeeded and what is left. When the result is wrong, invite correction or a full revert.",
+        "Ana might see: \"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\" Completed steps stay in the trace. Manual finish stays available as the escape hatch."
+      ],
+      "cite": "Design the failure states of every pattern above, not only the happy path."
+    },
+    {
+      "type": "demo",
+      "id": "d7",
+      "slot": "recovery",
+      "intro_statement": "Failed state with step reference and next actions."
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Always. Design the failure states of every pattern above, not only the happy path.",
+      "anatomy": [
+        {
+          "part": "Error line",
+          "desc": "What failed, in plain words."
+        },
+        {
+          "part": "Step reference",
+          "desc": "Which step in the plan or trace broke."
+        },
+        {
+          "part": "What is kept",
+          "desc": "Work completed before the failure."
+        },
+        {
+          "part": "Next actions",
+          "desc": "Retry, Continue without, Revert, Hand to a person."
+        },
+        {
+          "part": "Manual path",
+          "desc": "How to finish without the agent if needed."
+        }
+      ],
+      "states": "Failed uses the shared vocabulary from chapter 4. Partial runs may still show Working on unaffected steps.",
+      "copy_examples": [
+        "Tool failure: \"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\"",
+        "Missing access: \"I can't edit the Billing page. You or an admin can give the Docs agent edit access.\"",
+        "Partial: \"Updated 9 of 12 pages. 3 failed because they're locked. Unlock them and continue?\"",
+        "Wrong result: \"Tell me what's off and I'll redo it. Or revert all 12 changes.\""
+      ]
+    }
+  ]
+}

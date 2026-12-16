@@ -20,7 +20,7 @@
     <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
       <div class="prev-next-text">
         <span>Previous</span>
-        <strong>{% if prev_page.href == '' or prev_page.href == '/' %}Ana's story{% else %}{{ prev_page.label }}{% endif %}</strong>
+        <strong>{% if prev_page.href == 'user-flow/' or prev_page.href == '' or prev_page.href == '/' %}User flow{% else %}{{ prev_page.label }}{% endif %}</strong>
       </div>
       {% if prev_page.coverBase %}{{ ax_cover(prev_page.coverBase, 'thumb', false) }}{% endif %}
     </a>

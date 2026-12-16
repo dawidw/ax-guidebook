@@ -1,0 +1,121 @@
+{
+  "slug": "plan-and-scope",
+  "demos": [
+    "d2",
+    "d2b"
+  ],
+  "form": {
+    "term_callout": "Scope"
+  },
+  "contrast": {
+    "do": [
+      "Write steps as verbs plus objects. \"Update 12 product pages\", not \"Processing\".",
+      "Surface assumptions as editable lines, not buried in a paragraph.",
+      "Keep the approved plan as the frame for progress, so people see where the agent is."
+    ],
+    "dont": [
+      "Show a plan the agent will not follow. If the run diverges, say so on the plan.",
+      "Ask for approval of a plan that only lists harmless reads."
+    ]
+  },
+  "transition": {
+    "text": "Ana approves the plan and switches tabs. The run keeps going in Tasks with a status she can return to, instead of a spinner that only says \"working\". That is background work and progress (3.3).",
+    "next_href": "patterns/background-work-and-progress/",
+    "next_label": "3.3 Background work and progress"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 10:41",
+      "statement": "The Research agent answers with a **plan** before it touches CRM data.",
+      "paragraphs": [
+        "About a minute after the handoff, Kettlewick opens a proposed plan for Prep Q1 renewals. Five numbered steps spell out what will be read, what will change in contact fields, and what will stay in draft until Ana reviews it.",
+        "She is not approving work yet. She is correcting the agent's understanding while mistakes are still cheap."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "prose",
+      "title": "What can go wrong for her",
+      "paragraphs": [
+        "Without a plan, the Research agent could start merging contacts or drafting sends while Ana still thinks it is only reading history. She might not notice the wrong assumption until she is twenty accounts in.",
+        "A plan full of vague steps like \"Processing accounts\" does not help her steer. Neither does a plan that only shows harmless reads when the run will later edit shared records."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "quote",
+      "title": "How to solve it: correct in five seconds",
+      "quote": "I'm assuming legacy plan accounts use the 2023 price until you say otherwise. Change this if they don't.",
+      "paragraphs": [
+        "Ana taps the assumption line and edits it. The touches list stays visible: CRM reads, contact field edits, drafts only, nothing sent yet.",
+        "Goal restatement, steps, touches, assumptions, and Start / Edit plan / Cancel sit on one card. Once she approves, that plan becomes the backbone of the progress view she will live in for the rest of the morning."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d2",
+      "slot": "plan",
+      "intro_statement": "Five steps, one editable assumption, one approve action.",
+      "intro_paragraphs": [
+        "When Ana hits Start, the badge moves to Working and step one names the first account batch."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d2b",
+      "slot": "budget",
+      "frame": "statement",
+      "intro_statement": "Cost and budget stay on the same plan card",
+      "intro_paragraphs": [
+        "Research for renewals can burn through lookups fast. On the plan Ana sees an estimate of about forty and sets a hard stop at sixty.",
+        "If the run hits the cap, Kettlewick pauses and asks whether to continue or finish with what it has, instead of overspending in silence."
+      ]
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Use this for multi-step tasks, tasks that touch shared or external systems, and anything where a wrong first step is expensive. You can skip it for quick, read-only work.",
+      "anatomy": [
+        {
+          "part": "Goal restatement",
+          "desc": "One sentence that says what the agent understood."
+        },
+        {
+          "part": "Steps",
+          "desc": "A short numbered list. Each step names its action and its target."
+        },
+        {
+          "part": "Touches list",
+          "desc": "What will be read, what will be changed, and what will be sent outside."
+        },
+        {
+          "part": "Assumptions",
+          "desc": "The guesses the agent made, phrased so the person can correct them."
+        },
+        {
+          "part": "Plan actions",
+          "desc": "\"Start\", \"Edit plan\", \"Cancel\"."
+        },
+        {
+          "part": "Estimate (optional)",
+          "desc": "Time, cost, or usage, only when the agent can actually estimate it."
+        }
+      ],
+      "states": "Proposed means waiting for the person. Edited means the person changed steps and the agent confirms the new version. Approved means work starts and the plan becomes the backbone of the progress view. Superseded means the agent changed course during the run; the old plan stays visible, struck through, with the reason.",
+      "copy_examples": [
+        "Goal line: \"I'll check all 24 renewal accounts, fix contact fields, and draft emails for your review.\"",
+        "Assumption Ana can tap to edit: \"Legacy plan accounts use 2023 pricing unless you say otherwise.\"",
+        "Touches line: \"Will read CRM history. Will edit contact fields. Will not send email.\"",
+        "When the agent changes course: \"Skipped merging duplicates on Acme Corp. Their contact is already verified.\"",
+        "Budget on the plan: \"About 40 lookups. Stop at 60 unless you raise the cap.\"",
+        "When the cap hits: \"Paused at 60 lookups. Continue, or finish with the 22 accounts done so far?\""
+      ]
+    }
+  ]
+}

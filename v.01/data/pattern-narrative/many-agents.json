@@ -1,0 +1,115 @@
+{
+  "slug": "many-agents",
+  "demos": [
+    "d10a",
+    "d10b"
+  ],
+  "form": {
+    "term_callout": "Handoff"
+  },
+  "contrast": {
+    "do": [
+      "Show subagents as part of the parent task, not as separate notifications.",
+      "Let a person always win a conflict by default, and say so.",
+      "Keep one shared trace for the whole task, so a handoff never loses the reasoning that came before."
+    ],
+    "dont": [
+      "Let conflicting changes resolve silently, last write wins.",
+      "Show every subagent as its own badge in the main UI."
+    ]
+  },
+  "transition": {
+    "text": "Ana's week stays inside Kettlewick. Fernlight also keeps a design system that coding agents must read to build UI that matches AX. That is your design system, read by agents (3.11).",
+    "next_href": "patterns/design-system-for-agents/",
+    "next_label": "3.11 Your design system, read by agents"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 11:30",
+      "statement": "Research agent finished. Cleanup agent and Outreach agent take the next steps.",
+      "paragraphs": [
+        "Earlier Thursday, Research agent completed reading and summarizing. It hands 22 account summaries to Cleanup agent and Outreach agent under the parent task Prep Q1 renewals.",
+        "Ana should see that handoff in one trace, not as two new notifications competing for attention."
+      ],
+      "note": "This moment is earlier than 3.8 and 3.9 on the clock, but it is the traffic pattern those moments depend on."
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "prose",
+      "title": "What can go wrong for her",
+      "paragraphs": [
+        "If Cleanup and Outreach look like unrelated chats, Ana opens each one to see whether anything is wrong. If both agents edit the same contact and last write wins, she loses the merge history from 3.4.",
+        "Hiding subagents in separate badges on the home screen trains her to ignore all but the loudest ping."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "handoff",
+      "layout": "statement",
+      "title": "How to solve it: one task, visible handoffs",
+      "statement": "Research agent finished. Cleanup agent is fixing contact data for 22 accounts.",
+      "paragraphs": [
+        "Orchestration stays under the parent task. Handoff lines sit in the shared trace. Ownership markers show who holds each account batch.",
+        "Completed Research agent nests under Prep Q1 renewals, Cleanup agent shows Working, and the handoff line appears in the thread."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d10a",
+      "slot": "handoff",
+      "intro_statement": "Parent task, subagents, handoff line."
+    },
+    {
+      "type": "beat",
+      "id": "conflict",
+      "layout": "stat",
+      "title": "When two editors disagree",
+      "stat_label": "Default",
+      "stat_value": "Ana",
+      "stat_caption": "wins conflicts unless she chooses otherwise",
+      "paragraphs": [
+        "If Outreach agent and Ana both change the same renewal paragraph, Kettlewick shows both proposals side by side. Ana keeps hers by default, with Compare when she wants detail.",
+        "Keep Ana's, Keep agent's, and Compare sit on one card tied to the session."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d10b",
+      "slot": "conflict"
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "When agents hand work to other agents, run as subagents of a main agent, or can touch the same object at the same time.",
+      "anatomy": [
+        {
+          "part": "Orchestration view",
+          "desc": "The main agent and its subagents, each with state and current step."
+        },
+        {
+          "part": "Handoff line",
+          "desc": "\"Research agent handed 6 sources to Writing agent\", visible in the trace."
+        },
+        {
+          "part": "Ownership marker",
+          "desc": "Which agent currently holds an object. Others wait or ask."
+        },
+        {
+          "part": "Conflict card",
+          "desc": "When two agents, or an agent and a person, want to change the same thing: both proposals, side by side, and who decides."
+        }
+      ],
+      "states": "Holding, Waiting for another agent, Conflict, Resolved.",
+      "copy_examples": [
+        "Handoff: \"Research agent finished. Writing agent is drafting from 6 sources.\"",
+        "Waiting: \"Waiting for Pricing agent to finish page 7.\"",
+        "Conflict: \"Pricing agent and Ana Kim both changed the price on page 7. Keep Ana's \u00b7 Keep agent's \u00b7 Compare\""
+      ]
+    }
+  ]
+}

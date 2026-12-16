@@ -6,7 +6,7 @@
       "id": "frame",
       "layout": "statement",
       "title": "Step back from the story",
-      "statement": "The home page follows Ana through one task. This page names what you were watching.",
+      "statement": "User flow follows Ana through one task. This page names what you were watching.",
       "paragraphs": [
         "That is a working definition, not an industry standard. It still helps because it draws a line most interfaces blur: between an assistant that answers and an agent that acts."
       ]

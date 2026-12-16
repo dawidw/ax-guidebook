@@ -1,0 +1,75 @@
+{
+  "groups": [
+    {
+      "title": "Delegation and plan",
+      "items": [
+        { "text": "Receipt on delegating, with a link", "demo": "d1", "part": "receipt", "state": "received", "pattern": "delegating-a-task" },
+        { "text": "See what the agent may touch", "demo": "d1", "part": "scope", "state": "received", "pattern": "delegating-a-task" },
+        { "text": "Editable plan for risky tasks", "demo": "d2", "part": "steps", "state": "proposed", "pattern": "plan-and-scope" },
+        { "text": "Visible, editable assumptions", "demo": "d2", "part": "assumptions", "state": "proposed", "pattern": "plan-and-scope" }
+      ]
+    },
+    {
+      "title": "Progress",
+      "items": [
+        { "text": "Persistent status instead of a spinner", "demo": "d3", "part": "status-line", "state": "working", "pattern": "background-work-and-progress" },
+        { "text": "Current step in plain words", "demo": "d3", "part": "status-line", "state": "working", "pattern": "background-work-and-progress" },
+        { "text": "Pause, add instruction, stop", "demo": "d3b", "part": "steering", "state": "working", "pattern": "background-work-and-progress" },
+        { "text": "Notify only when a person must act", "demo": "d12", "part": null, "state": "needs", "pattern": "state-vocabulary" },
+        { "text": "State changes announced to screen readers", "demo": "d3", "part": "status-line", "state": "working", "pattern": "background-work-and-progress" }
+      ]
+    },
+    {
+      "title": "Approval",
+      "items": [
+        { "text": "Every action on a rung", "demo": "d4", "part": "action", "state": "pending", "pattern": "approval-ladder" },
+        { "text": "Real artifact, not a description", "demo": "d4", "part": "preview", "state": "pending", "pattern": "approval-ladder" },
+        { "text": "Says whether it can be undone", "demo": "d4", "part": "reversibility", "state": "pending", "pattern": "approval-ladder" },
+        { "text": "Decision kept in the record", "demo": "d4", "part": "record", "state": "approved", "pattern": "approval-ladder" },
+        { "text": "Similar approvals grouped", "demo": "d5", "part": "queue", "state": "waiting", "pattern": "review-queue" }
+      ]
+    },
+    {
+      "title": "Result and undo",
+      "items": [
+        { "text": "Summary of what changed and what did not", "demo": "d5", "part": "summary", "state": "waiting", "pattern": "review-queue" },
+        { "text": "Revert for every revertable change", "demo": "d6", "part": "revert-one", "state": "applied", "pattern": "undo-and-revert-log" },
+        { "text": "Irreversible labelled before and after", "demo": "d6", "part": "irreversible", "state": "applied", "pattern": "undo-and-revert-log" },
+        { "text": "Revert checks newer human edits", "demo": "d6", "part": "conflict-note", "state": "conflict", "pattern": "undo-and-revert-log" }
+      ]
+    },
+    {
+      "title": "Errors",
+      "items": [
+        { "text": "Failure names step, what was kept, next move", "demo": "d7", "part": "error-line", "state": "failed", "pattern": "errors-and-recovery" },
+        { "text": "Manual way to finish", "demo": "d7", "part": "manual-path", "state": "failed", "pattern": "errors-and-recovery" }
+      ]
+    },
+    {
+      "title": "Identity and explainability",
+      "items": [
+        { "text": "Agent versus person everywhere", "demo": "d8", "part": "agent-mark", "state": "working-here", "pattern": "identity-and-explainability" },
+        { "text": "Agent, who for, session link", "demo": "d8", "part": "attribution", "state": "working-here", "pattern": "identity-and-explainability" },
+        { "text": "AI output marked, explanation one click away", "demo": "d8b", "part": "marker", "state": "ai", "pattern": "identity-and-explainability" },
+        { "text": "Remembered context visible and removable", "demo": "d9", "part": "context-panel", "state": "active", "pattern": "memory-and-context" }
+      ]
+    },
+    {
+      "title": "Vocabulary and copy",
+      "items": [
+        { "text": "Same state names on all surfaces", "demo": "d12", "part": null, "state": "working", "pattern": "state-vocabulary" },
+        { "text": "Who acts next is clear", "demo": "d12", "part": null, "state": "needs", "pattern": "state-vocabulary" },
+        { "text": "Button says the action, not OK", "demo": "d13", "part": null, "state": "after", "pattern": "state-vocabulary" }
+      ]
+    },
+    {
+      "title": "Design system for agents",
+      "items": [
+        { "text": "Agent can read docs", "demo": "d11", "part": "markdown", "state": "read", "pattern": "design-system-for-agents" },
+        { "text": "Agent can query docs", "demo": "d11", "part": "mcp", "state": "ask", "pattern": "design-system-for-agents" },
+        { "text": "Agent can check its result", "demo": "d11", "part": "audit", "state": "check", "pattern": "design-system-for-agents" },
+        { "text": "Agent patterns readable", "demo": "d11", "part": "markdown", "state": "read", "pattern": "design-system-for-agents" }
+      ]
+    }
+  ]
+}

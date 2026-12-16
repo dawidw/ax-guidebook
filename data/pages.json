@@ -1,5 +1,6 @@
 {
   "spine": [
+    "user-flow",
     "what-is-ax",
     "principles",
     "patterns",
@@ -20,6 +21,7 @@
     "sources"
   ],
   "nav": [
+    { "slug": "user-flow", "label": "User flow" },
     { "slug": "what-is-ax", "label": "What is AX" },
     { "slug": "principles", "label": "Principles" },
     { "slug": "patterns", "label": "Patterns" },
@@ -31,11 +33,21 @@
     "landing": {
       "slug": "",
       "path": "/",
-      "template": "landing",
+      "template": "index",
       "title": "AX Guidebook",
       "navId": null,
       "illustrationId": "hero-shared-workbench",
-      "demos": ["d12"]
+      "demos": []
+    },
+    "user-flow": {
+      "slug": "user-flow",
+      "path": "/user-flow/",
+      "template": "user-flow",
+      "title": "User flow",
+      "navId": "user-flow",
+      "illustrationId": "hero-shared-workbench",
+      "demos": ["d12"],
+      "anchors": ["meet-ana", "the-task", "ana-day", "friday-checklist"]
     },
     "what-is-ax": {
       "slug": "what-is-ax",

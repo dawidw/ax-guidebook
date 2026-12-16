@@ -1,0 +1,126 @@
+{
+  "Receipt on delegating, with a link": {
+    "question": "Does the person get a receipt the moment they delegate, with a link to where the task lives?",
+    "explanation": "Yes looks like confirming the handoff immediately, even if work starts later. The receipt names the agent and links to where the task lives, for example: \u201cTask received. Docs agent is reading 6 files. Follow along in Tasks.\u201d"
+  },
+  "See what the agent may touch": {
+    "question": "Can they see what the agent is allowed to touch before it starts?",
+    "explanation": "Yes looks like a scope line before work begins, naming what will be read or changed and what is off limits. Example from the guide: \u201cThis agent can edit files in /docs. It can't merge or publish.\u201d"
+  },
+  "Editable plan for risky tasks": {
+    "question": "For multi step or risky tasks, is there a plan they can edit before work begins?",
+    "explanation": "Yes looks like a proposed plan with numbered steps, touches, and Start / Edit plan / Cancel actions. The person can fix the plan in seconds before the agent acts."
+  },
+  "Visible, editable assumptions": {
+    "question": "Are the agent's assumptions visible and editable?",
+    "explanation": "Yes surfaces assumptions as editable lines, not buried in a paragraph. Example: \u201cI'm assuming prices in the sheet include VAT. Change this if they don't.\u201d"
+  },
+  "Persistent status instead of a spinner": {
+    "question": "Is there a persistent status in place of a spinner?",
+    "explanation": "Yes keeps one status line on the object being worked on, updated in place. Example: \u201cReading the support macros (3 of 9)\u201d instead of a generic spinner."
+  },
+  "Current step in plain words": {
+    "question": "Does the status name the current step in plain words?",
+    "explanation": "Yes describes what is happening, not that something is happening. Name the step and target in present tense, for example \u201cUpdating page 7 of 12.\u201d"
+  },
+  "Pause, add instruction, stop": {
+    "question": "Can the person pause, add an instruction and stop, without losing work done so far?",
+    "explanation": "Yes offers Pause, Add instruction, and Stop on the running task. Stopping names who stopped and what was kept, for example: \u201cStopped by Ana Kim at step 6. Steps 1 to 5 are kept.\u201d"
+  },
+  "Notify only when a person must act": {
+    "question": "Do notifications fire only when a person needs to act?",
+    "explanation": "Yes notifies on person states such as Needs input, Waiting for approval, and Ready for review, not on every agent Working tick. Shared vocabulary makes the filter reliable."
+  },
+  "State changes announced to screen readers": {
+    "question": "Are state changes announced to screen readers?",
+    "explanation": "Yes announces state changes with a polite live region when the badge or status changes. Progress should be perceptible without watching the screen."
+  },
+  "Every action on a rung": {
+    "question": "Is every action mapped to a rung on the approval ladder?",
+    "explanation": "Yes maps each risky action to a rung from silent auto-work through ask-once to ask every time. Nothing sensitive runs without a known approval level."
+  },
+  "Real artifact, not a description": {
+    "question": "Does each approval show the real artifact, not a description?",
+    "explanation": "Yes shows the email draft, diff, or file preview the person is approving. They decide on the actual output, not a summary alone."
+  },
+  "Says whether it can be undone": {
+    "question": "Does it say whether the action can be undone?",
+    "explanation": "Yes states reversibility before the person commits. Irreversible actions are labelled before and after the run."
+  },
+  "Decision kept in the record": {
+    "question": "Is the decision kept in the record afterwards?",
+    "explanation": "Yes keeps who approved or rejected, when, and what was shown in the activity log. The record survives after the modal closes."
+  },
+  "Similar approvals grouped": {
+    "question": "Are many similar approvals grouped into one review?",
+    "explanation": "Yes batches similar items into one review queue entry with a count and summary, instead of many separate pings."
+  },
+  "Summary of what changed and what did not": {
+    "question": "Does every run end with a summary of what changed and what did not?",
+    "explanation": "Yes closes with a concrete summary, for example: \u201cSent 14 replies. Edited 3. Skipped 1, kept as draft in Inbox.\u201d"
+  },
+  "Revert for every revertable change": {
+    "question": "Is there a revert for every change that can be reverted?",
+    "explanation": "Yes lists changes in a revert log with a revert action per row. The person can undo agent work without hunting through history."
+  },
+  "Irreversible labelled before and after": {
+    "question": "Are irreversible changes labelled as such, before and after?",
+    "explanation": "Yes marks irreversible actions clearly at approval time and in the final summary so nobody mistakes them for undoable work."
+  },
+  "Revert checks newer human edits": {
+    "question": "Does revert check for newer edits by people?",
+    "explanation": "Yes warns when a newer human edit would be affected, for example: \u201cReverted 11 of 12 changes. 1 skipped because of a newer edit.\u201d"
+  },
+  "Failure names step, what was kept, next move": {
+    "question": "Does every failure name the step, what was kept and the next move?",
+    "explanation": "Yes names the failed step, what was kept, and what the person or agent can do next. Example: \u201cThe CRM didn't respond on step 4. I retried once.\u201d"
+  },
+  "Manual way to finish": {
+    "question": "Is there always a manual way to finish the task?",
+    "explanation": "Yes offers a manual path when automation fails so the person is not stuck. Recovery copy points to the next concrete move."
+  },
+  "Agent versus person everywhere": {
+    "question": "Can people tell an agent from a person everywhere it appears?",
+    "explanation": "Yes uses a consistent agent marker (for example a hexagon avatar) separate from people. The same distinction appears in chat, logs, and records."
+  },
+  "Agent, who for, session link": {
+    "question": "Does every agent change show the agent, who it acted for and a session link?",
+    "explanation": "Yes attributes each change to the agent, the delegating person, and a session the person can open for context."
+  },
+  "AI output marked, explanation one click away": {
+    "question": "Is AI output marked consistently, with a short explanation one click away?",
+    "explanation": "Yes marks AI-generated output with a consistent label and offers a short explanation of what was generated without blocking the main task."
+  },
+  "Remembered context visible and removable": {
+    "question": "Is remembered context visible and removable?",
+    "explanation": "Yes shows what the agent remembers and lets the person remove items. Nothing important stays hidden in model context alone."
+  },
+  "Same state names on all surfaces": {
+    "question": "Do all surfaces use the same state names?",
+    "explanation": "Yes uses the eleven shared states everywhere: card, notification, and activity log all say Needs input, not mixed labels like \u201cIn progress.\u201d"
+  },
+  "Who acts next is clear": {
+    "question": "Does each state make clear who acts next?",
+    "explanation": "Yes makes agent, person, or nobody explicit in the badge and copy. Person-needed states use the shared accent consistently."
+  },
+  "Button says the action, not OK": {
+    "question": "Does the button text say the action, not \"OK\"?",
+    "explanation": "Yes names the consequence before the button, for example \u201cUnlock 3 deals\u201d instead of vague reassurance and a generic OK."
+  },
+  "Agent can read docs": {
+    "question": "Can a coding agent read your docs (Markdown or llms.txt)?",
+    "explanation": "Yes publishes patterns and guidance as Markdown or llms.txt so an agent can read the system without a bespoke integration."
+  },
+  "Agent can query docs": {
+    "question": "Can it query them (MCP)?",
+    "explanation": "Yes exposes docs through a query interface such as MCP so agents can look up rules at runtime."
+  },
+  "Agent can check its result": {
+    "question": "Can it check its result against your rules?",
+    "explanation": "Yes lets an agent audit its UI against documented patterns, for example checking tokens, states, and copy rules."
+  },
+  "Agent patterns readable": {
+    "question": "Are your agent patterns part of what it can read?",
+    "explanation": "Yes includes AX patterns in the same corpus agents use, not only generic component docs."
+  }
+}

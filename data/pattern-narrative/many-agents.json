@@ -32,7 +32,7 @@
       "time": "Thu 11:30",
       "statement": "Research agent finished. Cleanup agent and Outreach agent take the next steps.",
       "paragraphs": [
-        "Earlier Thursday, Research agent completed reading and summarizing. It hands 22 account summaries to Cleanup agent and Outreach agent under the parent task Prep Q1 renewals.",
+        "Earlier Thursday, Research agent completed reading and summarizing. It hands 21 account summaries to Cleanup agent and Outreach agent under the parent task Prep Q1 renewals.",
         "Ana should see that handoff in one trace, not as two new notifications competing for attention."
       ],
       "note": "This moment is earlier than 3.8 and 3.9 on the clock, but it is the traffic pattern those moments depend on."
@@ -52,7 +52,7 @@
       "id": "handoff",
       "layout": "statement",
       "title": "How to solve it: one task, visible handoffs",
-      "statement": "Research agent finished. Cleanup agent is fixing contact data for 22 accounts.",
+      "statement": "Research agent finished. Cleanup agent is fixing contact data for 21 accounts.",
       "paragraphs": [
         "Orchestration stays under the parent task. Handoff lines sit in the shared trace. Ownership markers show who holds each account batch.",
         "Completed Research agent nests under Prep Q1 renewals, Cleanup agent shows Working, and the handoff line appears in the thread."

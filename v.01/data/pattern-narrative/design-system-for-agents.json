@@ -1,0 +1,92 @@
+{
+  "slug": "design-system-for-agents",
+  "demos": [
+    "d11"
+  ],
+  "form": {
+    "term_callout": "Read"
+  },
+  "contrast": {
+    "do": [
+      "Ship all three layers. Reading without checking means the agent drifts.",
+      "Write usage rules as rules (\"Use Banner for page level messages, not Toast\"), not as mood.",
+      "Include your agent patterns in what the agent can read, so agents build AX correctly too."
+    ],
+    "dont": [
+      "Rely on the agent's training data for current guidance.",
+      "Treat an MCP server as the finish line. It is the access layer, not the quality layer."
+    ]
+  },
+  "transition": {
+    "text": "Back in Ana's task, every surface still has to name states the same way. That is where shared vocabulary and agent copy come in (chapter 4).",
+    "next_href": "state-vocabulary/",
+    "next_label": "State vocabulary and agent copy"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Not a moment in Ana's day",
+      "statement": "This one lives on Kettlewick's own docs site: docs that agents can read, query, and check against.",
+      "paragraphs": [
+        "Prep Q1 renewals plays out inside Fernlight's CRM. The guide you are reading also applies to how Fernlight builds Kettlewick: coding agents need current components, tokens, and AX patterns, not last year's training snapshot.",
+        "Ana never opens this layer during Thursday's renewals, but her buttons and approval cards depend on it."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for teams",
+      "quote": "Use with AI: point your agent to /llms.txt",
+      "paragraphs": [
+        "An MCP server without readable docs is lookup without teaching. Markdown exports without linters let agents drift into off-system buttons that break the approval ladder in production.",
+        "Mood-board usage guidance cannot be audited. Agents guess Toast where Banner belongs."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "statement",
+      "title": "Read, ask, check",
+      "statement": "Reading without checking means the agent drifts.",
+      "paragraphs": [
+        "Ship three layers together. Agents **read** docs as Markdown or an llms.txt index so guidance stays current. They **ask** through an MCP server when they need a specific component or token. They **check** against rules or audits so the output still matches the system, including AX patterns.",
+        "Kettlewick docs show llms.txt, Markdown URLs, and an MCP hook, the same three layers the guide recommends."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d11",
+      "slot": "docs",
+      "intro_statement": "Three layers on the docs site."
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "If your team, or anyone using your system, builds UI with coding agents.",
+      "anatomy": [
+        {
+          "part": "Read",
+          "desc": "Docs as Markdown pages or an llms.txt index, so an agent can load current guidance."
+        },
+        {
+          "part": "Ask",
+          "desc": "An MCP server, so an agent can look up components, tokens, and usage rules when it needs them."
+        },
+        {
+          "part": "Check",
+          "desc": "Rules, linters, or audits that verify the result follows the system."
+        }
+      ],
+      "states": "",
+      "copy_examples": [
+        "\"Use with AI: point your agent to /llms.txt, or connect our MCP server.\"",
+        "\"Every page is available as Markdown. Add .md to the URL.\"",
+        "\"Use Banner for page level messages, not Toast\""
+      ]
+    }
+  ]
+}

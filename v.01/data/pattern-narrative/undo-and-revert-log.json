@@ -1,0 +1,108 @@
+{
+  "slug": "undo-and-revert-log",
+  "demos": [
+    "d6"
+  ],
+  "form": {
+    "term_callout": "Revert"
+  },
+  "contrast": {
+    "do": [
+      "Say what cannot be undone before the action (see the approval ladder) and again in the log.",
+      "Treat reverting as its own logged action, with who did it.",
+      "Check for newer edits before reverting."
+    ],
+    "dont": [
+      "Show a revert button that cannot actually restore the previous state.",
+      "Hide side effects outside the product, like emails or webhooks, from the log."
+    ]
+  },
+  "transition": {
+    "text": "Reverting assumes you can see what failed mid-run too. Back on Thursday, the billing sync stopped responding while Prep Q1 renewals was still in flight. That is errors and recovery (3.7).",
+    "next_href": "patterns/errors-and-recovery/",
+    "next_label": "3.7 Errors and recovery"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Fri 09:00",
+      "statement": "Tom changed a contact after the Cleanup merge. Ana opens the revert log.",
+      "paragraphs": [
+        "Friday morning, Ana is not redoing twenty-four accounts by hand. She is auditing what the Cleanup agent changed yesterday: 31 merges on contact records tied to Prep Q1 renewals.",
+        "Tom updated one contact overnight. Reverting blindly would delete his edit. The log shows Applied, Conflict, and Can't revert on each line before she acts."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for her",
+      "quote": "Undo",
+      "paragraphs": [
+        "A single Undo button with no list is a guessing game. Ana cannot tell which merge she is reversing, or whether an email already left the building.",
+        "If the product hides webhook side effects, she thinks she rolled back a customer record while finance still has the new address."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "statement",
+      "title": "How to solve it: run, list, revert with receipts",
+      "statement": "Cleanup agent \u00b7 Prep Q1 renewals \u00b7 started by Ana Kim",
+      "paragraphs": [
+        "The run header names the agent, the task, and who started it. Each change is one line with before and after on demand. She can revert per change or revert the whole run, with conflict checks first.",
+        "Ana reverts 30 of 31 merges and skips the conflict on Tom's contact. The log records her revert as its own action with her name."
+      ]
+    },
+    {
+      "type": "demo",
+      "id": "d6",
+      "slot": "log",
+      "intro_statement": "Conflict before overwrite.",
+      "intro_paragraphs": [
+        "Irreversible sends stay marked Can't revert, with the next step spelled out."
+      ]
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Any agent that edits, creates, or deletes things a person cares about.",
+      "anatomy": [
+        {
+          "part": "Run header",
+          "desc": "Which agent, which task, who started it, when."
+        },
+        {
+          "part": "Change list",
+          "desc": "Every change as a line: object, what changed, before and after on demand."
+        },
+        {
+          "part": "Revert per change",
+          "desc": "For changes that can be reverted."
+        },
+        {
+          "part": "Revert run",
+          "desc": "Undo everything in this run that can be undone."
+        },
+        {
+          "part": "Irreversible marker",
+          "desc": "Changes that cannot be reverted, said plainly, with what the person can do instead."
+        },
+        {
+          "part": "Conflict note",
+          "desc": "When something changed after the agent, so reverting would overwrite a person's work."
+        }
+      ],
+      "states": "Applied, Reverted, Can't revert, Conflict.",
+      "copy_examples": [
+        "Run header: \"Pricing agent \u00b7 Update 12 pages \u00b7 started by Ana Kim \u00b7 Today 14:02\"",
+        "Irreversible: \"Notification email sent. Can't be unsent. Send a correction?\"",
+        "Conflict: \"Page 7 was edited by Tom after this run. Reverting would remove his changes. Revert anyway, or skip page 7?\"",
+        "After revert: \"Reverted 11 of 12 changes. 1 skipped because of a newer edit.\""
+      ]
+    }
+  ]
+}

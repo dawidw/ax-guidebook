@@ -358,34 +358,35 @@ export function mountD6(stage, { live } = {}) {
       stage,
       shell(
         `<div class="kw-card">
-          <p><strong>Cleanup agent</strong> ${agentHex()} · Merge duplicate contacts · started by Ana Kim · Today 14:02</p>
+          <p><strong>Cleanup agent</strong> ${agentHex()} · Merge duplicate contacts · started by Ana Kim · Thu 12:10</p>
+          <p class="kw-muted" style="margin:0 0 10px">Fri 10 Dec · 09:00</p>
           <ul style="padding-left:18px;font-size:12px;margin:12px 0">
-            <li>Merged Dana Whitlock into Dana Whitlock-Ames · Alder & Finch ${reverted ? "· Reverted" : ""}</li>
-            <li>Filled job title: Head of Ops · Pellam Studio ${reverted ? "· Reverted" : ""}</li>
-            <li style="color:var(--kw-person)">Quarry Bay Foods: edited by Tom Reyes after this run. Conflict.</li>
-            <li class="kw-muted">Renewal email sent to Orchard Line. Can't be unsent.</li>
+            <li>Merged Kasia Nowak (finance) into Kasia Nowak (ops) · Northwind Studio ${reverted ? "· Reverted" : "· Applied"}</li>
+            <li>Merged Kasia Nowak (billing) into Kasia Nowak (ops) · Northwind Studio ${reverted ? "· Reverted" : "· Applied"}</li>
+            <li>Merged Dana Whitlock into Dana Whitlock-Ames · Alder & Finch · Applied</li>
+            <li class="kw-muted">17 renewal emails sent · Can't revert</li>
           </ul>
-          <button type="button" class="kw-btn kw-btn-person" data-revert>${reverted ? "Reverted 30 of 31" : "Revert 30 of 31 changes"}</button>
-          ${reverted ? '<p class="kw-muted" style="margin-top:10px">Ana Kim reverted 30 changes · Fri 09:02. 1 skipped because of a newer edit.</p>' : ""}
+          <button type="button" class="kw-btn kw-btn-person" data-revert>${reverted ? "Reverted 2 merges" : "Revert 2 mistaken merges"}</button>
+          ${reverted ? '<p class="kw-muted" style="margin-top:10px">Ana Kim reverted 2 of 31 merges · Fri 09:04. 29 merges stay applied.</p>' : ""}
         </div>
         ${doDont(
           `<button type="button" class="kw-btn" disabled>Undo all</button><p class="kw-muted">Claims to restore sent emails.</p>`,
-          `<p class="kw-muted">Honest irreversible rows and conflict skip.</p>`
+          `<p class="kw-muted">Honest irreversible rows and revert only what was wrong.</p>`
         )}`,
-        { title: "Activity" }
+        { title: "Activity", subheader: "Fri 10 Dec · 09:00" }
       )
     );
     stage.querySelector("[data-revert]")?.addEventListener("click", () => {
       if (!reverted) {
         reverted = true;
-        live.textContent = "Reverted 30 of 31 changes. Conflict row and sent email stay marked.";
+        live.textContent = "Reverted 2 mistaken merges. Sent emails stay marked Can't revert.";
         render();
       }
     });
   };
   render();
   return {
-    describe: "Revert log with conflict row and irreversible sent email.",
+    describe: "Revert log with mistaken merges and irreversible sent emails.",
     getState: () => (reverted ? "reverted" : "applied"),
     setState: (id) => {
       if (id === "reverted" && !reverted) {
@@ -766,8 +767,8 @@ export function mountD4b(stage, { live } = {}) {
     paint(
       stage,
       shell(
-        `<p>${stateBadge("working")} Drafting 14 of 18 emails...</p>
-        ${answered ? '<p class="kw-trace">You chose: Ask me per account</p>' : `<div class="kw-card"><p><strong>Which price applies to accounts on the legacy plan?</strong></p><p class="kw-muted">4 accounts are still on the 2023 plan and the pricing sheet has two values.</p><div class="kw-row"><button type="button" class="kw-btn kw-btn-person" data-ans>Ask me per account</button><button type="button" class="kw-btn">Old price</button><button type="button" class="kw-btn">New price</button></div><p class="kw-muted">I'll keep drafting the 18 emails that don't depend on this.</p></div>`}
+        `<p>${stateBadge("working")} Summarizing account 14 of 21...</p>
+        ${answered ? '<p class="kw-trace">You chose: Ask me per account</p>' : `<div class="kw-card"><p><strong>Which price applies to accounts on the legacy plan?</strong></p><p class="kw-muted">4 accounts are still on the 2023 plan and the pricing sheet has two values.</p><div class="kw-row"><button type="button" class="kw-btn kw-btn-person" data-ans>Ask me per account</button><button type="button" class="kw-btn">Old price</button><button type="button" class="kw-btn">New price</button></div><p class="kw-muted">I'll keep summarizing the 17 accounts that do not depend on this.</p></div>`}
         ${doDont(`<p class="kw-muted">Blocking modal: agent needs more information.</p>`, `<p class="kw-muted">In-flow question while status keeps counting.</p>`)}`,
         { title: "Session" }
       )
@@ -931,7 +932,7 @@ export function mountD10a(stage, { live } = {}) {
       `<ul class="kw-orchestration-list">
         <li><strong>Prep Q1 renewals</strong> (parent task)</li>
         <li class="kw-nested">${stateBadge("completed", "Completed")} Research agent</li>
-        <li class="kw-nested"><p class="kw-handoff">Research agent finished. Cleanup agent is fixing contact data for 22 accounts.</p>${stateBadge("working")} Cleanup agent</li>
+        <li class="kw-nested"><p class="kw-handoff">Research agent finished. Cleanup agent is fixing contact data for 21 accounts.</p>${stateBadge("working")} Cleanup agent</li>
         <li class="kw-nested">${stateBadge("queued", "Queued")} Outreach agent · Waiting for Cleanup agent to finish Pellam Studio</li>
       </ul>
       ${doDont(`<p class="kw-muted">Three separate sessions, three notifications, no parent.</p>`, `<p class="kw-muted">One parent, nested agents, visible handoff line.</p>`)}`,

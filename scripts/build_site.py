@@ -67,15 +67,16 @@ PATTERN_SLUGS = [
 
 
 def pattern_desk_preview_src(slug: str) -> str | None:
-    """Isometric desk illustration for pattern index cards and narrative heroes."""
+    """Desk illustrations are placeholders in the rebuild until art is ready."""
+    return None
+
+
+def pattern_desk_placeholder_label(slug: str) -> str:
     try:
         idx = PATTERN_SLUGS.index(slug) + 1
     except ValueError:
-        return None
-    rel = f"img/patterns/pattern-3-{idx}.jpg"
-    if (ROOT / rel).is_file():
-        return rel
-    return None
+        return "Pattern isometric desk scene"
+    return f"Pattern 3.{idx} isometric desk scene (illustration placeholder)"
 
 
 AX_CHANGES = [
@@ -322,12 +323,12 @@ ANA_TIMELINE = [
     {
         "time": "Thu 11:30",
         "slug": "many-agents",
-        "line": "The Research agent hands its 22 account summaries to the Cleanup agent and the Outreach agent.",
+        "line": "The Research agent hands its 21 account summaries to the Cleanup agent and the Outreach agent.",
     },
     {
         "time": "Thu 12:10",
         "slug": "approval-ladder",
-        "line": "The Cleanup agent asks to merge 31 duplicate contacts. Earlier, at 11:20, the Research agent had a question about legacy plan accounts.",
+        "line": "Ana approves merging 31 duplicate contacts. Earlier, at 11:20, the Research agent had a question about legacy plan accounts.",
     },
     {
         "time": "Thu 12:40",
@@ -352,7 +353,7 @@ ANA_TIMELINE = [
     {
         "time": "Fri 09:00",
         "slug": "undo-and-revert-log",
-        "line": "Tom changed a contact after the Cleanup run. Ana reverts 30 of 31 merges and skips 1 conflict.",
+        "line": "Two Kasia Nowak records were not duplicates. Ana reverts those two merges. Seventeen sent emails stay marked can't revert.",
     },
     {
         "time": "Not a moment in Ana's day",
@@ -368,9 +369,8 @@ def principle_one_line(principle_id: str) -> str:
 
 
 def principle_image_src(number: str) -> str:
-    """Raster principle card art: img/principles/principle-2-1.jpg, etc."""
-    slug = (number or "").strip().replace(".", "-")
-    return f"img/principles/principle-{slug}.jpg"
+    """Principle sculptures are placeholders in the rebuild."""
+    return ""
 
 
 LANDING_PRINCIPLE_COPY = {
@@ -415,6 +415,18 @@ ENTRY_CARDS = [
     ("state-vocabulary", "State vocabulary and agent copy", "Eleven shared state names and how to write them."),
     ("checklist", "Pre-ship checklist", "31 yes or no questions."),
     ("market", "State of the market", "17 design systems checked as of 10 Dec 2026."),
+]
+
+INDEX_SECTIONS = [
+    ("user-flow", "User flow", "Follow Ana Kim through one renewal task, Thursday to Friday."),
+    ("what-is-ax", "What is AX", "How agentic experience differs from regular UX, in plain terms."),
+    ("principles", "Principles", "Eight rules that keep showing up when agents act."),
+    ("patterns", "Patterns", "Eleven patterns along the flow of agentic work."),
+    ("state-vocabulary", "State vocabulary", "Shared state names and agent copy."),
+    ("checklist", "Pre-ship checklist", "31 yes or no questions before you ship."),
+    ("market", "State of the market", "What 17 design systems agree and disagree on."),
+    ("sources", "Sources", "Research and references behind the guide."),
+    ("full", "Full guide", "The entire guide on one scrollable page."),
 ]
 
 DEMO_CAPTION_LABELS = {
@@ -857,6 +869,7 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
     ctx["related_cards"] = pattern_related_cards(page_id, pinfo, cards)
     ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
     ctx["desk_preview_hero_src"] = pattern_desk_preview_src(page_id)
+    ctx["desk_placeholder_label"] = pattern_desk_placeholder_label(page_id)
     return "pattern-narrative"
 
 
@@ -984,6 +997,13 @@ def verify_editorial_landing_pages(site_dir: Path) -> list[str]:
             errors.append("landing: duplicate Meet Ana heading")
         if "landing-pattern-cover-standalone" in html:
             errors.append("landing: bordered cover shell present")
+        if 'id="meet-ana"' in html:
+            errors.append("index: Ana story should live on user-flow only")
+    user_flow = site_dir / "user-flow" / "index.html"
+    if user_flow.is_file():
+        html = user_flow.read_text(encoding="utf-8")
+        if 'id="meet-ana"' not in html:
+            errors.append("user-flow: missing meet-ana section")
     wia = site_dir / "what-is-ax" / "index.html"
     if wia.is_file():
         html = wia.read_text(encoding="utf-8")
@@ -1295,7 +1315,7 @@ def spine_neighbors(
     if idx > 0:
         prev_p = neighbor_card(pages_data, spine[idx - 1], cards)
     elif slug == "what-is-ax":
-        prev_p = neighbor_card(pages_data, "landing", cards)
+        prev_p = neighbor_card(pages_data, "user-flow", cards)
     if idx < len(spine) - 1:
         next_p = neighbor_card(pages_data, spine[idx + 1], cards)
     return prev_p, next_p
@@ -1304,6 +1324,8 @@ def spine_neighbors(
 def meta_for_page(page_id: str, cards: dict, pages: dict) -> tuple[str, str]:
     if page_id == "landing":
         return cards["landing"]["title"], cards["landing"]["description"]
+    if page_id == "user-flow":
+        return "User flow · AX Guidebook", "Follow Ana Kim through one Q1 renewal task in Kettlewick, moment by moment."
     if page_id in cards.get("patterns", {}):
         c = cards["patterns"][page_id]
         title = f'{c["number"]} {c["title"]} · AX Guidebook'
@@ -1608,22 +1630,31 @@ def main() -> None:
             }
         )
     meet_ana_cover = cards_by_slug["delegating-a-task"]["coverBase"]
-    ctx = base_ctx("landing", 0)
-    ctx.update(
+    story_ctx = {
+        "pattern_cards": pattern_cards,
+        "principles": landing_principles,
+        "principle_cards": principle_cards,
+        "ax_changes": AX_CHANGES,
+        "four_changes_merged": build_four_changes_merged(),
+        "ana_timeline": ana_timeline,
+        "meet_ana_cover": meet_ana_cover,
+        "also_in_guide": [{"slug": s, "title": t, "description": d} for s, t, d in ALSO_IN_GUIDE],
+        "entry_cards": [{"slug": s, "title": t, "description": d} for s, t, d in ENTRY_CARDS],
+    }
+    index_ctx = base_ctx("landing", 0)
+    index_ctx.update(
         {
-            "pattern_cards": pattern_cards,
-            "principles": landing_principles,
-            "principle_cards": principle_cards,
-            "ax_changes": AX_CHANGES,
-            "four_changes_merged": build_four_changes_merged(),
-            "ana_timeline": ana_timeline,
-            "meet_ana_cover": meet_ana_cover,
-            "also_in_guide": [{"slug": s, "title": t, "description": d} for s, t, d in ALSO_IN_GUIDE],
-            "entry_cards": [{"slug": s, "title": t, "description": d} for s, t, d in ENTRY_CARDS],
+            "index_sections": [
+                {"slug": s, "title": t, "description": d} for s, t, d in INDEX_SECTIONS
+            ],
             "hash_redirect_script": hash_script,
         }
     )
-    write_page(env, "index.html", "landing.html", **ctx)
+    write_page(env, "index.html", "index.html", **index_ctx)
+
+    user_flow_ctx = base_ctx("user-flow", 1)
+    user_flow_ctx.update({**story_ctx, "hash_redirect_script": hash_script})
+    write_page(env, "user-flow/index.html", "user-flow.html", **user_flow_ctx)
 
     # Content pages
     page_ids = [

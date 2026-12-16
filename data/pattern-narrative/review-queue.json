@@ -42,7 +42,7 @@
       "layout": "prose",
       "title": "What can go wrong for her",
       "paragraphs": [
-        "Eighteen modals in a row hide the shape of the batch. Ana cannot tell she is on item seven of eighteen, or whether the agent already flagged the ambiguous refunds.",
+        "Eighteen modals in a row hide the shape of the batch. Ana cannot tell she is on item seven of eighteen, or whether the agent already flagged the uncertain renewals.",
         "\"Approve all\" before she has opened a single draft trains the same reflex as identical approval dialogs: speed over comprehension."
       ]
     },
@@ -51,12 +51,11 @@
       "id": "pattern",
       "layout": "quote",
       "title": "How to solve it: queue, then summarize",
-      "quote": "Not sure: the customer mentions a refund over the limit.",
+      "quote": "Not sure: legacy plan pricing does not match the sheet for this account.",
       "paragraphs": [
         "Ana works flagged items first, edits three drafts inline, skips one she wants to handle herself, and approves the rest after she has seen enough unflagged examples.",
         "Progress reads \"7 of 18 reviewed\". Batch approve for the remaining unflagged emails only appears after she has reviewed nine. The end summary states what sent, what stayed draft, and what she skipped."
-      ],
-      "note": "Landing timeline: she edits 3, skips 1, sends 17."
+      ]
     },
     {
       "type": "demo",
@@ -103,7 +102,7 @@
       ],
       "states": "Waiting, Approved, Edited, Skipped, Flagged.",
       "copy_examples": [
-        "Flag: \"Not sure: the customer mentions a refund over the limit.\"",
+        "Flag: \"Not sure: legacy plan pricing does not match the sheet for this account.\"",
         "End summary: \"Sent 14 replies. Edited 3. Skipped 1, kept as draft in Inbox.\"",
         "Batch confirm: \"Approve the 9 remaining unflagged replies? You've reviewed 9 so far.\""
       ]

@@ -1,0 +1,96 @@
+{
+  "slug": "memory-and-context",
+  "demos": [
+    "d9"
+  ],
+  "form": {
+    "term_callout": "Memory"
+  },
+  "contrast": {
+    "do": [
+      "Say when something is remembered, at the moment it happens, with an undo.",
+      "Show context in human sentences, not as raw data.",
+      "Let people exclude a memory for one task without deleting it."
+    ],
+    "dont": [
+      "Use remembered information silently in a way that surprises the person.",
+      "Bury memory controls in settings only."
+    ]
+  },
+  "transition": {
+    "text": "That memory sat inside a task where three agents were already passing work. At 11:30 the Research agent handed 22 account summaries to the Cleanup agent and the Outreach agent. That is many agents (3.10).",
+    "next_href": "patterns/many-agents/",
+    "next_label": "3.10 Many agents: handoffs and conflicts"
+  },
+  "sections": [
+    {
+      "type": "beat",
+      "id": "open",
+      "layout": "scene",
+      "scene_rule": true,
+      "time": "Thu 14:25",
+      "statement": "The Cleanup agent saves \"invoices go to finance@ first\" to memory.",
+      "paragraphs": [
+        "While fixing billing contacts, the agent learns a standing rule Ana has stated before. Kettlewick shows the memory moment in the thread with Undo, not buried in settings.",
+        "For Prep Q1 renewals she excludes that memory for this task only, because finance routing for two accounts follows a different exception."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "wrong",
+      "layout": "quote",
+      "title": "What can go wrong for her",
+      "quote": "What I'm using for this task",
+      "paragraphs": [
+        "If remembered invoice routing applies silently, Ana wonders why Outreach skipped billing. If context shows up only as raw JSON, she cannot tell what the agent actually read.",
+        "Deleting a useful memory because one task needs an exception forces her to re-teach the agent next week."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "pattern",
+      "layout": "prose",
+      "title": "How to solve it: visible context and removable memory",
+      "paragraphs": [
+        "The context panel lists attachments, findings, and standing instructions in plain sentences. The memory list shows what persists across tasks, each with a source and a way to remove or pause it for this run.",
+        "When the agent saves something new, a visible line appears with Undo. When it uses a memory, the line cites the note. When one task needs an exception, she can exclude that memory for this task without forgetting it globally."
+      ],
+      "note": "Status: Proposal. Shape of AI lists Memory among governor patterns."
+    },
+    {
+      "type": "demo",
+      "id": "d9",
+      "slot": "memory",
+      "intro_statement": "Memory moment, context panel, exclude for this task."
+    },
+    {
+      "type": "cheat_sheet",
+      "title": "Cheat sheet",
+      "use_when": "Any agent that remembers across sessions, or that uses context the person did not explicitly attach in this task.",
+      "anatomy": [
+        {
+          "part": "Context panel",
+          "desc": "What the agent is using for this task: attached items, items it found, standing instructions."
+        },
+        {
+          "part": "Memory list",
+          "desc": "What it remembers across tasks, in plain sentences, each removable."
+        },
+        {
+          "part": "Source of memory",
+          "desc": "When and from where each memory came."
+        },
+        {
+          "part": "Memory moment",
+          "desc": "A visible line when the agent saves something new."
+        }
+      ],
+      "states": "Active, Paused for this task, Forgotten.",
+      "copy_examples": [
+        "Saving: \"I'll remember that invoices go to finance@ first. Undo\"",
+        "Using: \"Using your note from 3 Dec: invoices go to finance@ first.\"",
+        "Panel header: \"What I'm using for this task\""
+      ]
+    }
+  ]
+}
