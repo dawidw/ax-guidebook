@@ -1,42 +1,28 @@
 {% extends "base.html" %}
 {% block content %}
-<article class="principles-page v2-page">
-  <header class="content-page-header">
+<article class="principles-page v2-page shell">
+  <header class="principles-hero content-page-header">
+    <p class="chapter-label">Chapter 2</p>
     <h1>Principles</h1>
-    <p class="page-lead">Eight rules that show up across the patterns.</p>
+    <p class="page-lead">Eight rules that keep showing up when agents act. Each line below is written to fit in a post and argue with.</p>
   </header>
 
-  <div class="landing-patterns-grid patterns-index-grid principles-index-grid">
-    {% for card in principle_cards %}
-    <a class="landing-pattern-card" href="#{{ card.id }}">
-      <span class="card-top">
-        <span class="pattern-num">{{ card.number }}</span>
-      </span>
-      <div class="principle-card-illus-frame">
-        {% if card.imageSrc %}
-        <img
-          class="principle-card-illus"
-          src="{{ asset_prefix }}{{ card.imageSrc }}"
-          alt=""
-          width="400"
-          height="300"
-          loading="lazy"
-          decoding="async"
-        />
-        {% else %}
-        <div class="principle-illus-placeholder" role="img" aria-label="Illustration placeholder">Frosted glass sculpture · principle {{ card.number }} (placeholder)</div>
-        {% endif %}
-      </div>
-      <h2>{{ card.title }}</h2>
-      <p>{{ card.oneLine }}</p>
-    </a>
+  <nav class="principles-jump" aria-label="Jump to principle">
+    {% for p in principles_items %}
+    <a href="#{{ p.id }}">{{ p.number }}</a>
     {% endfor %}
-  </div>
+  </nav>
 
   <div class="principles-detail-stack">
     {% for p in principles_items %}
-    <article class="principle-detail" id="{{ p.id }}">
-      <h2 class="principle-detail-title">{{ p.number }} {{ p.title }}</h2>
+    <article class="principle-spread" id="{{ p.id }}">
+      <header class="principle-spread-header">
+        <div>
+          <p class="eyebrow">{{ p.number }} · {{ p.title }}</p>
+          <blockquote class="principle-manifesto" cite="{{ canonical_url }}#{{ p.id }}">{{ p.share_quote }}</blockquote>
+        </div>
+        <button type="button" class="share-link" data-share-url="{{ canonical_url }}#{{ p.id }}" data-share-text="{{ p.share_quote }}">Copy link</button>
+      </header>
       {% if p.rule_html or p.why_html %}
       <div class="principle-body prose-compact">
         {{ p.rule_html | safe }}
@@ -47,27 +33,15 @@
         <div class="principle-compare-block">
           <h3 class="principle-compare-label">Without the rule</h3>
           <p>{{ p.without }}</p>
-          <div class="static-demo-frame static-demo-frame-compact">
-            <div class="static-demo-window">
-              <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
-              <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
-            </div>
-          </div>
         </div>
         <div class="principle-compare-block">
           <h3 class="principle-compare-label">With the rule</h3>
           <p>{{ p.with }}</p>
-          <div class="static-demo-frame static-demo-frame-compact">
-            <div class="static-demo-window">
-              <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
-              <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
-            </div>
-          </div>
         </div>
       </div>
       {% if p.pattern_label %}
       <div class="principle-used-in">
-        <p class="principle-used-label">Used in</p>
+        <p class="principle-used-label">Shows up in Ana's day</p>
         <ul class="related-chips">
           <li><a href="{{ base_path }}{{ p.pattern_href }}">{{ p.pattern_label }}</a></li>
         </ul>
@@ -91,7 +65,4 @@
     {% endif %}
   </nav>
 </article>
-{% endblock %}
-{% block page_scripts %}
-<script type="module" src="{{ asset_prefix }}js/pages/principles-static.js?v={{ asset_v }}"></script>
 {% endblock %}

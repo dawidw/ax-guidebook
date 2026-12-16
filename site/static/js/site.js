@@ -153,7 +153,31 @@ function initChecklist() {
   render();
 }
 
+function initShareLinks() {
+  document.querySelectorAll(".share-link").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const url = btn.dataset.shareUrl || window.location.href;
+      const text = btn.dataset.shareText || "";
+      const payload = text ? `${text}\n${url}` : url;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "AX Guidebook", text, url });
+        } else {
+          await navigator.clipboard.writeText(payload);
+          btn.textContent = "Copied";
+          setTimeout(() => {
+            btn.textContent = "Copy link";
+          }, 2000);
+        }
+      } catch (_) {
+        /* ignore */
+      }
+    });
+  });
+}
+
 initTheme();
 initMobileNav();
 initDemoTabs();
 initChecklist();
+initShareLinks();

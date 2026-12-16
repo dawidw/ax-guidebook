@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
+from ax_build.scenario_copy import SCENARIO_COPY  # noqa: E402
+
 
 def _esc(text: str) -> str:
     return html.escape(text or "")
@@ -24,6 +26,7 @@ def demo_body_html(demo_id: str, meta: dict | None = None) -> str:
     states = meta.get("states") or []
     default = meta.get("defaultState") or (states[0]["id"] if states else "default")
     copy = _copy_map(meta)
+    copy.update(SCENARIO_COPY.get(demo_id, {}))
     parts = meta.get("parts") or []
 
     state_tabs = ""
@@ -75,12 +78,20 @@ def _panel_inner(demo_id: str, state: str, meta: dict, copy: dict[str, str]) -> 
         "d2b": _d2b,
         "d3": _d3,
         "d3b": _d3b,
+        "d3c": _d3c,
         "d4": _d4,
+        "d4b": _d4b,
         "d5": _d5,
         "d6": _d6,
         "d7": _d7,
         "d8": _d8,
+        "d8b": _d8b,
+        "d9": _d9,
+        "d10a": _d10a,
+        "d10b": _d10b,
+        "d11": _d11,
         "d12": _d12,
+        "d13": _d13,
     }
     fn = builders.get(demo_id, _generic)
     return fn(state, copy, meta)
@@ -96,10 +107,10 @@ def _card(title: str, body: str, footer: str = "") -> str:
 
 
 def _d1(state: str, copy: dict, meta: dict) -> str:
-    task = "Prep Q1 renewals: check accounts, fix contacts, draft emails." if state != "rejected" else ""
-    scope = copy.get("scope-line", "May read CRM records and draft emails. Merges and sends need approval.")
-    receipt = copy.get("receipt", "Task received. Research agent is building a plan. Open Tasks.")
-    rejected = copy.get("rejected", "Cannot send email with this agent.")
+    task = copy.get("placeholder", "Prep Q1 renewals: check accounts, fix contacts, draft emails.")
+    scope = copy.get("scope-line", "")
+    receipt = copy.get("receipt", "")
+    rejected = copy.get("rejected", "")
     if state == "draft":
         body = (
             f'<label class="ax-ui-field"><span class="ax-ui-label">Task</span>'
@@ -149,7 +160,7 @@ def _d2b(state: str, copy: dict, meta: dict) -> str:
 
 
 def _d3(state: str, copy: dict, meta: dict) -> str:
-    status = copy.get("status", "Reading support macros (3 of 9)")
+    status = copy.get("status", "Reading account history (8 of 24)")
     if state == "stopped":
         status = copy.get("stopped", status)
     elif state == "paused":
@@ -157,7 +168,7 @@ def _d3(state: str, copy: dict, meta: dict) -> str:
     body = (
         f'<p class="ax-ui-status"><span class="ax-ui-badge">Working</span> {_esc(status)}</p>'
         f"<details open><summary>Trace</summary><ul class='ax-ui-trace'>"
-        f"<li>Opened account list</li><li>Reading macros</li></ul></details>"
+        f"<li>Opened 24 account list</li><li>Reading account history</li></ul></details>"
         f'<div class="ax-ui-row"><button type="button" class="ax-ui-btn">Pause</button>'
         f'<button type="button" class="ax-ui-btn">Add instruction</button>'
         f'<button type="button" class="ax-ui-btn">Stop</button></div>'
@@ -223,6 +234,79 @@ def _d8(state: str, copy: dict, meta: dict) -> str:
         "<p class='ax-ui-muted'>Sources: CRM notes, last call transcript</p>"
     )
     return _card("Identity", body)
+
+
+def _d3c(state: str, copy: dict, meta: dict) -> str:
+    if state == "quiet":
+        text = copy.get("quiet", "3 agents working. None need you.")
+    elif state == "several":
+        text = "Research and Outreach agents need you: 2 questions"
+    else:
+        text = copy.get("needs", "Research agent needs you: 1 question")
+    body = f'<p class="ax-ui-status">{_esc(text)}</p><a class="ax-ui-link" href="#">Open Kettlewick</a>'
+    return _card("Outside the window", body)
+
+
+def _d4b(state: str, copy: dict, meta: dict) -> str:
+    q = copy.get("question", "")
+    body = f"<p>{_esc(q)}</p>"
+    if state == "answered":
+        body += '<p class="ax-ui-success">Recorded: use current pricing sheet for legacy accounts.</p>'
+    else:
+        body += '<div class="ax-ui-row"><button type="button" class="ax-ui-btn ax-ui-btn-primary">Answer</button></div>'
+    return _card("Needs input", body)
+
+
+def _d8b(state: str, copy: dict, meta: dict) -> str:
+    body = (
+        f"<p>Quarry Bay Foods health summary <span class='ax-ui-ai-tag'>AI</span></p>"
+        f"<p class='ax-ui-muted'>{_esc(copy.get('popover', ''))}</p>"
+        f"<p class='ax-ui-muted'>{_esc(copy.get('sources', ''))}</p>"
+    )
+    if state == "edited":
+        body += f"<p>{_esc(copy.get('edited', ''))}</p>"
+    return _card("AI marker", body)
+
+
+def _d9(state: str, copy: dict, meta: dict) -> str:
+    if state == "forgotten":
+        text = "Removed: invoices go to finance@ first"
+    elif state == "paused-task":
+        text = "Excluded for this Cleanup run only"
+    else:
+        text = copy.get("using", copy.get("saving", ""))
+    body = f"<p>{_esc(text)}</p><p class='ax-ui-muted'>{_esc(copy.get('panel', ''))}</p>"
+    return _card("Memory", body)
+
+
+def _d10a(state: str, copy: dict, meta: dict) -> str:
+    text = copy.get("handoff", "") if state != "waiting" else copy.get("waiting", "")
+    body = (
+        f"<p>{_esc(text)}</p>"
+        "<ul class='ax-ui-trace'><li>Research agent · 21 summaries</li>"
+        "<li>Cleanup agent · merging contacts</li><li>Outreach agent · drafting emails</li></ul>"
+    )
+    return _card("Handoffs", body)
+
+
+def _d10b(state: str, copy: dict, meta: dict) -> str:
+    body = f"<p>{_esc(copy.get('conflict', ''))}</p>"
+    if state.startswith("resolved"):
+        body += "<p class='ax-ui-success'>Conflict recorded in the revert log.</p>"
+    else:
+        body += '<div class="ax-ui-row"><button type="button" class="ax-ui-btn">Keep Ana\'s</button><button type="button" class="ax-ui-btn">Keep agent\'s</button></div>'
+    return _card("Conflict", body)
+
+
+def _d11(state: str, copy: dict, meta: dict) -> str:
+    body = f"<p>{_esc(copy.get('use', ''))}</p><p class='ax-ui-muted'>{_esc(copy.get('md', ''))}</p>"
+    return _card("Design system for agents", body)
+
+
+def _d13(state: str, copy: dict, meta: dict) -> str:
+    key = "before" if state == "before" else "after"
+    body = f"<p>{_esc(copy.get(key, ''))}</p>"
+    return _card("Agent copy", body)
 
 
 def _d12(state: str, copy: dict, meta: dict) -> str:

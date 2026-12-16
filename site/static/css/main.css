@@ -1,8 +1,9 @@
 /* AX Guidebook — editorial product site */
+@import url("editorial-pass.css");
 
 :root {
   --font-ui: "DM Sans", system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Instrument Serif", "Fraunces", Georgia, serif;
   --shell-max: 72rem;
   --shell-pad: clamp(1rem, 4vw, 2rem);
   --header-h: 56px;
