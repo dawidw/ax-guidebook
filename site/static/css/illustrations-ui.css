@@ -237,10 +237,23 @@
   padding: 0.3rem 0.25rem;
   border: 1px solid var(--demo-border);
   border-radius: var(--radius-sm);
-  font-size: 0.5625rem;
-  font-weight: 600;
+  font: 600 0.5625rem / 1.2 var(--font-ui);
   text-align: center;
   color: var(--text-muted);
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+button.kw-ladder-strip-item {
+  width: 100%;
+  font: inherit;
+  appearance: none;
+}
+button.kw-ladder-strip-item:hover {
+  border-color: var(--text-muted);
+  color: var(--text-secondary);
+}
+.kw-ladder-friction .kw-ladder-axis {
+  margin: 0 0 0.35rem;
 }
 .kw-ladder-strip-item.is-active {
   color: var(--text);

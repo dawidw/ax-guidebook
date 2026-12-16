@@ -274,15 +274,22 @@ _D4_RUNGS = {
 }
 
 
-def _d4_ladder_strip(active: str) -> str:
-    strip = ['<div class="kw-ladder-strip" data-ladder-strip aria-hidden="true">']
-    for rid, (label, _, _) in _D4_RUNGS.items():
-        on = " is-active" if rid == active else ""
-        strip.append(
-            f'<span class="kw-ladder-strip-item{on}" data-ladder-rung="{rid}">{label}</span>'
+def _d4_friction_tablist(states: list, default: str) -> str:
+    tabs = ['<div class="kw-ladder-friction">']
+    tabs.append('<p class="kw-ladder-axis">Friction rises with risk</p>')
+    tabs.append('<div class="kw-ladder-strip ax-demo-tabs" role="tablist" aria-label="Friction rises with risk">')
+    for st in states:
+        sid = st["id"]
+        label = st.get("label") or _D4_RUNGS.get(sid, ("", "", ""))[0]
+        active = " is-active" if sid == default else ""
+        sel = "true" if sid == default else "false"
+        tabs.append(
+            f'<button type="button" class="kw-ladder-strip-item ax-demo-tab{active}" '
+            f'data-demo-tab="d4" data-state="{kw.esc(sid)}" role="tab" aria-selected="{sel}">'
+            f"{kw.esc(label)}</button>"
         )
-    strip.append("</div>")
-    return "".join(strip)
+    tabs.append("</div></div>")
+    return "".join(tabs)
 
 
 def _d4_ladder_compare() -> str:
@@ -326,28 +333,17 @@ def _demo_d4_html(states: list, default: str, copy: dict) -> str:
     for st in states:
         sid = st["id"]
         panels.append(kw.panel("d4", sid, _d4_body_only(sid), hidden=(sid != default)))
-    ladder = (
-        '<p class="kw-ladder-axis">Friction rises with risk</p>'
-        + _d4_ladder_strip(default)
-        + "".join(panels)
-        + _d4_ladder_compare()
-    )
-    window = (
-        kw.chrome_head(_nav_for("d4"), _screen_for("d4"))
-        + kw.state_tabs("d4", states, default)
-        + ladder
-        + kw.chrome_foot()
-    )
+    ladder = _d4_friction_tablist(states, default) + "".join(panels) + _d4_ladder_compare()
+    window = kw.chrome_head(_nav_for("d4"), _screen_for("d4")) + ladder + kw.chrome_foot()
     caption = kw.see_line(DEMO_SEE["d4"])
     return kw.wrap_article("d4", default, caption + window)
 
 
 def _d4(state: str, copy: dict) -> str:
     sid = state if state.startswith("rung") else "rung2"
-    return (
-        f'<p class="kw-ladder-axis">Friction rises with risk</p>'
-        f"{_d4_ladder_strip(sid)}{_d4_body_only(sid)}{_d4_ladder_compare()}"
-    )
+    demos = json.loads((ROOT / "data" / "interactions" / "demos.json").read_text(encoding="utf-8"))
+    states = demos["demos"]["d4"]["states"]
+    return _d4_friction_tablist(states, sid) + _d4_body_only(sid) + _d4_ladder_compare()
 
 
 def _d4b(state: str, copy: dict) -> str:

@@ -1,11 +1,12 @@
 /**
  * Screenshot pages with scroll + wait for images (lazy / below fold).
- * Usage: node capture_playwright.mjs <url> <out.png> <width> <height> [full]
+ * Usage: node capture_playwright.mjs <url> <out.png> <width> <height> [full|scroll:<selector>]
  */
 import { chromium } from "playwright";
 
-const [url, outPath, w, h, fullFlag] = process.argv.slice(2);
-const fullPage = fullFlag === "full";
+const [url, outPath, w, h, mode] = process.argv.slice(2);
+const fullPage = mode === "full";
+const scrollTarget = mode?.startsWith("scroll:") ? mode.slice(7) : null;
 
 const width = Number(w) || 1440;
 const height = Number(h) || 900;
@@ -52,5 +53,12 @@ const page = await browser.newPage({ viewport: { width, height } });
 await page.goto(url, { waitUntil: "networkidle", timeout: 120_000 });
 await waitImages(page);
 await prepFullPageShot(page, fullPage);
+if (scrollTarget) {
+  const locator = scrollTarget.startsWith("#")
+    ? page.locator(scrollTarget)
+    : page.locator(`#${scrollTarget}, [data-ax-demo="${scrollTarget}"], .${scrollTarget}`).first();
+  await locator.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+}
 await page.screenshot({ path: outPath, fullPage });
 await browser.close();

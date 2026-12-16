@@ -91,6 +91,10 @@ strong { font-weight: 600; }
   padding-inline: var(--shell-pad);
 }
 .ax-site { min-height: 100vh; display: flex; flex-direction: column; }
+.landing-page--editorial {
+  max-width: 100%;
+  overflow-x: clip;
+}
 .ax-chrome { display: contents; }
 .ax-main {
   flex: 1 0 auto;

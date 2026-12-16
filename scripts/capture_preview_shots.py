@@ -22,13 +22,22 @@ MOBILE_390 = [
 FULL_PAGE_1440 = [
     ("home-full", "/"),
     ("patterns-full", "/patterns/"),
-    ("pattern-34-full", "/patterns/approval-ladder/"),
-    ("pattern-36-full", "/patterns/undo-and-revert-log/"),
-    ("pattern-310-full", "/patterns/many-agents/"),
 ]
+VIEWPORT_SCROLL_1440 = [
+    ("pattern-34-1440", "/patterns/approval-ladder/", "scroll:demo-d4"),
+]
+VERIFY_WIDTH = ROOT / "scripts" / "verify_viewport_width.mjs"
 
 
-def shot(url: str, dest: Path, w: int, h: int, *, full_page: bool = False) -> None:
+def shot(
+    url: str,
+    dest: Path,
+    w: int,
+    h: int,
+    *,
+    full_page: bool = False,
+    scroll_mode: str | None = None,
+) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     args = [
         "node",
@@ -40,12 +49,35 @@ def shot(url: str, dest: Path, w: int, h: int, *, full_page: bool = False) -> No
     ]
     if full_page:
         args.append("full")
+    elif scroll_mode:
+        args.append(scroll_mode)
     subprocess.run(args, check=True)
+
+
+AUDIT_PATHS = [
+    "/",
+    "/patterns/",
+    "/principles/",
+    "/patterns/approval-ladder/",
+    "/patterns/delegating-a-task/",
+    "/checklist/",
+    "/user-flow/",
+    "/what-is-ax/",
+]
+
+
+def verify_widths() -> None:
+    for w in (1440, 390):
+        args = ["node", str(VERIFY_WIDTH), BASE, str(w), *AUDIT_PATHS]
+        subprocess.run(args, check=True)
+        print("ok viewport audit", w)
 
 
 def main() -> None:
     sys.path.insert(0, str(ROOT / "scripts"))
     from ax_build.demos import wireframe_sheet_html  # noqa: E402
+
+    verify_widths()
 
     for name, path in VIEWPORT_PAGES:
         url = BASE + path
@@ -59,6 +91,10 @@ def main() -> None:
     for name, path in FULL_PAGE_1440:
         shot(BASE + path, OUT / f"{name}-1440.png", 1440, 900, full_page=True)
         print("ok", name, "full")
+
+    for name, path, scroll in VIEWPORT_SCROLL_1440:
+        shot(BASE + path, OUT / f"{name}.png", 1440, 900, scroll_mode=scroll)
+        print("ok", name)
 
     sheet_html = f"""<!DOCTYPE html><html lang="en" class="ax-root"><head>
     <meta charset="utf-8"><title>Wireframes D1–D11</title>
