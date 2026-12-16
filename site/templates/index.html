@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% from "_ax_illus.html" import ax_illus with context %}
-{% set p_manifest_spans = [8, 4, 6, 6, 4, 8, 6, 6] %}
-{% set pattern_mosaic_cols = [7, 5, 6, 6, 8, 4, 5, 7, 6, 6, 12] %}
+{% set pattern_mosaic_cols = [7, 5, 6, 6, 8, 4, 5, 7, 6, 6, 6] %}
 {% set ana_moments = ana_timeline|rejectattr('aside')|list %}
 {% block content %}
 <div class="landing-page landing-page--editorial index-page index-page--creative">
@@ -61,10 +60,9 @@
     <h2 class="section-heading"><span class="eyebrow">Principles</span></h2>
     <a class="link-arrow" href="{{ base_path }}principles/">Manifest of eight</a>
   </div>
-  <div class="principles-manifest-grid">
+  <div class="principles-manifest-grid principles-manifest-grid--equal">
     {% for p in principle_cards %}
-    <a class="principle-manifest-card principle-manifest-card--span-{{ p_manifest_spans[loop.index0] }}" href="{{ base_path }}principles/{{ p.id }}/">
-      <span class="principle-manifest-watermark" aria-hidden="true">{{ p.number }}</span>
+    <a class="principle-manifest-card" href="{{ base_path }}principles/{{ p.id }}/">
       {{ ax_illus(p.imageSrc, p.imageHasFile, 'mosaic', 'Principle ' ~ p.number, p.title) }}
       <div class="principle-manifest-copy">
         <h2>{{ p.title }}</h2>

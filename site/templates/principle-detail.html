@@ -49,16 +49,20 @@
       </div>
       {% endif %}
 
-      {% if principle.user_flow_href %}
-      <section class="principle-used-in reading-measure" id="principle-used-in">
-        <p class="principle-used-label">Shows up in Ana's day</p>
-        <ul class="related-chips">
-          <li><a href="{{ base_path }}{{ principle.user_flow_href }}">{{ principle.moment or principle.pattern_label }}</a></li>
-          <li><a href="{{ base_path }}{{ principle.pattern_href }}">{{ principle.pattern_label }}</a></li>
-        </ul>
-      </section>
-      {% endif %}
-      <p class="principle-pattern-link reading-measure"><a class="link-arrow" href="{{ base_path }}{{ principle.pattern_href }}">See the full pattern</a></p>
+      <footer class="principle-detail-footer reading-measure">
+        {% if principle.user_flow_href %}
+        <section class="principle-used-in" id="principle-used-in">
+          <p class="principle-used-label">Shows up in Ana's day</p>
+          <ul class="related-chips">
+            <li><a href="{{ base_path }}{{ principle.user_flow_href }}">{{ principle.moment or principle.pattern_label }}</a></li>
+            <li><a href="{{ base_path }}{{ principle.pattern_href }}">{{ principle.pattern_label }}</a></li>
+          </ul>
+        </section>
+        {% endif %}
+        <p class="principle-footer-cta">
+          <a class="btn" href="{{ base_path }}{{ principle.pattern_href }}">See the full pattern</a>
+        </p>
+      </footer>
     </div>
   </div>
 
@@ -67,7 +71,11 @@
     <a class="prev-next-card prev" href="{{ base_path }}{{ prev_principle.href }}">
       <div class="prev-next-text"><span>Previous</span><strong>{{ prev_principle.label }}</strong></div>
     </a>
-    {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
+    {% else %}
+    <a class="prev-next-card prev" href="{{ base_path }}principles/">
+      <div class="prev-next-text"><span>Previous</span><strong>All principles</strong></div>
+    </a>
+    {% endif %}
     {% if next_principle %}
     <a class="prev-next-card next" href="{{ base_path }}{{ next_principle.href }}">
       <div class="prev-next-text"><span>Next</span><strong>{{ next_principle.label }}</strong></div>

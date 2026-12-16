@@ -19,5 +19,8 @@
   "bugs": {
     "url": "https://github.com/dawidw/ax-guidebook/issues"
   },
-  "homepage": "https://github.com/dawidw/ax-guidebook#readme"
+  "homepage": "https://github.com/dawidw/ax-guidebook#readme",
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
 }

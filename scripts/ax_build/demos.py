@@ -264,37 +264,43 @@ def _d3c(state: str, copy: dict) -> str:
 
 
 def _d4(state: str, copy: dict) -> str:
-    approved = state in ("approved", "edited", "rejected", "expired")
-    focus_btn = (
-        f'<div class="kw-row">{kw.btn("Approve merges", cobalt=True)}{kw.btn("Edit")}{kw.btn("Reject")}</div>'
-        if not approved
-        else f"<p class='kw-ok'>{kw.esc(copy.get('record', 'Ana Kim approved merges · trace updated'))}</p>"
+    sid = state if state.startswith("rung") else "rung2"
+    rungs = {
+        "rung0": ("Rung 0", "Add note on 24 accounts", "Recorded in trace only · no dialog"),
+        "rung1": ("Rung 1", "Merge 2 contacts", "Preview diff · scoped trust for this task"),
+        "rung2": ("Rung 2", "Merge 31 duplicate contacts?", "Show list · Approve, Edit, or Reject"),
+        "rung3": ("Rung 3", "Delete 31 contact records", "Irreversible · type 31 contacts to confirm"),
+    }
+    title, action, sub = rungs.get(sid, rungs["rung2"])
+    strip = ['<div class="kw-ladder-strip" role="tablist">']
+    for rid, (label, _, _) in rungs.items():
+        active = " is-active" if rid == sid else ""
+        strip.append(f'<span class="kw-ladder-strip-item{active}">{label}</span>')
+    strip.append("</div>")
+    body = kw.card(
+        f"<p><strong>{kw.esc(action)}</strong></p>"
+        f"<p class='kw-muted'>{kw.esc(sub)}</p>"
+        + (kw.focus_block("Approve merges for these 31 pairs?")
+           if sid == "rung2"
+           else "")
+        + (
+            f'<div class="kw-row">{kw.btn("Approve merges", cobalt=True)}{kw.btn("Edit")}{kw.btn("Reject")}</div>'
+            if sid == "rung2"
+            else ""
+        )
+        + (
+            '<label class="kw-field-label">Type 31 contacts</label><input class="kw-field" placeholder="31 contacts" />'
+            if sid == "rung3"
+            else ""
+        )
     )
-    return (
-        '<p class="kw-ladder-axis">Friction rises with risk</p>'
-        '<div class="kw-ladder kw-ladder--four">'
-        '<article class="kw-ladder-rung kw-card kw-rung-silent"><h5>Rung 1</h5>'
-        '<p class="kw-muted">Note added · logged in trace only</p></article>'
-        '<article class="kw-ladder-rung kw-card"><h5>Rung 2</h5><p>Merge 2 contacts</p>'
-        '<p class="kw-muted">Scoped trust · preview diff</p></article>'
-        '<article class="kw-ladder-rung kw-card kw-rung-focus"><h5>Rung 3 · now</h5>'
-        "<p><strong>Merge 31 duplicate contacts?</strong></p>"
-        '<p class="kw-muted">Each merge can be reverted later</p>'
-        f"{focus_btn}</article>"
-        '<article class="kw-ladder-rung kw-card"><h5>Rung 4</h5><p>Delete 31 records</p>'
-        '<label class="kw-field-label">Type 31 contacts to confirm</label>'
-        '<input class="kw-field" placeholder="31 contacts" /></article>'
-        "</div>"
+    compare = (
+        '<details class="kw-ladder-compare-fold"><summary class="kw-muted">Wrong pattern: same OK / Cancel everywhere</summary>'
         '<div class="kw-compare">'
-        '<div class="kw-compare-col kw-dont"><p class="kw-compare-label">Do not</p><div class="kw-card kw-card-flat">'
-        "<p><strong>Delete 31 contacts?</strong></p>"
-        '<p class="kw-muted">Same OK / Cancel on every action.</p>'
-        '<div class="kw-row"><button type="button" class="kw-btn kw-btn-secondary" disabled>OK</button>'
-        '<button type="button" class="kw-btn kw-btn-secondary" disabled>Cancel</button></div></div></div>'
-        '<div class="kw-compare-col kw-do"><p class="kw-compare-label">Do</p>'
-        '<p class="kw-muted">Four friction levels: trace, scoped preview, approval card, typed confirmation.</p></div>'
-        "</div>"
+        '<div class="kw-card kw-card-flat"><p><strong>Delete 31 contacts?</strong></p>'
+        '<p class="kw-muted">Trains OK without reading.</p></div></div></details>'
     )
+    return f'<p class="kw-ladder-axis">Friction rises with risk</p>{"".join(strip)}{body}{compare}'
 
 
 def _d4b(state: str, copy: dict) -> str:

@@ -128,7 +128,7 @@
       ]
     },
     "d4": {
-      "defaultState": "pending",
+      "defaultState": "rung2",
       "parts": [
         { "id": "action", "label": "Action line", "hint": "Verb, object, destination for the consequential step." },
         { "id": "preview", "label": "Preview", "hint": "The actual email, diff, or payment, not a description." },
@@ -138,11 +138,10 @@
         { "id": "record", "label": "Record", "hint": "After the decision, a line in the trace." }
       ],
       "states": [
-        { "id": "pending", "label": "Pending", "person": true, "hint": "Waiting for a person to decide." },
-        { "id": "approved", "label": "Approved", "person": false, "hint": "Action approved; record kept." },
-        { "id": "edited", "label": "Edited and approved", "person": false, "hint": "Edited then approved; record kept." },
-        { "id": "rejected", "label": "Rejected", "person": false, "hint": "Person declined; draft or plan kept." },
-        { "id": "expired", "label": "Expired", "person": false, "hint": "Agent moved on or context changed." }
+        { "id": "rung0", "label": "Rung 0", "person": false, "hint": "Trace only. No interrupt." },
+        { "id": "rung1", "label": "Rung 1", "person": false, "hint": "Scoped trust or preview." },
+        { "id": "rung2", "label": "Rung 2", "person": true, "hint": "Explicit approval for one action." },
+        { "id": "rung3", "label": "Rung 3", "person": true, "hint": "Typed confirmation for irreversible work." }
       ],
       "copy": [
         { "id": "rung1", "text": "Allow Docs agent to search your Drive?" },

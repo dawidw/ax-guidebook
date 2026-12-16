@@ -90,7 +90,11 @@
           </div>
           {% if prev_page.coverBase %}{{ ax_cover(prev_page.coverBase, 'thumb', false) }}{% endif %}
         </a>
-        {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
+        {% else %}
+        <a class="prev-next-card prev" href="{{ base_path }}patterns/">
+          <div class="prev-next-text"><span>Previous</span><strong>All patterns</strong></div>
+        </a>
+        {% endif %}
         {% if next_page %}
         <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
           <div class="prev-next-text">

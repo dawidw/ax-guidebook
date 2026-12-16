@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% from "_ax_illus.html" import ax_illus with context %}
-{% set p_manifest_spans = [8, 4, 6, 6, 4, 8, 6, 6] %}
 {% block content %}
 <article class="principles-page principles-page--creative v2-page shell">
   <header class="principles-hero content-page-header">
@@ -9,10 +8,9 @@
     <p class="page-lead">Eight rules that keep showing up when agents act. Each tile opens manifest, comparison wireframes, and where it appears in Ana's day.</p>
   </header>
 
-  <div class="principles-manifest-grid">
+  <div class="principles-manifest-grid principles-manifest-grid--equal">
     {% for p in principle_cards %}
-    <a class="principle-manifest-card principle-manifest-card--span-{{ p_manifest_spans[loop.index0] }}" href="{{ base_path }}principles/{{ p.id }}/">
-      <span class="principle-manifest-watermark" aria-hidden="true">{{ p.number }}</span>
+    <a class="principle-manifest-card" href="{{ base_path }}principles/{{ p.id }}/">
       {{ ax_illus(p.imageSrc, p.imageHasFile, 'mosaic', 'Principle ' ~ p.number, p.title) }}
       <div class="principle-manifest-copy">
         <h2>{{ p.title }}</h2>

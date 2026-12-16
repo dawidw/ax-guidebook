@@ -1,0 +1,44 @@
+/**
+ * Screenshot pages with scroll + wait for images (lazy / below fold).
+ * Usage: node capture_playwright.mjs <url> <out.png> <width> <height> [full]
+ */
+import { chromium } from "playwright";
+
+const [url, outPath, w, h, fullFlag] = process.argv.slice(2);
+const fullPage = fullFlag === "full";
+
+const width = Number(w) || 1440;
+const height = Number(h) || 900;
+
+async function waitImages(page) {
+  await page.evaluate(async () => {
+    const scrollStep = () => window.innerHeight * 0.85;
+    let y = 0;
+    const max = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    while (y < max) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 120));
+      y += scrollStep();
+    }
+    window.scrollTo(0, 0);
+    const imgs = [...document.images];
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((res) => {
+              img.addEventListener("load", res, { once: true });
+              img.addEventListener("error", res, { once: true });
+            })
+      )
+    );
+    await new Promise((r) => setTimeout(r, 200));
+  });
+}
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width, height } });
+await page.goto(url, { waitUntil: "networkidle", timeout: 120_000 });
+await waitImages(page);
+await page.screenshot({ path: outPath, fullPage });
+await browser.close();
