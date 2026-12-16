@@ -1,54 +1,22 @@
 {% extends "base.html" %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% block content %}
-<article class="principles-page v2-page shell">
+<article class="principles-page principles-page--creative v2-page shell">
   <header class="principles-hero content-page-header">
     <p class="chapter-label">Chapter 2</p>
-    <h1>Principles</h1>
-    <p class="page-lead">Eight rules that keep showing up when agents act. Each line below is written to fit in a post and argue with.</p>
+    <h1 class="patterns-display-title">Principles</h1>
+    <p class="page-lead">Eight rules that keep showing up when agents act. Each tile opens manifest, comparison wireframes, and where it appears in Ana's day.</p>
   </header>
 
-  <nav class="principles-jump" aria-label="Jump to principle">
-    {% for p in principles_items %}
-    <a href="#{{ p.id }}">{{ p.number }}</a>
-    {% endfor %}
-  </nav>
-
-  <div class="principles-detail-stack">
-    {% for p in principles_items %}
-    <article class="principle-spread" id="{{ p.id }}">
-      <header class="principle-spread-header">
-        <div>
-          <p class="eyebrow">{{ p.number }} · {{ p.title }}</p>
-          <blockquote class="principle-manifesto" cite="{{ canonical_url }}#{{ p.id }}">{{ p.share_quote }}</blockquote>
-        </div>
-        <button type="button" class="share-link" data-share-url="{{ canonical_url }}#{{ p.id }}" data-share-text="{{ p.share_quote }}">Copy link</button>
-      </header>
-      {% if p.rule_html or p.why_html %}
-      <div class="principle-body prose-compact">
-        {{ p.rule_html | safe }}
-        {{ p.why_html | safe }}
+  <div class="principles-manifest-grid principles-manifest-grid--equal">
+    {% for p in principle_cards %}
+    <a class="principle-manifest-card" href="{{ base_path }}principles/{{ p.id }}/">
+      {{ ax_illus(p.imageSrc, p.imageHasFile, 'mosaic', 'Principle ' ~ p.number, p.title) }}
+      <div class="principle-manifest-copy">
+        <h2>{{ p.title }}</h2>
+        <p class="principle-manifest-lead">{{ p.oneLine }}</p>
       </div>
-      {% endif %}
-      <div class="principle-compare-grid">
-        <div class="principle-compare-block">
-          <h3 class="principle-compare-label">Without the rule</h3>
-          <p>{{ p.without }}</p>
-        </div>
-        <div class="principle-compare-block">
-          <h3 class="principle-compare-label">With the rule</h3>
-          <p>{{ p.with }}</p>
-        </div>
-      </div>
-      {% if p.pattern_label %}
-      <div class="principle-used-in">
-        <p class="principle-used-label">Shows up in Ana's day</p>
-        <ul class="related-chips">
-          <li><a href="{{ base_path }}{{ p.pattern_href }}">{{ p.pattern_label }}</a></li>
-        </ul>
-      </div>
-      {% endif %}
-      <p class="principle-pattern-link"><a class="link-arrow" href="{{ base_path }}{{ p.pattern_href }}">See the full pattern</a></p>
-    </article>
+    </a>
     {% endfor %}
   </div>
 

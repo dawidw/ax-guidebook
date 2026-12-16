@@ -4,6 +4,9 @@
   "description": "Static landing site for an independent guide to agentic experience (AX) in design systems, by Dawid Wozniak.",
   "main": "index.js",
   "scripts": {
+    "build": "python3 scripts/build_site.py",
+    "preview": "python3 scripts/build_site.py && python3 scripts/serve_preview.py",
+    "screenshots": "python3 scripts/capture_preview_shots.py",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -16,5 +19,8 @@
   "bugs": {
     "url": "https://github.com/dawidw/ax-guidebook/issues"
   },
-  "homepage": "https://github.com/dawidw/ax-guidebook#readme"
+  "homepage": "https://github.com/dawidw/ax-guidebook#readme",
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
 }

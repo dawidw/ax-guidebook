@@ -1,37 +1,118 @@
 {% extends "base.html" %}
+{% from "_ax_illus.html" import ax_illus with context %}
+{% set pattern_mosaic_cols = [7, 5, 6, 6, 8, 4, 5, 7, 6, 6, 6] %}
+{% set ana_moments = ana_timeline|rejectattr('aside')|list %}
 {% block content %}
-<div class="landing-page landing-page--editorial index-page">
-<section class="landing-hero index-hero" id="hero">
-  <div class="index-hero-copy shell">
-    <p class="chapter-label">The AX Guidebook</p>
-    <h1>Your agent can act. Can your interface keep up?</h1>
-    <p class="hero-sub">A practical guide to designing agentic experience for designers: one renewal story, eight principles, eleven patterns, and a checklist you can ship with.</p>
-    <p class="hero-ctas">
-      <a class="btn primary" href="{{ base_path }}user-flow/">Start with User flow</a>
-      <a class="btn" href="{{ base_path }}checklist/">Jump to the checklist</a>
-    </p>
-    <ul class="hero-kicker" aria-label="What the guide covers">
-      <li>Thu 10:40 to Fri 09:00</li>
-      <li>24 Q1 accounts</li>
-      <li>11 patterns</li>
-      <li>8 principles</li>
-    </ul>
+<div class="landing-page landing-page--editorial index-page index-page--creative">
+<section class="landing-hero index-hero index-hero--creative" id="hero">
+  <div class="index-hero-inner index-hero-inner--creative shell">
+    <div class="index-hero-type">
+      <p class="chapter-label">The AX Guidebook</p>
+      <h1>
+        <span class="index-h1-line">Your agent</span>
+        <span class="index-h1-line index-h1-accent">can act.</span>
+      </h1>
+      <p class="index-h1-question">Can your interface keep up?</p>
+      <p class="hero-sub">One renewal with Ana Kim. Eight principles. Eleven patterns. One checklist.</p>
+      <div class="index-hero-meta">
+        <span>Thu 10:40</span>
+        <span>Fri 09:00</span>
+        <span>24 accounts</span>
+        <span>Kettlewick</span>
+      </div>
+      <p class="hero-ctas">
+        <a class="btn primary" href="{{ base_path }}user-flow/">Follow Ana's day</a>
+        <a class="btn" href="{{ base_path }}checklist/">31 questions</a>
+      </p>
+      <div class="index-day-scrubber" data-day-scrubber>
+        <label for="ana-day-range"><span>Ana's timeline</span><span data-day-scrub-label>{{ ana_moments[0].title if ana_moments else 'Delegating' }}</span></label>
+        <input type="range" id="ana-day-range" min="0" max="{{ (ana_moments|length - 1) if ana_moments|length > 0 else 0 }}" value="0" aria-label="Scrub through Ana's day" />
+      </div>
+    </div>
+    <div class="index-hero-visual index-hero-visual--creative">
+      <span class="index-display-ghost index-display-ghost--portrait" aria-hidden="true">AX</span>
+      {{ ax_illus(hero_illus_src, hero_illus_has_file, 'hero-portrait', 'Ana and the Research agent', 'Portrait of Ana Kim at her desk') }}
+    </div>
   </div>
 </section>
 
-<section class="landing-block index-inside shell" id="whats-inside">
-  <h2 class="section-heading"><span class="eyebrow">What is inside</span></h2>
-  <p class="index-inside-lead">One walkthrough, then the vocabulary. Each chapter links forward from Ana Kim's day in Kettlewick CRM.</p>
-  <ol class="index-dossier">
-    {% for entry in index_sections %}
-    <li class="index-dossier-item">
-      <a class="index-dossier-link" href="{{ base_path }}{{ entry.slug }}/">
-        <h3>{{ entry.title }}</h3>
-        <p>{{ entry.description }}</p>
+<section class="landing-block index-moments index-moments--creative" id="ana-moments">
+  <div class="shell">
+    <div class="index-moments-head">
+      <h2 class="index-moments-title">Along Ana's Thursday to Friday</h2>
+      <a class="link-arrow" href="{{ base_path }}user-flow/#ana-day">Full timeline</a>
+    </div>
+    <div class="index-moment-tape index-moment-tape--creative" role="list" data-moment-tape>
+      {% for row in ana_moments %}
+      <a class="index-moment-card index-moment-card--creative{% if loop.first %} is-active{% endif %}" role="listitem" href="{{ base_path }}patterns/{{ row.slug }}/" data-moment-index="{{ loop.index0 }}" data-moment-label="{{ row.title }}">
+        <span class="index-moment-time">{{ row.time }}</span>
+        {{ ax_illus(row.deskPreviewSrc, row.deskPreviewHasFile, 'moment', 'Pattern ' ~ row.number, row.title) }}
+        <span class="index-moment-num">{{ row.number }}</span>
+        <span class="index-moment-title">{{ row.title }}</span>
       </a>
-    </li>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="landing-block index-principles index-principles--creative shell" id="principles-preview">
+  <p class="chapter-label">Chapter 2</p>
+  <div class="section-head">
+    <h2 class="section-heading"><span class="eyebrow">Principles</span></h2>
+    <a class="link-arrow" href="{{ base_path }}principles/">Manifest of eight</a>
+  </div>
+  <div class="principles-manifest-grid principles-manifest-grid--equal">
+    {% for p in principle_cards %}
+    <a class="principle-manifest-card" href="{{ base_path }}principles/{{ p.id }}/">
+      {{ ax_illus(p.imageSrc, p.imageHasFile, 'mosaic', 'Principle ' ~ p.number, p.title) }}
+      <div class="principle-manifest-copy">
+        <h2>{{ p.title }}</h2>
+        <p class="principle-manifest-lead">{{ p.oneLine }}</p>
+      </div>
+    </a>
     {% endfor %}
-  </ol>
+  </div>
+</section>
+
+<section class="landing-block index-patterns patterns-page--creative shell" id="patterns-preview">
+  <p class="chapter-label">Chapter 3</p>
+  <div class="section-head">
+    <h2 class="section-heading"><span class="eyebrow">Patterns</span></h2>
+    <a class="link-arrow" href="{{ base_path }}patterns/">Index of eleven</a>
+  </div>
+  <div class="patterns-mosaic" role="list">
+    {% for card in pattern_cards %}
+    <a class="pattern-mosaic-tile pattern-mosaic-tile--c{{ pattern_mosaic_cols[loop.index0] }}" role="listitem" href="{{ base_path }}patterns/{{ card.slug }}/">
+      {{ ax_illus(card.deskPreviewSrc, card.deskPreviewHasFile, 'mosaic', 'Pattern ' ~ card.number, card.title) }}
+      <div class="pattern-mosaic-body">
+        <div class="pattern-mosaic-meta">
+          <span class="pattern-num">{{ card.number }}</span>
+          {% if card.anaTime %}<span>{{ card.anaTime }}</span>{% endif %}
+        </div>
+        <h2>{{ card.title }}</h2>
+        <p class="pattern-mosaic-lead">{{ card.oneLine }}</p>
+      </div>
+    </a>
+    {% endfor %}
+    {% include "_pattern_mosaic_cap_full.html" %}
+  </div>
+</section>
+
+<section class="landing-block index-checklist index-checklist--creative shell" id="checklist-preview">
+  <div class="index-checklist-stage">
+    <div class="index-checklist-ring" style="--p: {{ ((checklist_count * 0.42)|int) if checklist_count else 0 }}" aria-hidden="true">{{ checklist_count }}</div>
+    <div>
+      <p class="chapter-label">Pre-ship</p>
+      <p class="index-checklist-stat"><span class="index-checklist-number">{{ checklist_count }}</span> yes or no questions</p>
+      <p class="index-inside-lead">Attribution, friction, undo, and shared state names before you ship agentic flows.</p>
+      <a class="btn primary" href="{{ base_path }}checklist/">Open the checklist</a>
+      <nav class="index-chapters-strip" aria-label="Guide chapters">
+        {% for entry in index_sections %}
+        <a class="index-chapter-pill" href="{{ base_path }}{{ entry.slug }}/"><strong>{{ loop.index }}</strong>{{ entry.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </div>
 </section>
 </div>
 {% endblock %}

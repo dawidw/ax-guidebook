@@ -1,0 +1,10 @@
+<a class="pattern-mosaic-tile pattern-mosaic-tile--c6 pattern-mosaic-cap pattern-mosaic-cap--checklist" role="listitem" href="{{ base_path }}checklist/">
+  <div class="pattern-mosaic-cap-check">
+    <div class="index-checklist-ring index-checklist-ring--mosaic" style="--p: {{ ((checklist_count * 0.42)|int) if checklist_count else 0 }}" aria-hidden="true">{{ checklist_count }}</div>
+    <div>
+      <span class="pattern-mosaic-cap-kicker">Pre-ship</span>
+      <h2>Checklist: {{ checklist_count }} questions</h2>
+      <p class="pattern-mosaic-lead">Yes or no before you ship agentic flows.</p>
+    </div>
+  </div>
+</a>

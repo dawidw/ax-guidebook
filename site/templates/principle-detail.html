@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "_ax_illus.html" import ax_illus with context %}
+{% block content %}
+<article class="principle-detail-page v2-page shell">
+  <header class="principle-detail-header reading-measure">
+    <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}principles/">Principles</a> / {{ principle.number }}</p>
+    <p class="eyebrow">{{ principle.number }} · {{ principle.title }}</p>
+    <blockquote class="principle-manifesto">{{ principle.share_quote }}</blockquote>
+  </header>
+
+  <div class="principle-detail-layout">
+    <nav class="principle-detail-rail" aria-label="On this page">
+      <p class="principle-rail-label">On this page</p>
+      <ul class="principle-detail-rail-list">
+        <li><a class="principle-detail-rail-link" href="#principle-illustration">Illustration</a></li>
+        <li><a class="principle-detail-rail-link" href="#compare-heading">Without / With</a></li>
+        {% if principle.rule_html or principle.why_html %}<li><a class="principle-detail-rail-link" href="#principle-rule">Rule</a></li>{% endif %}
+        {% if principle.user_flow_href %}<li><a class="principle-detail-rail-link" href="#principle-used-in">In Ana's day</a></li>{% endif %}
+      </ul>
+    </nav>
+
+    <div class="principle-detail-body">
+      <div class="principle-article-hero reading-measure" id="principle-illustration">
+        {{ ax_illus(principle.imageSrc, principle.imageHasFile, 'hero', 'Principle ' ~ principle.number, principle.title ~ ' illustration') }}
+      </div>
+
+      <section class="principle-compare-wireframes reading-measure" aria-labelledby="compare-heading">
+        <h2 id="compare-heading" class="editorial-heading">Without and with the rule</h2>
+        <p class="principle-compare-summary">
+          <span class="principle-compare-summary-col"><strong>Without:</strong> {{ principle.without }}</span>
+          <span class="principle-compare-summary-col"><strong>With:</strong> {{ principle.with }}</span>
+        </p>
+        <div class="principle-compare-grid">
+          <figure class="principle-wireframe principle-wireframe--without">
+            <figcaption class="principle-compare-label">Without the rule</figcaption>
+            {{ principle_without_html | safe }}
+          </figure>
+          <figure class="principle-wireframe principle-wireframe--with">
+            <figcaption class="principle-compare-label">With the rule</figcaption>
+            {{ principle_with_html | safe }}
+          </figure>
+        </div>
+      </section>
+
+      {% if principle.rule_html or principle.why_html %}
+      <div class="principle-body prose-compact reading-measure" id="principle-rule">
+        {{ principle.rule_html | safe }}
+        {{ principle.why_html | safe }}
+      </div>
+      {% endif %}
+
+      <footer class="principle-detail-footer reading-measure">
+        {% if principle.user_flow_href %}
+        <section class="principle-used-in" id="principle-used-in">
+          <p class="principle-used-label">Shows up in Ana's day</p>
+          <ul class="related-chips">
+            <li><a href="{{ base_path }}{{ principle.user_flow_href }}">{{ principle.moment or principle.pattern_label }}</a></li>
+            <li><a href="{{ base_path }}{{ principle.pattern_href }}">{{ principle.pattern_label }}</a></li>
+          </ul>
+        </section>
+        {% endif %}
+        <p class="principle-footer-cta">
+          <a class="btn" href="{{ base_path }}{{ principle.pattern_href }}">See the full pattern</a>
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <nav class="prev-next" aria-label="Principles">
+    {% if prev_principle %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_principle.href }}">
+      <div class="prev-next-text"><span>Previous</span><strong>{{ prev_principle.label }}</strong></div>
+    </a>
+    {% else %}
+    <a class="prev-next-card prev" href="{{ base_path }}principles/">
+      <div class="prev-next-text"><span>Previous</span><strong>All principles</strong></div>
+    </a>
+    {% endif %}
+    {% if next_principle %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_principle.href }}">
+      <div class="prev-next-text"><span>Next</span><strong>{{ next_principle.label }}</strong></div>
+    </a>
+    {% endif %}
+  </nav>
+</article>
+{% endblock %}

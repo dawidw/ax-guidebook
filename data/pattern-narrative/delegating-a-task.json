@@ -27,11 +27,11 @@
       "type": "beat",
       "id": "open",
       "layout": "scene",
-      "scene_rule": true,
+      "scene_rule": false,
       "time": "Thu 10:40",
       "statement": "Prep Q1 renewals: check each account, fix contact data, draft renewal emails.",
       "paragraphs": [
-        "It is Thursday, 10:40. Ana Kim is an account manager at Fernlight Software, and she has twenty-four renewal accounts selected in Kettlewick. Going through each record by hand would take most of her day, so instead she briefs the Research agent. She tells it what she wants done, gives it the account list and the pricing sheet, and makes clear how far it is allowed to go with the CRM data.",
+        "Going through each record by hand would take most of her day, so instead she briefs the Research agent. She tells it what she wants done, gives it the account list and the pricing sheet, and makes clear how far it is allowed to go with the CRM data.",
         "A lot of her week depends on this one handoff going well. Everything else in this guide is a later moment of the same task."
       ]
     },

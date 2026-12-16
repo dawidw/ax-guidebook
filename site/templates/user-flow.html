@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% from "_four_changes_merged.html" import four_changes_merged_block %}
 {% from "_editorial.html" import editorial_scene_rule, editorial_statement_tone, editorial_note, editorial_quote, landing_bridge %}
 {% block content %}
@@ -24,8 +25,8 @@
         </aside>
       </div>
     </div>
-    <div class="landing-meet-ana-visual" aria-hidden="true">
-      <div class="illus-frame" data-illus-label="Portrait · account manager" role="img" aria-label="Illustration placeholder: Meet Ana"></div>
+    <div class="landing-meet-ana-visual">
+      {{ ax_illus(hero_illus_src | default(''), hero_illus_has_file | default(false), 'hero', 'Portrait of Ana', 'Ana Kim at her desk') }}
     </div>
   </div>
 </section>
@@ -69,7 +70,7 @@
       <a class="chronicle-card{% if row.slug == 'delegating-a-task' %} chronicle-card--full{% endif %}" href="{{ base_path }}patterns/{{ row.slug }}/">
         <blockquote class="chronicle-pull">{{ row.line }}</blockquote>
         {% if row.slug != 'delegating-a-task' %}
-        <div class="illus-frame" data-illus-label="Pattern {{ row.number }} scene" aria-hidden="true"></div>
+        {{ ax_illus(row.deskPreviewSrc, row.deskPreviewHasFile, 'thumb', 'Pattern ' ~ row.number, '') }}
         {% endif %}
       </a>
     </li>
@@ -86,7 +87,7 @@
   <p class="landing-section-lead reading-column">Eight rules for designing with and for agents. Each one is short enough to fit in a post and specific enough to argue with.</p>
   <div class="landing-patterns-grid landing-principles-grid">
     {% for p in principles %}
-    <a class="landing-pattern-card" href="{{ base_path }}principles/#{{ p.id }}">
+    <a class="landing-pattern-card" href="{{ base_path }}principles/{{ p.id }}/">
       <span class="card-top">
         <span class="pattern-num">{{ p.number }}</span>
       </span>

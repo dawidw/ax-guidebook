@@ -176,8 +176,75 @@ function initShareLinks() {
   });
 }
 
+function initLandingCreative() {
+  const scrubber = document.querySelector("[data-day-scrubber]");
+  const range = document.getElementById("ana-day-range");
+  const tape = document.querySelector("[data-moment-tape]");
+  if (!scrubber || !range || !tape) return;
+
+  const cards = [...tape.querySelectorAll("[data-moment-index]")];
+  const label = scrubber.querySelector("[data-day-scrub-label]");
+  if (!cards.length) return;
+
+  const setActive = (index) => {
+    const i = Math.max(0, Math.min(index, cards.length - 1));
+    range.value = String(i);
+    cards.forEach((card, n) => card.classList.toggle("is-active", n === i));
+    const card = cards[i];
+    if (label && card) label.textContent = card.dataset.momentLabel || card.querySelector(".index-moment-title")?.textContent || "";
+    const w = card?.offsetWidth ?? 0;
+    const left = card ? card.offsetLeft - tape.clientWidth / 2 + w / 2 : 0;
+    tape.scrollTo({ left: Math.max(0, left), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+
+  range.addEventListener("input", () => setActive(Number(range.value)));
+
+  tape.addEventListener(
+    "scroll",
+    () => {
+      const mid = tape.scrollLeft + tape.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, n) => {
+        const center = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(center - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = n;
+        }
+      });
+      if (Number(range.value) !== best) {
+        cards.forEach((card, n) => card.classList.toggle("is-active", n === best));
+        range.value = String(best);
+        const card = cards[best];
+        if (label && card) label.textContent = card.dataset.momentLabel || "";
+      }
+    },
+    { passive: true }
+  );
+}
+
+function initExpanders(root = document) {
+  const details = [...root.querySelectorAll("details.ax-expander")];
+  if (!details.length) return;
+  const params = new URLSearchParams(location.search);
+  const fullKey = "ax-fulltext";
+  const full = params.get("full") === "1" || localStorage.getItem(fullKey) === "1";
+  if (full) details.forEach((d) => { d.open = true; });
+  const expandAll = document.querySelector("[data-expand-all]");
+  expandAll?.addEventListener("click", () => {
+    const anyClosed = details.some((d) => !d.open);
+    details.forEach((d) => { d.open = anyClosed; });
+    try {
+      localStorage.setItem(fullKey, anyClosed ? "1" : "0");
+    } catch (_) {}
+  });
+}
+
 initTheme();
 initMobileNav();
 initDemoTabs();
 initChecklist();
 initShareLinks();
+initLandingCreative();
+initExpanders();

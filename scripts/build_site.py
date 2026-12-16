@@ -45,6 +45,13 @@ STATIC = ROOT / "site" / "static"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from ax_build.demos import inject_demo_html_into_narrative, inject_site_dir  # noqa: E402
+from ax_build.principle_wireframes import compare_frames  # noqa: E402
+from ax_build.illustrations import (  # noqa: E402
+    ana_portrait,
+    hero_illustration,
+    pattern_image_for_slug,
+    principle_image,
+)
 from build_guide_html import convert, md_inline  # noqa: E402
 from editorial_rhythm import (  # noqa: E402
     enrich_sections_editorial,
@@ -82,17 +89,36 @@ PATTERN_SLUGS = [
 ]
 
 
+def pattern_desk_preview(slug: str) -> dict[str, str | bool]:
+    try:
+        idx = PATTERN_SLUGS.index(slug) + 1
+        number = f"3.{idx}"
+    except ValueError:
+        return {"src": "", "has_file": False, "number": ""}
+    src, has_file = pattern_image_for_slug(slug, number)
+    return {"src": src, "has_file": has_file, "number": number}
+
+
 def pattern_desk_preview_src(slug: str) -> str | None:
-    """Desk illustrations are placeholders in the rebuild until art is ready."""
-    return None
+    preview = pattern_desk_preview(slug)
+    return preview["src"] or None
+
+
+def pattern_time_by_slug() -> dict[str, str]:
+    times: dict[str, str] = {}
+    for row in ANA_TIMELINE:
+        if row.get("aside"):
+            continue
+        times[row["slug"]] = row["time"]
+    return times
 
 
 def pattern_desk_placeholder_label(slug: str) -> str:
     try:
         idx = PATTERN_SLUGS.index(slug) + 1
     except ValueError:
-        return "Pattern isometric desk scene"
-    return f"Pattern 3.{idx} isometric desk scene (illustration placeholder)"
+        return "Pattern illustration"
+    return f"Pattern 3.{idx}"
 
 
 AX_CHANGES = [
@@ -385,8 +411,13 @@ def principle_one_line(principle_id: str) -> str:
 
 
 def principle_image_src(number: str) -> str:
-    """Principle sculptures are placeholders in the rebuild."""
-    return ""
+    src, _ = principle_image(number)
+    return src
+
+
+def principle_image_has_file(number: str) -> bool:
+    _, has_file = principle_image(number)
+    return has_file
 
 
 LANDING_PRINCIPLE_COPY = {
@@ -888,8 +919,12 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
     ]
     ctx["related_cards"] = pattern_related_cards(page_id, pinfo, cards)
     ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
-    ctx["desk_preview_hero_src"] = pattern_desk_preview_src(page_id)
+    desk = pattern_desk_preview(page_id)
+    ctx["desk_preview_hero_src"] = desk["src"]
+    ctx["desk_preview_hero_has_file"] = desk["has_file"]
     ctx["desk_placeholder_label"] = pattern_desk_placeholder_label(page_id)
+    if desk["has_file"]:
+        ctx["lead"] = ""
     return "pattern-narrative"
 
 
@@ -904,6 +939,7 @@ def inject_pattern_narratives_into_full(full_html: str, env: Environment, base_p
             enrich_pattern_narrative_demos(load_json(nar_path), demos_meta),
             slug=slug,
         )
+        narrative = inject_demo_html_into_narrative(narrative, demos_meta)
         fragment = env.get_template("_pattern_narrative_full_embed.html").render(
             pattern_narrative=narrative,
             demo_labels=DEMO_TAB_LABELS,
@@ -1017,8 +1053,10 @@ def verify_editorial_landing_pages(site_dir: Path) -> list[str]:
             errors.append("landing: duplicate Meet Ana heading")
         if "landing-pattern-cover-standalone" in html:
             errors.append("landing: bordered cover shell present")
+        if "index-hero" not in html:
+            errors.append("index: missing index-hero")
         if 'id="meet-ana"' in html:
-            errors.append("index: Ana story should live on user-flow only")
+            errors.append("index: full meet-ana block belongs on user-flow only")
     user_flow = site_dir / "user-flow" / "index.html"
     if user_flow.is_file():
         html = user_flow.read_text(encoding="utf-8")
@@ -1144,6 +1182,67 @@ def principle_chunks_by_number(principles_md: str) -> dict[str, str]:
     ):
         out[m.group(1)] = m.group(2).strip()
     return out
+
+
+def augment_principle_detail_pages(pages_data: dict) -> list[str]:
+    """Register /principles/<id>/ pages for build and sitemap."""
+    ids: list[str] = []
+    principles = pages_data["pages"]["principles"]["principles"]
+    pages = pages_data["pages"]
+    for p in principles:
+        page_key = f"principle-{p['id']}"
+        ids.append(page_key)
+        pages[page_key] = {
+            "slug": f"principles/{p['id']}",
+            "path": f"/principles/{p['id']}/",
+            "template": "principle-detail",
+            "title": p["title"],
+            "navId": "principles",
+            "number": p["number"],
+            "principleRef": p["id"],
+            "illustrationId": None,
+            "demos": [],
+        }
+    return ids
+
+
+def build_principles_items(pinfo: dict, sections: dict, cards: dict) -> list[dict]:
+    pr = load_json(ROOT / "data" / "interactions" / "principles.json")
+    by_id = {x["id"]: x for x in pr.get("items", [])}
+    pr_chunks = principle_chunks_by_number(sections.get("principles", ""))
+    principles_items = []
+    for p in pinfo.get("principles", []):
+        mini = by_id.get(p["id"], {})
+        prose = extract_principle_prose(pr_chunks.get(p["number"], ""))
+        rel_slug = p.get("relatedPattern", "")
+        rel_card = cards["patterns"].get(rel_slug, {})
+        user_flow_anchor = ""
+        moment = LANDING_PRINCIPLE_COPY.get(p["id"], {}).get("moment", "")
+        if moment and rel_slug:
+            user_flow_anchor = f"user-flow/#landing-moment-{rel_slug}"
+        share = principle_one_line(p["id"]) or p["title"]
+        img_src, img_has = principle_image(p["number"])
+        principles_items.append(
+            {
+                "id": p["id"],
+                "number": p["number"],
+                "title": p["title"],
+                "share_quote": share,
+                "without": mini.get("without", ""),
+                "with": mini.get("with", ""),
+                "rule_html": prose["rule_html"],
+                "why_html": prose["why_html"],
+                "pattern_slug": rel_slug,
+                "pattern_label": f"{rel_card.get('number', '')} {rel_card.get('title', '')}".strip(),
+                "pattern_href": f"patterns/{rel_slug}/" if rel_slug else "patterns/",
+                "user_flow_href": user_flow_anchor,
+                "moment": moment,
+                "imageSrc": img_src,
+                "imageHasFile": img_has,
+                "related_demo": p.get("relatedDemo", mini.get("demo", "")),
+            }
+        )
+    return principles_items
 
 
 def intro_paragraph_html(text: str) -> str:
@@ -1588,6 +1687,7 @@ def main() -> None:
         statement_two_tone_html(str(text), md_inline)
     )
 
+    principle_page_ids = augment_principle_detail_pages(pages_data)
     spine = pages_data["spine"]
     nav_links = pages_data["nav"]
 
@@ -1617,10 +1717,12 @@ def main() -> None:
         }
 
     # Landing
+    pattern_times = pattern_time_by_slug()
     pattern_cards = []
     for slug in PATTERN_SLUGS:
         c = cards["patterns"][slug]
         p = pages_data["pages"][slug]
+        desk = pattern_desk_preview(slug)
         pattern_cards.append(
             {
                 "slug": slug,
@@ -1629,7 +1731,9 @@ def main() -> None:
                 "oneLine": c["oneLine"],
                 "illustrationId": p["illustrationId"],
                 "coverBase": cover_base(p["illustrationId"]),
-                "deskPreviewSrc": pattern_desk_preview_src(slug),
+                "deskPreviewSrc": desk["src"],
+                "deskPreviewHasFile": desk["has_file"],
+                "anaTime": pattern_times.get(slug, ""),
                 "proposal": p.get("proposal", False),
             }
         )
@@ -1652,16 +1756,22 @@ def main() -> None:
                 "oneLine": one,
             }
         )
+        src, has_file = principle_image(p["number"])
         principle_cards.append(
             {
                 "id": p["id"],
                 "number": p["number"],
                 "title": p["title"],
                 "oneLine": one,
-                "imageSrc": principle_image_src(p["number"]),
+                "imageSrc": src,
+                "imageHasFile": has_file,
             }
         )
     meet_ana_cover = cards_by_slug["delegating-a-task"]["coverBase"]
+    hero_src, hero_has = hero_illustration()
+    ana_src, ana_has = ana_portrait()
+    checklist_raw = load_json(ROOT / "data" / "interactions" / "checklist.json")
+    checklist_count = sum(len(g.get("items", [])) for g in checklist_raw.get("groups", []))
     story_ctx = {
         "pattern_cards": pattern_cards,
         "principles": landing_principles,
@@ -1672,8 +1782,12 @@ def main() -> None:
         "meet_ana_cover": meet_ana_cover,
         "also_in_guide": [{"slug": s, "title": t, "description": d} for s, t, d in ALSO_IN_GUIDE],
         "entry_cards": [{"slug": s, "title": t, "description": d} for s, t, d in ENTRY_CARDS],
+        "hero_illus_src": hero_src,
+        "hero_illus_has_file": hero_has,
+        "checklist_count": checklist_count,
     }
     index_ctx = base_ctx("landing", 0)
+    index_ctx.update(story_ctx)
     index_ctx.update(
         {
             "index_sections": [
@@ -1689,16 +1803,20 @@ def main() -> None:
     write_page(env, "user-flow/index.html", "user-flow.html", **user_flow_ctx)
 
     # Content pages
-    page_ids = [
-        "what-is-ax",
-        "principles",
-        "patterns",
-        "state-vocabulary",
-        "checklist",
-        "market",
-        "sources",
-        "full",
-    ] + PATTERN_SLUGS
+    page_ids = (
+        [
+            "what-is-ax",
+            "principles",
+            "patterns",
+            "state-vocabulary",
+            "checklist",
+            "market",
+            "sources",
+            "full",
+        ]
+        + principle_page_ids
+        + PATTERN_SLUGS
+    )
 
     for page_id in page_ids:
         pinfo = pages_data["pages"][page_id]
@@ -1722,6 +1840,7 @@ def main() -> None:
             )
         elif page_id == "patterns":
             ctx["pattern_cards"] = pattern_cards
+            ctx["checklist_count"] = checklist_count
             intro = sections.get("patterns", "")
             lead_m = re.search(r"^## [^\n]+\n\n(.+?)(?:\n\n|\Z)", intro, re.DOTALL | re.M)
             ctx["page_lead"] = (
@@ -1793,31 +1912,7 @@ def main() -> None:
                 else:
                     ctx["wia_narrative"] = {"sections": [], "transition": None}
             if page_id == "principles":
-                pr = load_json(ROOT / "data" / "interactions" / "principles.json")
-                by_id = {x["id"]: x for x in pr.get("items", [])}
-                pr_chunks = principle_chunks_by_number(sections.get("principles", ""))
-                principles_items = []
-                for p in pinfo.get("principles", []):
-                    mini = by_id.get(p["id"], {})
-                    prose = extract_principle_prose(pr_chunks.get(p["number"], ""))
-                    rel_slug = p.get("relatedPattern", "")
-                    rel_card = cards["patterns"].get(rel_slug, {})
-                    share = principle_one_line(p["id"]) or p["title"]
-                    principles_items.append(
-                        {
-                            "id": p["id"],
-                            "number": p["number"],
-                            "title": p["title"],
-                            "share_quote": share,
-                            "without": mini.get("without", ""),
-                            "with": mini.get("with", ""),
-                            "rule_html": prose["rule_html"],
-                            "why_html": prose["why_html"],
-                            "pattern_slug": rel_slug,
-                            "pattern_label": f"{rel_card.get('number', '')} {rel_card.get('title', '')}".strip(),
-                            "pattern_href": f"patterns/{rel_slug}/" if rel_slug else "patterns/",
-                        }
-                    )
+                principles_items = build_principles_items(pinfo, sections, cards)
                 ctx["principles_items"] = principles_items
                 ctx["principle_cards"] = [
                     {
@@ -1825,10 +1920,39 @@ def main() -> None:
                         "number": p["number"],
                         "title": p["title"],
                         "oneLine": principle_one_line(p["id"]) or p["title"],
-                        "imageSrc": principle_image_src(p["number"]),
+                        "imageSrc": p["imageSrc"],
+                        "imageHasFile": p["imageHasFile"],
                     }
                     for p in principles_items
                 ]
+            if pinfo.get("template") == "principle-detail":
+                parent = pages_data["pages"]["principles"]
+                all_items = build_principles_items(parent, sections, cards)
+                ref = pinfo.get("principleRef", "")
+                item = next((x for x in all_items if x["id"] == ref), None)
+                if not item:
+                    raise SystemExit(f"Unknown principle ref {ref!r}")
+                idx = next(i for i, x in enumerate(all_items) if x["id"] == ref)
+                prev_p = all_items[idx - 1] if idx > 0 else None
+                next_p = all_items[idx + 1] if idx < len(all_items) - 1 else None
+                frames = compare_frames(item["id"])
+                ctx["principle_without_html"] = frames["without_html"]
+                ctx["principle_with_html"] = frames["with_html"]
+                ctx["principle"] = item
+                title = f"{item['number']} {item['title']}"
+                ctx["page"]["title"] = title
+                ctx["page_title"] = f"{title} · AX Guidebook"
+                ctx["meta_description"] = item["share_quote"]
+                ctx["prev_principle"] = (
+                    {"href": f"principles/{prev_p['id']}/", "label": f"{prev_p['number']} {prev_p['title']}"}
+                    if prev_p
+                    else None
+                )
+                ctx["next_principle"] = (
+                    {"href": f"principles/{next_p['id']}/", "label": f"{next_p['number']} {next_p['title']}"}
+                    if next_p
+                    else None
+                )
             if page_id == "checklist":
                 cl = enrich_checklist(
                     load_json(ROOT / "data" / "interactions" / "checklist.json")
@@ -1866,6 +1990,8 @@ def main() -> None:
             page_tpl = "patterns.html"
         elif tpl == "pattern" and ctx.get("pattern_tpl") == "pattern-narrative":
             page_tpl = "pattern-narrative.html"
+        elif tpl == "principle-detail":
+            page_tpl = "principle-detail.html"
         else:
             page_tpl = f"{tpl}.html"
         out_file = f"{rel}index.html" if not rel.endswith(".html") else rel

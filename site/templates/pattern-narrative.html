@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% from "_editorial.html" import editorial_term_callout %}
 {% block workflow_rail %}
 <nav class="workflow-rail" aria-label="Pattern workflow" data-workflow-rail>
@@ -19,14 +20,9 @@
 <article class="pattern-page pattern-narrative-page v2-page" data-pattern-narrative>
   <header class="pattern-page-header pattern-narrative-header">
     <p class="breadcrumb"><a class="link-arrow" href="{{ base_path }}patterns/">Patterns</a> / {{ page.number }}</p>
-    <div class="pattern-header-row pattern-narrative-header-row">
-      <div class="pattern-header-copy">
-        <div class="pattern-title-row">
-          <h1>{{ page.title }}</h1>
-          {% if page.proposal %}<span class="label proposal pattern-proposal-badge">Proposal</span>{% endif %}
-        </div>
-      </div>
-      {% if cover_base %}{{ ax_cover(cover_base, 'pattern-hero', true) }}{% endif %}
+    <div class="pattern-title-row">
+      <h1>{{ page.title }}</h1>
+      {% if page.proposal %}<span class="label proposal pattern-proposal-badge">Proposal</span>{% endif %}
     </div>
   </header>
 
@@ -46,13 +42,11 @@
     </nav>
     {% endif %}
 
-    <div class="pattern-narrative-main">
+    <div class="pattern-narrative-main pattern-narrative-reading">
       {% if desk_preview_hero_src %}
-      <figure class="pattern-desk-preview-hero" aria-label="Isometric desk illustration">
-        <img src="{{ asset_prefix }}{{ desk_preview_hero_src }}" alt="" width="1600" height="900" loading="eager" decoding="async">
-      </figure>
-      {% elif desk_placeholder_label %}
-      <div class="pattern-desk-placeholder" role="img" aria-label="Illustration placeholder">{{ desk_placeholder_label }}</div>
+      <div class="pattern-desk-preview-hero pattern-article-hero">
+        {{ ax_illus(desk_preview_hero_src, desk_preview_hero_has_file, 'hero', desk_placeholder_label, page.title ~ ' illustration') }}
+      </div>
       {% endif %}
       {% if lead %}<p class="pattern-lead pattern-lead--below-hero">{{ lead }}</p>{% endif %}
       <div class="pattern-narrative-shell">
@@ -96,7 +90,11 @@
           </div>
           {% if prev_page.coverBase %}{{ ax_cover(prev_page.coverBase, 'thumb', false) }}{% endif %}
         </a>
-        {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
+        {% else %}
+        <a class="prev-next-card prev" href="{{ base_path }}patterns/">
+          <div class="prev-next-text"><span>Previous</span><strong>All patterns</strong></div>
+        </a>
+        {% endif %}
         {% if next_page %}
         <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
           <div class="prev-next-text">

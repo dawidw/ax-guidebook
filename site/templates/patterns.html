@@ -1,30 +1,37 @@
 {% extends "base.html" %}
-{% from "_ax_cover.html" import ax_cover %}
+{% from "_ax_illus.html" import ax_illus with context %}
+{% set pattern_mosaic_cols = [7, 5, 6, 6, 8, 4, 5, 7, 6, 6, 6] %}
 {% block content %}
-<article class="patterns-index-page v2-page">
-  <header class="patterns-index-header">
-    <h1>{{ page.title }}</h1>
-    {% if page_lead %}<p class="page-lead">{{ page_lead }}</p>{% endif %}
+<article class="patterns-index-page patterns-page--creative v2-page shell">
+  <header class="patterns-mosaic-intro">
+    <div>
+      <p class="chapter-label">Chapter 3</p>
+      <h1 class="patterns-display-title">{{ page.title }}</h1>
+      {% if page_lead %}<p class="page-lead">{{ page_lead }}</p>{% endif %}
+    </div>
+    <ul class="patterns-day-spine" aria-label="Day spine">
+      <li>Thu 10:40 delegate</li>
+      <li>Thu 14:02 review queue</li>
+      <li>Fri 09:00 revert</li>
+    </ul>
   </header>
 
-  <div class="landing-patterns-grid patterns-index-grid">
+  <div class="patterns-mosaic" role="list">
     {% for card in pattern_cards %}
-    <a class="landing-pattern-card" href="{{ base_path }}patterns/{{ card.slug }}/">
-      <span class="card-top">
-        <span class="pattern-num">{{ card.number }}</span>
-        {% if card.proposal %}<span class="label proposal">Includes Proposal</span>{% endif %}
-      </span>
-      <span class="pattern-cover-frame{% if card.deskPreviewSrc %} pattern-cover-frame--desk-photo{% endif %}">
-        {% if card.deskPreviewSrc %}
-        <img class="pattern-desk-preview-cover" src="{{ asset_prefix }}{{ card.deskPreviewSrc }}" alt="" loading="lazy" decoding="async" width="800" height="450">
-        {% else %}
-        {{ ax_cover(card.coverBase, 'card', 'hover') }}
-        {% endif %}
-      </span>
-      <h2>{{ card.title }}</h2>
-      <p>{{ card.oneLine }}</p>
+    <a class="pattern-mosaic-tile pattern-mosaic-tile--c{{ pattern_mosaic_cols[loop.index0] }}" role="listitem" href="{{ base_path }}patterns/{{ card.slug }}/">
+      {{ ax_illus(card.deskPreviewSrc, card.deskPreviewHasFile, 'mosaic', 'Pattern ' ~ card.number, card.title) }}
+      <div class="pattern-mosaic-body">
+        <div class="pattern-mosaic-meta">
+          <span class="pattern-num">{{ card.number }}</span>
+          {% if card.anaTime %}<span>{{ card.anaTime }}</span>{% endif %}
+          {% if card.proposal %}<span class="label proposal">Proposal</span>{% endif %}
+        </div>
+        <h2>{{ card.title }}</h2>
+        <p class="pattern-mosaic-lead">{{ card.oneLine }}</p>
+      </div>
     </a>
     {% endfor %}
+    {% include "_pattern_mosaic_cap_checklist.html" %}
   </div>
 
   <nav class="prev-next patterns-index-nav" aria-label="Guide pages">
@@ -34,7 +41,6 @@
         <span>Previous</span>
         <strong>{{ prev_page.label }}</strong>
       </div>
-      {% if prev_page.coverBase %}{{ ax_cover(prev_page.coverBase, 'thumb', false) }}{% endif %}
     </a>
     {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
     {% if next_page %}
@@ -43,7 +49,6 @@
         <span>Next</span>
         <strong>{{ next_page.label }}</strong>
       </div>
-      {% if next_page.coverBase %}{{ ax_cover(next_page.coverBase, 'thumb', false) }}{% endif %}
     </a>
     {% endif %}
   </nav>
