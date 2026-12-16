@@ -90,6 +90,10 @@
   z-index: 1;
 }
 
+.pattern-mosaic-tile:not(.pattern-mosaic-cap) {
+  grid-template-rows: auto auto;
+}
+
 .pattern-mosaic-tile .ax-illus,
 .principle-manifest-card .ax-illus {
   position: relative;
@@ -97,11 +101,42 @@
   opacity: 1;
 }
 
+.pattern-mosaic-tile:not(.pattern-mosaic-cap) .ax-illus--mosaic {
+  z-index: 0;
+  grid-row: 1;
+  isolation: isolate;
+}
+
+.pattern-mosaic-tile:not(.pattern-mosaic-cap) .ax-illus--mosaic::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--bg-elevated) 55%, transparent) 55%,
+    var(--bg-elevated) 100%
+  );
+}
+
 .pattern-mosaic-body,
 .principle-manifest-copy {
   position: relative;
   z-index: 1;
   padding: 1rem 1.15rem 1.15rem;
+}
+
+.pattern-mosaic-body {
+  grid-row: 2;
+  margin-top: 0;
+  background: var(--bg-elevated);
+}
+
+.principle-manifest-copy {
   background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg-elevated) 92%, transparent) 12%, var(--bg-elevated) 100%);
   margin-top: -1.75rem;
 }

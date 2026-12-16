@@ -34,6 +34,22 @@ async function waitImages(page) {
       )
     );
     await new Promise((r) => setTimeout(r, 200));
+    const mosaicImgs = document.querySelectorAll(
+      ".pattern-mosaic-tile:not(.pattern-mosaic-cap) img.ax-illus-img"
+    );
+    for (const img of mosaicImgs) {
+      img.scrollIntoView({ block: "center", inline: "nearest" });
+      await new Promise((r) => setTimeout(r, 60));
+      if (img.decode) {
+        try {
+          await img.decode();
+        } catch {
+          /* ignore */
+        }
+      }
+    }
+    window.scrollTo(0, 0);
+    await new Promise((r) => setTimeout(r, 120));
   });
 }
 
@@ -54,10 +70,25 @@ await page.goto(url, { waitUntil: "networkidle", timeout: 120_000 });
 await waitImages(page);
 await prepFullPageShot(page, fullPage);
 if (scrollTarget) {
-  const locator = scrollTarget.startsWith("#")
-    ? page.locator(scrollTarget)
-    : page.locator(`#${scrollTarget}, [data-ax-demo="${scrollTarget}"], .${scrollTarget}`).first();
-  await locator.scrollIntoViewIfNeeded();
+  if (scrollTarget.endsWith("-under-rail")) {
+    const anchor = scrollTarget.replace(/^scroll:/, "").replace(/-under-rail$/, "");
+    const demoId = anchor.startsWith("demo-") ? anchor.slice(5) : anchor;
+    await page
+      .locator(`#${anchor}, #demo-${demoId}, [data-ax-demo="${demoId}"]`)
+      .first()
+      .scrollIntoViewIfNeeded();
+    await page.evaluate(() => {
+      const header = document.querySelector(".ax-header.site-nav");
+      const rail = document.querySelector(".workflow-rail");
+      const offset = (header?.offsetHeight || 0) + (rail?.offsetHeight || 0) - 6;
+      window.scrollBy(0, -offset);
+    });
+  } else {
+    const locator = scrollTarget.startsWith("#")
+      ? page.locator(scrollTarget)
+      : page.locator(`#${scrollTarget}, [data-ax-demo="${scrollTarget}"], .${scrollTarget}`).first();
+    await locator.scrollIntoViewIfNeeded();
+  }
   await page.waitForTimeout(250);
 }
 await page.screenshot({ path: outPath, fullPage });

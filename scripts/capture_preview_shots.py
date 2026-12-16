@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = Path("/opt/cursor/artifacts/ax-guidebook-qa")
 BASE = "http://127.0.0.1:8765/ax-guidebook"
 CAPTURE_JS = ROOT / "scripts" / "capture_playwright.mjs"
+ELEMENT_JS = ROOT / "scripts" / "capture_element.mjs"
 
 VIEWPORT_PAGES = [
     ("home", "/"),
@@ -17,14 +18,13 @@ VIEWPORT_PAGES = [
 ]
 MOBILE_390 = [
     ("home", "/"),
-    ("patterns", "/patterns/"),
 ]
 FULL_PAGE_1440 = [
     ("home-full", "/"),
     ("patterns-full", "/patterns/"),
 ]
 VIEWPORT_SCROLL_1440 = [
-    ("pattern-34-1440", "/patterns/approval-ladder/", "scroll:demo-d4"),
+    ("pattern-34-1440", "/patterns/approval-ladder/", "scroll:demo-d4-under-rail"),
 ]
 VERIFY_WIDTH = ROOT / "scripts" / "verify_viewport_width.mjs"
 
@@ -85,12 +85,26 @@ def main() -> None:
         print("ok", name, "1440")
 
     for name, path in MOBILE_390:
-        shot(BASE + path, OUT / f"{name}-390.png", 390, 844)
-        print("ok", name, "390")
+        shot(BASE + path, OUT / f"{name}-390.png", 390, 844, full_page=True)
+        print("ok", name, "390 full")
 
     for name, path in FULL_PAGE_1440:
         shot(BASE + path, OUT / f"{name}-1440.png", 1440, 900, full_page=True)
         print("ok", name, "full")
+
+    subprocess.run(
+        [
+            "node",
+            str(ELEMENT_JS),
+            BASE + "/",
+            '#patterns-preview a[href*="design-system-for-agents"]',
+            str(OUT / "home-tile-311-element.png"),
+            "1440",
+            "900",
+        ],
+        check=True,
+    )
+    print("ok home-tile-311-element")
 
     for name, path, scroll in VIEWPORT_SCROLL_1440:
         shot(BASE + path, OUT / f"{name}.png", 1440, 900, scroll_mode=scroll)
