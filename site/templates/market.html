@@ -14,19 +14,8 @@
     </div>
   </header>
   <div class="market-matrix-wrap stage-band" data-ui-stage id="market-matrix"></div>
-  <section class="market-deep-read content-creative-section" aria-labelledby="market-read-heading">
-    <h2 id="market-read-heading" class="editorial-heading">State of the market</h2>
-    <div class="market-prose-layout">
-      <div class="market-prose-main guide-body guide-body--rich">{{ body_html | safe }}</div>
-      {% if market_aside_src is defined %}
-      <aside class="market-prose-aside" aria-label="Related patterns">
-        <figure class="content-inline-figure">{{ ax_illus(market_aside_src, market_aside_has, 'hero', 'Pattern 3.10', 'Many agents') }}</figure>
-        {% if market_inline_src is defined %}
-        <figure class="content-inline-figure content-inline-figure--compact">{{ ax_illus(market_inline_src, market_inline_has, 'mosaic', 'Principle 2.5', 'Show the work') }}</figure>
-        {% endif %}
-      </aside>
-      {% endif %}
-    </div>
+  <section class="market-deep-read content-creative-section" aria-label="Research notes">
+    {% include "_market_deep_read.html" %}
   </section>
   <nav class="prev-next" aria-label="Guide pages">
     {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><div class="prev-next-text"><span>Previous</span><strong>{{ prev_page.label }}</strong></div></a>{% endif %}

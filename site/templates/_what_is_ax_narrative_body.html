@@ -9,7 +9,33 @@
       {% if sec.term_callout %}
       <div class="what-is-ax-term">{{ editorial_term_callout(sec.term_callout) }}</div>
       {% endif %}
+      {% if sec.id == "not-everywhere" %}
+      <div class="wia-contained wia-lower-band">
+        <div class="wia-lower-split wia-lower-split--quote">
+          {{ narrative_beat(sec) }}
+        </div>
+      </div>
+      {% elif sec.id == "legibility" %}
+      <div class="wia-contained wia-lower-band">
+        <div class="wia-purpose-card content-surface-card">
+          {{ narrative_beat(sec) }}
+        </div>
+      </div>
+      {% elif sec.id == "callback-progress" %}
+      <div class="wia-contained wia-callback-band content-surface-card">
+        {{ narrative_beat(sec) }}
+      </div>
+      {% else %}
       {{ narrative_beat(sec) }}
+      {% endif %}
+    {% elif sec.type == "mid_illus" %}
+    <section class="wia-contained wia-mid-illus-band" id="wia-mid-illus" aria-label="Memory and context">
+      {% if wia_mid_illus_src is defined %}
+      <figure class="content-inline-figure wia-mid-illus-figure">
+        {{ ax_illus(wia_mid_illus_src, wia_mid_illus_has, 'hero', 'Pattern 3.9', 'Memory and handoff') }}
+      </figure>
+      {% endif %}
+    </section>
     {% elif sec.type == "four_changes" %}
     <section class="wia-section wia-four-changes-block wia-contained wia-section--split" id="how-ax-differs">
       <div class="wia-section-split-copy">
@@ -28,7 +54,7 @@
       <div class="wia-two-flows-mount" data-two-flows id="two-flows-root"></div>
     </section>
     {% elif sec.type == "opinion_chips" %}
-    <section class="wia-section opinion-section wia-contained wia-narrative-opinion wia-section--split" id="legibility-questions">
+    <section class="wia-section opinion-section wia-contained wia-narrative-opinion wia-section--split wia-opinion-band content-surface-card" id="legibility-questions">
       <div class="wia-section-split-copy">
       <ul class="wia-opinion-chips">
         {% for chip in opinion_chips %}
@@ -44,7 +70,7 @@
       {% endif %}
     </section>
     {% elif sec.type == "how_to_read" %}
-    <section id="how-to-read" class="wia-section guide-legend wia-contained" data-how-to-read>
+    <section id="how-to-read" class="wia-section guide-legend wia-contained wia-how-to-read-band content-surface-card" data-how-to-read>
       <h2 class="editorial-heading">How to read this guide</h2>
       {% if how_to_read_intro %}<div class="how-to-read-intro prose-compact">{{ how_to_read_intro | safe }}</div>{% endif %}
       <div class="v2-segmented wia-read-tabs" role="tablist" aria-label="Pattern chapter parts">
