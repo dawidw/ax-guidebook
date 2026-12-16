@@ -1840,6 +1840,7 @@ def main() -> None:
             )
         elif page_id == "patterns":
             ctx["pattern_cards"] = pattern_cards
+            ctx["checklist_count"] = checklist_count
             intro = sections.get("patterns", "")
             lead_m = re.search(r"^## [^\n]+\n\n(.+?)(?:\n\n|\Z)", intro, re.DOTALL | re.M)
             ctx["page_lead"] = (

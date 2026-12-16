@@ -214,6 +214,17 @@ strong { font-weight: 600; }
 .theme-toggle-btn svg { width: 1.125rem; height: 1.125rem; }
 .theme-toggle-btn:hover { color: var(--text); border-color: var(--text-muted); }
 
+html.ax-shot-fullpage .ax-header.site-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+html.ax-shot-fullpage .ax-site {
+  position: relative;
+}
+
 .ax-header.site-nav {
   position: sticky;
   top: 0;

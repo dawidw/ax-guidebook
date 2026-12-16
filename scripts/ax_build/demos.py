@@ -16,7 +16,7 @@ DEMO_SEE: dict[str, str] = {
     "d3": "Ana can leave: one status line, collapsed trace, pause or steer controls.",
     "d3b": "Mid run steering without throwing work away: pause, instruction, stop.",
     "d3c": "Outside the window: one lock-screen card when the agent needs Ana, not five pings.",
-    "d4": "Four friction levels side by side; cobalt on the rung that needs approval now.",
+    "d4": "One screen at a time; tabs switch rung 0–3. Cobalt marks where Ana must act.",
     "d4b": "Needs input card blocks on one question while other steps keep moving.",
     "d5": "Review queue with flagged rows on top, inline edits, batch send for approved.",
     "d6": "Before and after revert: each row can roll back; sent mail marked honestly.",
@@ -44,6 +44,9 @@ def demo_body_html(demo_id: str, meta: dict | None = None) -> str:
     default = meta.get("defaultState") or states[0]["id"]
     copy = _copy_map(meta)
     copy.update(SCENARIO_COPY.get(demo_id, {}))
+
+    if demo_id == "d4":
+        return _demo_d4_html(states, default, copy)
 
     panels = []
     for st in states:
@@ -263,44 +266,88 @@ def _d3c(state: str, copy: dict) -> str:
     )
 
 
-def _d4(state: str, copy: dict) -> str:
-    sid = state if state.startswith("rung") else "rung2"
-    rungs = {
-        "rung0": ("Rung 0", "Add note on 24 accounts", "Recorded in trace only · no dialog"),
-        "rung1": ("Rung 1", "Merge 2 contacts", "Preview diff · scoped trust for this task"),
-        "rung2": ("Rung 2", "Merge 31 duplicate contacts?", "Show list · Approve, Edit, or Reject"),
-        "rung3": ("Rung 3", "Delete 31 contact records", "Irreversible · type 31 contacts to confirm"),
-    }
-    title, action, sub = rungs.get(sid, rungs["rung2"])
-    strip = ['<div class="kw-ladder-strip" role="tablist">']
-    for rid, (label, _, _) in rungs.items():
-        active = " is-active" if rid == sid else ""
-        strip.append(f'<span class="kw-ladder-strip-item{active}">{label}</span>')
+_D4_RUNGS = {
+    "rung0": ("Rung 0", "Add note on 24 accounts", "Recorded in trace only · no dialog"),
+    "rung1": ("Rung 1", "Merge 2 contacts", "Preview diff · scoped trust for this task"),
+    "rung2": ("Rung 2", "Merge 31 duplicate contacts?", "Show list · Approve, Edit, or Reject"),
+    "rung3": ("Rung 3", "Delete 31 contact records", "Irreversible · type 31 contacts to confirm"),
+}
+
+
+def _d4_ladder_strip(active: str) -> str:
+    strip = ['<div class="kw-ladder-strip" data-ladder-strip aria-hidden="true">']
+    for rid, (label, _, _) in _D4_RUNGS.items():
+        on = " is-active" if rid == active else ""
+        strip.append(
+            f'<span class="kw-ladder-strip-item{on}" data-ladder-rung="{rid}">{label}</span>'
+        )
     strip.append("</div>")
-    body = kw.card(
-        f"<p><strong>{kw.esc(action)}</strong></p>"
-        f"<p class='kw-muted'>{kw.esc(sub)}</p>"
-        + (kw.focus_block("Approve merges for these 31 pairs?")
-           if sid == "rung2"
-           else "")
-        + (
-            f'<div class="kw-row">{kw.btn("Approve merges", cobalt=True)}{kw.btn("Edit")}{kw.btn("Reject")}</div>'
-            if sid == "rung2"
-            else ""
-        )
-        + (
-            '<label class="kw-field-label">Type 31 contacts</label><input class="kw-field" placeholder="31 contacts" />'
-            if sid == "rung3"
-            else ""
-        )
-    )
-    compare = (
-        '<details class="kw-ladder-compare-fold"><summary class="kw-muted">Wrong pattern: same OK / Cancel everywhere</summary>'
+    return "".join(strip)
+
+
+def _d4_ladder_compare() -> str:
+    return (
+        '<details class="kw-ladder-compare-fold"><summary class="kw-muted">'
+        "Wrong pattern: same OK / Cancel everywhere</summary>"
         '<div class="kw-compare">'
         '<div class="kw-card kw-card-flat"><p><strong>Delete 31 contacts?</strong></p>'
         '<p class="kw-muted">Trains OK without reading.</p></div></div></details>'
     )
-    return f'<p class="kw-ladder-axis">Friction rises with risk</p>{"".join(strip)}{body}{compare}'
+
+
+def _d4_body_only(state: str) -> str:
+    sid = state if state.startswith("rung") else "rung2"
+    _, action, sub = _D4_RUNGS.get(sid, _D4_RUNGS["rung2"])
+    return kw.card(
+        f"<p><strong>{kw.esc(action)}</strong></p>"
+        f"<p class='kw-muted'>{kw.esc(sub)}</p>"
+        + (
+            kw.focus_block("Approve merges for these 31 pairs?")
+            if sid == "rung2"
+            else ""
+        )
+        + (
+            f'<div class="kw-row">{kw.btn("Approve merges", cobalt=True)}'
+            f'{kw.btn("Edit")}{kw.btn("Reject")}</div>'
+            if sid == "rung2"
+            else ""
+        )
+        + (
+            '<label class="kw-field-label">Type 31 contacts</label>'
+            '<input class="kw-field" placeholder="31 contacts" />'
+            if sid == "rung3"
+            else ""
+        )
+    )
+
+
+def _demo_d4_html(states: list, default: str, copy: dict) -> str:
+    panels = []
+    for st in states:
+        sid = st["id"]
+        panels.append(kw.panel("d4", sid, _d4_body_only(sid), hidden=(sid != default)))
+    ladder = (
+        '<p class="kw-ladder-axis">Friction rises with risk</p>'
+        + _d4_ladder_strip(default)
+        + "".join(panels)
+        + _d4_ladder_compare()
+    )
+    window = (
+        kw.chrome_head(_nav_for("d4"), _screen_for("d4"))
+        + kw.state_tabs("d4", states, default)
+        + ladder
+        + kw.chrome_foot()
+    )
+    caption = kw.see_line(DEMO_SEE["d4"])
+    return kw.wrap_article("d4", default, caption + window)
+
+
+def _d4(state: str, copy: dict) -> str:
+    sid = state if state.startswith("rung") else "rung2"
+    return (
+        f'<p class="kw-ladder-axis">Friction rises with risk</p>'
+        f"{_d4_ladder_strip(sid)}{_d4_body_only(sid)}{_d4_ladder_compare()}"
+    )
 
 
 def _d4b(state: str, copy: dict) -> str:

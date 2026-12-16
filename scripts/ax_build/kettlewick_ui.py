@@ -76,7 +76,8 @@ def state_tabs(demo_id: str, states: list[dict], default: str) -> str:
 def panel(demo_id: str, state: str, body: str, hidden: bool) -> str:
     h = " hidden" if hidden else ""
     return (
-        f'<div class="ax-demo-panel{h}" data-demo-panel="{esc(demo_id)}" data-state="{esc(state)}" role="tabpanel">'
+        f'<div class="ax-demo-panel" data-demo-panel="{esc(demo_id)}" data-state="{esc(state)}"'
+        f' role="tabpanel"{h}>'
         f"{body}</div>"
     )
 

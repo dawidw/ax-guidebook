@@ -67,7 +67,7 @@
         "**Rung 3, deliberate confirmation.** Irreversible or high impact. Approval plus a second, deliberate step, like typing a name."
       ],
       "prose_after_bullets": [
-        "In the Agents session, Kettlewick shows all four rungs on one row so a team can compare trace-only work, scoped tool trust, explicit send approval, and type-to-confirm deletes."
+        "In the Agents session, Kettlewick switches one approval screen at a time; tabs move from trace-only work through scoped trust, explicit send approval, and type-to-confirm deletes."
       ]
     },
     {
@@ -75,7 +75,7 @@
       "id": "d4",
       "slot": "ladder",
       "caption": "Approval ladder",
-      "intro_statement": "Four rungs on one row, plus the wrong pattern underneath."
+      "intro_statement": "Tabs pick the rung; the wrong pattern sits once under the ladder, collapsed."
     },
     {
       "type": "beat",
@@ -83,7 +83,7 @@
       "layout": "prose",
       "tight": true,
       "paragraphs": [
-        "Under the row, the same demo shows the opposite: one \"Delete 31 contacts?\" dialog with OK / Cancel, used for every action. That is the same-dialog-for-everything case from above."
+        "Expand **Wrong pattern** under the demo when you want the contrast: one \"Delete 31 contacts?\" dialog with OK / Cancel used for every action."
       ]
     },
     {

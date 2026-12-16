@@ -46,6 +46,7 @@
       {% for row in ana_moments %}
       <a class="index-moment-card index-moment-card--creative{% if loop.first %} is-active{% endif %}" role="listitem" href="{{ base_path }}patterns/{{ row.slug }}/" data-moment-index="{{ loop.index0 }}" data-moment-label="{{ row.title }}">
         <span class="index-moment-time">{{ row.time }}</span>
+        {{ ax_illus(row.deskPreviewSrc, row.deskPreviewHasFile, 'moment', 'Pattern ' ~ row.number, row.title) }}
         <span class="index-moment-num">{{ row.number }}</span>
         <span class="index-moment-title">{{ row.title }}</span>
       </a>
@@ -93,6 +94,7 @@
       </div>
     </a>
     {% endfor %}
+    {% include "_pattern_mosaic_cap_full.html" %}
   </div>
 </section>
 

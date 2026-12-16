@@ -66,6 +66,11 @@ function initDemoTabs() {
         panels.forEach((p) => {
           p.hidden = p.dataset.state !== state;
         });
+        if (id === "d4") {
+          demo.querySelectorAll("[data-ladder-rung]").forEach((node) => {
+            node.classList.toggle("is-active", node.dataset.ladderRung === state);
+          });
+        }
       });
     });
   });

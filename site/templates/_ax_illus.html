@@ -1,7 +1,7 @@
 {% macro ax_illus(src, has_file, variant='cover', label='', alt='') -%}
 <figure class="ax-illus ax-illus--{{ variant }}{% if not has_file %} ax-illus--missing{% endif %}" role="{% if not has_file and label %}img{% else %}presentation{% endif %}"{% if not has_file and label %} aria-label="{{ label }}"{% endif %}>
   {% if has_file %}
-  <img class="ax-illus-img" src="{{ asset_prefix }}{{ src }}" alt="{{ alt or label }}" width="1600" height="900" loading="{% if variant == 'hero' or variant == 'hero-portrait' or variant == 'mosaic' %}eager{% else %}lazy{% endif %}" decoding="async"{% if variant == 'hero' or variant == 'hero-portrait' %} fetchpriority="high"{% endif %}>
+  <img class="ax-illus-img" src="{{ asset_prefix }}{{ src }}" alt="{{ alt or label }}" width="1600" height="900" loading="{% if variant == 'hero' or variant == 'hero-portrait' or variant == 'mosaic' or variant == 'moment' %}eager{% else %}lazy{% endif %}" decoding="async"{% if variant == 'hero' or variant == 'hero-portrait' %} fetchpriority="high"{% endif %}>
   {% else %}
   <div class="ax-illus-placeholder" aria-hidden="true"></div>
   {% endif %}

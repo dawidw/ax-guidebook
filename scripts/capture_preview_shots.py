@@ -22,11 +22,9 @@ MOBILE_390 = [
 FULL_PAGE_1440 = [
     ("home-full", "/"),
     ("patterns-full", "/patterns/"),
-    ("principles-full", "/principles/"),
-    ("pattern-31-full", "/patterns/delegating-a-task/"),
     ("pattern-34-full", "/patterns/approval-ladder/"),
-    ("principle-21-full", "/principles/show-who-acted/"),
-    ("principle-27-full", "/principles/every-action-has-a-way-back/"),
+    ("pattern-36-full", "/patterns/undo-and-revert-log/"),
+    ("pattern-310-full", "/patterns/many-agents/"),
 ]
 
 

@@ -218,12 +218,6 @@
   min-height: 16rem;
 }
 
-.patterns-mosaic .pattern-mosaic-tile:last-child:nth-child(11) {
-  grid-column: 1 / -1;
-  width: min(100%, 42rem);
-  margin-inline: auto;
-}
-
 .principle-detail-footer {
   margin-top: 2.5rem;
   padding-top: 1.5rem;

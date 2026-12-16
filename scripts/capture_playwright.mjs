@@ -36,9 +36,21 @@ async function waitImages(page) {
   });
 }
 
+async function prepFullPageShot(page, fullPage) {
+  if (!fullPage) return;
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.classList.add("ax-shot-fullpage");
+    const header = document.querySelector(".ax-header.site-nav");
+    if (header) header.style.position = "relative";
+  });
+  await page.waitForTimeout(150);
+}
+
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width, height } });
 await page.goto(url, { waitUntil: "networkidle", timeout: 120_000 });
 await waitImages(page);
+await prepFullPageShot(page, fullPage);
 await page.screenshot({ path: outPath, fullPage });
 await browser.close();
