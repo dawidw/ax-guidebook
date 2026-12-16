@@ -554,6 +554,7 @@ strong { font-weight: 600; }
   position: sticky;
   top: var(--header-h);
   z-index: 40;
+  margin-bottom: 0.5rem;
   border-bottom: 1px solid var(--line-soft);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(10px);

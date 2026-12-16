@@ -1,26 +1,30 @@
-/* Editorial pass: dossier / chronicle visual system */
+/* Editorial pass: readable dossier / chronicle (distinctive, not flashy) */
 
 :root {
   --font-display: "Instrument Serif", "Fraunces", Georgia, serif;
-  --display-hero: clamp(3rem, 9vw + 1rem, 6.25rem);
-  --display-section: clamp(2rem, 4.5vw, 3.5rem);
-  --display-quote: clamp(1.75rem, 3.5vw, 2.75rem);
-  --rail-fade: linear-gradient(90deg, var(--bg) 0%, transparent 12%, transparent 88%, var(--bg) 100%);
+  --display-hero: clamp(2.5rem, 6vw + 0.5rem, 4.75rem);
+  --display-section: clamp(1.875rem, 3vw, 2.75rem);
+  --display-quote: clamp(1.375rem, 2.2vw, 2rem);
+  --rail-fade: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
 .index-page .landing-hero {
   display: block;
-  padding-block: clamp(3rem, 12vw, 7rem);
+  padding-block: clamp(2.5rem, 8vw, 5rem);
   border-bottom: 1px solid var(--line);
+}
+
+.index-hero-copy {
+  max-width: 40rem;
 }
 
 .index-page .landing-hero .page-title,
 .index-page .index-hero-copy h1 {
   font-size: var(--display-hero);
   font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  max-width: 14ch;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 16ch;
   margin-bottom: 1.25rem;
 }
 
@@ -168,8 +172,14 @@
 
 .chronicle-pull {
   margin: 0;
-  font: italic var(--display-quote)/1.2 var(--font-display);
-  letter-spacing: -0.02em;
+  font: italic var(--display-quote)/1.35 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.pattern-narrative-page .pattern-page-header,
+.pattern-narrative-page .pattern-narrative-demo-block,
+.pattern-narrative-page .pattern-narrative-beat {
+  scroll-margin-top: calc(var(--header-h) + 3.25rem);
 }
 
 .chronicle-card .pattern-num { margin-right: 0.35rem; }
@@ -195,7 +205,7 @@
   min-height: 10rem;
   padding: 1rem 1.25rem;
   border-radius: var(--radius);
-  background: linear-gradient(145deg, var(--bg-subtle) 0%, var(--bg-elevated) 60%);
+  background: var(--bg-subtle);
   border: 1px solid var(--line-soft);
   font-size: 0.75rem;
   font-weight: 500;
@@ -241,8 +251,8 @@
   margin: 0.5rem 0 1.25rem;
   padding: 0;
   border: 0;
-  font: 400 clamp(1.75rem, 4vw, 2.75rem)/1.15 var(--font-display);
-  letter-spacing: -0.025em;
+  font: 400 clamp(1.5rem, 2.8vw, 2.25rem)/1.2 var(--font-display);
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 
@@ -295,6 +305,7 @@
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
+  -webkit-mask-image: var(--rail-fade);
   mask-image: var(--rail-fade);
 }
 
