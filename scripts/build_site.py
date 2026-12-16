@@ -49,6 +49,7 @@ from ax_build.principle_wireframes import compare_frames  # noqa: E402
 from ax_build.illustrations import (  # noqa: E402
     ana_portrait,
     hero_illustration,
+    pattern_image,
     pattern_image_for_slug,
     principle_image,
 )
@@ -1206,7 +1207,9 @@ def augment_principle_detail_pages(pages_data: dict) -> list[str]:
     return ids
 
 
-def build_principles_items(pinfo: dict, sections: dict, cards: dict) -> list[dict]:
+def build_principles_items(
+    pinfo: dict, sections: dict, cards: dict, pages: dict
+) -> list[dict]:
     pr = load_json(ROOT / "data" / "interactions" / "principles.json")
     by_id = {x["id"]: x for x in pr.get("items", [])}
     pr_chunks = principle_chunks_by_number(sections.get("principles", ""))
@@ -1234,7 +1237,7 @@ def build_principles_items(pinfo: dict, sections: dict, cards: dict) -> list[dic
                 "why_html": prose["why_html"],
                 "pattern_slug": rel_slug,
                 "pattern_label": f"{rel_card.get('number', '')} {rel_card.get('title', '')}".strip(),
-                "pattern_href": f"patterns/{rel_slug}/" if rel_slug else "patterns/",
+                "pattern_href": site_content_href(rel_slug, pages, cards) if rel_slug else "patterns/",
                 "user_flow_href": user_flow_anchor,
                 "moment": moment,
                 "imageSrc": img_src,
@@ -1406,6 +1409,16 @@ def redirect_script(redirects: dict[str, str], base_path: str) -> str:
 </script>"""
 
 
+def site_content_href(slug: str, pages: dict, cards: dict) -> str:
+    """Root-relative path segment for templates (always under base_path)."""
+    if slug in cards.get("patterns", {}):
+        return f"patterns/{slug}/"
+    meta = pages.get(slug)
+    if meta and meta.get("path"):
+        return meta["path"].lstrip("/")
+    return f"{slug}/" if slug else ""
+
+
 def neighbor_card(pages_map: dict, slug: str, cards: dict | None = None) -> dict:
     p = pages_map[slug]
     ill = p.get("illustrationId")
@@ -1482,6 +1495,10 @@ def copy_assets() -> None:
             shutil.rmtree(dst)
         if src.exists():
             shutil.copytree(src, dst)
+    for name in ("favicon.svg",):
+        src = STATIC / name
+        if src.is_file():
+            shutil.copy2(src, OUT / name)
 
 
 def _cache_bust_specifier(spec: str, version: str) -> str:
@@ -1912,7 +1929,7 @@ def main() -> None:
                 else:
                     ctx["wia_narrative"] = {"sections": [], "transition": None}
             if page_id == "principles":
-                principles_items = build_principles_items(pinfo, sections, cards)
+                principles_items = build_principles_items(pinfo, sections, cards, pages_data["pages"])
                 ctx["principles_items"] = principles_items
                 ctx["principle_cards"] = [
                     {
@@ -1927,7 +1944,7 @@ def main() -> None:
                 ]
             if pinfo.get("template") == "principle-detail":
                 parent = pages_data["pages"]["principles"]
-                all_items = build_principles_items(parent, sections, cards)
+                all_items = build_principles_items(parent, sections, cards, pages_data["pages"])
                 ref = pinfo.get("principleRef", "")
                 item = next((x for x in all_items if x["id"] == ref), None)
                 if not item:
@@ -1958,6 +1975,19 @@ def main() -> None:
                     load_json(ROOT / "data" / "interactions" / "checklist.json")
                 )
                 ctx["checklist_json"] = json.dumps(cl)
+            if page_id in ("state-vocabulary", "market", "checklist", "sources", "what-is-ax"):
+                hero_map = {
+                    "state-vocabulary": ("2.8", "principle"),
+                    "market": ("3.11", "pattern"),
+                    "checklist": ("3.5", "pattern"),
+                    "sources": ("3.8", "pattern"),
+                    "what-is-ax": ("3.1", "pattern"),
+                }
+                num, kind = hero_map[page_id]
+                if kind == "principle":
+                    ctx["content_hero_src"], ctx["content_hero_has"] = principle_image(num)
+                else:
+                    ctx["content_hero_src"], ctx["content_hero_has"] = pattern_image(num)
             if page_id == "state-vocabulary":
                 sv = sections.get("state-vocabulary", "")
                 names_m = re.search(
@@ -1985,6 +2015,9 @@ def main() -> None:
                     (r for r in ctx["state_vocab_rows"] if r["id"] == "needs"),
                     ctx["state_vocab_rows"][4],
                 )
+                from ax_build.demos import demo_body_html  # noqa: WPS433
+
+                ctx["d13_demo_html"] = demo_body_html("d13")
 
         if page_id == "patterns":
             page_tpl = "patterns.html"

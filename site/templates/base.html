@@ -8,6 +8,7 @@
     {% if noindex %}<meta name="robots" content="noindex, follow" />{% else %}<meta name="robots" content="index, follow" />{% endif %}
     <link rel="canonical" href="{{ canonical_url }}" />
     <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="{{ asset_prefix }}favicon.svg?v={{ asset_v }}" type="image/svg+xml" />
     <meta name="ax-base" content="{{ base_path }}" />
     <meta property="og:type" content="{{ og_type }}" />
     <meta property="og:title" content="{{ og_title }}" />

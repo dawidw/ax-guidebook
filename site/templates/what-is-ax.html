@@ -1,15 +1,18 @@
 {% extends "base.html" %}
 {% from "_ax_cover.html" import ax_cover %}
+{% from "_ax_illus.html" import ax_illus with context %}
+{% from "_four_changes_merged.html" import four_changes_merged_block %}
+{% from "_editorial.html" import editorial_scene_rule, editorial_statement_tone, editorial_note, editorial_quote, landing_bridge %}
 {% block content %}
-<article class="what-is-ax-page what-is-ax-page--narrative v2-page" data-what-is-ax-narrative-page>
-  <header class="content-page-header what-is-ax-header pattern-narrative-header">
-    <p class="chapter-label">What is AX</p>
-    <div class="pattern-header-row what-is-ax-hero-row pattern-narrative-header-row">
-      <div class="what-is-ax-header-copy pattern-header-copy">
-        <h1>What AX is</h1>
-        {% if lead %}<p class="page-lead pattern-lead">{{ lead }}</p>{% endif %}
-      </div>
-      {{ ax_cover('cover-hero', 'pattern-hero', true) }}
+<article class="what-is-ax-page what-is-ax-page--narrative content-creative-page v2-page shell" data-what-is-ax-narrative-page>
+  <header class="content-creative-hero what-is-ax-header">
+    <div class="content-creative-hero-copy">
+      <p class="chapter-label">What is AX</p>
+      <h1>What AX is</h1>
+      {% if lead %}<p class="page-lead pattern-lead">{{ lead }}</p>{% endif %}
+    </div>
+    <div class="content-creative-hero-visual">
+      {{ ax_illus(content_hero_src, content_hero_has, 'hero', 'Pattern 3.1', 'Delegating a task in Kettlewick') }}
     </div>
   </header>
 

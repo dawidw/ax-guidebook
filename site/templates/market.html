@@ -1,16 +1,23 @@
 {% extends "base.html" %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% block content %}
-<article class="market-page v2-page">
-  <header class="reading-column content-page-header">
-    <h1>State of the market</h1>
-    <p class="page-lead">Most design systems made their docs readable for agents. Fewer designed the agent's own experience.</p>
-    <p class="market-method">17 large design systems, official sites, as of 10 December 2026.</p>
+<article class="market-page content-creative-page v2-page shell">
+  <header class="content-creative-hero">
+    <div class="content-creative-hero-copy">
+      <p class="chapter-label">Landscape</p>
+      <h1>State of the market</h1>
+      <p class="page-lead">Most design systems made their docs readable for agents. Fewer designed the agent's own experience.</p>
+      <p class="market-method market-stats-strip">17 large design systems · official sites · as of 10 December 2026</p>
+    </div>
+    <div class="content-creative-hero-visual">
+      {{ ax_illus(content_hero_src, content_hero_has, 'hero', 'Pattern 3.11', 'Design systems and agents') }}
+    </div>
   </header>
-  <div class="market-matrix-wrap stage-band" data-ui-stage id="market-matrix"></div>
-  <div class="reading-column guide-body">{{ body_html | safe }}</div>
+  <div class="market-matrix-wrap" data-ui-stage id="market-matrix"></div>
+  <div class="guide-body content-creative-section">{{ body_html | safe }}</div>
   <nav class="prev-next" aria-label="Guide pages">
-    {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><span>Previous</span><strong>{{ prev_page.label }}</strong></a>{% endif %}
-    {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><span>Next</span><strong>{{ next_page.label }}</strong></a>{% endif %}
+    {% if prev_page %}<a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}"><div class="prev-next-text"><span>Previous</span><strong>{{ prev_page.label }}</strong></div></a>{% endif %}
+    {% if next_page %}<a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}"><div class="prev-next-text"><span>Next</span><strong>{{ next_page.label }}</strong></div></a>{% endif %}
   </nav>
 </article>
 {% endblock %}

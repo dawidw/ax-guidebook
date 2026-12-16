@@ -1,3 +1,5 @@
+import { initFullGuide } from "./pages/full-guide-lite.js";
+
 const root = document.documentElement;
 
 function setTheme(mode) {
@@ -248,3 +250,4 @@ initChecklist();
 initShareLinks();
 initLandingCreative();
 initExpanders();
+initFullGuide();

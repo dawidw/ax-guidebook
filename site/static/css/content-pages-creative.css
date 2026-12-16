@@ -1,0 +1,210 @@
+/* Content pages: What AX, user flow, state vocabulary, market, checklist */
+
+.content-creative-page {
+  --content-band: color-mix(in srgb, var(--ax-cobalt) 8%, var(--bg-elevated));
+}
+
+.content-creative-hero {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: var(--section-pad);
+  padding-block: var(--page-top-pad) 2.5rem;
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--ax-cobalt) 14%, transparent), transparent 58%);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+@media (min-width: 900px) {
+  .content-creative-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: end;
+  }
+}
+
+.content-creative-hero .chapter-label {
+  margin: 0 0 0.5rem;
+}
+
+.content-creative-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  max-width: 16ch;
+}
+
+.content-creative-hero .page-lead {
+  margin: 1rem 0 0;
+  max-width: 42ch;
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.content-creative-hero-visual {
+  position: relative;
+  min-width: 0;
+}
+
+.content-creative-hero-visual .ax-illus--hero {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 48px color-mix(in srgb, #000 45%, transparent);
+}
+
+.content-creative-section {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--line-soft);
+}
+
+.content-creative-section:first-of-type {
+  border-top: 0;
+}
+
+.content-card-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .content-card-grid--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .content-card-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.content-surface-card {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--content-band);
+}
+
+.content-surface-card h2,
+.content-surface-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.0625rem;
+}
+
+.state-vocab-page.content-creative-page .state-vocab-block {
+  margin: 1.75rem 0;
+}
+
+.state-vocab-page .state-vocab-sidecard-intro {
+  max-width: var(--read-col);
+  margin: 1.5rem 0 1rem;
+  color: var(--text-secondary);
+}
+
+.market-page.content-creative-page .market-matrix-wrap {
+  margin: 0 0 2.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--content-band);
+  min-height: 14rem;
+}
+
+.market-page .market-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.checklist-page.content-creative-page .checklist-header {
+  margin-bottom: 2rem;
+}
+
+.checklist-page .checklist-shell {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.checklist-page .checklist-group-card {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.user-flow-page .user-flow-moment-tape {
+  margin: 2rem 0 2.5rem;
+}
+
+.chronicle-item.chronicle-item--compact {
+  padding-bottom: 1.25rem;
+}
+
+.chronicle-item.chronicle-item--compact .chronicle-card {
+  padding: 1rem 1.15rem;
+  background: var(--bg);
+}
+
+.chronicle-item.chronicle-item--aside {
+  padding-bottom: 1rem;
+}
+
+.chronicle-item.chronicle-item--aside .chronicle-meta {
+  margin-bottom: 0.35rem;
+}
+
+.chronicle-aside-note {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--text-muted);
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  max-width: var(--read-col);
+}
+
+.what-is-ax-page.content-creative-page .what-is-ax-hero-row {
+  margin-bottom: 0;
+}
+
+.what-is-ax-page .wia-two-flows-host {
+  margin: 2rem 0 2.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--content-band);
+  min-height: 12rem;
+}
+
+.sources-page.content-creative-page .guide-body,
+.sources-page .content-body {
+  max-width: var(--read-col);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.sources-page .guide-body li,
+.sources-page .guide-body a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .workflow-step-name {
+    display: none;
+  }
+  .workflow-step-link {
+    padding: 0.35rem 0.5rem;
+  }
+}
+
+.site-full-guide .full-page-article,
+.site-full-guide .full-guide-shell,
+.site-full-guide .full-guide-toc,
+.site-full-guide .guide-body-full {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.site-full-guide .full-guide-shell {
+  width: 100%;
+  overflow-x: hidden;
+}

@@ -63,6 +63,21 @@ AUDIT_PATHS = [
     "/checklist/",
     "/user-flow/",
     "/what-is-ax/",
+    "/state-vocabulary/",
+    "/market/",
+    "/full/",
+    "/sources/",
+]
+
+DELIVERABLE_PAGES = [
+    ("what-is-ax", "/what-is-ax/"),
+    ("user-flow", "/user-flow/"),
+    ("state-vocabulary", "/state-vocabulary/"),
+    ("market", "/market/"),
+    ("checklist", "/checklist/"),
+    ("pattern-34", "/patterns/approval-ladder/"),
+    ("full", "/full/"),
+    ("sources", "/sources/"),
 ]
 
 
@@ -124,6 +139,11 @@ def main() -> None:
     for name, path, scroll in VIEWPORT_SCROLL_1440:
         shot(BASE + path, OUT / f"{name}.png", 1440, 900, scroll_mode=scroll)
         print("ok", name)
+
+    for name, path in DELIVERABLE_PAGES:
+        shot(BASE + path, OUT / f"{name}-1440-full.png", 1440, 900, full_page=True)
+        shot(BASE + path, OUT / f"{name}-390-full.png", 390, 844, full_page=True)
+        print("ok deliverable", name)
 
     sheet_html = f"""<!DOCTYPE html><html lang="en" class="ax-root"><head>
     <meta charset="utf-8"><title>Wireframes D1–D11</title>

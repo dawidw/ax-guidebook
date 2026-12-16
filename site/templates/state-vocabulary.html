@@ -1,13 +1,22 @@
 {% extends "base.html" %}
 {% from "_state_vocab_table.html" import state_vocab_reference %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% block content %}
-<article class="state-vocab-page v2-page">
-  <header class="content-page-header state-vocab-header">
-    <h1>State vocabulary and agent copy</h1>
+<article class="state-vocab-page content-creative-page v2-page shell">
+  <header class="content-creative-hero state-vocab-header">
+    <div class="content-creative-hero-copy">
+      <p class="chapter-label">Reference</p>
+      <h1>State vocabulary and agent copy</h1>
+      <p class="page-lead">One name per meaning on every surface, plus the words agents use when they talk to people.</p>
+    </div>
+    <div class="content-creative-hero-visual">
+      {{ ax_illus(content_hero_src, content_hero_has, 'hero', 'Principle 2.8', 'State vocabulary illustration') }}
+    </div>
   </header>
 
-  <section id="names" class="state-vocab-section">
-    <div class="state-vocab-intro">{{ names_intro_html | safe }}</div>
+  <section id="names" class="state-vocab-section content-creative-section">
+    <h2 class="editorial-heading">Shared state names</h2>
+    <div class="state-vocab-intro content-surface-card">{{ names_intro_html | safe }}</div>
 
     <div class="state-vocab-block">
       {{ state_vocab_reference(state_vocab_rows, state_example_row) }}
@@ -15,22 +24,21 @@
 
     <p class="state-vocab-sidecard-intro">The same task picks up different states as it runs. On the left is a task card in Kettlewick at one moment. On the right is how noisy notifications get when every state change pings the person versus only the states that need them.</p>
 
-    <div class="state-vocab-block" data-notify-filter></div>
-    <div class="state-vocab-block state-vocab-surfaces-block" data-surface-row></div>
+    <div class="content-card-grid content-card-grid--2">
+      <div class="state-vocab-block content-surface-card" data-notify-filter></div>
+      <div class="state-vocab-block content-surface-card state-vocab-surfaces-block" data-surface-row></div>
+    </div>
 
-    <p class="state-vocab-more"><a class="link-arrow" href="{{ base_path }}full/#4-state-vocabulary-and-agent-copy">Read the full state table on one page</a></p>
+    <p class="state-vocab-more"><a class="link-arrow" href="{{ base_path }}full/#state-vocabulary">Read the full state table on one page</a></p>
   </section>
 
-  <section id="copy" class="state-vocab-section state-vocab-section--copy">
-    <h2 class="v2-section-title">Agent copy</h2>
-    <div class="state-vocab-intro">{{ copy_intro_html | safe }}</div>
-    <div class="state-vocab-block state-vocab-copy-section" data-ui-stage>
-      <div class="kw-stage-wrap is-page-stage state-copy-demo">
-        <div class="kw-stage demo-stage" id="demo-d13" data-demo="d13"></div>
-        <div class="kw-demo-sr" aria-live="polite"></div>
-      </div>
+  <section id="copy" class="state-vocab-section state-vocab-section--copy content-creative-section">
+    <h2 class="editorial-heading">Agent copy</h2>
+    <div class="state-vocab-intro content-surface-card">{{ copy_intro_html | safe }}</div>
+    <div class="state-vocab-block state-vocab-copy-section">
+      <div class="demo-wrap" id="demo-d13">{{ d13_demo_html | safe }}</div>
     </div>
-    <p class="state-vocab-more"><a class="link-arrow" href="{{ base_path }}full/#4-state-vocabulary-and-agent-copy">Read the full copy guidance on one page</a></p>
+    <p class="state-vocab-more"><a class="link-arrow" href="{{ base_path }}full/#state-vocabulary">Read the full copy guidance on one page</a></p>
   </section>
 
   <nav class="prev-next" aria-label="Guide pages">
@@ -40,7 +48,7 @@
     </a>
     {% endif %}
     {% if next_page %}
-    <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+    <a class="prev-next-card next" href="{{ base_path }}{{ prev_page.href }}">
       <div class="prev-next-text"><span>Next</span><strong>{{ next_page.label }}</strong></div>
     </a>
     {% endif %}
