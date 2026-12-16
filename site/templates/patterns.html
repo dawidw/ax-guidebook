@@ -1,25 +1,32 @@
 {% extends "base.html" %}
 {% from "_ax_illus.html" import ax_illus %}
+{% set pattern_mosaic_cols = [7, 5, 6, 6, 8, 4, 5, 7, 6, 6, 12] %}
 {% block content %}
-<article class="patterns-index-page v2-page shell">
-  <header class="patterns-index-header content-page-header">
-    <p class="chapter-label">Chapter 3</p>
-    <h1>{{ page.title }}</h1>
-    {% if page_lead %}<p class="page-lead">{{ page_lead }}</p>{% endif %}
-    <p class="patterns-index-note">Each tile follows a moment from Ana's Thursday to Friday. Hover for the lead line.</p>
+<article class="patterns-index-page patterns-page--creative v2-page shell">
+  <header class="patterns-mosaic-intro">
+    <div>
+      <p class="chapter-label">Chapter 3</p>
+      <h1 class="patterns-display-title">{{ page.title }}</h1>
+      {% if page_lead %}<p class="page-lead">{{ page_lead }}</p>{% endif %}
+    </div>
+    <ul class="patterns-day-spine" aria-label="Day spine">
+      <li>Thu 10:40 delegate</li>
+      <li>Thu 14:02 review queue</li>
+      <li>Fri 09:00 revert</li>
+    </ul>
   </header>
 
-  <div class="landing-patterns-grid patterns-index-grid patterns-index-grid--rich">
+  <div class="patterns-mosaic" role="list">
     {% for card in pattern_cards %}
-    <a class="landing-pattern-card pattern-index-card" href="{{ base_path }}patterns/{{ card.slug }}/">
+    <a class="pattern-mosaic-tile pattern-mosaic-tile--c{{ pattern_mosaic_cols[loop.index0] }}" role="listitem" href="{{ base_path }}patterns/{{ card.slug }}/">
       {{ ax_illus(card.deskPreviewSrc, card.deskPreviewHasFile, 'card', 'Pattern ' ~ card.number, '') }}
-      <span class="card-top">
+      <div class="pattern-mosaic-meta">
         <span class="pattern-num">{{ card.number }}</span>
-        {% if card.anaTime %}<span class="pattern-time-chip">{{ card.anaTime }}</span>{% endif %}
+        {% if card.anaTime %}<span>{{ card.anaTime }}</span>{% endif %}
         {% if card.proposal %}<span class="label proposal">Proposal</span>{% endif %}
-      </span>
+      </div>
       <h2>{{ card.title }}</h2>
-      <p class="pattern-card-lead">{{ card.oneLine }}</p>
+      <p class="pattern-mosaic-lead">{{ card.oneLine }}</p>
     </a>
     {% endfor %}
   </div>

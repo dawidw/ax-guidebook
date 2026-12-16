@@ -1,20 +1,21 @@
 {% extends "base.html" %}
 {% from "_ax_illus.html" import ax_illus %}
+{% set p_manifest_spans = [8, 4, 6, 6, 4, 8, 6, 6] %}
 {% block content %}
-<article class="principles-page v2-page shell">
+<article class="principles-page principles-page--creative v2-page shell">
   <header class="principles-hero content-page-header">
     <p class="chapter-label">Chapter 2</p>
-    <h1>Principles</h1>
-    <p class="page-lead">Eight rules that keep showing up when agents act. Each card opens its own page with manifest, comparison wireframes, and where it appears in Ana's day.</p>
+    <h1 class="patterns-display-title">Principles</h1>
+    <p class="page-lead">Eight rules that keep showing up when agents act. Each tile opens manifest, comparison wireframes, and where it appears in Ana's day.</p>
   </header>
 
-  <div class="landing-patterns-grid principles-index-grid">
+  <div class="principles-manifest-grid">
     {% for p in principle_cards %}
-    <a class="landing-pattern-card principle-index-card" href="{{ base_path }}principles/{{ p.id }}/">
+    <a class="principle-manifest-card principle-manifest-card--span-{{ p_manifest_spans[loop.index0] }}" href="{{ base_path }}principles/{{ p.id }}/">
+      <span class="principle-manifest-watermark" aria-hidden="true">{{ p.number }}</span>
       {{ ax_illus(p.imageSrc, p.imageHasFile, 'card', 'Principle ' ~ p.number, '') }}
-      <span class="card-top"><span class="pattern-num">{{ p.number }}</span></span>
       <h2>{{ p.title }}</h2>
-      <p class="principle-card-lead">{{ p.oneLine }}</p>
+      <p class="principle-manifest-lead">{{ p.oneLine }}</p>
     </a>
     {% endfor %}
   </div>
