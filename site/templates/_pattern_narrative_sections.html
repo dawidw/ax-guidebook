@@ -71,20 +71,11 @@
 {%- endmacro %}
 
 {% macro narrative_demo_stage(sec, demo_labels) -%}
-<p class="pattern-narrative-demo-label" aria-hidden="true">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick</p>
-<div
-  class="pattern-narrative-demo pattern-narrative-demo--full"
-  data-narrative-demo="{{ sec.id }}"
-  data-narrative-slot="{{ sec.slot }}"
-  data-narrative-frame="{{ sec.frame }}"
->
-  <div class="stage-stage-shell pattern-narrative-stage-shell">
-    <div class="pin-overlay" data-pin-overlay aria-hidden="true"></div>
-    <div class="kw-stage-wrap is-stage-natural">
-      <div class="demo-stage kw-stage" id="demo-{{ sec.id }}" data-demo="{{ sec.id }}"></div>
-    </div>
-    <div class="kw-demo-sr" aria-live="polite"></div>
-  </div>
+<p class="demo-eyebrow">{{ demo_labels.get(sec.id, sec.caption or sec.id) }} · Kettlewick demo</p>
+<div class="demo-wrap" id="demo-{{ sec.id }}" data-demo="{{ sec.id }}">
+  {% if sec.demo_html %}{{ sec.demo_html | safe }}{% else %}
+  <p class="demo-missing">Demo {{ sec.id }} is not available.</p>
+  {% endif %}
 </div>
 {%- endmacro %}
 
@@ -103,13 +94,11 @@
     <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
       {{ narrative_demo_stage(sec, demo_labels) }}
     </div>
-    {{ narrative_pin_legend(sec) }}
     {{ editorial_note(sec.note) }}
   {% elif sec.frame == 'captions' %}
     <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
       {{ narrative_demo_stage(sec, demo_labels) }}
     </div>
-    {{ narrative_pin_legend(sec) }}
     {% if sec.captions %}
     <div class="pattern-narrative-demo-captions" role="group" aria-label="Demo notes">
       {% for cap in sec.captions %}
@@ -121,12 +110,10 @@
     <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
       {{ narrative_demo_stage(sec, demo_labels) }}
     </div>
-    {{ narrative_pin_legend(sec) }}
   {% else %}
     <div class="pattern-narrative-demo-wrap pattern-narrative-demo-wrap--full">
       {{ narrative_demo_stage(sec, demo_labels) }}
     </div>
-    {{ narrative_pin_legend(sec) }}
   {% endif %}
 </section>
 {%- endmacro %}

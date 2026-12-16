@@ -44,7 +44,7 @@ TEMPLATES = ROOT / "site" / "templates"
 STATIC = ROOT / "site" / "static"
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from ax_build.demos import inject_site_dir  # noqa: E402
+from ax_build.demos import inject_demo_html_into_narrative, inject_site_dir  # noqa: E402
 from build_guide_html import convert, md_inline  # noqa: E402
 from editorial_rhythm import (  # noqa: E402
     enrich_sections_editorial,
@@ -831,6 +831,7 @@ def apply_pattern_narrative_ctx(ctx: dict, page_id: str, pinfo: dict, md_chunk: 
     demos_interactions = load_json(ROOT / "data" / "interactions" / "demos.json").get("demos", {})
     narrative = enrich_pattern_narrative_demos(load_json(nar_path), demos_interactions)
     narrative = prepare_pattern_narrative(narrative, slug=page_id)
+    narrative = inject_demo_html_into_narrative(narrative, demos_interactions)
     ctx["pattern_narrative"] = narrative
     ctx["narrative_form"] = narrative["form"]
     ctx["narrative_timeline"] = narrative.get("timeline") or []
