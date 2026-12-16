@@ -235,15 +235,9 @@ html.ax-shot-fullpage .ax-site {
   z-index: 50;
   height: var(--header-h);
   border-bottom: 1px solid var(--line-soft);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--bg), var(--bg));
   box-shadow: 0 1px 0 var(--line-soft);
-}
-
-@supports (backdrop-filter: blur(12px)) {
-  .ax-header.site-nav {
-    background: color-mix(in srgb, var(--bg) 98%, transparent);
-    backdrop-filter: blur(14px) saturate(1.15);
-  }
 }
 .ax-header-inner.site-nav-inner {
   display: flex;
@@ -612,16 +606,11 @@ html.ax-shot-fullpage .ax-site {
   z-index: 40;
   margin-bottom: 0.5rem;
   border-bottom: 1px solid var(--line-soft);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--bg), var(--bg));
   box-shadow: 0 1px 0 var(--line-soft);
 }
 
-@supports (backdrop-filter: blur(10px)) {
-  .workflow-rail {
-    background: color-mix(in srgb, var(--bg) 98%, transparent);
-    backdrop-filter: blur(14px) saturate(1.15);
-  }
-}
 .workflow-rail-inner {
   display: flex;
   align-items: center;
@@ -630,6 +619,7 @@ html.ax-shot-fullpage .ax-site {
   margin-inline: auto;
   padding: 0.5rem var(--shell-pad);
   min-width: 0;
+  background-color: var(--bg);
 }
 .workflow-ticks {
   display: flex;
