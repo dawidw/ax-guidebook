@@ -94,6 +94,13 @@ strong { font-weight: 600; }
   text-transform: uppercase;
   color: var(--text-muted);
 }
+
+.eyebrow + .editorial-heading,
+.eyebrow + h2,
+.chapter-label + h1,
+.chapter-label + .page-title {
+  margin-top: 0;
+}
 .page-title,
 .content-page-header h1,
 .pattern-page-header h1,
