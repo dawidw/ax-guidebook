@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_ax_cover.html" import ax_cover %}
+{% block content %}
+<article class="what-is-ax-page what-is-ax-page--narrative v2-page" data-what-is-ax-narrative-page>
+  <header class="content-page-header what-is-ax-header pattern-narrative-header">
+    <p class="chapter-label">What is AX</p>
+    <div class="pattern-header-row what-is-ax-hero-row pattern-narrative-header-row">
+      <div class="what-is-ax-header-copy pattern-header-copy">
+        <h1>What AX is</h1>
+        {% if lead %}<p class="page-lead pattern-lead">{{ lead }}</p>{% endif %}
+      </div>
+      {{ ax_cover('cover-hero', 'pattern-hero', true) }}
+    </div>
+  </header>
+
+  {% include "_what_is_ax_narrative_body.html" %}
+
+  <nav class="prev-next wia-section wia-contained" aria-label="Guide pages">
+    {% if prev_page %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+      <div class="prev-next-text">
+        <span>Previous</span>
+        <strong>{% if prev_page.href == '' or prev_page.href == '/' %}Ana's story{% else %}{{ prev_page.label }}{% endif %}</strong>
+      </div>
+      {% if prev_page.coverBase %}{{ ax_cover(prev_page.coverBase, 'thumb', false) }}{% endif %}
+    </a>
+    {% endif %}
+    {% if next_page %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+      <div class="prev-next-text">
+        <span>Next</span>
+        <strong>{{ next_page.label }}</strong>
+      </div>
+      {% if next_page.coverBase %}{{ ax_cover(next_page.coverBase, 'thumb', false) }}{% endif %}
+    </a>
+    {% endif %}
+  </nav>
+  <script type="application/json" id="what-is-ax-data">{{ what_is_ax_json | safe }}</script>
+</article>
+{% endblock %}
+{% block page_scripts %}
+<script type="module" src="{{ asset_prefix }}js/pages/what-is-ax.js?v={{ asset_v }}"></script>
+{% endblock %}

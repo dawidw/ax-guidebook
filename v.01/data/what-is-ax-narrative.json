@@ -1,0 +1,87 @@
+{
+  "slug": "what-is-ax",
+  "sections": [
+    {
+      "type": "beat",
+      "id": "frame",
+      "layout": "statement",
+      "title": "Step back from the story",
+      "statement": "The home page follows Ana through one task. This page names what you were watching.",
+      "paragraphs": [
+        "That is a working definition, not an industry standard. It still helps because it draws a line most interfaces blur: between an assistant that answers and an agent that acts."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "define",
+      "layout": "scene",
+      "title": "Working definition",
+      "statement": "An agent that **acts**, not only answers.",
+      "paragraphs": [
+        "AX, agentic experience, is what it feels like to work with an AI that does things, not only says things. It plans, calls tools, works in the background, asks permission, and hands work back.",
+        "The person is not the only actor on the screen anymore. Someone sets a goal, checks a plan, approves what is risky, and reviews what comes back. The product has to support that supervisor, not only the driver."
+      ]
+    },
+    {
+      "type": "two_flows",
+      "id": "two-flows"
+    },
+    {
+      "type": "beat",
+      "id": "supervise",
+      "layout": "quote",
+      "title": "Who is the user now",
+      "quote": "People do not operate an agent click by click.",
+      "paragraphs": [
+        "At 10:40 on Thursday, Ana hands off Prep Q1 renewals in Kettlewick. From there the product has to make clear who is driving each minute."
+      ]
+    },
+    {
+      "type": "four_changes",
+      "id": "four-changes"
+    },
+    {
+      "type": "beat",
+      "id": "not-everywhere",
+      "layout": "quote",
+      "quote_class": "wia-standalone-quote",
+      "quote": "AX is also not \"AI everywhere\".",
+      "paragraphs": [
+        "An agent that acts on someone's behalf earns its place when the work is repetitive, multi step, or slow enough that a person would rather check it than do it. Plenty of features are better with no agent at all, and a good AX practice includes saying so."
+      ]
+    },
+    {
+      "type": "beat",
+      "id": "legibility",
+      "layout": "statement",
+      "title": "Why this guide exists",
+      "statement": "This guide is opinionated about **clarity**, not magic.",
+      "paragraphs": [
+        "When an agent runs, people should always know what it is doing, what it might change, what it needs from them, and how to take it back. Those four questions show up in every pattern here."
+      ],
+      "note": "Remember Thu 12:10, when the Cleanup agent asked to merge 31 duplicate contacts? That is what clarity looks like when risk rises."
+    },
+    {
+      "type": "opinion_chips",
+      "id": "questions"
+    },
+    {
+      "type": "beat",
+      "id": "callback-progress",
+      "layout": "prose",
+      "tight": true,
+      "paragraphs": [
+        "At 10:45, while Ana works in another tab, one status line has to stay honest. At 12:40, if billing sync fails, the message has to name the step and what was kept. On Friday at 09:00, taking it back needs a list, not a guess."
+      ]
+    },
+    {
+      "type": "how_to_read",
+      "id": "how-to-read"
+    }
+  ],
+  "transition": {
+    "text": "Eight rules turn that definition into choices you can defend in a review. Principles is where we start.",
+    "next_href": "",
+    "next_label": ""
+  }
+}

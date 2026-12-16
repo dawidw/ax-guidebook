@@ -29,10 +29,10 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Fri 09:00",
-      "statement": "Tom changed a contact after the Cleanup merge. Ana opens the revert log.",
+      "statement": "Yesterday she approved 31 merges. This morning two of them were not duplicates.",
       "paragraphs": [
-        "Friday morning, Ana is not redoing twenty-four accounts by hand. She is auditing what the Cleanup agent changed yesterday: 31 merges on contact records tied to Prep Q1 renewals.",
-        "Tom updated one contact overnight. Reverting blindly would delete his edit. The log shows Applied, Conflict, and Can't revert on each line before she acts."
+        "Friday at 09:00, Ana opens the revert log for the Cleanup run on Prep Q1 renewals. At 12:10 yesterday she approved merging 31 duplicate contacts. This morning, two lines worry her: both merged a different Kasia Nowak at the same company into one record.",
+        "She is not undoing the whole run. She reverts only those two merges and leaves the other 29 intact. Seventeen renewal emails already sent stay marked Can't revert, with the next step spelled out."
       ]
     },
     {
@@ -50,18 +50,17 @@
       "type": "beat",
       "id": "pattern",
       "layout": "statement",
-      "title": "How to solve it: run, list, revert with receipts",
       "statement": "Cleanup agent \u00b7 Prep Q1 renewals \u00b7 started by Ana Kim",
       "paragraphs": [
         "The run header names the agent, the task, and who started it. Each change is one line with before and after on demand. She can revert per change or revert the whole run, with conflict checks first.",
-        "Ana reverts 30 of 31 merges and skips the conflict on Tom's contact. The log records her revert as its own action with her name."
+        "Ana reverts the two mistaken Kasia Nowak merges. The log records her revert as its own action with her name."
       ]
     },
     {
       "type": "demo",
       "id": "d6",
       "slot": "log",
-      "intro_statement": "Conflict before overwrite.",
+      "intro_statement": "Pick the merges that were wrong, not the whole run.",
       "intro_paragraphs": [
         "Irreversible sends stay marked Can't revert, with the next step spelled out."
       ]
@@ -98,10 +97,10 @@
       ],
       "states": "Applied, Reverted, Can't revert, Conflict.",
       "copy_examples": [
-        "Run header: \"Pricing agent \u00b7 Update 12 pages \u00b7 started by Ana Kim \u00b7 Today 14:02\"",
-        "Irreversible: \"Notification email sent. Can't be unsent. Send a correction?\"",
-        "Conflict: \"Page 7 was edited by Tom after this run. Reverting would remove his changes. Revert anyway, or skip page 7?\"",
-        "After revert: \"Reverted 11 of 12 changes. 1 skipped because of a newer edit.\""
+        "Run header: \"Cleanup agent \u00b7 Prep Q1 renewals \u00b7 started by Ana Kim \u00b7 Thu 12:10\"",
+        "Irreversible: \"Renewal email sent to Orchard Line. Can't be unsent. Send a correction?\"",
+        "Mistaken merge: \"Merged Kasia Nowak (finance) into Kasia Nowak (ops) \u00b7 Northwind Studio. These are different people. Revert this merge?\"",
+        "After revert: \"Reverted 2 of 31 merges. 29 applied. 17 sent emails still marked Can't revert.\""
       ]
     }
   ]

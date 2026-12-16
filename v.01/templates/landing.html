@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% from "_ax_cover.html" import ax_cover %}
+{% from "_four_changes_merged.html" import four_changes_merged_block %}
+{% from "_editorial.html" import editorial_scene_rule, editorial_term_callout, editorial_statement, editorial_statement_tone, editorial_note, editorial_cite, editorial_quote, landing_bridge %}
+{% from "_ax_cover.html" import ax_cover %}
+{% block content %}
+<div class="landing-page landing-page--editorial">
+<section class="landing-hero landing-block landing-editorial-beat" id="hero">
+  <div class="landing-hero-copy">
+    <p class="chapter-label">The AX Guidebook</p>
+    <h1>Your agent can act. Can your interface keep up?</h1>
+    <p class="hero-sub">A practical guide to designing agentic experience: delegating, planning, waiting, approving, reviewing, undoing. Patterns, states, copy and a pre-ship checklist, written by a designer for designers.</p>
+    <p class="hero-ctas">
+      <a class="btn primary" href="#meet-ana">Follow Ana's day</a>
+      <a class="btn" href="{{ base_path }}checklist/">Jump to the checklist</a>
+    </p>
+  </div>
+  <div class="landing-hero-visual">
+    <div class="landing-hero-illus-wrap" data-hero-visual>
+      {{ ax_cover('cover-hero', 'hero', false) }}
+    </div>
+    <div class="hero-status-stack" aria-live="polite">
+      <div class="hero-status-pill" data-ui-stage data-hero-ticker></div>
+      <p class="hero-status-meta" data-hero-status-meta>
+        <span data-pill-meta-static>Prep Q1 renewals · Research agent</span><span data-pill-meta-progress hidden></span>
+      </p>
+    </div>
+  </div>
+  {{ landing_bridge("To answer that question, let's follow one person through **one task**.", "hero") }}
+</section>
+
+<section class="landing-block landing-meet-ana landing-meet-ana-intro landing-editorial-beat" id="meet-ana">
+  <h2 class="editorial-heading landing-meet-ana-heading">Meet Ana</h2>
+  <div class="landing-meet-ana-layout">
+    <div class="landing-meet-ana-body">
+      <div class="editorial-prose-grid editorial-prose-grid--stack">
+        <div class="editorial-prose-main landing-meet-ana-copy">
+          <p>Ana Kim is an account manager at Fernlight Software, a small company that sells a project planning tool by annual subscription. She spends her days with customer accounts, renewals, and the details that keep subscriptions running.</p>
+          <p>The tedious renewal work, reading account history, cleaning contact data, drafting nudge emails, runs through agents inside Kettlewick, her CRM. Ana still owns the calls that matter: what goes out, what gets changed, and what gets undone.</p>
+        </div>
+        <aside class="editorial-prose-gutter" aria-label="Notes">
+          {{ editorial_note('Ana keeps the decisions: what goes out, what gets changed, what gets undone.') }}
+        </aside>
+      </div>
+    </div>
+    <div class="landing-meet-ana-visual" aria-hidden="true">
+      <div class="landing-meet-ana-illus">{{ ax_cover(meet_ana_cover, 'card', false) }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="landing-block landing-the-task landing-editorial-beat landing-editorial-beat--scene" id="the-task">
+  <div class="landing-editorial-scene">
+    {{ editorial_scene_rule('The task') }}
+  </div>
+  <p class="editorial-statement editorial-statement--solo editorial-statement--meet-ana">Prep Q1 renewals</p>
+  <div class="editorial-prose-grid editorial-prose-grid--stack landing-the-task-copy">
+    <div class="editorial-prose-main">
+      <p>On Thursday 10 December, at 10:40, Ana selects the 24 accounts renewing between January and March and hands them to the Research agent: prep Q1 renewals, check each account, fix contact data, draft renewal emails.</p>
+      <p>The rest of this page follows that single task until the next morning.</p>
+    </div>
+  </div>
+  {{ landing_bridge("Before we follow her hour by hour, here is why a delegated task is harder to design for than a button.") }}
+</section>
+
+<section class="landing-block landing-editorial-beat" id="what-changes">
+  <h2 class="editorial-heading">What changes when the agent acts</h2>
+  {{ editorial_statement_tone('Regular UX assumes the person is driving. Every change on screen follows something the person just did. AX breaks that assumption in **four ways**.', 'landing-lead') }}
+  {{ four_changes_merged_block(four_changes_merged) }}
+  <p class="landing-changes-foot"><a class="link-arrow" href="{{ base_path }}what-is-ax/">Read what AX is →</a></p>
+  {{ landing_bridge("So let's see how those four changes play out in Ana's day.") }}
+</section>
+
+<section class="landing-block landing-editorial-beat landing-editorial-beat--timeline" id="ana-day">
+  <h2 class="editorial-heading">Ana's day, moment by moment</h2>
+  <div class="editorial-prose-grid editorial-prose-grid--stack">
+    <div class="editorial-prose-main">
+      <p class="landing-section-lead">From Thursday morning to Friday morning, Ana's task passes through the patterns in this guide, one moment at a time. Each moment below links to its page.</p>
+    </div>
+    <aside class="editorial-prose-gutter" aria-label="Notes">
+      {{ editorial_note('Each moment below links to its page.') }}
+    </aside>
+  </div>
+  <ol class="landing-timeline landing-timeline--editorial">
+    {% for row in ana_timeline %}
+    <li class="landing-timeline-row landing-timeline-row--editorial{% if row.aside %} is-aside{% endif %}" id="landing-moment-{{ row.slug }}">
+      <div class="landing-timeline-scene">
+        {{ editorial_scene_rule(row.time, compact=true) }}
+      </div>
+      <a class="landing-timeline-card{% if row.slug == 'delegating-a-task' %} landing-timeline-card--full-copy{% endif %}" href="{{ base_path }}patterns/{{ row.slug }}/">
+        <div class="landing-timeline-copy">
+          <p class="landing-timeline-heading"><span class="pattern-num">{{ row.number }}</span> {{ row.title }}</p>
+          {{ editorial_quote(row.line) }}
+        </div>
+        {% if row.slug != 'delegating-a-task' %}
+        <div class="landing-timeline-cover pattern-cover-frame">{{ ax_cover(row.coverBase, 'card', true) }}</div>
+        {% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {{ landing_bridge('After a day like this, a few rules keep coming back.') }}
+</section>
+
+<section class="landing-block landing-editorial-beat" id="principles-learned">
+  <div class="section-head">
+    <h2 class="editorial-heading">What we learned along the way</h2>
+    <a class="link-arrow" href="{{ base_path }}principles/">All eight principles →</a>
+  </div>
+  <p class="landing-section-lead reading-column">Eight rules for designing with and for agents. Each one is short enough to fit in a post and specific enough to argue with.</p>
+  <div class="landing-patterns-grid landing-principles-grid">
+    {% for p in principles %}
+    <a class="landing-pattern-card" href="{{ base_path }}principles/#{{ p.id }}">
+      <span class="card-top">
+        <span class="pattern-num">{{ p.number }}</span>
+      </span>
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.oneLine }}</p>
+    </a>
+    {% endfor %}
+  </div>
+  {{ landing_bridge('The next morning, Ana looks back at what happened. You can do the same for your product.') }}
+</section>
+
+<section class="landing-block landing-friday landing-editorial-beat landing-editorial-beat--scene" id="friday-checklist">
+  <div class="landing-editorial-scene">
+    {{ editorial_scene_rule('Fri 09:00', compact=true) }}
+  </div>
+  <h2 class="editorial-heading">Friday morning: check your own product</h2>
+  <div class="editorial-prose-grid editorial-prose-grid--stack">
+    <div class="editorial-prose-main landing-friday-copy">
+      <p>On Friday at 09:00, Ana opens the revert log. It shows 31 merges, 1 conflict, and 17 sent emails marked "can't revert". She reverts 30 of 31 and skips 1.</p>
+      <p>Now it is your turn. The pre-ship checklist asks 31 yes or no questions about the same moments: delegating, progress, approval, results and undo, errors, identity, vocabulary. Every no is a decision you should be able to defend.</p>
+      <p class="landing-friday-cta"><a class="btn primary" href="{{ base_path }}checklist/">Open the checklist</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="landing-block landing-closing-block landing-editorial-beat" id="landing-closing">
+  <p class="landing-closing-statement editorial-statement editorial-statement--tone editorial-statement--bridge editorial-statement--closing">{{ 'Agents are getting better at doing the work. The interface around them decides whether people **let them**.' | editorial_tone }}</p>
+  {{ landing_bridge('If you want the shared state names or the market overview, they are just below.', 'landing-closing-bridge') }}
+</section>
+
+<section class="landing-block" id="also-in-guide">
+  <div class="section-head">
+    <h2 class="editorial-heading">Also in the guide</h2>
+  </div>
+  <div class="landing-entry-cards landing-also-cards">
+    {% for entry in also_in_guide %}
+    <a class="landing-entry-card" href="{{ base_path }}{{ entry.slug }}/">
+      <h3>{{ entry.title }}</h3>
+      <p>{{ entry.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+</div>
+{% endblock %}

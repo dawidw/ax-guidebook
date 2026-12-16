@@ -1,0 +1,20 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "Static landing site for an independent guide to agentic experience (AX) in design systems, by Dawid Wozniak.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dawidw/ax-guidebook.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dawidw/ax-guidebook/issues"
+  },
+  "homepage": "https://github.com/dawidw/ax-guidebook#readme"
+}

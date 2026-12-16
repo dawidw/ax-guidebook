@@ -114,7 +114,7 @@
         "Touches line: \"Will read CRM history. Will edit contact fields. Will not send email.\"",
         "When the agent changes course: \"Skipped merging duplicates on Acme Corp. Their contact is already verified.\"",
         "Budget on the plan: \"About 40 lookups. Stop at 60 unless you raise the cap.\"",
-        "When the cap hits: \"Paused at 60 lookups. Continue, or finish with the 22 accounts done so far?\""
+        "When the cap hits: \"Paused at 60 lookups. Continue, or finish with the accounts summarized so far?\""
       ]
     }
   ]

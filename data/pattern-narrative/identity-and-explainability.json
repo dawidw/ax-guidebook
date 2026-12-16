@@ -32,7 +32,7 @@
       "time": "Thu 14:20",
       "statement": "On the Quarry Bay Foods page, the health summary carries the AI marker.",
       "paragraphs": [
-        "The Outreach agent drafted renewal language from Research sources. Ana is reviewing Quarry Bay before anything sends. The summary reads fluently, but it is agent output on a record customers may rely on.",
+        "The Research agent wrote the account health summary from sources it read earlier in the task. Ana is reviewing Quarry Bay before Outreach sends anything. The summary reads fluently, but it is agent output on a record customers may rely on.",
         "She needs the agent name, who it acted for, and a path back to the session before she edits a sentence."
       ]
     },
@@ -54,7 +54,7 @@
       "statement": "Edited by Research agent, on behalf of Ana Kim \u00b7 View session",
       "paragraphs": [
         "The hexagon mark appears only on agents. Attribution stays in order on the assignee line and in live presence while the agent works the row.",
-        "On Quarry Bay, Research agent shows as assignee with Needs input, distinct from Ana's avatar on the deal owner slot."
+        "On Quarry Bay, Research agent shows on the summary it wrote, distinct from Ana's avatar on the deal owner slot. Outreach agent owns the draft emails waiting in the review queue."
       ]
     },
     {

@@ -98,7 +98,7 @@
       "stat_caption": "agent needs you, not three",
       "paragraphs": [
         "Agents can keep working outside the app window. The OS surface should stay quiet until one agent truly needs a person, then deep-link back to the exact task.",
-        "At 11:20 only the Research agent needs Ana for the legacy pricing question. The menu bar shows that one attention state while Cleanup and Outreach keep working unseen."
+        "At 11:20 only the Research agent needs Ana for the legacy pricing question. Cleanup and Outreach have not received the handoff yet, so the menu bar shows that single attention state, not a pile of pings."
       ],
       "cite": "Sub pattern: agents outside the app window (Proposal)."
     },

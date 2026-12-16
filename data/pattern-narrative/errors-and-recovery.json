@@ -30,9 +30,9 @@
       "layout": "scene",
       "scene_rule": true,
       "time": "Thu 12:40",
-      "statement": "Billing sync does not respond on step four. Nine accounts are already updated.",
+      "statement": "Billing sync does not respond on step four. Nine accounts already have enriched contact data.",
       "paragraphs": [
-        "Prep Q1 renewals is halfway through invoice checks when the billing integration times out. The Research agent retried once, kept the CRM reads it finished, and marks the run Failed with the step name visible.",
+        "Prep Q1 renewals is halfway through contact enrichment when the billing integration times out on a required lookup. The Cleanup agent retried once, kept the CRM updates it finished, and marks the run Failed with the step name visible.",
         "Ana is not starting over. She is choosing Retry now, Continue without billing data, or hand the rest to a person with the trace intact."
       ]
     },
@@ -54,7 +54,7 @@
       "title": "How to solve it: name the failure, keep the work, offer the path",
       "paragraphs": [
         "When a tool fails, name which service broke and whether the agent retried. When access is missing, name the permission and who can grant it. When the run only partly finished, list what succeeded and what is left. When the result is wrong, invite correction or a full revert.",
-        "Ana might see: \"The CRM didn't respond on step 4. I retried once. Retry now, or continue without CRM data?\" Completed steps stay in the trace. Manual finish stays available as the escape hatch."
+        "Ana might see: \"The billing sync didn't respond on step 4. I retried once. Retry now, or continue without billing data?\" Completed steps stay in the trace. Manual finish stays available as the escape hatch."
       ],
       "cite": "Design the failure states of every pattern above, not only the happy path."
     },

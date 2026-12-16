@@ -13,8 +13,8 @@
       <span class="card-top">
         <span class="pattern-num">{{ card.number }}</span>
       </span>
-      {% if card.imageSrc %}
       <div class="principle-card-illus-frame">
+        {% if card.imageSrc %}
         <img
           class="principle-card-illus"
           src="{{ asset_prefix }}{{ card.imageSrc }}"
@@ -24,9 +24,11 @@
           loading="lazy"
           decoding="async"
         />
+        {% else %}
+        <div class="principle-illus-placeholder" role="img" aria-label="Illustration placeholder">Frosted glass sculpture · principle {{ card.number }} (placeholder)</div>
+        {% endif %}
         {{ principle_callout(card.number) }}
       </div>
-      {% endif %}
       <h2>{{ card.title }}</h2>
       <p>{{ card.oneLine }}</p>
     </a>

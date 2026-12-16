@@ -187,7 +187,7 @@
         { "id": "flagged", "label": "Flagged", "person": true, "hint": "Agent is unsure; person should look first." }
       ],
       "copy": [
-        { "id": "flag", "text": "Not sure: the customer mentions a refund over the limit." },
+        { "id": "flag", "text": "Not sure: legacy plan pricing does not match the sheet for this account." },
         { "id": "end", "text": "Sent 14 replies. Edited 3. Skipped 1, kept as draft in Inbox." },
         { "id": "batch", "text": "Approve the 9 remaining unflagged replies? You've reviewed 9 so far." }
       ]

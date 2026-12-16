@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "_principle_callout.html" import principle_callout %}
+{% block content %}
+<article class="principles-page v2-page">
+  <header class="content-page-header">
+    <h1>Principles</h1>
+    <p class="page-lead">Eight rules that show up across the patterns.</p>
+  </header>
+
+  <div class="landing-patterns-grid patterns-index-grid principles-index-grid">
+    {% for card in principle_cards %}
+    <a class="landing-pattern-card" href="#{{ card.id }}">
+      <span class="card-top">
+        <span class="pattern-num">{{ card.number }}</span>
+      </span>
+      {% if card.imageSrc %}
+      <div class="principle-card-illus-frame">
+        <img
+          class="principle-card-illus"
+          src="{{ asset_prefix }}{{ card.imageSrc }}"
+          alt=""
+          width="400"
+          height="300"
+          loading="lazy"
+          decoding="async"
+        />
+        {{ principle_callout(card.number) }}
+      </div>
+      {% endif %}
+      <h2>{{ card.title }}</h2>
+      <p>{{ card.oneLine }}</p>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="principles-detail-stack">
+    {% for p in principles_items %}
+    <article class="principle-detail" id="{{ p.id }}">
+      <h2 class="principle-detail-title">{{ p.number }} {{ p.title }}</h2>
+      {% if p.rule_html or p.why_html %}
+      <div class="principle-body prose-compact">
+        {{ p.rule_html | safe }}
+        {{ p.why_html | safe }}
+      </div>
+      {% endif %}
+      <div class="principle-compare-grid">
+        <div class="principle-compare-block">
+          <h3 class="principle-compare-label">Without the rule</h3>
+          <p>{{ p.without }}</p>
+          <div class="static-demo-frame static-demo-frame-compact">
+            <div class="static-demo-window">
+              <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+              <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="principle-compare-block">
+          <h3 class="principle-compare-label">With the rule</h3>
+          <p>{{ p.with }}</p>
+          <div class="static-demo-frame static-demo-frame-compact">
+            <div class="static-demo-window">
+              <div class="static-demo-titlebar" aria-hidden="true"><span class="static-demo-dots"></span><span class="static-demo-wordmark">Kettlewick</span></div>
+              <div class="static-demo-canvas"><p class="static-demo-placeholder">Demo in design</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% if p.pattern_label %}
+      <div class="principle-used-in">
+        <p class="principle-used-label">Used in</p>
+        <ul class="related-chips">
+          <li><a href="{{ base_path }}{{ p.pattern_href }}">{{ p.pattern_label }}</a></li>
+        </ul>
+      </div>
+      {% endif %}
+      <p class="principle-pattern-link"><a class="link-arrow" href="{{ base_path }}{{ p.pattern_href }}">See the full pattern</a></p>
+    </article>
+    {% endfor %}
+  </div>
+
+  <nav class="prev-next" aria-label="Guide pages">
+    {% if prev_page %}
+    <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
+      <div class="prev-next-text"><span>Previous</span><strong>{{ prev_page.label }}</strong></div>
+    </a>
+    {% endif %}
+    {% if next_page %}
+    <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
+      <div class="prev-next-text"><span>Next</span><strong>{{ next_page.label }}</strong></div>
+    </a>
+    {% endif %}
+  </nav>
+</article>
+{% endblock %}
+{% block page_scripts %}
+<script type="module" src="{{ asset_prefix }}js/pages/principles-static.js?v={{ asset_v }}"></script>
+{% endblock %}

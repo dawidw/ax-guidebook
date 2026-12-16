@@ -18,7 +18,7 @@
     ]
   },
   "transition": {
-    "text": "That memory sat inside a task where three agents were already passing work. At 11:30 the Research agent handed 22 account summaries to the Cleanup agent and the Outreach agent. That is many agents (3.10).",
+    "text": "That memory sat inside a task where three agents were already passing work. At 11:30 the Research agent handed 21 account summaries to the Cleanup agent and the Outreach agent. That is many agents (3.10).",
     "next_href": "patterns/many-agents/",
     "next_label": "3.10 Many agents: handoffs and conflicts"
   },
