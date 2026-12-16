@@ -1,3 +1,5 @@
+import { initFullGuide } from "./pages/full-guide-lite.js";
+
 const root = document.documentElement;
 
 function setTheme(mode) {
@@ -91,7 +93,7 @@ function initChecklist() {
     rootEl.innerHTML = "";
     groups.forEach((group, gi) => {
       const section = document.createElement("section");
-      section.className = "checklist-group";
+      section.className = "checklist-group checklist-group-card";
       section.innerHTML = `<h2 class="checklist-group-title">${group.title}</h2>`;
       const list = document.createElement("ul");
       list.className = "checklist-items";
@@ -248,3 +250,4 @@ initChecklist();
 initShareLinks();
 initLandingCreative();
 initExpanders();
+initFullGuide();

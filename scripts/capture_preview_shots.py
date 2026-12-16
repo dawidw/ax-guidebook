@@ -63,6 +63,28 @@ AUDIT_PATHS = [
     "/checklist/",
     "/user-flow/",
     "/what-is-ax/",
+    "/state-vocabulary/",
+    "/market/",
+    "/full/",
+    "/sources/",
+]
+
+DELIVERABLE_PAGES = [
+    ("what-is-ax", "/what-is-ax/"),
+    ("user-flow", "/user-flow/"),
+    ("state-vocabulary", "/state-vocabulary/"),
+    ("market", "/market/"),
+    ("checklist", "/checklist/"),
+]
+
+COMPONENT_CROPS_1440 = [
+    ("comp-two-flows", "/what-is-ax/", "#same-task-two-flows .two-flows-block"),
+    ("comp-state-table", "/state-vocabulary/", ".state-vocab-table-wrap"),
+    ("comp-notify-stream", "/state-vocabulary/", "[data-notify-filter]"),
+    ("comp-surfaces", "/state-vocabulary/", "[data-surface-row]"),
+    ("comp-state-example", "/state-vocabulary/", ".state-vocab-example-card"),
+    ("comp-market-summary", "/market/", "#market-matrix .market-summary"),
+    ("comp-market-table", "/market/", "#market-matrix .table-wrap"),
 ]
 
 
@@ -124,6 +146,26 @@ def main() -> None:
     for name, path, scroll in VIEWPORT_SCROLL_1440:
         shot(BASE + path, OUT / f"{name}.png", 1440, 900, scroll_mode=scroll)
         print("ok", name)
+
+    for name, path in DELIVERABLE_PAGES:
+        shot(BASE + path, OUT / f"{name}-1440-full.png", 1440, 900, full_page=True)
+        shot(BASE + path, OUT / f"{name}-390-full.png", 390, 844, full_page=True)
+        print("ok deliverable", name)
+
+    for name, path, selector in COMPONENT_CROPS_1440:
+        subprocess.run(
+            [
+                "node",
+                str(ELEMENT_JS),
+                BASE + path,
+                selector,
+                str(OUT / f"{name}-1440.png"),
+                "1440",
+                "900",
+            ],
+            check=True,
+        )
+        print("ok component", name)
 
     sheet_html = f"""<!DOCTYPE html><html lang="en" class="ax-root"><head>
     <meta charset="utf-8"><title>Wireframes D1–D11</title>

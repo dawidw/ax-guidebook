@@ -49,6 +49,7 @@ from ax_build.principle_wireframes import compare_frames  # noqa: E402
 from ax_build.illustrations import (  # noqa: E402
     ana_portrait,
     hero_illustration,
+    pattern_image,
     pattern_image_for_slug,
     principle_image,
 )
@@ -1206,7 +1207,9 @@ def augment_principle_detail_pages(pages_data: dict) -> list[str]:
     return ids
 
 
-def build_principles_items(pinfo: dict, sections: dict, cards: dict) -> list[dict]:
+def build_principles_items(
+    pinfo: dict, sections: dict, cards: dict, pages: dict
+) -> list[dict]:
     pr = load_json(ROOT / "data" / "interactions" / "principles.json")
     by_id = {x["id"]: x for x in pr.get("items", [])}
     pr_chunks = principle_chunks_by_number(sections.get("principles", ""))
@@ -1234,7 +1237,7 @@ def build_principles_items(pinfo: dict, sections: dict, cards: dict) -> list[dic
                 "why_html": prose["why_html"],
                 "pattern_slug": rel_slug,
                 "pattern_label": f"{rel_card.get('number', '')} {rel_card.get('title', '')}".strip(),
-                "pattern_href": f"patterns/{rel_slug}/" if rel_slug else "patterns/",
+                "pattern_href": site_content_href(rel_slug, pages, cards) if rel_slug else "patterns/",
                 "user_flow_href": user_flow_anchor,
                 "moment": moment,
                 "imageSrc": img_src,
@@ -1322,6 +1325,116 @@ def strip_tags(html: str) -> str:
     return html_lib.unescape(text)
 
 
+def _parse_md_bullets(body: str) -> list[str]:
+    return [m.group(1).strip() for m in re.finditer(r"^- (.+)$", body or "", re.M)]
+
+
+def _parse_short_version_card(item: str) -> dict:
+    stat_m = re.match(r"\*\*(\d+) of (\d+)\s+([^*]+)\*\*(.*)", item.strip(), re.DOTALL)
+    if stat_m:
+        return {
+            "stat": stat_m.group(1),
+            "of": stat_m.group(2),
+            "headline": stat_m.group(3).strip(),
+            "body_html": md_inline(stat_m.group(4).strip().lstrip(":").strip()),
+            "emphasis": True,
+        }
+    label_m = re.match(r"\*\*([^*]+)\*\*\s*(.*)", item.strip(), re.DOTALL)
+    if label_m:
+        return {
+            "stat": "",
+            "of": "",
+            "headline": label_m.group(1).strip().rstrip(":"),
+            "body_html": md_inline(label_m.group(2).strip()),
+            "emphasis": False,
+        }
+    return {
+        "stat": "",
+        "of": "",
+        "headline": "",
+        "body_html": md_inline(item.strip()),
+        "emphasis": False,
+    }
+
+
+def _parse_disagree_item(item: str) -> dict:
+    q_m = re.match(r"\*\*(.+?)\*\*\s*(.*)", item.strip(), re.DOTALL)
+    if not q_m:
+        return {"question": "", "segments": [{"type": "prose", "html": md_inline(item)}]}
+    question = q_m.group(1).strip()
+    body = q_m.group(2).strip()
+    segments: list[dict] = []
+    pos = 0
+    for m in re.finditer(
+        r'([^:]+?):\s*"([^"]+)"\s*(?:\(\[([^\]]+)\]\(([^)]+)\)\))?',
+        body,
+    ):
+        if m.start() > pos:
+            between = body[pos : m.start()].strip().strip(".")
+            if between:
+                segments.append({"type": "prose", "html": md_inline(between + ".")})
+        segments.append(
+            {
+                "type": "quote",
+                "who": m.group(1).strip(),
+                "text": m.group(2).strip(),
+                "link_label": (m.group(3) or "").strip(),
+                "link_href": (m.group(4) or "").strip(),
+            }
+        )
+        pos = m.end()
+    remainder = body[pos:].strip()
+    if remainder:
+        for part in re.split(r"(?<=\.)\s+(?=[A-Z])", remainder):
+            part = part.strip()
+            if part:
+                segments.append({"type": "prose", "html": md_inline(part)})
+    return {"question": question, "segments": segments}
+
+
+def parse_market_deep_read(chunk: str) -> dict:
+    """Structured market prose for the deep-read template (copy from guide.md)."""
+    chunk = (chunk or "").strip()
+    chunk = re.sub(r"^## 6\.\s*State of the market\s*", "", chunk)
+    intro = ""
+    sections_raw: dict[str, str] = {}
+    if "### " in chunk:
+        intro_block, rest = chunk.split("### ", 1)
+        intro = intro_block.strip()
+        for part in re.split(r"\n### ", rest):
+            title_line, _, body = part.partition("\n")
+            sections_raw[title_line.strip()] = body.strip()
+    else:
+        intro = chunk
+
+    short_cards = [
+        _parse_short_version_card(x)
+        for x in _parse_md_bullets(sections_raw.get("The short version", ""))
+    ]
+    repeat_items = [
+        {"body_html": md_inline(x)} for x in _parse_md_bullets(sections_raw.get("What repeats across systems", ""))
+    ]
+    disagree_items = [
+        _parse_disagree_item(x) for x in _parse_md_bullets(sections_raw.get("Where systems disagree", ""))
+    ]
+    gaps_body = sections_raw.get("Gaps I could not find covered", "")
+    gaps_parts = gaps_body.split("\n\n", 1) if gaps_body else ["", ""]
+    gaps_items = _parse_md_bullets(gaps_parts[0])
+    gaps_foot_html = md_inline(gaps_parts[1].strip()) if len(gaps_parts) > 1 and gaps_parts[1].strip() else ""
+    full_text = sections_raw.get("Full list checked", "").strip()
+    full_chips = [s.strip() for s in full_text.split(",") if s.strip()] if full_text else []
+
+    return {
+        "intro_html": md_inline(intro) if intro else "",
+        "short_cards": short_cards,
+        "repeat_items": repeat_items,
+        "disagree_items": disagree_items,
+        "gaps_items": [{"body_html": md_inline(x)} for x in gaps_items],
+        "gaps_foot_html": gaps_foot_html,
+        "full_chips": full_chips,
+    }
+
+
 def first_sentence(text: str) -> str:
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -1406,6 +1519,16 @@ def redirect_script(redirects: dict[str, str], base_path: str) -> str:
 </script>"""
 
 
+def site_content_href(slug: str, pages: dict, cards: dict) -> str:
+    """Root-relative path segment for templates (always under base_path)."""
+    if slug in cards.get("patterns", {}):
+        return f"patterns/{slug}/"
+    meta = pages.get(slug)
+    if meta and meta.get("path"):
+        return meta["path"].lstrip("/")
+    return f"{slug}/" if slug else ""
+
+
 def neighbor_card(pages_map: dict, slug: str, cards: dict | None = None) -> dict:
     p = pages_map[slug]
     ill = p.get("illustrationId")
@@ -1482,6 +1605,10 @@ def copy_assets() -> None:
             shutil.rmtree(dst)
         if src.exists():
             shutil.copytree(src, dst)
+    for name in ("favicon.svg",):
+        src = STATIC / name
+        if src.is_file():
+            shutil.copy2(src, OUT / name)
 
 
 def _cache_bust_specifier(spec: str, version: str) -> str:
@@ -1897,8 +2024,11 @@ def main() -> None:
                 ctx["cover_base"] = cover_base(pinfo.get("illustrationId"))
         else:
             ctx["subnav"] = None
-            if page_id not in ("what-is-ax", "principles", "state-vocabulary", "patterns"):
+            if page_id not in ("what-is-ax", "principles", "state-vocabulary", "patterns", "market"):
                 ctx["body_html"] = html_for_markdown(md_chunk) if md_chunk else ""
+            if page_id == "market":
+                ctx["body_html"] = ""
+                ctx["market_deep"] = parse_market_deep_read(md_chunk or "")
             if page_id == "what-is-ax":
                 wia_md = sections.get("what-is-ax", "")
                 shared = what_is_ax_interaction_ctx(wia_md, cards, sections)
@@ -1912,7 +2042,7 @@ def main() -> None:
                 else:
                     ctx["wia_narrative"] = {"sections": [], "transition": None}
             if page_id == "principles":
-                principles_items = build_principles_items(pinfo, sections, cards)
+                principles_items = build_principles_items(pinfo, sections, cards, pages_data["pages"])
                 ctx["principles_items"] = principles_items
                 ctx["principle_cards"] = [
                     {
@@ -1927,7 +2057,7 @@ def main() -> None:
                 ]
             if pinfo.get("template") == "principle-detail":
                 parent = pages_data["pages"]["principles"]
-                all_items = build_principles_items(parent, sections, cards)
+                all_items = build_principles_items(parent, sections, cards, pages_data["pages"])
                 ref = pinfo.get("principleRef", "")
                 item = next((x for x in all_items if x["id"] == ref), None)
                 if not item:
@@ -1958,6 +2088,28 @@ def main() -> None:
                     load_json(ROOT / "data" / "interactions" / "checklist.json")
                 )
                 ctx["checklist_json"] = json.dumps(cl)
+            if page_id in ("state-vocabulary", "market", "checklist", "sources", "what-is-ax"):
+                hero_map = {
+                    "state-vocabulary": ("2.8", "principle"),
+                    "market": ("3.11", "pattern"),
+                    "checklist": ("3.5", "pattern"),
+                    "sources": ("3.8", "pattern"),
+                    "what-is-ax": ("3.1", "pattern"),
+                }
+                num, kind = hero_map[page_id]
+                if kind == "principle":
+                    ctx["content_hero_src"], ctx["content_hero_has"] = principle_image(num)
+                else:
+                    ctx["content_hero_src"], ctx["content_hero_has"] = pattern_image(num)
+            if page_id == "what-is-ax":
+                ctx["wia_split_illus_src"], ctx["wia_split_illus_has"] = pattern_image("3.3")
+                ctx["wia_opinion_illus_src"], ctx["wia_opinion_illus_has"] = pattern_image("3.7")
+                ctx["wia_mid_illus_src"], ctx["wia_mid_illus_has"] = pattern_image("3.9")
+            if page_id == "market":
+                ctx["market_inline_src"], ctx["market_inline_has"] = principle_image("2.5")
+                ctx["market_aside_src"], ctx["market_aside_has"] = pattern_image("3.10")
+            if page_id == "state-vocabulary":
+                ctx["state_inline_src"], ctx["state_inline_has"] = pattern_image("3.3")
             if page_id == "state-vocabulary":
                 sv = sections.get("state-vocabulary", "")
                 names_m = re.search(
@@ -1985,6 +2137,9 @@ def main() -> None:
                     (r for r in ctx["state_vocab_rows"] if r["id"] == "needs"),
                     ctx["state_vocab_rows"][4],
                 )
+                from ax_build.demos import demo_body_html  # noqa: WPS433
+
+                ctx["d13_demo_html"] = demo_body_html("d13")
 
         if page_id == "patterns":
             page_tpl = "patterns.html"

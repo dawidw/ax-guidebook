@@ -1,6 +1,19 @@
 {% extends "base.html" %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% block content %}
-<article class="content-page reading-column">
+<article class="content-page{% if page_id == 'sources' %} sources-page content-creative-page v2-page shell{% else %} reading-column{% endif %}">
+  {% if page_id == 'sources' and content_hero_src is defined %}
+  <header class="content-creative-hero">
+    <div class="content-creative-hero-copy">
+      <p class="chapter-label">Appendix</p>
+      <h1>{{ page.title }}</h1>
+      <p class="page-lead">Research and references behind the guide.</p>
+    </div>
+    <div class="content-creative-hero-visual">
+      {{ ax_illus(content_hero_src, content_hero_has, 'hero', 'Pattern 3.8', 'Identity and explainability') }}
+    </div>
+  </header>
+  {% else %}
   <header class="content-page-header">
     {% if breadcrumb %}<p class="breadcrumb">{{ breadcrumb | safe }}</p>{% endif %}
     <h1>{{ page.title }}</h1>
@@ -8,6 +21,7 @@
     <img src="{{ asset_prefix }}assets/illustrations-v2/{{ page.illustrationId }}.svg" alt="" class="page-cover-illus page-cover-illus-header" width="120" height="90" />
     {% endif %}
   </header>
+  {% endif %}
   {% if subnav %}
   <nav class="page-subnav" aria-label="Page sections">
     {% for link in subnav %}
@@ -20,20 +34,18 @@
     <div class="demo-stage" id="demo-{{ demo }}" data-demo="{{ demo }}"></div>
     {% endfor %}
   </div>
-  <div class="guide-body content-body">
+  <div class="guide-body content-body{% if page_id == 'sources' %} content-creative-section{% endif %}">
     {{ body_html | safe }}
   </div>
   <nav class="prev-next" aria-label="Guide pages">
     {% if prev_page %}
     <a class="prev-next-card prev" href="{{ base_path }}{{ prev_page.href }}">
-      <span>Previous</span>
-      <strong>{{ prev_page.label }}</strong>
+      <div class="prev-next-text"><span>Previous</span><strong>{{ prev_page.label }}</strong></div>
     </a>
     {% else %}<div class="prev-next-card prev" aria-hidden="true"></div>{% endif %}
     {% if next_page %}
     <a class="prev-next-card next" href="{{ base_path }}{{ next_page.href }}">
-      <span>Next</span>
-      <strong>{{ next_page.label }}</strong>
+      <div class="prev-next-text"><span>Next</span><strong>{{ next_page.label }}</strong></div>
     </a>
     {% endif %}
   </nav>

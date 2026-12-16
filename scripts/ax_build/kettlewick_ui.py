@@ -19,7 +19,7 @@ def see_line(text: str) -> str:
     if not text:
         return ""
     return (
-        f'<p class="ax-demo-see"><span class="ax-demo-see-label">Co tu widzisz:</span> {esc(text)}</p>'
+        f'<p class="ax-demo-see"><span class="ax-demo-see-label">What you\'re seeing:</span> {esc(text)}</p>'
     )
 
 

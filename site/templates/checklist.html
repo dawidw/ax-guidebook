@@ -1,14 +1,21 @@
 {% extends "base.html" %}
+{% from "_ax_illus.html" import ax_illus with context %}
 {% block content %}
-<article class="checklist-page v2-page">
-  <header class="content-page-header checklist-header">
-    <h1>Pre-ship checklist</h1>
-    <p class="page-lead">31 yes or no questions in eight groups.</p>
-    <p class="checklist-progress-label" data-checklist-summary aria-live="polite">0 of 31 answered yes</p>
+<article class="checklist-page content-creative-page v2-page shell">
+  <header class="content-creative-hero checklist-header">
+    <div class="content-creative-hero-copy">
+      <p class="chapter-label">Before you ship</p>
+      <h1>Pre-ship checklist</h1>
+      <p class="page-lead">31 yes or no questions in eight groups.</p>
+      <p class="checklist-progress-label" data-checklist-summary aria-live="polite">0 of 31 answered yes</p>
+    </div>
+    <div class="content-creative-hero-visual">
+      {{ ax_illus(content_hero_src, content_hero_has, 'hero', 'Pattern 3.5', 'Review before send') }}
+    </div>
   </header>
   <div class="checklist-shell" id="checklist-root"></div>
-  <section class="checklist-result checklist-contained" id="checklist-result" hidden>
-    <h2>Gaps</h2>
+  <section class="checklist-result checklist-contained content-creative-section" id="checklist-result" hidden>
+    <h2 class="editorial-heading">Gaps</h2>
     <p>Every no is a decision you should be able to defend.</p>
     <ul id="checklist-gaps"></ul>
     <button type="button" class="v2-btn" id="checklist-copy-md">Copy as Markdown</button>

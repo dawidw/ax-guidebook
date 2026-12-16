@@ -1,0 +1,101 @@
+{% from "_ax_illus.html" import ax_illus with context %}
+
+<div class="market-deep-read-inner">
+  {% if market_deep.intro_html %}
+  <p class="market-deep-intro">{{ market_deep.intro_html | safe }}</p>
+  {% endif %}
+
+  <section class="market-deep-section" aria-labelledby="market-short-heading">
+    <h3 class="market-deep-heading" id="market-short-heading">The short version</h3>
+    <div class="market-short-grid">
+      {% for card in market_deep.short_cards %}
+      <article class="market-stat-card{% if card.emphasis %} market-stat-card--emphasis{% endif %}">
+        {% if card.stat %}
+        <p class="market-stat-card__figure" aria-hidden="true">
+          <span class="market-stat-card__num">{{ card.stat }}</span>
+          <span class="market-stat-card__of">of {{ card.of }}</span>
+        </p>
+        {% endif %}
+        {% if card.headline %}
+        <h4 class="market-stat-card__title">{{ card.headline }}</h4>
+        {% endif %}
+        {% if card.body_html %}
+        <div class="market-stat-card__body">{{ card.body_html | safe }}</div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if market_aside_src is defined %}
+  <figure class="market-deep-figure market-deep-figure--wide" aria-label="Related patterns">
+    {{ ax_illus(market_aside_src, market_aside_has, 'hero', 'Pattern 3.10', 'Many agents') }}
+  </figure>
+  {% endif %}
+
+  <section class="market-deep-section" aria-labelledby="market-repeat-heading">
+    <h3 class="market-deep-heading" id="market-repeat-heading">What repeats across systems</h3>
+    <ul class="market-repeat-grid">
+      {% for item in market_deep.repeat_items %}
+      <li class="market-repeat-card">{{ item.body_html | safe }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="market-deep-section" aria-labelledby="market-disagree-heading">
+    <h3 class="market-deep-heading" id="market-disagree-heading">Where systems disagree</h3>
+    <div class="market-disagree-grid">
+      {% for item in market_deep.disagree_items %}
+      <article class="market-disagree-card">
+        <h4 class="market-disagree-q">{{ item.question }}</h4>
+        <div class="market-disagree-body">
+          {% for seg in item.segments %}
+          {% if seg.type == "quote" %}
+          <blockquote class="market-pull-quote">
+            <p>{{ seg.text }}</p>
+            {% if seg.link_label and seg.link_href %}
+            <cite><a href="{{ seg.link_href }}">{{ seg.link_label }}</a></cite>
+            {% elif seg.who %}
+            <cite>{{ seg.who }}</cite>
+            {% endif %}
+          </blockquote>
+          {% else %}
+          <p class="market-disagree-prose">{{ seg.html | safe }}</p>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if market_inline_src is defined %}
+  <figure class="market-deep-figure market-deep-figure--compact" aria-label="Show the work">
+    {{ ax_illus(market_inline_src, market_inline_has, 'mosaic', 'Principle 2.5', 'Show the work') }}
+  </figure>
+  {% endif %}
+
+  <section class="market-deep-section" aria-labelledby="market-gaps-heading">
+    <h3 class="market-deep-heading" id="market-gaps-heading">Gaps I could not find covered</h3>
+    <ul class="market-gaps-grid">
+      {% for item in market_deep.gaps_items %}
+      <li class="market-gap-card">
+        <span class="market-gap-card__icon" aria-hidden="true"></span>
+        <span class="market-gap-card__text">{{ item.body_html | safe }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if market_deep.gaps_foot_html %}
+    <p class="market-gaps-foot">{{ market_deep.gaps_foot_html | safe }}</p>
+    {% endif %}
+  </section>
+
+  <section class="market-deep-section" aria-labelledby="market-full-heading">
+    <h3 class="market-deep-heading" id="market-full-heading">Full list checked</h3>
+    <div class="market-chip-cloud" role="list">
+      {% for label in market_deep.full_chips %}
+      <span class="market-chip" role="listitem">{{ label }}</span>
+      {% endfor %}
+    </div>
+  </section>
+</div>
